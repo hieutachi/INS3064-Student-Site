@@ -33,16 +33,17 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW03</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW03 · Session 03 · Proposed Rubric (/10)</p>
+  <p class="eyebrow">HW03 · Module 03 · Intensive Week 1 (Meetings 1–3 · 12 periods)</p>
   <h1>HW03: User Flow, Responsive Form Prototype, Dual Validation &amp; Escaping</h1>
   <p class="lead">Design a user flow and responsive HTML5 + PHP form for your Final Project&#x27;s core workflow with sticky inputs, clear inline errors, server-side validation, and XSS escaping.</p>
+  <div class="head-meta"><span class="chip">🏆 Week 1 Graded Milestone · OBS Video Required (2–3 min)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-03.html">Session Hub</a><a href="../../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../../labs/session-03.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-03/homework.html" class="is-current" aria-current="page">Submit (HW03)</a></nav>
 
 <div data-session-personalized="S03"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced (configurable by instructor in <code>data/config.json</code>) · <strong>Estimated Effort:</strong> ~4 hours (part of weekly 9h self-study) · <strong>Next Milestone:</strong> HW04 · MySQL Schema, Media Metadata &amp; Seed Script</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW03):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 1)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW04 · MySQL Schema, Media Metadata &amp; Seed Script</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
   <p>Your Final Project needs a clear user flow and responsive form prototype before connecting to MySQL so users can submit valid data and recover cleanly from mistakes.</p>
@@ -50,12 +51,12 @@
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
   <p>Reuse your S02 domain-rule function inside the form&#x27;s POST handler.</p>
-  <p><strong>Behind from last week?</strong> Start from a single `public/create_item.php` file implementing GET display + POST validation.</p>
+  <p><strong>Behind from the previous meeting?</strong> Start from a single `public/create_item.php` file implementing GET display + POST validation.</p>
 
-  <h2>3. Core &amp; Extension Requirements</h2>
-  <h3>Core Requirements (Required for Full Functional Credit)</h3>
+  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
+  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
   <ul><li>Include a 4-frame user flow / wireframe (PNG/SVG/Markdown) in `docs/user-flow.md`.</li><li>Build a responsive POST form with `&lt;label for&gt;`, `aria-describedby` errors, and sticky escaped values.</li><li>Validate all fields server-side in PHP (using `filter_var` and your S02 rule) and escape all reflected output with `htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)`.</li></ul>
-  <h3>Extension Requirements (For Stronger Engineering &amp; Defense Readiness)</h3>
+  <h3>Optional Extension (Only If You Finish Early)</h3>
   <ul><li>Implement Post-Redirect-Get (PRG) confirmation state.</li><li>Test keyboard-only Tab navigation and 360px mobile layout.</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
@@ -73,21 +74,20 @@
   <p><strong>Definition of Done:</strong> User flow + responsive sticky PHP form pass valid, invalid, and XSS tests at 360px &amp; desktop; OBS demo shows DevTools bypass caught by PHP; tag `hw03-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">This 10-point rubric is labeled <strong>Proposed</strong> and configurable by the instructor. Weekly homework is scored separately and is NOT automatically folded into the 10% Regular Assessment unless instructor-approved. Video demos that only read code without running/explaining the feature earn at most 0.5/2.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 1 Milestone (<strong>HW03</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Form submits on happy path but loses sticky values, misses PHP server check, or lacks accessible labels.</td><td>Responsive sticky form with dual validation, XSS escaping, and 4-frame user flow works on desktop &amp; 360px.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean semantic HTML, thoughtful UX copy, clear explanation of GET vs POST and escaping.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW03.md documents valid, invalid/bypass, XSS payload, and mobile 360px checks.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw03-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo shows valid submit, DevTools bypass caught by PHP, XSS neutralized, and mobile view.</td></tr></tbody>
   </table></div>
 
-  <h2>8. OBS / YouTube Recording Guide (3–5 Minutes, English, No Face Required)</h2>
+  <h2>8. Concise OBS / YouTube Walkthrough (2–3 Minutes · Week Milestone Only)</h2>
   <ol>
-    <li>Check microphone clarity; record only the browser + editor window; hide private tabs, tokens, and passwords.</li>
-    <li>Follow chapters: <strong>00:00 Goal</strong> → <strong>00:30 Working Demo</strong> → <strong>01:45 Edge Case / Error Flow</strong> → <strong>02:45 Code &amp; Data Explanation</strong> → <strong>03:45 Personal Contribution &amp; Known Limitations</strong>.</li>
-    <li>Upload as <strong>Unlisted</strong> (default proposed; note anyone with the link can view/share). Test playback in an incognito/private browser window.</li>
-    <li>Do not put private/unlisted video URLs inside a public GitHub repository; if your code repo is public, store the manifest containing the video link in the instructor-accessible private submission repo.</li>
+    <li><strong>Keep it short &amp; focused (2–3 min, English, no face required):</strong> One combined demo covering your Week 1 work—no need to record separate videos for every session!</li>
+    <li>Follow 4 crisp chapters: <strong>00:00 Goal</strong> → <strong>00:25 Live Working Demo</strong> → <strong>01:20 Edge Case / Error Handled</strong> → <strong>02:00 Your Owned Code &amp; Known Limits</strong>.</li>
+    <li>Upload as <strong>Unlisted</strong> on YouTube and test playback in an incognito window. Never commit raw `.mp4` files to Git.</li>
   </ol>
 
-  <div data-hw-manifest="HW03" data-hw-session="S03"></div>
+  <div data-hw-manifest="HW03" data-hw-session="S03" data-hw-obs-required="true"></div>
 </article>
 </main>
 <footer class="footer">

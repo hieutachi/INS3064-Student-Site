@@ -195,6 +195,7 @@
     if (!box) return;
     var hwId = box.getAttribute("data-hw-manifest");
     var sid = box.getAttribute("data-hw-session");
+    var obsRequired = box.getAttribute("data-hw-obs-required") !== "false";
     loadCourseData().then(function (data) {
       var p = loadProfile();
       var topic = data.topics.find(function (t) { return t.id === p.topicId; }) || data.topics[5];
@@ -213,7 +214,7 @@
             '<label>Topic ID <input type="text" data-m-topic value="' + esc(topic.id) + '" readonly></label>' +
             '<label>Git Repository URL <input type="url" data-m-repo value="' + esc(existing.repoUrl || p.repoUrl || "") + '" placeholder="https://github.com/team/ins3064-project"></label>' +
             '<label>Source Commit SHA (40-char hex from <code>git rev-parse HEAD</code>) <input type="text" data-m-sha value="' + esc(existing.sha || "") + '" placeholder="e.g. a1b2c3d4e5f6..."></label>' +
-            '<label>YouTube Video URL (Unlisted recommended) <input type="url" data-m-video value="' + esc(existing.videoUrl || "") + '" placeholder="https://youtu.be/..."></label>' +
+            '<label>YouTube Video URL (' + (obsRequired ? "Required · 2–3 min Unlisted Milestone Demo" : "Optional on Quick Commit Checks — folded into Weekly Milestone") + ') <input type="url" data-m-video value="' + esc(existing.videoUrl || "") + '" placeholder="' + (obsRequired ? "https://youtu.be/..." : "Optional — leave blank if demoing in Weekly Milestone") + '"></label>' +
             '<label class="is-wide">Owned Tables (comma-separated) <input type="text" data-m-tables value="' + esc((existing.ownedTables || memberTables).join(", ")) + '"></label>' +
             '<label class="is-wide">Artifact Paths (comma-separated) <input type="text" data-m-artifacts value="' + esc((existing.artifacts || ["README.md", "tests/" + hwId + ".md"]).join(", ")) + '"></label>' +
             '<label class="is-wide">Your Individual Contribution (English) <textarea rows="2" data-m-contrib placeholder="Describe the exact module, query, or test you built…">' + esc(existing.contribution || "") + '</textarea></label>' +
@@ -252,7 +253,8 @@
         if (!/^T\d{2}$/i.test(team)) errs.push("Team ID should look like T01, T05, etc.");
         if (!/^https?:\/\/.+/.test(repoUrl)) errs.push("Repository URL must start with http:// or https://.");
         if (!/^[0-9a-f]{40}$/i.test(sha)) errs.push("Source Commit SHA must be a full 40-character hex SHA from `git rev-parse HEAD` (not a short hash or placeholder).");
-        if (!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\/.+/.test(videoUrl)) errs.push("Video URL must be a valid YouTube URL (Unlisted recommended).");
+        if (obsRequired && !/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\/.+/.test(videoUrl)) errs.push("Video URL must be a valid YouTube URL (2–3 min Unlisted demo required for this Weekly Milestone).");
+        if (!obsRequired && videoUrl && !/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\/.+/.test(videoUrl)) errs.push("If provided, Video URL must be a valid YouTube URL.");
         if (!ownedTables.length) errs.push("List at least one owned table.");
         if (!contribution) errs.push("Describe your individual contribution in English.");
 

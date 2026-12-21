@@ -33,13 +33,15 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S10</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">Session 10 of 15 · Ullman 5e Ch. 9</p>
+  <p class="eyebrow">Module 10 of 15 · Intensive Week 3 (Meetings 7–9 · 12 periods) · Ullman 5e Ch. 9</p>
   <h1>Using PHP with MySQL</h1>
   <p class="lead">Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-10.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/10-php-with-mysql.html">Read (Ebook)</a><a href="../slides/10-php-with-mysql.html">Present (Slides)</a><a href="../labs/session-10.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-10/homework.html">Submit (HW10)</a></nav>
 <div class="head-meta">
-  <span class="chip">2h Lecture / 1h Practice / 9h Self-Study</span>
+  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (45 periods total)</span>
+  <span class="chip">Syllabus: 2L/1P</span>
+  <span class="chip">⚡ Quick Commit (OBS in HW12)</span>
   <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO4</span><span class="chip">LO5</span><span class="chip">LO7</span><span class="chip">LO8</span>
 </div>
 
@@ -50,10 +52,10 @@
     <p>This is the turning point where your application becomes real: user actions persist in MySQL, dashboards display live rows, and prepared statements guarantee user input can never hijack your SQL.</p>
   </div>
   <dl class="session-detail-list">
-    <div><dt>Class &amp; Self-Study</dt><dd>3h class (2L / 1P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Intensive Block Pacing</dt><dd>Week 3 (Meetings 7–9 · 12 periods) · Official syllabus module: 2L/1P (part of 45 periods)</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO4, LO5, LO7, LO8 (Supplemental: LO6)</dd></div>
     <div><dt>Interactive Lab</dt><dd>Refactor Unsafe SQL Concatenation into Native PDO Prepared Statements (<a href="../labs/session-10.html">Open Lab</a>)</dd></div>
-    <div><dt>Reusable Final Evidence</dt><dd>Working PDO module + config.example.php (no secrets) + tests/HW10.md covering happy path, empty state, and SQLi/conflict protection.</dd></div>
+    <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW12</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
@@ -64,13 +66,13 @@
 <div data-session-personalized="S10"></div>
 
 <section class="app-panel">
-  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
-  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <h2>Streamlined Intensive Rhythm (Fits 3 Meetings/Week × 4 Periods)</h2>
+  <p class="lab-muted">With 3 four-period classes per week (45 periods total in ~4 weeks), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>Download `downloads/ins3064-local-kit.zip`, start XAMPP MySQL or Docker Compose, and verify your database imports cleanly.</p><a class="button-link primary" href="../ebook/10-php-with-mysql.html">Read Chapter 10</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 2h Lecture + 1h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>2h Lecture (PDO DSN, prepared statements vs SQL injection, fetchAll, empty states, PDO transactions) + 1h Practice in S10 Interactive Simulation + Local PHP/MySQL Kit.</p><a class="button-link" href="../slides/10-php-with-mysql.html">Open 16:9 Slide Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S10 Lab and wire one complete end-to-end Form -&gt; PHP PDO -&gt; MySQL -&gt; Escaped UI flow in your Final Project.</p><a class="button-link primary" href="../labs/session-10.html">Launch Interactive Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW10 · End-to-End PDO Prepared Statement Flow, Empty State &amp; Transaction</h3><p>Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.</p><a class="button-link primary" href="../homework/session-10/homework.html">Open Homework Brief & Manifest</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Download `downloads/ins3064-local-kit.zip`, start XAMPP MySQL or Docker Compose, and verify your database imports cleanly.</p><a class="button-link primary" href="../ebook/10-php-with-mysql.html">Open Chapter 10 (Quick Read)</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (PDO DSN, prepared statements vs SQL injection, fetchAll, empty states, PDO transactions) + 1h Practice in S10 Interactive Simulation + Local PHP/MySQL Kit.</p><a class="button-link" href="../slides/10-php-with-mysql.html">Open 16:9 Reveal.js Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S10 Lab and wire one complete end-to-end Form -&gt; PHP PDO -&gt; MySQL -&gt; Escaped UI flow in your Final Project.</p><a class="button-link primary" href="../labs/session-10.html">Launch CodeMirror Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW12</span><h3>⚡ Quick Commit Check (HW10) · No OBS Video Needed</h3><p>Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.</p><a class="button-link primary" href="../homework/session-10/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 

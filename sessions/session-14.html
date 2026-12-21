@@ -33,13 +33,15 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S14</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">Session 14 of 15 · Ullman 5e Ch. 13</p>
+  <p class="eyebrow">Module 14 of 15 · Intensive Week 4 (Meetings 10–12 · 9 periods) · Ullman 5e Ch. 13</p>
   <h1>Security Methods</h1>
   <p class="lead">Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-14.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/14-security-methods.html">Read (Ebook)</a><a href="../slides/14-security-methods.html">Present (Slides)</a><a href="../labs/session-14.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-14/homework.html">Submit (HW14)</a></nav>
 <div class="head-meta">
-  <span class="chip">2h Lecture / 1h Practice / 9h Self-Study</span>
+  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (45 periods total)</span>
+  <span class="chip">Syllabus: 2L/1P</span>
+  <span class="chip">⚡ Quick Commit (OBS in HW15)</span>
   <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span><span class="chip">LO6</span><span class="chip">LO7</span><span class="chip">LO8</span>
 </div>
 
@@ -50,10 +52,10 @@
     <p>One unescaped field, one missing CSRF token on a delete form, or one unvalidated file upload can compromise an entire campus system. Running a structured defensive checklist before launch catches vulnerabilities while they are cheap to fix.</p>
   </div>
   <dl class="session-detail-list">
-    <div><dt>Class &amp; Self-Study</dt><dd>3h class (2L / 1P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Intensive Block Pacing</dt><dd>Week 4 (Meetings 10–12 · 9 periods) · Official syllabus module: 2L/1P (part of 45 periods)</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5, LO6, LO7, LO8 (Supplemental: Covered by official LOs)</dd></div>
     <div><dt>Interactive Lab</dt><dd>Harden a State-Changing Endpoint with CSPRNG CSRF Tokens &amp; Headers (<a href="../labs/session-14.html">Open Lab</a>)</dd></div>
-    <div><dt>Reusable Final Evidence</dt><dd>docs/security-audit.md (before/after findings + retest log) + CSRF protection on all POST endpoints.</dd></div>
+    <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW15</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
@@ -64,13 +66,13 @@
 <div data-session-personalized="S14"></div>
 
 <section class="app-panel">
-  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
-  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <h2>Streamlined Intensive Rhythm (Fits 3 Meetings/Week × 4 Periods)</h2>
+  <p class="lab-muted">With 3 four-period classes per week (45 periods total in ~4 weeks), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>List every `&lt;form method=&#x27;POST&#x27;&gt;` in your Final Project and check whether it has a CSRF token.</p><a class="button-link primary" href="../ebook/14-security-methods.html">Read Chapter 14</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 2h Lecture + 1h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>2h Lecture (OWASP Top 10 for PHP: SQLi, XSS, CSRF, Broken Access Control, Safe Uploads, Security Headers) + 1h Practice in S14 CSRF &amp; Security Lab.</p><a class="button-link" href="../slides/14-security-methods.html">Open 16:9 Slide Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S14 Security Lab and run a full defensive security audit across your Final Project repository.</p><a class="button-link primary" href="../labs/session-14.html">Launch Interactive Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW14 · Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification</h3><p>Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p><a class="button-link primary" href="../homework/session-14/homework.html">Open Homework Brief & Manifest</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>List every `&lt;form method=&#x27;POST&#x27;&gt;` in your Final Project and check whether it has a CSRF token.</p><a class="button-link primary" href="../ebook/14-security-methods.html">Open Chapter 14 (Quick Read)</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (OWASP Top 10 for PHP: SQLi, XSS, CSRF, Broken Access Control, Safe Uploads, Security Headers) + 1h Practice in S14 CSRF &amp; Security Lab.</p><a class="button-link" href="../slides/14-security-methods.html">Open 16:9 Reveal.js Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S14 Security Lab and run a full defensive security audit across your Final Project repository.</p><a class="button-link primary" href="../labs/session-14.html">Launch CodeMirror Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW15</span><h3>⚡ Quick Commit Check (HW14) · No OBS Video Needed</h3><p>Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p><a class="button-link primary" href="../homework/session-14/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 

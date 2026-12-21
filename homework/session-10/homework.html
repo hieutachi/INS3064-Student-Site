@@ -33,16 +33,17 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW10</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW10 · Session 10 · Proposed Rubric (/10)</p>
+  <p class="eyebrow">HW10 · Module 10 · Intensive Week 3 (Meetings 7–9 · 12 periods)</p>
   <h1>HW10: End-to-End PDO Prepared Statement Flow, Empty State &amp; Transaction</h1>
   <p class="lead">Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.</p>
+  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW12)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-10.html">Session Hub</a><a href="../../ebook/10-php-with-mysql.html">Read (Ebook)</a><a href="../../slides/10-php-with-mysql.html">Present (Slides)</a><a href="../../labs/session-10.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-10/homework.html" class="is-current" aria-current="page">Submit (HW10)</a></nav>
 
 <div data-session-personalized="S10"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced (configurable by instructor in <code>data/config.json</code>) · <strong>Estimated Effort:</strong> ~4 hours (part of weekly 9h self-study) · <strong>Next Milestone:</strong> HW11 · Modular Architecture (Config, Repository/DAO &amp; MVC Refactor)</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW10):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW11 · Modular Architecture (Config, Repository/DAO &amp; MVC Refactor)</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
   <p>Connect your HTML form, PHP backend, and MySQL 3NF schema into one working, secure database-backed workflow for your Final Project.</p>
@@ -50,12 +51,12 @@
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
   <p>Import your team&#x27;s HW06 3NF `sql/schema.sql` and `sql/seed.sql` into local MySQL/MariaDB.</p>
-  <p><strong>Behind from last week?</strong> Use `downloads/ins3064-local-kit.zip` as your working PDO scaffold and point it at your 3 owned tables.</p>
+  <p><strong>Behind from the previous meeting?</strong> Use `downloads/ins3064-local-kit.zip` as your working PDO scaffold and point it at your 3 owned tables.</p>
 
-  <h2>3. Core &amp; Extension Requirements</h2>
-  <h3>Core Requirements (Required for Full Functional Credit)</h3>
+  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
+  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
   <ul><li>1 pt — Clean PDO connection via `config.example.php` + gitignored `config.local.php`, `utf8mb4`, `ERRMODE_EXCEPTION`, `EMULATE_PREPARES =&gt; false`.</li><li>1 pt — 100% parameterized prepared statements (zero variable interpolation in SQL) + transaction if multi-table write.</li><li>1 pt — Live DB results rendered safely with `htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)`.</li><li>1 pt — Clean empty-state UI when 0 rows match AND calm error page when DB/constraint fails.</li></ul>
-  <h3>Extension Requirements (For Stronger Engineering &amp; Defense Readiness)</h3>
+  <h3>Optional Extension (Only If You Finish Early)</h3>
   <ul><li>Implement conflict/duplicate detection inside a PDO transaction (e.g., Topic 06 concurrent booking or Topic 13 ticket + initial log).</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
@@ -73,21 +74,16 @@
   <p><strong>Definition of Done:</strong> Live PDO flow works against MySQL, empty &amp; SQLi tests pass, OBS demo shows live insert + phpMyAdmin/CLI row + empty state, tag `hw10-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">This 10-point rubric is labeled <strong>Proposed</strong> and configurable by the instructor. Weekly homework is scored separately and is NOT automatically folded into the 10% Regular Assessment unless instructor-approved. Video demos that only read code without running/explaining the feature earn at most 0.5/2.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 3 Milestone (<strong>HW12</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Connects to MySQL (1 pt) and renders rows (1 pt), but misses prepared statements, empty state, or error handling.</td><td>Config/PDO (1 pt) + parameterized queries (1 pt) + escaped live rendering (1 pt) + empty state &amp; error handling (1 pt) = 4/4.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean separation of config/db helper, zero committed secrets, clear explanation of prepared statements.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW10.md covers happy path, empty state, SQLi payload, and error/conflict test.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw10-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo runs live form -&gt; MySQL -&gt; list, empty state, SQLi test, and explains PDO code.</td></tr></tbody>
   </table></div>
 
-  <h2>8. OBS / YouTube Recording Guide (3–5 Minutes, English, No Face Required)</h2>
-  <ol>
-    <li>Check microphone clarity; record only the browser + editor window; hide private tabs, tokens, and passwords.</li>
-    <li>Follow chapters: <strong>00:00 Goal</strong> → <strong>00:30 Working Demo</strong> → <strong>01:45 Edge Case / Error Flow</strong> → <strong>02:45 Code &amp; Data Explanation</strong> → <strong>03:45 Personal Contribution &amp; Known Limitations</strong>.</li>
-    <li>Upload as <strong>Unlisted</strong> (default proposed; note anyone with the link can view/share). Test playback in an incognito/private browser window.</li>
-    <li>Do not put private/unlisted video URLs inside a public GitHub repository; if your code repo is public, store the manifest containing the video link in the instructor-accessible private submission repo.</li>
-  </ol>
+  <h2>8. No Separate OBS Video Required for HW10</h2>
+  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW10 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW10.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 3 Milestone video (HW12)</strong>!</p>
 
-  <div data-hw-manifest="HW10" data-hw-session="S10"></div>
+  <div data-hw-manifest="HW10" data-hw-session="S10" data-hw-obs-required="false"></div>
 </article>
 </main>
 <footer class="footer">

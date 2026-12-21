@@ -1,5 +1,6 @@
 {
   "timezone": "Asia/Ho_Chi_Minh",
+  "schedule_format": "Intensive 4-Week Block: 3 meetings/week \u00d7 4 periods/meeting (45 periods total)",
   "deadlines_status": "To be announced",
   "deadlines": {
     "HW01": "To be announced",
@@ -17,7 +18,13 @@
     "HW14": "To be announced",
     "HW15": "To be announced"
   },
-  "video_length_proposed": "3\u20135 minutes (Proposed)",
+  "video_length_proposed": "2\u20133 minutes at 4 Weekly Milestones only (Proposed)",
+  "obs_milestones": [
+    "HW03",
+    "HW07",
+    "HW12",
+    "HW15"
+  ],
   "video_visibility_default": "Unlisted (Proposed)",
   "defense_format_proposed": "10 min presentation + 5 min Q&A (Proposed)",
   "rubric_status": "Proposed"

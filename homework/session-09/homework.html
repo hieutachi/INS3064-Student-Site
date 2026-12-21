@@ -33,16 +33,17 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW09</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW09 · Session 09 · Proposed Rubric (/10)</p>
+  <p class="eyebrow">HW09 · Module 09 · Intensive Week 3 (Meetings 7–9 · 12 periods)</p>
   <h1>HW09: Reproducible Bug Diagnosis, Server Logging, User-Safe Error UI &amp; Regression Test</h1>
   <p class="lead">Reproduce a real defect in your project, log technical details server-side, show a calm actionable error UI to users, fix the root cause, and add a regression test.</p>
+  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW12)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-09.html">Session Hub</a><a href="../../ebook/09-error-handling-and-debugging.html">Read (Ebook)</a><a href="../../slides/09-error-handling-and-debugging.html">Present (Slides)</a><a href="../../labs/session-09.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-09/homework.html" class="is-current" aria-current="page">Submit (HW09)</a></nav>
 
 <div data-session-personalized="S09"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced (configurable by instructor in <code>data/config.json</code>) · <strong>Estimated Effort:</strong> ~4 hours (part of weekly 9h self-study) · <strong>Next Milestone:</strong> HW10 · Live PHP + MySQL PDO Flow with Prepared Statements</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW09):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW10 · Live PHP + MySQL PDO Flow with Prepared Statements</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
   <p>Robust web applications handle bad URLs, invalid inputs, and server faults gracefully without leaking raw stack traces.</p>
@@ -50,12 +51,12 @@
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
   <p>Use your existing PHP pages from HW01–HW03 and deliberately test `?id=abc`, `?id=-1`, and missing records.</p>
-  <p><strong>Behind from last week?</strong> Create `src/error_handler.php` and wrap one existing form or lookup page in a clean `try/catch` boundary.</p>
+  <p><strong>Behind from the previous meeting?</strong> Create `src/error_handler.php` and wrap one existing form or lookup page in a clean `try/catch` boundary.</p>
 
-  <h2>3. Core &amp; Extension Requirements</h2>
-  <h3>Core Requirements (Required for Full Functional Credit)</h3>
+  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
+  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
   <ul><li>Configure local dev vs production error settings cleanly (`error_log()` active, no raw stack traces on user pages).</li><li>Handle at least 2 error classes (400 invalid input + 404 not found or 500 server error) with helpful user recovery UI.</li><li>Document Before/After behavior, log excerpt, user impact, and regression test in `tests/HW09.md`.</li></ul>
-  <h3>Extension Requirements (For Stronger Engineering &amp; Defense Readiness)</h3>
+  <h3>Optional Extension (Only If You Finish Early)</h3>
   <ul><li>Create a reusable `views/error.php` template with accessible `role=&#x27;alert&#x27;` and back-navigation link.</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
@@ -73,21 +74,16 @@
   <p><strong>Definition of Done:</strong> Defect reproduced, logged, fixed, and covered by regression test; calm user UI verified; OBS demo shows before/after + log; tag `hw09-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">This 10-point rubric is labeled <strong>Proposed</strong> and configurable by the instructor. Weekly homework is scored separately and is NOT automatically folded into the 10% Regular Assessment unless instructor-approved. Video demos that only read code without running/explaining the feature earn at most 0.5/2.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 3 Milestone (<strong>HW12</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Fixes the bug but still leaks raw PHP warnings or lacks a regression test.</td><td>Reproduces defect, logs privately via error_log(), renders calm 400/404/500 UX, fixes root cause, and passes regression test.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clear root-cause analysis and user-impact narrative reusable in Final Defense.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW09.md records exact repro input, before/after output, log excerpt, and regression command.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw09-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo shows invalid input handled calmly, server log entry, regression test, and explanation.</td></tr></tbody>
   </table></div>
 
-  <h2>8. OBS / YouTube Recording Guide (3–5 Minutes, English, No Face Required)</h2>
-  <ol>
-    <li>Check microphone clarity; record only the browser + editor window; hide private tabs, tokens, and passwords.</li>
-    <li>Follow chapters: <strong>00:00 Goal</strong> → <strong>00:30 Working Demo</strong> → <strong>01:45 Edge Case / Error Flow</strong> → <strong>02:45 Code &amp; Data Explanation</strong> → <strong>03:45 Personal Contribution &amp; Known Limitations</strong>.</li>
-    <li>Upload as <strong>Unlisted</strong> (default proposed; note anyone with the link can view/share). Test playback in an incognito/private browser window.</li>
-    <li>Do not put private/unlisted video URLs inside a public GitHub repository; if your code repo is public, store the manifest containing the video link in the instructor-accessible private submission repo.</li>
-  </ol>
+  <h2>8. No Separate OBS Video Required for HW09</h2>
+  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW09 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW09.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 3 Milestone video (HW12)</strong>!</p>
 
-  <div data-hw-manifest="HW09" data-hw-session="S09"></div>
+  <div data-hw-manifest="HW09" data-hw-session="S09" data-hw-obs-required="false"></div>
 </article>
 </main>
 <footer class="footer">

@@ -33,16 +33,17 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW14</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW14 · Session 14 · Proposed Rubric (/10)</p>
+  <p class="eyebrow">HW14 · Module 14 · Intensive Week 4 (Meetings 10–12 · 9 periods)</p>
   <h1>HW14: Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification</h1>
   <p class="lead">Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p>
+  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW15)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-14.html">Session Hub</a><a href="../../ebook/14-security-methods.html">Read (Ebook)</a><a href="../../slides/14-security-methods.html">Present (Slides)</a><a href="../../labs/session-14.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-14/homework.html" class="is-current" aria-current="page">Submit (HW14)</a></nav>
 
 <div data-session-personalized="S14"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced (configurable by instructor in <code>data/config.json</code>) · <strong>Estimated Effort:</strong> ~4 hours (part of weekly 9h self-study) · <strong>Next Milestone:</strong> HW15 · jQuery/AJAX Progressive UX, Round 2 Retest &amp; Final Release Package</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW14):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW15 · jQuery/AJAX Progressive UX, Round 2 Retest &amp; Final Release Package</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
   <p>Before launching your Final Project, run a real defensive OWASP security audit across your team&#x27;s repository and fix every vulnerability found.</p>
@@ -50,12 +51,12 @@
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
   <p>Audit your complete HW13 codebase locally.</p>
-  <p><strong>Behind from last week?</strong> Add `src/csrf.php` and verify CSRF + XSS + SQLi on your primary Create and Delete routes.</p>
+  <p><strong>Behind from the previous meeting?</strong> Add `src/csrf.php` and verify CSRF + XSS + SQLi on your primary Create and Delete routes.</p>
 
-  <h2>3. Core &amp; Extension Requirements</h2>
-  <h3>Core Requirements (Required for Full Functional Credit)</h3>
+  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
+  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
   <ul><li>Implement `src/csrf.php` (`random_bytes(32)` + `hash_equals()` + HTTP 403) on all POST forms.</li><li>Emit defensive headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`).</li><li>Complete `docs/security-audit.md` documenting at least 4 verified defensive tests (CSRF, XSS, SQLi, RBAC).</li></ul>
-  <h3>Extension Requirements (For Stronger Engineering &amp; Defense Readiness)</h3>
+  <h3>Optional Extension (Only If You Finish Early)</h3>
   <ul><li>Add safe `finfo_file()` validation if your app supports file uploads.</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
@@ -73,21 +74,16 @@
   <p><strong>Definition of Done:</strong> All POST forms CSRF-protected, headers verified, `docs/security-audit.md` complete, OBS demo proves CSRF 403 block + headers, tag `hw14-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">This 10-point rubric is labeled <strong>Proposed</strong> and configurable by the instructor. Weekly homework is scored separately and is NOT automatically folded into the 10% Regular Assessment unless instructor-approved. Video demos that only read code without running/explaining the feature earn at most 0.5/2.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 4 Milestone (<strong>HW15</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Adds CSRF to 1 form but misses Delete forms, headers, or retest documentation.</td><td>CSPRNG CSRF + hash_equals() on all POST routes, security headers active, and 4+ defensive retests verified.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clear before/after audit reasoning and clean helper integration.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>docs/security-audit.md + tests/HW14.md record exact payloads, expected 403/escaped outcomes, and retest proof.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw14-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo tampers with CSRF token live -&gt; shows 403, inspects headers, and explains audit findings.</td></tr></tbody>
   </table></div>
 
-  <h2>8. OBS / YouTube Recording Guide (3–5 Minutes, English, No Face Required)</h2>
-  <ol>
-    <li>Check microphone clarity; record only the browser + editor window; hide private tabs, tokens, and passwords.</li>
-    <li>Follow chapters: <strong>00:00 Goal</strong> → <strong>00:30 Working Demo</strong> → <strong>01:45 Edge Case / Error Flow</strong> → <strong>02:45 Code &amp; Data Explanation</strong> → <strong>03:45 Personal Contribution &amp; Known Limitations</strong>.</li>
-    <li>Upload as <strong>Unlisted</strong> (default proposed; note anyone with the link can view/share). Test playback in an incognito/private browser window.</li>
-    <li>Do not put private/unlisted video URLs inside a public GitHub repository; if your code repo is public, store the manifest containing the video link in the instructor-accessible private submission repo.</li>
-  </ol>
+  <h2>8. No Separate OBS Video Required for HW14</h2>
+  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW14 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW14.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 4 Milestone video (HW15)</strong>!</p>
 
-  <div data-hw-manifest="HW14" data-hw-session="S14"></div>
+  <div data-hw-manifest="HW14" data-hw-session="S14" data-hw-obs-required="false"></div>
 </article>
 </main>
 <footer class="footer">

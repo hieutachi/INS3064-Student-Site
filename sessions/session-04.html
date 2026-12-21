@@ -33,13 +33,15 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S04</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">Session 04 of 15 · Ullman 5e Ch. 4</p>
+  <p class="eyebrow">Module 04 of 15 · Intensive Week 1 (Meetings 1–3 · 12 periods) · Ullman 5e Ch. 4</p>
   <h1>Introduction to MySQL</h1>
   <p class="lead">Create UTF-8 relational databases, select precise column data types, define primary/unique keys, store multimedia metadata, and write reproducible seed scripts.</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-04.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/04-introduction-to-mysql.html">Read (Ebook)</a><a href="../slides/04-introduction-to-mysql.html">Present (Slides)</a><a href="../labs/session-04.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-04/homework.html">Submit (HW04)</a></nav>
 <div class="head-meta">
-  <span class="chip">2h Lecture / 1h Practice / 9h Self-Study</span>
+  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (45 periods total)</span>
+  <span class="chip">Syllabus: 2L/1P</span>
+  <span class="chip">⚡ Quick Commit (OBS in HW03)</span>
   <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
 </div>
 
@@ -50,10 +52,10 @@
     <p>Wrong column types—like storing money in FLOAT, dates as free text, or media files without alt text and licensing—corrupt calculations, break sorting, and create legal/accessibility risks.</p>
   </div>
   <dl class="session-detail-list">
-    <div><dt>Class &amp; Self-Study</dt><dd>3h class (2L / 1P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 12 periods) · Official syllabus module: 2L/1P (part of 45 periods)</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
     <div><dt>Interactive Lab</dt><dd>Design a Constrained Media Metadata Table &amp; Seed Valid Rows (<a href="../labs/session-04.html">Open Lab</a>)</dd></div>
-    <div><dt>Reusable Final Evidence</dt><dd>sql/schema.sql + sql/seed.sql + docs/data-dictionary.md with verified clean-database import.</dd></div>
+    <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
@@ -64,13 +66,13 @@
 <div data-session-personalized="S04"></div>
 
 <section class="app-panel">
-  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
-  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <h2>Streamlined Intensive Rhythm (Fits 3 Meetings/Week × 4 Periods)</h2>
+  <p class="lab-muted">With 3 four-period classes per week (45 periods total in ~4 weeks), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>Verify MySQL/MariaDB starts in XAMPP or Docker and read Chapter 04 Core sections.</p><a class="button-link primary" href="../ebook/04-introduction-to-mysql.html">Read Chapter 04</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 2h Lecture + 1h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>2h Lecture (relational tables, utf8mb4, DECIMAL vs FLOAT, media metadata design) + 1h Practice fixing a broken DDL schema in SQLite WASM.</p><a class="button-link" href="../slides/04-introduction-to-mysql.html">Open 16:9 Slide Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S04 SQL Schema Lab and write the initial schema, data dictionary, and seed script for your Final Project.</p><a class="button-link primary" href="../labs/session-04.html">Launch Interactive Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW04 · Database Schema, Media Metadata Table, Data Dictionary &amp; Seed Script</h3><p>Author clean DDL (`sql/schema.sql`), a data dictionary covering your owned tables + media metadata fields, and realistic synthetic seed data (`sql/seed.sql`).</p><a class="button-link primary" href="../homework/session-04/homework.html">Open Homework Brief & Manifest</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Verify MySQL/MariaDB starts in XAMPP or Docker and read Chapter 04 Core sections.</p><a class="button-link primary" href="../ebook/04-introduction-to-mysql.html">Open Chapter 04 (Quick Read)</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (relational tables, utf8mb4, DECIMAL vs FLOAT, media metadata design) + 1h Practice fixing a broken DDL schema in SQLite WASM.</p><a class="button-link" href="../slides/04-introduction-to-mysql.html">Open 16:9 Reveal.js Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S04 SQL Schema Lab and write the initial schema, data dictionary, and seed script for your Final Project.</p><a class="button-link primary" href="../labs/session-04.html">Launch CodeMirror Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</span><h3>⚡ Quick Commit Check (HW04) · No OBS Video Needed</h3><p>Author clean DDL (`sql/schema.sql`), a data dictionary covering your owned tables + media metadata fields, and realistic synthetic seed data (`sql/seed.sql`).</p><a class="button-link primary" href="../homework/session-04/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 

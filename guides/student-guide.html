@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Guide — Git, OBS, YouTube &amp; Submission Manifests — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Step-by-step two-commit Git tag workflow and OBS recording standards for HW01–HW15.">
+<title>Student Guide — Intensive Pacing, Git &amp; 4 Weekly OBS Demos — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="How to manage the 3 meetings/week × 4 periods (45 periods total) pace cleanly with only 4 concise OBS videos.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,18 +30,22 @@
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Guides</a><span>Student Guide — Git, OBS, YouTube &amp; Submission Manifests</span></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Guides</a><span>Student Guide — Intensive Pacing, Git &amp; 4 Weekly OBS Demos</span></nav>
 <main id="main">
-<header class="page-head"><p class="eyebrow">Guide · INS3064</p><h1>Student Guide — Git, OBS, YouTube &amp; Submission Manifests</h1><p class="lead">Step-by-step two-commit Git tag workflow and OBS recording standards for HW01–HW15.</p></header>
-<article class="doc"><h2>Two-Commit Git + Tag Submission Workflow</h2>
+<header class="page-head"><p class="eyebrow">Guide · INS3064</p><h1>Student Guide — Intensive Pacing, Git &amp; 4 Weekly OBS Demos</h1><p class="lead">How to manage the 3 meetings/week × 4 periods (45 periods total) pace cleanly with only 4 concise OBS videos.</p></header>
+<article class="doc"><h2>Balanced Workload for Intensive Classes (3 Meetings/Week × 4 Periods)</h2>
+<ul>
+  <li><strong>Before each class (20–30 min):</strong> Use the <em>5-Min Quick Read (Core)</em> button in the Ebook chapter.</li>
+  <li><strong>In class (4 periods):</strong> Follow the 16:9 Reveal.js deck, complete the CodeMirror lab, and start your repo task right in class.</li>
+  <li><strong>10 Quick Commit Checks (HW01, HW02, HW04, HW05, HW06, HW09, HW10, HW11, HW13, HW14):</strong> Lightweight ~45–60 min code commit + short test note — <strong>NO separate OBS video required</strong>!</li>
+  <li><strong>4 Weekly Milestones (HW03, HW07, HW12, HW15):</strong> Record <strong>1 concise 2–3 min English OBS walkthrough per week</strong> summarizing that week's progress (4 videos total across the whole course!).</li>
+</ul>
+<h2>Two-Commit Git + Tag Submission Workflow (for Milestones)</h2>
 <ol>
-  <li><strong>Commit 1 (Source Code):</strong> Run your tests, commit your code, and copy the exact 40-character SHA via <code>git rev-parse HEAD</code>.</li>
-  <li><strong>Record OBS Demo (Proposed 3–5 min, English, No Face Required):</strong> Check mic clarity, record only browser + editor, hide private tabs/tokens. Cover: Goal → Working Demo → Edge Case/Error → Code &amp; Data Explanation → Personal Contribution → Known Limitations.</li>
-  <li><strong>Upload Video:</strong> Upload to YouTube (<strong>Unlisted</strong> recommended; verify playback in an incognito window). Never commit MP4 files to Git, and keep unlisted links inside an instructor-accessible private submission repo if your code repo is public.</li>
-  <li><strong>Commit 2 (Manifest + Tag):</strong> Generate <code>submissions/HWxx/member-X.json</code> on the homework page pointing to Commit 1's SHA (avoiding SHA self-reference!), commit it, tag <code>hw10-team05-a-v1</code>, push commit + tag, and verify with <code>git ls-remote --tags origin</code>.</li>
-  <li><strong>Resubmitting?</strong> Fix your code, repeat Steps 1–4, and push tag <code>...-v2</code>.</li>
-</ol>
-<p><strong>Important:</strong> Clicking <em>Download JSON</em> on the website never submits your assignment. Only instructor confirmation updates status to <em>Received</em> or <em>Reviewed</em>.</p></article>
+  <li><strong>Commit 1 (Source Code):</strong> Run tests, commit code, copy 40-char SHA via <code>git rev-parse HEAD</code>.</li>
+  <li><strong>Record OBS Demo (2–3 min, English, No Face Required — Milestones Only):</strong> Cover Goal → Live Demo → Edge Case → Own Code &amp; Limits. Upload as <strong>Unlisted</strong> on YouTube and check in incognito. Never commit MP4 files to Git.</li>
+  <li><strong>Commit 2 (Manifest + Tag):</strong> Generate <code>submissions/HWxx/member-X.json</code> on the homework page, commit it, tag <code>hw03-team05-a-v1</code>, push branch + tag, and verify with <code>git ls-remote --tags origin</code>.</li>
+</ol></article>
 </main>
 <footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>

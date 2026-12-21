@@ -33,16 +33,17 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW06</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW06 · Session 06 · Proposed Rubric (/10)</p>
+  <p class="eyebrow">HW06 · Module 06 · Intensive Week 2 (Meetings 4–6 · 12 periods)</p>
   <h1>HW06: 3NF Normalization, ERD, Foreign Keys &amp; Team Ownership Matrix</h1>
   <p class="lead">Deliver your Final Project&#x27;s normalized 3NF ERD, complete foreign-key `sql/schema.sql` (&gt;=3 linked tables per member), safe-delete rationale, and synthetic seed data.</p>
+  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW07)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-06.html">Session Hub</a><a href="../../ebook/06-database-design.html">Read (Ebook)</a><a href="../../slides/06-database-design.html">Present (Slides)</a><a href="../../labs/session-06.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-06/homework.html" class="is-current" aria-current="page">Submit (HW06)</a></nav>
 
 <div data-session-personalized="S06"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced (configurable by instructor in <code>data/config.json</code>) · <strong>Estimated Effort:</strong> ~4 hours (part of weekly 9h self-study) · <strong>Next Milestone:</strong> HW07 · Multi-Table JOIN Reports &amp; ACID Transactions</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW06):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW07 · Multi-Table JOIN Reports &amp; ACID Transactions</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
   <p>Your Final Project requires a self-designed 3NF database with an ERD and at least 3 logically linked tables per member.</p>
@@ -50,12 +51,12 @@
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
   <p>Build upon your HW04 schema and the 9+ suggested tables for your topic in `project.html`.</p>
-  <p><strong>Behind from last week?</strong> Use the suggested table list in `project.html` and verify your member&#x27;s 3 tables link cleanly to teammates&#x27; tables.</p>
+  <p><strong>Behind from the previous meeting?</strong> Use the suggested table list in `project.html` and verify your member&#x27;s 3 tables link cleanly to teammates&#x27; tables.</p>
 
-  <h2>3. Core &amp; Extension Requirements</h2>
-  <h3>Core Requirements (Required for Full Functional Credit)</h3>
+  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
+  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
   <ul><li>Complete 3NF ERD (`docs/erd.md` with Mermaid or exported SVG/PNG) showing all team tables (&gt;=3 × member count).</li><li>Executable `sql/schema.sql` with matching FK types (`INT UNSIGNED`), `ENGINE=InnoDB`, and explicit `ON DELETE` rules.</li><li>3NF justification notes explaining at least 2 anomalies prevented by your design plus safe-delete / history handling.</li><li>Signed member ownership matrix matching `project.html`.</li></ul>
-  <h3>Extension Requirements (For Stronger Engineering &amp; Defense Readiness)</h3>
+  <h3>Optional Extension (Only If You Finish Early)</h3>
   <ul><li>Add composite `UNIQUE` indexes enforcing domain constraints (e.g., unique `(resource_id, booking_date, time_slot_id)` for active bookings).</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
@@ -73,21 +74,16 @@
   <p><strong>Definition of Done:</strong> Clean import of 3NF schema + seed, FK rejection test verified, ERD matches SQL 1-to-1, OBS demo walks through ERD + 3NF + FK test, tag `hw06-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">This 10-point rubric is labeled <strong>Proposed</strong> and configurable by the instructor. Weekly homework is scored separately and is NOT automatically folded into the 10% Regular Assessment unless instructor-approved. Video demos that only read code without running/explaining the feature earn at most 0.5/2.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 2 Milestone (<strong>HW07</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>ERD exists but has 1NF/3NF violations, missing FKs, or &lt;3 tables/member.</td><td>Clean 3NF ERD, executable InnoDB FK schema (&gt;=3 tables/member), safe-delete rules, and verified FK rejection.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clear 3NF anomaly justification and thoughtful history/cancellation modeling.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW06.md documents clean import + orphan FK rejection + parent delete RESTRICT check.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw06-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo explains ERD, 3NF choices, own &gt;=3 tables, and live FK test.</td></tr></tbody>
   </table></div>
 
-  <h2>8. OBS / YouTube Recording Guide (3–5 Minutes, English, No Face Required)</h2>
-  <ol>
-    <li>Check microphone clarity; record only the browser + editor window; hide private tabs, tokens, and passwords.</li>
-    <li>Follow chapters: <strong>00:00 Goal</strong> → <strong>00:30 Working Demo</strong> → <strong>01:45 Edge Case / Error Flow</strong> → <strong>02:45 Code &amp; Data Explanation</strong> → <strong>03:45 Personal Contribution &amp; Known Limitations</strong>.</li>
-    <li>Upload as <strong>Unlisted</strong> (default proposed; note anyone with the link can view/share). Test playback in an incognito/private browser window.</li>
-    <li>Do not put private/unlisted video URLs inside a public GitHub repository; if your code repo is public, store the manifest containing the video link in the instructor-accessible private submission repo.</li>
-  </ol>
+  <h2>8. No Separate OBS Video Required for HW06</h2>
+  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW06 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW06.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 2 Milestone video (HW07)</strong>!</p>
 
-  <div data-hw-manifest="HW06" data-hw-session="S06"></div>
+  <div data-hw-manifest="HW06" data-hw-session="S06" data-hw-obs-required="false"></div>
 </article>
 </main>
 <footer class="footer">
