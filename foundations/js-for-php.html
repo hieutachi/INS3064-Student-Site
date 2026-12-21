@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Practical JavaScript &amp; DOM for PHP Apps — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="PHP runs on the server; JavaScript runs inside the browser to validate inputs instantly and fetch live JSON without page reloads.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
+<a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="foundations" href="../foundations/index.html" aria-current="page">Web Basics</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
+<button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+</div></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Web Basics (HTML/CSS/JS)</a><span>Module 3: Practical JavaScript &amp; DOM for PHP Apps</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Web Basics Fast-Track (0→1) · Companion Reference for INS3064</p>
+  <h1>Module 3: Practical JavaScript &amp; DOM for PHP Apps</h1>
+  <p class="lead">PHP runs on the server; JavaScript runs inside the browser to validate inputs instantly and fetch live JSON without page reloads.</p>
+</header>
+<nav class="mode-bar" aria-label="Web Basics Modules"><a href="index.html">0. Hub</a><a href="html-for-php.html">1. HTML5</a><a href="css-for-php.html">2. CSS3</a><a href="js-for-php.html" class="is-current" aria-current="page">3. JS & DOM</a><a href="bridge-php.html">4. PHP Bridge</a></nav>
+
+<section class="ebook-section-card">
+  <h2>The Only 5 JavaScript Patterns You Need in INS3064</h2>
+  <div class="key-takeaway"><strong>Golden Rule:</strong> JavaScript improves speed &amp; user experience in the browser, while PHP enforces truth &amp; security on the server. Always use <code>.textContent</code> (never <code>.innerHTML</code>) for user text!</div>
+  <div class="table-wrap"><table class="visual-table">
+    <thead><tr><th>Task</th><th>Modern JS Code</th><th>jQuery Equivalent (S15)</th></tr></thead>
+    <tbody>
+      <tr><td>Find an element</td><td><code>const el = document.querySelector('#status');</code></td><td><code>const $el = $('#status');</code></td></tr>
+      <tr><td>Listen to a click/input</td><td><code>btn.addEventListener('click', () =&gt; { ... });</code></td><td><code>$('#btn').on('click', () =&gt; { ... });</code></td></tr>
+      <tr><td>Update text SAFELY</td><td><code>el.textContent = 'Saved!';</code></td><td><code>$('#status').text('Saved!');</code></td></tr>
+      <tr><td>Stop form reload</td><td><code>ev.preventDefault();</code></td><td><code>ev.preventDefault();</code></td></tr>
+      <tr><td>Call PHP JSON API</td><td><code>const r = await fetch('api.php'); const d = await r.json();</code></td><td><code>$.ajax({ url:'api.php', dataType:'json' })</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="mini-sandbox" data-mini-sandbox="js-try">
+  <div class="mini-sandbox-head">
+    <div><strong>▶ Live Try-It Sandbox: Live DOM Event &amp; Instant Filter Demo</strong><p class="lab-muted">Type inside the preview&#x27;s search box! Then try changing the filter text or adding a 4th room in the JS array and click Run Preview.</p></div>
+    <div class="hero-actions">
+      <button type="button" class="button-link primary" data-ms-run>Run Preview</button>
+      <button type="button" class="button-link" data-ms-reset>Reset</button>
+    </div>
+  </div>
+  <div class="mini-sandbox-grid">
+    <textarea class="mini-sandbox-code" data-ms-code spellcheck="false" aria-label="Live DOM Event &amp; Instant Filter Demo editor">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+body{font-family:system-ui,sans-serif;padding:14px}
+input{padding:7px 10px;width:240px;border:1px solid #94a3b8;border-radius:8px}
+li{margin:6px 0}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+  &lt;label for=&quot;q&quot;&gt;&lt;strong&gt;Instant Room Filter:&lt;/strong&gt; &lt;/label&gt;
+  &lt;input id=&quot;q&quot; type=&quot;search&quot; placeholder=&quot;Type Room, Lab, or Studio...&quot;&gt;
+  &lt;p id=&quot;count&quot;&gt;&lt;/p&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+  &lt;script&gt;
+    const rooms = [&#x27;Study Room A (6 seats)&#x27;, &#x27;Media Studio B (4 seats)&#x27;, &#x27;AI Hardware Lab (12 seats)&#x27;];
+    const list = document.querySelector(&#x27;#list&#x27;);
+    const count = document.querySelector(&#x27;#count&#x27;);
+    function render(keyword) {
+      list.textContent = &#x27;&#x27;; // safe clear
+      const matched = rooms.filter(r =&gt; r.toLowerCase().includes(keyword.toLowerCase()));
+      count.textContent = matched.length ? matched.length + &#x27; room(s) shown&#x27; : &#x27;No rooms matched.&#x27;;
+      matched.forEach(name =&gt; {
+        const li = document.createElement(&#x27;li&#x27;);
+        li.textContent = name; // SAFE: textContent prevents XSS!
+        list.appendChild(li);
+      });
+    }
+    document.querySelector(&#x27;#q&#x27;).addEventListener(&#x27;input&#x27;, e =&gt; render(e.target.value));
+    render(&#x27;&#x27;);
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</textarea>
+    <iframe class="mini-sandbox-frame" data-ms-frame sandbox="allow-scripts" title="Live DOM Event &amp; Instant Filter Demo live preview"></iframe>
+  </div>
+</section>
+
+<div class="hero-actions" style="margin-top:1.25rem">
+  <a class="button-link" href="css-for-php.html">← Module 2: CSS3</a>
+  <a class="button-link primary" href="bridge-php.html">Next: Module 4 — PHP + HTML/CSS/JS Bridge →</a>
+  <a class="button-link" href="../sessions/session-15.html">Jump to INS3064 Session 15</a>
+</div>
+
+</main>
+<script>
+(function(){
+  document.querySelectorAll('[data-mini-sandbox]').forEach(function(box){
+    var ta = box.querySelector('[data-ms-code]');
+    var frame = box.querySelector('[data-ms-frame]');
+    var starter = ta.value;
+    function render(){ frame.srcdoc = ta.value; }
+    box.querySelector('[data-ms-run]').addEventListener('click', render);
+    box.querySelector('[data-ms-reset]').addEventListener('click', function(){ ta.value = starter; render(); });
+    ta.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); render(); } });
+    render();
+  });
+})();
+</script>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
+</body></html>

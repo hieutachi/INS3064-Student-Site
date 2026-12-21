@@ -1144,6 +1144,105 @@ body.embedded-page .rv-stage-wrap {
 }
 .rv-notes-drawer p { margin: 0.35rem 0 0; }
 
+/* ==========================================================================
+   WEB BASICS (HTML/CSS/JS) FAST-TRACK MICRO-SITE & LOW-TEXT SLIDE POLISH
+   ========================================================================== */
+.foundation-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+.foundation-hero h3 { margin: 0.3rem 0 0.25rem; }
+.foundation-hero p { margin: 0; max-width: 680px; }
+.foundation-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 17px;
+  font-weight: 600;
+}
+.foundation-pill a { color: #047857; font-weight: 800; text-decoration: underline; }
+[data-theme="dark"] .foundation-pill a { color: #6ee7b7; }
+
+/* Light visual card bullets on Reveal.js slides (de-densified & zero wall of text) */
+.rv-slide-body .slide-bullets.is-light-cards {
+  list-style: none !important;
+  padding-left: 0 !important;
+  display: grid !important;
+  gap: 10px !important;
+}
+.rv-slide-body .slide-bullets.is-light-cards li {
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.08);
+  border-left: 4px solid #2563eb;
+  font-size: 20px !important;
+  line-height: 1.4 !important;
+}
+[data-theme="dark"] .rv-slide-body .slide-bullets.is-light-cards li {
+  background: rgba(59, 130, 246, 0.14);
+}
+
+/* Live Try-It Mini-Sandbox inside foundations/ guides */
+.mini-sandbox {
+  margin: 1.25rem 0;
+  border-radius: 14px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.18));
+  background: var(--surface-1, #fff);
+  overflow: hidden;
+}
+[data-theme="dark"] .mini-sandbox { background: #0f172a; border-color: #334155; }
+.mini-sandbox-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-2, rgba(15, 23, 42, 0.04));
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.12));
+}
+.mini-sandbox-head p { margin: 0.2rem 0 0; }
+.mini-sandbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 300px;
+}
+@media (max-width: 860px) {
+  .mini-sandbox-grid { grid-template-columns: 1fr; }
+}
+.mini-sandbox-code {
+  width: 100%;
+  min-height: 300px;
+  padding: 0.85rem;
+  border: 0;
+  border-right: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  background: #0f172a;
+  color: #e2e8f0;
+  resize: vertical;
+}
+.mini-sandbox-frame {
+  width: 100%;
+  min-height: 300px;
+  border: 0;
+  background: #ffffff;
+}
+
 /* Clean Print / PDF Export for Ebook & Reveal.js Slides */
 @media print {
   .rv-stage-wrap { height: auto !important; overflow: visible !important; border: 0 !important; }

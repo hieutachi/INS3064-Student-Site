@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Side-by-Side Bridge — HTML/CSS/JS ↔ PHP — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="See exactly how static HTML, CSS, and JS turn into dynamic PHP + MySQL pages across INS3064.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
+<a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="foundations" href="../foundations/index.html" aria-current="page">Web Basics</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
+<button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+</div></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Web Basics (HTML/CSS/JS)</a><span>Module 4: Side-by-Side Bridge — HTML/CSS/JS ↔ PHP</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Web Basics Fast-Track (0→1) · Companion Reference for INS3064</p>
+  <h1>Module 4: Side-by-Side Bridge — HTML/CSS/JS ↔ PHP</h1>
+  <p class="lead">See exactly how static HTML, CSS, and JS turn into dynamic PHP + MySQL pages across INS3064.</p>
+</header>
+<nav class="mode-bar" aria-label="Web Basics Modules"><a href="index.html">0. Hub</a><a href="html-for-php.html">1. HTML5</a><a href="css-for-php.html">2. CSS3</a><a href="js-for-php.html">3. JS & DOM</a><a href="bridge-php.html" class="is-current" aria-current="page">4. PHP Bridge</a></nav>
+
+<section class="ebook-section-card">
+  <h2>How Every Frontend Piece Connects to PHP</h2>
+  <div class="key-takeaway"><strong>Mental Model:</strong> PHP does NOT replace HTML, CSS, or JavaScript — PHP <em>generates</em> HTML dynamically on the server, links your CSS file, and sends JSON data to your JavaScript!</div>
+  <div class="table-wrap"><table class="visual-table">
+    <thead><tr><th>Frontend (Static HTML/CSS/JS)</th><th>Dynamic PHP Equivalent in INS3064</th><th>Session</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;h1&gt;Monsoon Over Hanoi&lt;/h1&gt;</code></td><td><code>&lt;h1&gt;&lt;?= e($film['title']) ?&gt;&lt;/h1&gt;</code></td><td><a href="../sessions/session-01.html">S01</a></td></tr>
+      <tr><td><code>&lt;span class="ok"&gt;Approved&lt;/span&gt;</code></td><td><code>&lt;span class="&lt;?= $ok ? 'ok' : 'err' ?&gt;"&gt;...&lt;/span&gt;</code></td><td><a href="../sessions/session-02.html">S02</a></td></tr>
+      <tr><td><code>&lt;input name="seats" value="1"&gt;</code></td><td><code>&lt;input name="seats" value="&lt;?= e($old['seats']) ?&gt;"&gt;</code></td><td><a href="../sessions/session-03.html">S03</a></td></tr>
+      <tr><td>3 hardcoded <code>&lt;tr&gt;</code> table rows</td><td><code>&lt;?php foreach ($rows as $r): ?&gt;&lt;tr&gt;...&lt;/tr&gt;&lt;?php endforeach; ?&gt;</code></td><td><a href="../sessions/session-10.html">S10</a></td></tr>
+      <tr><td>Hardcoded JS array <code>const rooms = [...]</code></td><td><code>fetch('api/rooms.php')</code> ← PHP <code>json_encode($rows)</code></td><td><a href="../sessions/session-15.html">S15</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="hero-actions" style="margin-top:1.25rem">
+  <a class="button-link" href="js-for-php.html">← Module 3: JavaScript</a>
+  <a class="button-link primary" href="../sessions/session-01.html">Ready! Start INS3064 Session 01 →</a>
+  <a class="button-link" href="../index.html">Back to Main Portal</a>
+</div>
+
+</main>
+<script>
+(function(){
+  document.querySelectorAll('[data-mini-sandbox]').forEach(function(box){
+    var ta = box.querySelector('[data-ms-code]');
+    var frame = box.querySelector('[data-ms-frame]');
+    var starter = ta.value;
+    function render(){ frame.srcdoc = ta.value; }
+    box.querySelector('[data-ms-run]').addEventListener('click', render);
+    box.querySelector('[data-ms-reset]').addEventListener('click', function(){ ta.value = starter; render(); });
+    ta.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); render(); } });
+    render();
+  });
+})();
+</script>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
+</body></html>

@@ -76,7 +76,7 @@
         var url = new URL(href, portalBase);
         if (url.origin !== portalBase.origin || url.protocol !== portalBase.protocol || !url.pathname.startsWith(portalBase.pathname)) return "";
         var relative = url.pathname.slice(portalBase.pathname.length);
-        if (!/^(?:(?:ebook|slides|sessions|guides|labs)\/[a-z0-9-]+|homework\/(?:index|session-\d{2}\/homework)|project|onboarding)\.html$/.test(relative)) return "";
+        if (!/^(?:(?:ebook|slides|sessions|guides|labs|foundations)\/[a-z0-9-]+|homework\/(?:index|session-\d{2}\/homework)|project|onboarding)\.html$/.test(relative)) return "";
         // Only navigate to published links, never arbitrary paths from a hash.
         var published = publishedPages.indexOf(relative) !== -1;
         return published ? relative + url.search + url.hash : "";

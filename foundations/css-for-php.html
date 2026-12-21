@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Clean CSS &amp; Responsive Mobile Layout — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Make any PHP page look modern, readable, and mobile-friendly with just 25 lines of clean CSS — zero frameworks needed.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
+<a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="foundations" href="../foundations/index.html" aria-current="page">Web Basics</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
+<button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+</div></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Web Basics (HTML/CSS/JS)</a><span>Module 2: Clean CSS &amp; Responsive Mobile Layout</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Web Basics Fast-Track (0→1) · Companion Reference for INS3064</p>
+  <h1>Module 2: Clean CSS &amp; Responsive Mobile Layout</h1>
+  <p class="lead">Make any PHP page look modern, readable, and mobile-friendly with just 25 lines of clean CSS — zero frameworks needed.</p>
+</header>
+<nav class="mode-bar" aria-label="Web Basics Modules"><a href="index.html">0. Hub</a><a href="html-for-php.html">1. HTML5</a><a href="css-for-php.html" class="is-current" aria-current="page">2. CSS3</a><a href="js-for-php.html">3. JS & DOM</a><a href="bridge-php.html">4. PHP Bridge</a></nav>
+
+<section class="ebook-section-card">
+  <h2>The 4 CSS Concepts That Make Every App Look Professional</h2>
+  <div class="key-takeaway"><strong>Keep CSS simple:</strong> Style semantic tags (<code>body</code>, <code>table</code>) and reusable classes (<code>.card</code>, <code>.btn</code>, <code>.badge</code>) inside one shared <code>assets/style.css</code> file linked from <code>views/layout.php</code>.</div>
+  <div class="table-wrap"><table class="visual-table">
+    <thead><tr><th>CSS Concept</th><th>3-Line Recipe</th><th>Visual Effect</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Box Model</strong></td><td><code>padding: 16px; margin: 12px 0; border-radius: 12px;</code></td><td>Breathing room inside &amp; around cards</td></tr>
+      <tr><td><strong>Flexbox</strong></td><td><code>display: flex; justify-content: space-between; gap: 12px;</code></td><td>Clean top navigation bar &amp; button rows</td></tr>
+      <tr><td><strong>Responsive Grid</strong></td><td><code>display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));</code></td><td>3 cards on desktop → automatically stacks to 1 column on 360px mobile!</td></tr>
+      <tr><td><strong>Color &amp; Contrast</strong></td><td>Dark text <code>#0f172a</code> on light <code>#ffffff</code> (contrast ≥ 4.5:1)</td><td>Accessible, easy to read on projector &amp; phone</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="mini-sandbox" data-mini-sandbox="css-try">
+  <div class="mini-sandbox-head">
+    <div><strong>▶ Live Try-It Sandbox: Experiment with Cards, Flexbox &amp; Responsive Grid</strong><p class="lab-muted">Try changing `--accent: #2563eb` to `#059669` or editing `minmax(180px, 1fr)` and click Run Preview!</p></div>
+    <div class="hero-actions">
+      <button type="button" class="button-link primary" data-ms-run>Run Preview</button>
+      <button type="button" class="button-link" data-ms-reset>Reset</button>
+    </div>
+  </div>
+  <div class="mini-sandbox-grid">
+    <textarea class="mini-sandbox-code" data-ms-code spellcheck="false" aria-label="Experiment with Cards, Flexbox &amp; Responsive Grid editor">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+:root { --accent: #2563eb; --bg: #f8fafc; --ink: #0f172a; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: var(--bg); color: var(--ink); }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #fff; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.card { background: #fff; padding: 14px; border-radius: 12px; border: 1px solid #e2e8f0; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534; }
+.btn { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+  &lt;nav class=&quot;nav&quot;&gt;&lt;strong&gt;Campus Booking&lt;/strong&gt;&lt;span class=&quot;badge&quot;&gt;Student View&lt;/span&gt;&lt;/nav&gt;
+  &lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;badge&quot;&gt;✓ Available&lt;/span&gt;&lt;h3&gt;Study Room A&lt;/h3&gt;&lt;p&gt;6 seats · Whiteboard&lt;/p&gt;&lt;a class=&quot;btn&quot; href=&quot;#&quot;&gt;Book Slot&lt;/a&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;badge&quot;&gt;✓ Available&lt;/span&gt;&lt;h3&gt;Media Studio B&lt;/h3&gt;&lt;p&gt;4 seats · Mic &amp;amp; Light&lt;/p&gt;&lt;a class=&quot;btn&quot; href=&quot;#&quot;&gt;Book Slot&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</textarea>
+    <iframe class="mini-sandbox-frame" data-ms-frame sandbox="allow-scripts" title="Experiment with Cards, Flexbox &amp; Responsive Grid live preview"></iframe>
+  </div>
+</section>
+
+<div class="hero-actions" style="margin-top:1.25rem">
+  <a class="button-link" href="html-for-php.html">← Module 1: HTML5</a>
+  <a class="button-link primary" href="js-for-php.html">Next: Module 3 — Practical JS &amp; DOM →</a>
+  <a class="button-link" href="../sessions/session-03.html">Jump to INS3064 Session 03</a>
+</div>
+
+</main>
+<script>
+(function(){
+  document.querySelectorAll('[data-mini-sandbox]').forEach(function(box){
+    var ta = box.querySelector('[data-ms-code]');
+    var frame = box.querySelector('[data-ms-frame]');
+    var starter = ta.value;
+    function render(){ frame.srcdoc = ta.value; }
+    box.querySelector('[data-ms-run]').addEventListener('click', render);
+    box.querySelector('[data-ms-reset]').addEventListener('click', function(){ ta.value = starter; render(); });
+    ta.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); render(); } });
+    render();
+  });
+})();
+</script>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
+</body></html>

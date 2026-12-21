@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: HTML5 Essentials for PHP — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="The exact 10 HTML tags you need to read and generate pages in INS3064 — edit the live box below and see instant results!">
+<meta name="generator" content="INS3064 upgraded static-site generator">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
+<a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="foundations" href="../foundations/index.html" aria-current="page">Web Basics</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
+<button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+</div></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Web Basics (HTML/CSS/JS)</a><span>Module 1: HTML5 Essentials for PHP</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Web Basics Fast-Track (0→1) · Companion Reference for INS3064</p>
+  <h1>Module 1: HTML5 Essentials for PHP</h1>
+  <p class="lead">The exact 10 HTML tags you need to read and generate pages in INS3064 — edit the live box below and see instant results!</p>
+</header>
+<nav class="mode-bar" aria-label="Web Basics Modules"><a href="index.html">0. Hub</a><a href="html-for-php.html" class="is-current" aria-current="page">1. HTML5</a><a href="css-for-php.html">2. CSS3</a><a href="js-for-php.html">3. JS & DOM</a><a href="bridge-php.html">4. PHP Bridge</a></nav>
+
+<section class="ebook-section-card">
+  <h2>The 10 HTML Tags Used in 95% of PHP Pages</h2>
+  <div class="key-takeaway"><strong>Think of HTML as labeled boxes:</strong> Every element has an opening tag (<code>&lt;h1&gt;</code>), content, and a closing tag (<code>&lt;/h1&gt;</code>). PHP simply prints these exact tags with live data inside!</div>
+  <div class="table-wrap"><table class="visual-table">
+    <thead><tr><th>Tag</th><th>What It Means</th><th>Used in INS3064 For…</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;header&gt;</code> / <code>&lt;main&gt;</code> / <code>&lt;footer&gt;</code></td><td>Page landmarks</td><td>Clean page structure (S01, S11 layout)</td></tr>
+      <tr><td><code>&lt;h1&gt;</code>–<code>&lt;h3&gt;</code>, <code>&lt;p&gt;</code></td><td>Headings &amp; text</td><td>Titles, descriptions, error messages</td></tr>
+      <tr><td><code>&lt;a href="..."&gt;</code></td><td>Clickable link</td><td>Navigation menus, View Detail links</td></tr>
+      <tr><td><code>&lt;ul&gt;&lt;li&gt;</code></td><td>Bullet list</td><td>Actors, skills, validation error lists</td></tr>
+      <tr><td><code>&lt;table&gt;&lt;tr&gt;&lt;th&gt;&lt;td&gt;</code></td><td>Data table</td><td>Displaying MySQL rows (S10–S15)</td></tr>
+      <tr><td><code>&lt;form method="POST"&gt;</code></td><td>Data submission box</td><td>Create, Edit, Delete, Login (S03, S10, S13)</td></tr>
+      <tr><td><code>&lt;label for="id"&gt;</code> + <code>&lt;input name="..."&gt;</code></td><td>Labeled input field</td><td><code>name="email"</code> becomes <code>$_POST['email']</code> in PHP!</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="ebook-section-card" id="html-forms">
+  <h2>Crucial Rule for PHP: <code>name="..."</code> Connects HTML to <code>$_POST</code>!</h2>
+  <div class="key-takeaway">In an HTML form, <strong><code>id</code></strong> links the <code>&lt;label for="..."&gt;</code> for accessibility, while <strong><code>name</code></strong> decides the key PHP receives in <code>$_POST['...']</code>!</div>
+  <div class="table-wrap"><table class="visual-table">
+    <thead><tr><th>HTML Input</th><th>What PHP Receives on Submit</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;input id="room" name="room_name" value="Room A"&gt;</code></td><td><code>$_POST['room_name'] === 'Room A'</code></td></tr>
+      <tr><td><code>&lt;input id="seats" name="seats" type="number" value="2"&gt;</code></td><td><code>$_POST['seats'] === '2'</code> (always string!)</td></tr>
+      <tr><td><code>&lt;select name="status"&gt;&lt;option value="open"&gt;Open&lt;/option&gt;&lt;/select&gt;</code></td><td><code>$_POST['status'] === 'open'</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="mini-sandbox" data-mini-sandbox="html-try">
+  <div class="mini-sandbox-head">
+    <div><strong>▶ Live Try-It Sandbox: Edit HTML5 Page, Table &amp; Form</strong><p class="lab-muted">Change the heading, add a 3rd row to the table, or change the button text, then click Run Preview (Ctrl+Enter)!</p></div>
+    <div class="hero-actions">
+      <button type="button" class="button-link primary" data-ms-run>Run Preview</button>
+      <button type="button" class="button-link" data-ms-reset>Reset</button>
+    </div>
+  </div>
+  <div class="mini-sandbox-grid">
+    <textarea class="mini-sandbox-code" data-ms-code spellcheck="false" aria-label="Edit HTML5 Page, Table &amp; Form editor">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+body{font-family:system-ui,sans-serif;padding:16px;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}
+th{background:#eff6ff}
+label{display:block;font-weight:600;margin-top:8px}
+input,button{padding:6px 10px;margin-top:4px}
+button{background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;CineClub Schedule&lt;/h1&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;table&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Room&lt;/th&gt;&lt;th&gt;Film&lt;/th&gt;&lt;th&gt;Seats Left&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Room A&lt;/td&gt;&lt;td&gt;Monsoon Over Hanoi&lt;/td&gt;&lt;td&gt;14&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Room B&lt;/td&gt;&lt;td&gt;Quiet Campus&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;form method=&quot;POST&quot; onsubmit=&quot;event.preventDefault(); alert(&#x27;In PHP this sends name=guest and name=seats via $_POST!&#x27;);&quot;&gt;
+      &lt;label for=&quot;guest&quot;&gt;Your Name&lt;/label&gt;
+      &lt;input id=&quot;guest&quot; name=&quot;guest&quot; type=&quot;text&quot; placeholder=&quot;An Nguyen&quot; required&gt;
+      &lt;label for=&quot;seats&quot;&gt;Seats (1-4)&lt;/label&gt;
+      &lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;4&quot; value=&quot;1&quot;&gt;
+      &lt;br&gt;&lt;button type=&quot;submit&quot;&gt;Reserve Seat&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+    <iframe class="mini-sandbox-frame" data-ms-frame sandbox="allow-scripts" title="Edit HTML5 Page, Table &amp; Form live preview"></iframe>
+  </div>
+</section>
+
+<div class="hero-actions" style="margin-top:1.25rem">
+  <a class="button-link" href="index.html">← Back to Web Basics Hub</a>
+  <a class="button-link primary" href="css-for-php.html">Next: Module 2 — Clean CSS &amp; Mobile →</a>
+  <a class="button-link" href="../sessions/session-01.html">Jump to INS3064 Session 01</a>
+</div>
+
+</main>
+<script>
+(function(){
+  document.querySelectorAll('[data-mini-sandbox]').forEach(function(box){
+    var ta = box.querySelector('[data-ms-code]');
+    var frame = box.querySelector('[data-ms-frame]');
+    var starter = ta.value;
+    function render(){ frame.srcdoc = ta.value; }
+    box.querySelector('[data-ms-run]').addEventListener('click', render);
+    box.querySelector('[data-ms-reset]').addEventListener('click', function(){ ta.value = starter; render(); });
+    ta.addEventListener('keydown', function(e){ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); render(); } });
+    render();
+  });
+})();
+</script>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
+</body></html>
