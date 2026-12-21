@@ -1,0 +1,58 @@
+{
+  "id": "lab-s11",
+  "sessionId": "S11",
+  "runtime": "sim",
+  "filename": "s11_mvc_repository.php",
+  "localCommand": "docker compose up -d && php tests/run_tests.php",
+  "title": "Refactor Tangled Script into a Clean Repository Class + `__DIR__` Require",
+  "prompt": "Refactor the starter code so it: (1) uses `require_once __DIR__ . '/bootstrap.php';`, (2) defines a `class FilmRepository` accepting `PDO $pdo` in `__construct`, (3) moves the prepared statement inside a `findAll()` method returning `$stmt->fetchAll()`, and (4) keeps HTML escaping outside the Repository.",
+  "dialectNote": "Interactive architectural simulation on GitHub Pages. Apply the exact same structure in your local PHP + MySQL Starter Kit.",
+  "predictQuestion": "Why does embedding `echo '<li>...'` inside a database query function break reuse for JSON APIs (S15) and CLI tests?",
+  "starterCode": "<?php\n// BUGGY STARTER: fragile relative include, global $pdo, SQL + HTML tangled together!\ninclude '../bootstrap.php';\n\nfunction showFilms() {\n    global $pdo;\n    $rows = $pdo->query(\"SELECT id, title FROM films\")->fetchAll();\n    foreach ($rows as $r) {\n        echo '<li>' . $r['title'] . '</li>';\n    }\n}\n",
+  "simScenarios": [
+    {
+      "label": "Architecture Audit: __DIR__ + Repository Class + Pure Data Return",
+      "passTrace": "Clean separation verified: __DIR__ require, constructor-injected PDO inside FilmRepository, prepared query returning data array (zero echo inside Repository).",
+      "failTrace": "Architectural smell remaining: check __DIR__ require, Repository class constructor injection, or HTML echo inside data layer.",
+      "checks": [
+        {
+          "name": "Uses `require_once __DIR__` instead of bare `include`",
+          "pattern": "require_once\\s+__DIR__",
+          "expectedDesc": "require_once __DIR__ present",
+          "passActual": "Safe __DIR__ require_once used",
+          "failActual": "Fragile relative include still present",
+          "failHint": "Replace `include '../bootstrap.php';` with `require_once __DIR__ . '/../bootstrap.php';`."
+        },
+        {
+          "name": "Defines a Repository class with constructor-injected `PDO`",
+          "pattern": "class\\s+\\w*Repository[\\s\\S]*__construct\\s*\\([^)]*PDO",
+          "expectedDesc": "Repository class with PDO constructor injection",
+          "passActual": "Repository class + PDO injection found",
+          "failActual": "Missing Repository class or PDO injection",
+          "failHint": "Create `final class FilmRepository { public function __construct(private PDO $pdo) {} ... }`."
+        },
+        {
+          "name": "Eliminates `global $pdo`",
+          "pattern": "global\\s+\\$pdo",
+          "mustNotMatch": true,
+          "expectedDesc": "Zero global $pdo usage",
+          "passActual": "No global $pdo",
+          "failActual": "global $pdo still present",
+          "failHint": "Remove `global $pdo;` and use `$this->pdo` inside the class."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    "Replace `include '../bootstrap.php';` with `require_once __DIR__ . '/../bootstrap.php';`.",
+    "Define `final class FilmRepository { public function __construct(private PDO $pdo) {} public function findAll(): array { ... } }`.",
+    "Inside `findAll()`, run `$stmt = $this->pdo->prepare('SELECT id, title FROM films ORDER BY id'); $stmt->execute(); return $stmt->fetchAll();` with zero `echo` statements."
+  ],
+  "explainHtml": "<p>Injecting <code>PDO</code> into <code>FilmRepository</code> removes global state, keeps SQL completely separate from HTML rendering, and anchors file loading with <code>require_once __DIR__</code>.</p>",
+  "remediation": {
+    "message": "Review Repository & MVC layering in Chapter 11.",
+    "href": "../ebook/11-programming-techniques.html#why-mvc-and-repository",
+    "linkText": "Read MVC & Repository Pattern"
+  },
+  "tests": []
+}

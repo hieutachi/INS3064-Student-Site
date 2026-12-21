@@ -76,10 +76,10 @@
         var url = new URL(href, portalBase);
         if (url.origin !== portalBase.origin || url.protocol !== portalBase.protocol || !url.pathname.startsWith(portalBase.pathname)) return "";
         var relative = url.pathname.slice(portalBase.pathname.length);
-        if (!/^(?:(?:ebook|slides|sessions|guides)\/[a-z0-9-]+|homework\/(?:index|session-\d{2}\/homework))\.html$/.test(relative)) return "";
+        if (!/^(?:(?:ebook|slides|sessions|guides|labs)\/[a-z0-9-]+|homework\/(?:index|session-\d{2}\/homework)|project|onboarding)\.html$/.test(relative)) return "";
         // Only navigate to published links, never arbitrary paths from a hash.
         var published = publishedPages.indexOf(relative) !== -1;
-        return published ? relative + url.hash : "";
+        return published ? relative + url.search + url.hash : "";
       } catch (_error) { return ""; }
     }
 
@@ -107,7 +107,7 @@
       var firstOpen = Array.prototype.slice.call(document.querySelectorAll("[data-session-item]"))
         .find(function (item) { return learning.completed.indexOf(Number(item.getAttribute("data-session-item"))) === -1; });
       var nextSession = firstOpen ? Number(firstOpen.getAttribute("data-session-item")) : 0;
-      var lastSessionMatch = last.match(/(?:ebook|slides)\/(\d{2})-|sessions\/session-(\d{2})|homework\/session-(\d{2})/);
+      var lastSessionMatch = last.match(/(?:ebook|slides)\/(\d{2})-|(?:sessions|labs)\/session-(\d{2})|homework\/session-(\d{2})/);
       var lastSession = lastSessionMatch ? Number(Array.prototype.slice.call(lastSessionMatch, 1).find(Boolean)) : 0;
       function sessionStatus(n) {
         return learning.completed.indexOf(n) !== -1 ? "completed" : n === lastSession ? "in-progress" : "not-started";
@@ -128,21 +128,27 @@
         label.textContent = done + " / " + cards.length + " complete · Open stage →";
       });
       if (last && lastSession && learning.completed.indexOf(lastSession) === -1) {
-        resume.href = last;
-        resume.textContent = "Continue Session " + String(lastSession).padStart(2, "0") + " →";
+        if (resume) {
+          resume.href = last;
+          resume.textContent = "Continue Session " + String(lastSession).padStart(2, "0") + " →";
+        }
         if (resumeCaption) resumeCaption.textContent = "Pick up where you left off. Your progress is saved on this device.";
         var lastItem = document.querySelector('[data-session-item="' + lastSession + '"]');
-        if (nextTitle) nextTitle.textContent = "Continue: " + lastItem.getAttribute("data-session-title");
+        if (nextTitle && lastItem) nextTitle.textContent = "Continue: " + lastItem.getAttribute("data-session-title");
         if (nextCopy) nextCopy.textContent = "You do not need to restart. Continue the lesson, try the example locally, and mark the session complete when it feels clear.";
       } else if (nextSession) {
-        resume.href = "sessions/session-" + String(nextSession).padStart(2, "0") + ".html";
-        resume.textContent = "Start Session " + String(nextSession).padStart(2, "0") + " →";
+        if (resume) {
+          resume.href = "sessions/session-" + String(nextSession).padStart(2, "0") + ".html";
+          resume.textContent = "Start Session " + String(nextSession).padStart(2, "0") + " →";
+        }
         if (resumeCaption) resumeCaption.textContent = count ? "Your next unfinished session is ready. Progress stays on this device." : "Start small: your progress is saved automatically on this device.";
-        if (nextTitle) nextTitle.textContent = count ? "Up next: " + firstOpen.getAttribute("data-session-title") : "Start with the server, not the stress.";
+        if (nextTitle && firstOpen) nextTitle.textContent = count ? "Up next: " + firstOpen.getAttribute("data-session-title") : "Start with the server, not the stress.";
         if (nextCopy) nextCopy.textContent = count ? "Build on what you already know. Read the next chapter, run the examples, and leave with one working result." : "Read one example, run it locally, then change one thing. The course gets easier when every session leaves you with something working.";
       } else {
-        resume.href = "#course";
-        resume.textContent = "Review the course map →";
+        if (resume) {
+          resume.href = "#course";
+          resume.textContent = "Review the course map →";
+        }
         if (resumeCaption) resumeCaption.textContent = "You completed all 15 sessions. Revisit any chapter whenever you need a refresher.";
         if (nextTitle) nextTitle.textContent = "Course complete. Keep building.";
         if (nextCopy) nextCopy.textContent = "Take a breath, review the course map, and choose the project or topic you want to strengthen next.";
@@ -164,7 +170,7 @@
       });
       spaLinks.forEach(function (link) {
         var sectionName = currentPath.split("/")[0];
-        var readerSection = { ebook: "library", slides: "resources", sessions: "course", homework: "homework", guides: "guides" }[sectionName];
+        var readerSection = { ebook: "library", slides: "resources", sessions: "course", labs: "course", homework: "homework", guides: "guides", "project.html": "dashboard", "onboarding.html": "dashboard" }[sectionName];
         var isActive = link.getAttribute("data-spa-nav") === (active === "reader" ? readerSection : active);
         link.classList.toggle("is-active", isActive);
         if (isActive) link.setAttribute("aria-current", "page");
@@ -219,7 +225,7 @@
         try { requested = decodeURIComponent(hash.slice(7)); } catch (_error) { /* invalid URL */ }
         var relative = materialPath(requested);
         if (relative) {
-          currentSession = Number((relative.match(/(?:ebook|slides)\/(\d{2})-|sessions\/session-(\d{2})|homework\/session-(\d{2})/) || []).slice(1).find(Boolean)) || 0;
+          currentSession = Number((relative.match(/(?:ebook|slides)\/(\d{2})-|(?:sessions|labs)\/session-(\d{2})|homework\/session-(\d{2})/) || []).slice(1).find(Boolean)) || 0;
           learning.last = relative;
           saveLearning();
           if (currentPath !== relative) {
@@ -284,7 +290,7 @@
       var link = event.target.closest && event.target.closest("a[href]");
       if (!link || link.target || link.hasAttribute("download") || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       if (link.closest(".primary-nav")) {
-        var view = { home: "dashboard", sessions: "course", ebook: "library", homework: "homework", guides: "guides" }[link.getAttribute("data-nav")];
+        var view = { home: "dashboard", sessions: "course", ebook: "library", homework: "homework", guides: "guides", slides: "resources" }[link.getAttribute("data-nav")];
         if (view) { event.preventDefault(); window.location.hash = view; return; }
       }
       if (openMaterial(link.href)) event.preventDefault();
@@ -372,10 +378,10 @@
     window.addEventListener("resize", updateProgress);
   }
 
-  /* ---- Scroll-triggered entrance animations ---- */
-  if ("IntersectionObserver" in window && !reducedMotion) {
+  /* ---- Scroll-triggered entrance animations (skip inside embedded iframe & never hide buttons) ---- */
+  if ("IntersectionObserver" in window && !reducedMotion && window.parent === window && !spaViews.length) {
     var animatedEls = document.querySelectorAll(
-      ".session-card, .resource-card, .stat, .flow-card, .part-block, .hero-actions .button-link"
+      ".session-card, .resource-card, .stat, .flow-card, .part-block"
     );
     animatedEls.forEach(function (el) {
       el.style.opacity = "0";
@@ -385,13 +391,13 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           var el = entry.target;
-          el.style.transition = "opacity .45s cubic-bezier(0.22,1,0.36,1), transform .45s cubic-bezier(0.22,1,0.36,1)";
+          el.style.transition = "opacity .35s cubic-bezier(0.22,1,0.36,1), transform .35s cubic-bezier(0.22,1,0.36,1)";
           el.style.opacity = "1";
           el.style.transform = "translateY(0)";
           entranceObserver.unobserve(el);
         }
       });
-    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.01, rootMargin: "0px" });
     animatedEls.forEach(function (el) { entranceObserver.observe(el); });
   }
 

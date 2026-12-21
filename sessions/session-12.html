@@ -4,30 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 12: Web Application Development — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Application structure and CRUD">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="">
+
+</head><body class="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Sessions</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Session 12 of 15</p><h1>Web Application Development</h1><p class="lead">Application structure and CRUD</p></header><div class="session-context"><div><p class="eyebrow">You are here</p><strong>Course map / Session 12</strong><span>Integration and advanced · Sessions 8–12</span></div><div class="session-progress"><span>Course position · not completion</span><strong>12 / 15</strong><div class="course-progress" aria-hidden="true"><span style="width:80%"></span></div></div></div>
-<div class="head-meta"><span class="chip">Part 3 · Integration and advanced</span><span class="chip">Structure</span><span class="chip">Routing</span><span class="chip">Mini project</span></div>
-<section class="session-details" aria-labelledby="session-details-title"><div class="session-detail-lead"><p class="eyebrow">Session at a glance</p><h2 id="session-details-title">Know what success looks like.</h2><p>Use this outcome as your checkpoint before moving to the next session.</p></div><dl class="session-detail-list"><div><dt>Time</dt><dd>3 hours</dd></div><div><dt>Before you start</dt><dd>Sessions 09–11</dd></div><div><dt>Course outcomes</dt><dd>CLO2 · CLO5</dd></div><div><dt>Deliverable</dt><dd>Working create, edit, and delete pages for events</dd></div></dl><div class="session-objectives"><h3>By the end, you can…</h3><ul><li>Plan a small PHP application</li><li>Implement create, edit, and delete flows</li><li>Use POST-redirect-GET and safe uploads</li></ul></div></section>
-<p class="study-estimate">The 3-hour class and weekly milestone follow the course plan. Preparation/practice estimates are suggestions; graded homework may take longer and follows its own requirements, not this milestone. <a href="../guides/installation.html">Need help with local setup?</a></p>
-<ol class="session-flow"><li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · suggested 15–25 min</span><h2>Prepare one small step</h2><p>Review your schema, prepared statements, and shared layouts. Sketch the create, edit, and delete flow before adding more pages.</p><a class="button-link primary" href="../ebook/12-web-application-development.html">Read the chapter</a></li><li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 3 hours scheduled</span><h2>Follow, predict, then try</h2><p>Follow a validated POST through a write and redirect. Keep database operations, upload checks, and page rendering in their appropriate layers.</p><a class="button-link" href="../slides/12-web-application-development.html">Open the lecture deck</a></li><li class="flow-card"><span class="step"><span class="step-number">03</span>After class · suggested 30–60 min</span><h2>Make the pattern yours</h2><p>Complete the weekly event CRUD checkpoint. Test valid input, invalid input, a missing record, and refreshing after a successful POST.</p><a class="button-link" href="../ebook/12-web-application-development.html">Return to practice examples</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Homework · The assignment</span><h2>Web Application Development</h2><p><strong>Product management system — categories, products, uploads, pagination.</strong></p><p>Build a complete <strong>Product Management System</strong> — a full-featured mini web application with categories and products. This assignment brings together everything learned so far: database design with foreign keys, full CRUD operations, file uploads, pagination, search/filter, form validation, and responsive styling. You will build a real application from scratch (or on top of your Homework 11 MVC structure).</p><p class="hw-due"><strong>Due:</strong> Sunday 23:59 | <strong>Folder:</strong> <code>product_app/</code></p><a class="button-link primary" href="../homework/session-12/homework.html">Open homework sheet</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">05</span>Homework · How to do it</span><h2>Work the task</h2><ol class="hw-steps"><li>Read the sheet <em>first</em> — Overview, Requirements, and the grading rubric are the contract you are marked against.</li><li>Build the task in your XAMPP <code>htdocs</code> folder until it runs at <code>http://localhost/…</code> without errors.</li><li>Test against <strong>every</strong> functional and technical requirement, then use the sheet's Tips &amp; Resources when stuck.</li><li>Rehearse the <strong>Video Checklist — What to Show</strong> at the bottom of the sheet; it is exactly what you will record.</li></ol><a class="button-link" href="../homework/session-12/homework.html">Open requirements &amp; tips</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">06</span>Homework · How to submit</span><h2>Submit through GitHub + Sheet</h2><ol class="hw-steps"><li><strong>Push the source.</strong> Commit the required files to the correctly named GitHub repository announced by the instructor.</li><li><strong>Link the demo.</strong> Record a 1–2 minute narrated video, put its viewable URL in the repository README.md, and enter the repository and video links in the class Google Sheet.</li><li><strong>Deadline:</strong> Sunday 23:59; the exact deadline, repository naming, Sheet URL, and access settings come from Telegram. Test both links before submitting.</li></ol><a class="button-link" href="../homework/session-12/homework.html">Open submission steps</a></li></ol>
-<section class="session-self-check" aria-labelledby="self-check-title"><p class="eyebrow">Pause before moving on</p><h2 id="self-check-title">Can you show it, not just recognise it?</h2><p>Use these as a personal check, not a grade. Ticks are saved only in this browser when storage is available; they do not mark a session complete.</p><div class="self-check-list"><label><input type="checkbox" data-study-check="12-1"><span>I can explain how POST-redirect-GET avoids repeating a successful submission.</span></label><label><input type="checkbox" data-study-check="12-2"><span>I can test create, edit, and delete flows without leaving the interface in a broken state.</span></label></div><p class="check-storage-status" data-check-storage-status role="status">With JavaScript off, ticks last only while this page stays open.</p><div class="hero-actions"><a class="button-link" href="../ebook/12-web-application-development.html">Revisit the examples</a><a class="button-link primary" href="../homework/session-12/homework.html">Ready? Open the graded brief →</a></div></section>
-<aside class="notice"><p> Complete the tasks in your local project. Homework requirements are in the linked sheet; push the required files to GitHub, put the viewable video URL in README.md, and enter both links in the class Google Sheet. Grades, exam papers, and answer keys are not hosted here.</p></aside>
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-11.html"><span class="pager-label">Previous</span><span class="pager-title">Programming Techniques</span></a><a class="pager-link is-next" href="session-13.html"><span class="pager-label">Next</span><span class="pager-title">Cookies and Sessions</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S12</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Session 12 of 15 · Ullman 5e Ch. 11</p>
+  <h1>Web Application Development</h1>
+  <p class="lead">Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-12.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/12-web-application-development.html">Read (Ebook)</a><a href="../slides/12-web-application-development.html">Present (Slides)</a><a href="../labs/session-12.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-12/homework.html">Submit (HW12)</a></nav>
+<div class="head-meta">
+  <span class="chip">1h Lecture / 2h Practice / 9h Self-Study</span>
+  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span><span class="chip">LO6</span><span class="chip">LO7</span><span class="chip">LO8</span>
+</div>
+
+<section class="session-details" aria-labelledby="sd-title">
+  <div class="session-detail-lead">
+    <p class="eyebrow">Four Questions Answered</p>
+    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
+    <p>A real multimedia web application is judged by two realities: (1) every table&#x27;s Create, Read, Update, and safe Delete flow works cleanly under foreign-key constraints, and (2) real users on 360px mobile screens can complete tasks without confusion, bloated media, or inaccessible controls.</p>
+  </div>
+  <dl class="session-detail-list">
+    <div><dt>Class &amp; Self-Study</dt><dd>3h class (1L / 2P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5, LO6, LO7, LO8 (Supplemental: Covered by official LOs)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Fix Multimedia Accessibility (Alt, No Autoplay, Transcript) &amp; Safe POST Delete (<a href="../labs/session-12.html">Open Lab</a>)</dd></div>
+    <div><dt>Reusable Final Evidence</dt><dd>Table × CRUD matrix + media licensing/accessibility log + User Test Round 1 report (compared against Round 2 in S15!).</dd></div>
+  </dl>
+  <div class="session-objectives">
+    <h3>Verifiable Learning Objectives</h3>
+    <ul><li>Complete full C-R-U-D across all &gt;=3 owned tables per member with constraint-aware safe delete / archive handling.</li><li>Integrate purposeful visual and audio media with compressed formats, descriptive alt text, transcripts/captions, copyright attribution, and ZERO autoplay (LO3).</li><li>Design clear navigation, visual hierarchy, and responsive 360px mobile layouts (LO1).</li><li>Run and honestly document User Test Round 1 (tasks, observed friction, planned fixes — never fabricated data!) (LO2, LO5).</li></ul>
+  </div>
+</section>
+
+<div data-session-personalized="S12"></div>
+
+<section class="app-panel">
+  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
+  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <ol class="session-flow">
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>Prepare your member&#x27;s 3-table CRUD checklist and select 2–3 purposeful media assets (compressed WebP/JPEG + optional short audio guide with transcript).</p><a class="button-link primary" href="../ebook/12-web-application-development.html">Read Chapter 12</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 1h Lecture + 2h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>1h Lecture (CRUD matrix completeness, accessible multimedia rules, running honest usability tests) + 2h Practice completing S12 Media/UX Lab &amp; running peer User Test Round 1.</p><a class="button-link" href="../slides/12-web-application-development.html">Open 16:9 Slide Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Finish full CRUD on all owned tables, fix media/mobile issues found in Round 1, and submit HW12.</p><a class="button-link primary" href="../labs/session-12.html">Launch Interactive Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW12 · Full Owned-Table CRUD, Accessible Multimedia &amp; User Test Round 1</h3><p>Deliver complete C-R-U-D across your &gt;=3 owned tables, purposeful accessible media (alt/transcript/license, no autoplay), mobile 360px verification, and honest User Test Round 1 notes.</p><a class="button-link primary" href="../homework/session-12/homework.html">Open Homework Brief & Manifest</a></li>
+  </ol>
+</section>
+
+<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
+  <p class="eyebrow">Personal Mastery Check</p>
+  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
+  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
+  <div class="self-check-list">
+    <label><input type="checkbox" data-study-check="12-1"><span>I have verified Create, Read, Update, and safe Delete across all &gt;=3 of my owned tables.</span></label>
+    <label><input type="checkbox" data-study-check="12-2"><span>Every image has descriptive alt text, every audio/video has controls + transcript + NO autoplay, and I ran an honest Round 1 user test.</span></label>
+  </div>
+  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
+</section>
+
+<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-11.html"><span class="pager-label">Previous</span><span class="pager-title">Session 11</span></a><a class="pager-link is-next" href="session-13.html"><span class="pager-label">Next</span><span class="pager-title">Session 13</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

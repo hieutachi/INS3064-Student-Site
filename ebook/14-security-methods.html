@@ -4,286 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 14: Security Methods — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="SQL injection, XSS, CSRF">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_4_security_jquery/session_14_security_methods.md">
-<meta name="source-sha256" content="79a0901d27c7082f73198a18db89fc462f5232366daf2d2b70199e3081c78756">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 14 · Ebook</p><h1>Security Methods</h1><p class="lead">SQL injection, XSS, CSRF</p><div class="head-meta"><span class="chip">Part 4 · Security and jQuery</span><span class="chip">SQL injection</span><span class="chip">XSS</span><span class="chip">CSRF</span></div><div class="head-actions"><a class="button-link primary" href="../slides/14-security-methods.html">Open the slide deck</a><a class="button-link" href="../sessions/session-14.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">26 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#theory">Theory</a></li><li class="depth-2"><a href="#1-sql-injection">1. SQL injection</a></li><li class="depth-3"><a href="#11-what-is-sql-injection">1.1 What is SQL Injection?</a></li><li class="depth-3"><a href="#12-vulnerable-code-example">1.2 Vulnerable Code Example</a></li><li class="depth-3"><a href="#13-prevention">1.3 Prevention</a></li><li class="depth-2"><a href="#2-cross-site-scripting-xss">2. Cross-site scripting (XSS)</a></li><li class="depth-3"><a href="#21-what-is-xss">2.1 What is XSS?</a></li><li class="depth-3"><a href="#22-types-of-xss">2.2 Types of XSS</a></li><li class="depth-3"><a href="#23-vulnerable-example">2.3 Vulnerable Example</a></li><li class="depth-3"><a href="#24-prevention">2.4 Prevention</a></li><li class="depth-2"><a href="#3-cross-site-request-forgery-csrf">3. Cross-site request forgery (CSRF)</a></li><li class="depth-3"><a href="#31-what-is-csrf">3.1 What is CSRF?</a></li><li class="depth-3"><a href="#32-attack-example">3.2 Attack Example</a></li><li class="depth-3"><a href="#33-prevention-with-csrf-token">3.3 Prevention with CSRF Token</a></li><li class="depth-2"><a href="#4-password-security">4. Password security</a></li><li class="depth-3"><a href="#41-hashing-passwords">4.1 Hashing Passwords</a></li><li class="depth-3"><a href="#42-password-policy">4.2 Password Policy</a></li><li class="depth-2"><a href="#5-input-validation-sanitization">5. Input validation &amp; sanitization</a></li><li class="depth-2"><a href="#6-file-upload-security">6. File upload security</a></li><li class="depth-2"><a href="#7-security-headers">7. Security headers</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-1-secure-login-form">Exercise 1: Secure Login Form</a></li><li class="depth-2"><a href="#exercise-2-secure-file-upload">Exercise 2: Secure File Upload</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li></ol></details><article class="doc" data-source="English/part_4_security_jquery/session_14_security_methods.md"><aside class="callout is-goal minimum-path" aria-labelledby="minimum-path-h"><p class="callout-title" id="minimum-path-h">Minimum path</p><div class="callout-body"><p>Short on time, or stuck? These 3 steps are enough to keep up. Come back for the rest.</p><ol class="path-list"><li><a href="#1-sql-injection">Read one theory section</a><span class="path-target">1. SQL injection</span></li><li><a href="#exercise-1-secure-login-form">Build the first exercise yourself</a><span class="path-target">Exercise 1: Secure Login Form</span></li><li><a href="#key-takeaways">Test yourself</a><span class="path-target">Key takeaways</span></li></ol></div></aside><p>In this session, we will learn about <strong>common web security vulnerabilities</strong> and how to protect your PHP applications from <strong>SQL Injection</strong>, <strong>XSS</strong>, and <strong>CSRF</strong>.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 14</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 14 · Ebook · Ullman 5e Ch. 13</p>
+  <h1>Security Methods</h1>
+  <p class="lead">Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-14.html">Session Hub</a><a href="../ebook/14-security-methods.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/14-security-methods.html">Present (Slides)</a><a href="../labs/session-14.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-14/homework.html">Submit (HW14)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 14 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Understand web security threats</li><li>Prevent SQL Injection</li><li>Prevent XSS attacks</li><li>Implement CSRF protection</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO6</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li>Understand <strong>web security threats</strong></li>
-<li><strong>Prevent SQL Injection</strong> attacks</li>
-<li><strong>Prevent XSS</strong> (Cross-Site Scripting) attacks</li>
-<li><strong>Implement CSRF</strong> protection</li>
-<li>Apply security best practices</li>
-</ul>
-<h2 class="part-divider" id="theory"><span>Theory</span></h2>
-<h2 id="1-sql-injection"><span class="h-num">1</span>SQL injection<a class="anchor" href="#1-sql-injection" aria-label="Link to 1. SQL injection">#</a></h2>
-<h3 id="11-what-is-sql-injection"><span class="h-num">1.1</span>What is SQL Injection?<a class="anchor" href="#11-what-is-sql-injection" aria-label="Link to 1.1 What is SQL Injection?">#</a></h3>
-<p><strong>SQL Injection</strong> = Attack technique where the attacker injects malicious SQL code through user input.</p>
-<h3 id="12-vulnerable-code-example"><span class="h-num">1.2</span>Vulnerable Code Example<a class="anchor" href="#12-vulnerable-code-example" aria-label="Link to 1.2 Vulnerable Code Example">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="10"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">10 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// ❌ Vulnerable code</span>
-<span class="t-var">$username</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;username&#39;</span>];
-<span class="t-var">$password</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;password&#39;</span>];
+<div class="ebook-toolbar" data-ebook-tools="S14">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT * FROM users WHERE username = &#39;$username&#39; AND password = &#39;$password&#39;&quot;</span>;
-<span class="t-com">// If user enters: username = admin&#39; --</span>
-<span class="t-com">// SQL becomes: SELECT * FROM users WHERE username = &#39;admin&#39; --&#39; AND password = &#39;&#39;</span>
-<span class="t-com">// =&gt; Login without password!</span>
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="13-prevention"><span class="h-num">1.3</span>Prevention<a class="anchor" href="#13-prevention" aria-label="Link to 1.3 Prevention">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="17"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">17 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// ✅ Use Prepared Statements</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT * FROM users WHERE username = ? AND password = ?&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([<span class="t-var">$username</span>, <span class="t-var">$password</span>]);
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#csrf-synchronizer-tokens">Stopping Cross-Site Request Forgery (CSRF) with Synchronizer Tokens</a></li><li class="depth-2"><a href="#owasp-six-point-audit">The 6-Point Defensive Security Audit for Your Final Project</a></li><li class="depth-2"><a href="#safe-uploads-and-retest">Safe File Uploads &amp; Ethical Defensive Retesting</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>An admin is logged into CineClub in Tab 1 and visits an external blog in Tab 2. A hidden auto-submitting form on the blog sends `POST http://localhost/cineclub/delete_film.php` with `id=4`. Because the browser attaches the admin&#x27;s `PHPSESSID` cookie automatically, the film is deleted without the admin ever clicking anything!</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>State-changing POST endpoints accepted requests without verifying a server-generated CSRF token, and security headers were omitted.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Implement CSRF synchronizer tokens (`random_bytes(32)` + `hash_equals()`) on every state-changing POST form.</li><li>Audit every SQL query (native PDO prepared statements), every HTML echo (`htmlspecialchars()`), and every route (RBAC).</li><li>Add defensive HTTP response headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`).</li><li>Complete a before/after defensive security audit log on your own Final Project and retest every fix.</li></ul>
+      </div>
+    </aside>
 
-<span class="t-com">// ✅ Named parameters</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT * FROM users WHERE username = :username AND password = :password&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([
-    <span class="t-str">&#39;:username&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$username</span>,
-    <span class="t-str">&#39;:password&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$password</span>,
-]);
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Defense-in-Depth Request Pipeline (OWASP Top 10)" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Defense-in-Depth Request Pipeline (OWASP Top 10)</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Headers</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">nosniff + DENY</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Auth/RBAC</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Role + Owner</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. CSRF Check</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">hash_equals()</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. PDO Prepare</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Zero SQLi</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Encode Out</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Zero XSS</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Every layer stops a distinct attack class—never rely on one check alone.</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>6-Point OWASP Defensive Security Audit for PHP + MySQL</strong><span class="chip">S14 OWASP Audit</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Threat</th><th>Attack Payload / Vector</th><th>Required Defense</th><th>Expected Retest Proof</th></tr></thead><tbody><tr><td>SQL Injection</td><td>&#x27; OR &#x27;1&#x27;=&#x27;1</td><td>Native PDO Prepared Statements</td><td><span class="v-pill is-good">0 leaked rows</span></td></tr><tr><td>XSS</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td>htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)</td><td><span class="v-pill is-good">Literal text only</span></td></tr><tr><td>CSRF</td><td>Forged cross-site POST</td><td>random_bytes(32) + hash_equals()</td><td><span class="v-pill is-good">HTTP 403 Forbidden</span></td></tr><tr><td>MIME / Framing</td><td>Clickjacking / upload sniff</td><td>X-Frame-Options: DENY + nosniff</td><td><span class="v-pill is-good">Headers in Network tab</span></td></tr></tbody></table></div></div>
+    </section>
 
-<span class="t-com">// ✅ Escape strings (only if you must build the query)</span>
-<span class="t-var">$username</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">quote</span>(<span class="t-var">$username</span>);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="2-cross-site-scripting-xss"><span class="h-num">2</span>Cross-site scripting (XSS)<a class="anchor" href="#2-cross-site-scripting-xss" aria-label="Link to 2. Cross-site scripting (XSS)">#</a></h2>
-<h3 id="21-what-is-xss"><span class="h-num">2.1</span>What is XSS?<a class="anchor" href="#21-what-is-xss" aria-label="Link to 2.1 What is XSS?">#</a></h3>
-<p><strong>XSS</strong> = Attack where the attacker injects malicious JavaScript into a web page viewed by other users.</p>
-<h3 id="22-types-of-xss"><span class="h-num">2.2</span>Types of XSS<a class="anchor" href="#22-types-of-xss" aria-label="Link to 2.2 Types of XSS">#</a></h3>
-<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><strong>Stored XSS</strong></td><td>Script stored in DB and shown to many users</td></tr><tr><td><strong>Reflected XSS</strong></td><td>Script sent via URL / request, reflected in response</td></tr><tr><td><strong>DOM-based XSS</strong></td><td>Script executed on client side (JS only)</td></tr></tbody></table></div>
-<h3 id="23-vulnerable-example"><span class="h-num">2.3</span>Vulnerable Example<a class="anchor" href="#23-vulnerable-example" aria-label="Link to 2.3 Vulnerable Example">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="7"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">7 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// ❌ Vulnerable code</span>
-<span class="t-var">$name</span> <span class="t-op">=</span> <span class="t-var">$_GET</span>[<span class="t-str">&#39;name&#39;</span>];
-<span class="t-kw">echo</span> <span class="t-str">&quot;Hello, $name!&quot;</span>;
-<span class="t-com">// URL: page.php?name=&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;</span>
-<span class="t-com">// =&gt; Malicious script is executed!</span>
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="24-prevention"><span class="h-num">2.4</span>Prevention<a class="anchor" href="#24-prevention" aria-label="Link to 2.4 Prevention">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="15"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">15 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// ✅ Escape output with htmlspecialchars()</span>
-<span class="t-var">$name</span> <span class="t-op">=</span> <span class="t-var">$_GET</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>;
-<span class="t-kw">echo</span> <span class="t-str">&quot;Hello, &quot;</span> <span class="t-op">.</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$name</span>, <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>) <span class="t-op">.</span> <span class="t-str">&quot;!&quot;</span>;
+    <section id="csrf-synchronizer-tokens" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Stopping Cross-Site Request Forgery (CSRF) with Synchronizer Tokens<a class="anchor" href="#csrf-synchronizer-tokens" aria-label="Link to Stopping Cross-Site Request Forgery (CSRF) with Synchronizer Tokens">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Browsers automatically attach session cookies to cross-site form POSTs. To prove a POST originated from <em>your own page</em>, generate a cryptographically random token per session using <code>bin2hex(random_bytes(32))</code>, embed it as a hidden input in every POST form, and verify it on the server with constant-time <code>hash_equals()</code>. Reject missing or mismatched tokens with HTTP <code>403</code>.</div><p>Never use `rand()`, `mt_rand()`, or `uniqid()` for security tokens—they are predictable. Always use `random_bytes()` and compare with `hash_equals()` to prevent timing attacks.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/src/csrf.php</span><span class="code-meta"><span>PHP 8.2+</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+declare(strict_types=1);
 
-<span class="t-com">// ✅ Helper function</span>
-<span class="t-kw">function</span> <span class="t-fn">e</span>(<span class="t-type">string</span> <span class="t-var">$string</span>)<span class="t-op">:</span> string {
-    <span class="t-kw">return</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$string</span>, <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>);
-}
-
-<span class="t-kw">echo</span> <span class="t-str">&quot;Hello, &quot;</span> <span class="t-op">.</span> <span class="t-fn">e</span>(<span class="t-var">$name</span>) <span class="t-op">.</span> <span class="t-str">&quot;!&quot;</span>;
-
-<span class="t-com">// ✅ Content Security Policy header</span>
-<span class="t-fn">header</span>(<span class="t-str">&quot;Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;&quot;</span>);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="3-cross-site-request-forgery-csrf"><span class="h-num">3</span>Cross-site request forgery (CSRF)<a class="anchor" href="#3-cross-site-request-forgery-csrf" aria-label="Link to 3. Cross-site request forgery (CSRF)">#</a></h2>
-<h3 id="31-what-is-csrf"><span class="h-num">3.1</span>What is CSRF?<a class="anchor" href="#31-what-is-csrf" aria-label="Link to 3.1 What is CSRF?">#</a></h3>
-<p><strong>CSRF</strong> = Attack where the attacker tricks a logged-in user into performing unwanted actions.</p>
-<h3 id="32-attack-example"><span class="h-num">3.2</span>Attack Example<a class="anchor" href="#32-attack-example" aria-label="Link to 3.2 Attack Example">#</a></h3>
-<figure class="code-block is-code" data-language="html" data-lines="3"><figcaption><span class="code-language">HTML</span><span class="code-meta"><span class="code-lines">3 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">&lt;!-- Malicious page --&gt;</span>
-<span class="t-tag">&lt;img</span> <span class="t-att">src</span>=<span class="t-str">&quot;https://bank.com/transfer?to=hacker&amp;amount=1000&quot;</span><span class="t-tag">&gt;</span>
-<span class="t-com">&lt;!-- If the user is logged in to bank.com, money may be transferred! --&gt;</span></code></pre></figure><h3 id="33-prevention-with-csrf-token"><span class="h-num">3.3</span>Prevention with CSRF Token<a class="anchor" href="#33-prevention-with-csrf-token" aria-label="Link to 3.3 Prevention with CSRF Token">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="32"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">32 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// csrf.php</span>
-<span class="t-fn">session_start</span>();
-
-<span class="t-kw">function</span> <span class="t-fn">generateCsrfToken</span>()<span class="t-op">:</span> string {
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;csrf_token&#39;</span>])) {
-        <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;csrf_token&#39;</span>] <span class="t-op">=</span> <span class="t-fn">bin2hex</span>(<span class="t-fn">random_bytes</span>(<span class="t-num">32</span>));
+function csrfToken(): string {
+    if (empty($_SESSION[&#x27;csrf_token&#x27;])) {
+        $_SESSION[&#x27;csrf_token&#x27;] = bin2hex(random_bytes(32));
     }
-    <span class="t-kw">return</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;csrf_token&#39;</span>];
+    return $_SESSION[&#x27;csrf_token&#x27;];
 }
 
-<span class="t-kw">function</span> <span class="t-fn">verifyCsrfToken</span>(<span class="t-type">string</span> <span class="t-var">$token</span>)<span class="t-op">:</span> bool {
-    <span class="t-kw">return</span> <span class="t-kw">isset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;csrf_token&#39;</span>]) <span class="t-op">&amp;&amp;</span> <span class="t-fn">hash_equals</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;csrf_token&#39;</span>], <span class="t-var">$token</span>);
-}
-<span class="t-meta">?&gt;</span>
-
-<span class="t-op">&lt;!--</span> In form <span class="t-op">--&gt;</span>
-<span class="t-tag">&lt;form</span> method<span class="t-op">=</span><span class="t-str">&quot;POST&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;hidden&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;csrf_token&quot;</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= generateCsrfToken() ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-op">&lt;!--</span> other fields <span class="t-op">--&gt;</span>
-    <span class="t-tag">&lt;button</span> type<span class="t-op">=</span><span class="t-str">&quot;submit&quot;</span><span class="t-tag">&gt;</span>Submit<span class="t-tag">&lt;/button</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span>
-
-<span class="t-meta">&lt;?php</span>
-<span class="t-com">// Handling form</span>
-<span class="t-kw">if</span> (<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>] <span class="t-op">===</span> <span class="t-str">&#39;POST&#39;</span>) {
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">verifyCsrfToken</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;csrf_token&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>)) {
-        <span class="t-fn">die</span>(<span class="t-str">&#39;CSRF token validation failed&#39;</span>);
+function verifyCsrfOrAbort(?string $submitted): void {
+    $expected = (string)($_SESSION[&#x27;csrf_token&#x27;] ?? &#x27;&#x27;);
+    if ($expected === &#x27;&#x27; || !is_string($submitted) || !hash_equals($expected, $submitted)) {
+        http_response_code(403);
+        exit(&#x27;403 Forbidden: Invalid or missing CSRF token.&#x27;);
     }
-    <span class="t-com">// Process form...</span>
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="4-password-security"><span class="h-num">4</span>Password security<a class="anchor" href="#4-password-security" aria-label="Link to 4. Password security">#</a></h2>
-<h3 id="41-hashing-passwords"><span class="h-num">4.1</span>Hashing Passwords<a class="anchor" href="#41-hashing-passwords" aria-label="Link to 4.1 Hashing Passwords">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="23"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">23 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// ✅ Hash password on registration</span>
-<span class="t-var">$password</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;password&#39;</span>];
-<span class="t-var">$hashedPassword</span> <span class="t-op">=</span> <span class="t-fn">password_hash</span>(<span class="t-var">$password</span>, <span class="t-const">PASSWORD_DEFAULT</span>);
+}</code></pre></figure></section><section id="owasp-six-point-audit" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>The 6-Point Defensive Security Audit for Your Final Project<a class="anchor" href="#owasp-six-point-audit" aria-label="Link to The 6-Point Defensive Security Audit for Your Final Project">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Before releasing any PHP+MySQL app, verify six concrete layers on your own codebase: (1) <strong>SQLi</strong> — 100% native PDO prepared statements; (2) <strong>XSS</strong> — 100% `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` on HTML output; (3) <strong>CSRF</strong> — token verified on 100% of POST/PUT/DELETE handlers; (4) <strong>Auth &amp; RBAC</strong> — `password_verify()`, `session_regenerate_id(true)`, and server-side ownership checks; (5) <strong>Dual Validation</strong> — JS for UX + PHP for truth; (6) <strong>Secrets &amp; Headers</strong> — zero credentials in Git + `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`.</div></section><section id="safe-uploads-and-retest" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>Safe File Uploads &amp; Ethical Defensive Retesting<a class="anchor" href="#safe-uploads-and-retest" aria-label="Link to Safe File Uploads &amp; Ethical Defensive Retesting">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> If your project accepts image or document uploads, never trust `$_FILES['f']['type']` or original filenames. Enforce a strict size cap (e.g., 2 MB), inspect true file bytes via `finfo_file()`, allowlist extensions (`webp`, `jpg`, `png`, `pdf`), rename to a random hex filename, and store uploads in a non-executable directory.</div><p>Always test defenses <strong>only on your own local development environment</strong>—document each test (missing CSRF token -> 403, `<script>` payload -> escaped, `' OR '1'='1` -> 0 rows, forged role -> 403) in `docs/security-audit.md`.</p></section>
 
-<span class="t-com">// Save $hashedPassword to database</span>
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Defense-in-Depth Request Pipeline (OWASP Top 10)" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Defense-in-Depth Request Pipeline (OWASP Top 10)</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Headers</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">nosniff + DENY</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Auth/RBAC</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Role + Owner</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. CSRF Check</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">hash_equals()</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. PDO Prepare</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Zero SQLi</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Encode Out</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Zero XSS</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Every layer stops a distinct attack class—never rely on one check alone.</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why `SameSite=Lax` helps against CSRF but synchronizer tokens are still required for defense-in-depth.</li><li>Explain why `hash_equals()` and `random_bytes(32)` are preferred over `==` and `mt_rand()`.</li><li>Explain why checking `$_FILES[&#x27;file&#x27;][&#x27;type&#x27;]` alone is unsafe for file uploads.</li></ul>
+    </section>
 
-<span class="t-com">// ✅ Verify password on login</span>
-<span class="t-var">$inputPassword</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;password&#39;</span>];
-<span class="t-var">$storedHash</span> <span class="t-op">=</span> <span class="t-var">$user</span>[<span class="t-str">&#39;password&#39;</span>];  <span class="t-com">// From DB</span>
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#csrf-synchronizer-tokens"><p><strong>Q1. Why does a CSRF attack work even when the victim is properly logged in with `PHPSESSID`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! An attacker cannot read your session&#x27;s random CSRF token across origins.">Browsers automatically attach session cookies to cross-site POST forms unless blocked by a server-verified CSRF token</button><button type="button" data-quiz-opt data-correct="false" data-feedback="CSRF abuses the victim&#x27;s already-authenticated browser session without knowing their password.">Because the attacker knows the victim&#x27;s password</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Prepared statements stop SQLi, not CSRF.">Because SQL prepared statements were disabled</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Unrelated to CSS.">Because CSS was missing</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#csrf-synchronizer-tokens"><p><strong>Q2. Which PHP function generates cryptographically secure random bytes for CSRF tokens and verification codes (Topic 14)?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="rand() is predictable and unsafe for security tokens.">rand()</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Uses OS CSPRNG entropy.">random_bytes(32) paired with bin2hex()</button><button type="button" data-quiz-opt data-correct="false" data-feedback="uniqid() is based on the system clock and easily guessed.">uniqid()</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Timestamps are trivially brute-forced.">md5(time())</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#csrf-synchronizer-tokens"><p><strong>Q3. Why compare CSRF tokens with `hash_equals($expected, $submitted)` instead of `===`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Standard cryptographic comparison in PHP.">hash_equals() runs in constant time to prevent timing side-channel leaks</button><button type="button" data-quiz-opt data-correct="false" data-feedback="=== works on strings but short-circuits on the first differing byte.">=== does not work on strings</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Use password_hash()/password_verify() for passwords.">hash_equals() automatically hashes passwords</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Use htmlspecialchars() for HTML escaping.">hash_equals() escapes HTML</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#owasp-six-point-audit"><p><strong>Q4. What does `header(&#x27;X-Content-Type-Options: nosniff&#x27;);` prevent?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Essential hardening header.">Stops browsers from MIME-sniffing an uploaded text/image file as executable JavaScript/HTML</button><button type="button" data-quiz-opt data-correct="false" data-feedback="No HTTP header disables DevTools.">Prevents users from opening DevTools</button><button type="button" data-quiz-opt data-correct="false" data-feedback="It instructs browser MIME handling.">Encrypts MySQL tables</button><button type="button" data-quiz-opt data-correct="false" data-feedback="GET requests continue working normally.">Blocks GET requests</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#safe-uploads-and-retest"><p><strong>Q5. When allowing users to upload a photo, how should you verify its file type on the server?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="An attacker can spoof the browser&#x27;s Content-Type header trivially.">Trust $_FILES[&#x27;photo&#x27;][&#x27;type&#x27;] sent by the browser</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Defense-in-depth upload handling.">Inspect actual file bytes with `finfo_file()`, allowlist safe MIME types, cap size, and rename to a random filename</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never allow executable .php uploads!">Allow .php files as long as the name contains &#x27;img&#x27;</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Always validate uploads regardless of login.">Skip validation if the user is logged in</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
 
-<span class="t-kw">if</span> (<span class="t-fn">password_verify</span>(<span class="t-var">$inputPassword</span>, <span class="t-var">$storedHash</span>)) {
-    <span class="t-com">// Login success</span>
-} <span class="t-kw">else</span> {
-    <span class="t-com">// Wrong password</span>
-}
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S14">Personal notes for S14</label>
+      <textarea id="notes-S14" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
 
-<span class="t-com">// ✅ Check if hash needs rehashing (when algorithm changes)</span>
-<span class="t-kw">if</span> (<span class="t-fn">password_needs_rehash</span>(<span class="t-var">$storedHash</span>, <span class="t-const">PASSWORD_DEFAULT</span>)) {
-    <span class="t-var">$newHash</span> <span class="t-op">=</span> <span class="t-fn">password_hash</span>(<span class="t-var">$inputPassword</span>, <span class="t-const">PASSWORD_DEFAULT</span>);
-    <span class="t-com">// Update DB with $newHash</span>
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="42-password-policy"><span class="h-num">4.2</span>Password Policy<a class="anchor" href="#42-password-policy" aria-label="Link to 4.2 Password Policy">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="27"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">27 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">function</span> <span class="t-fn">validatePassword</span>(<span class="t-type">string</span> <span class="t-var">$password</span>)<span class="t-op">:</span> <span class="t-kw">array</span> {
-    <span class="t-var">$errors</span> <span class="t-op">=</span> [];
-    
-    <span class="t-kw">if</span> (<span class="t-fn">strlen</span>(<span class="t-var">$password</span>) <span class="t-op">&lt;</span> <span class="t-num">8</span>) {
-        <span class="t-var">$errors</span>[] <span class="t-op">=</span> <span class="t-str">&quot;Password must be at least 8 characters&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">preg_match</span>(<span class="t-str">&#39;/[A-Z]/&#39;</span>, <span class="t-var">$password</span>)) {
-        <span class="t-var">$errors</span>[] <span class="t-op">=</span> <span class="t-str">&quot;Password must contain at least one uppercase letter&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">preg_match</span>(<span class="t-str">&#39;/[a-z]/&#39;</span>, <span class="t-var">$password</span>)) {
-        <span class="t-var">$errors</span>[] <span class="t-op">=</span> <span class="t-str">&quot;Password must contain at least one lowercase letter&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">preg_match</span>(<span class="t-str">&#39;/[0-9]/&#39;</span>, <span class="t-var">$password</span>)) {
-        <span class="t-var">$errors</span>[] <span class="t-op">=</span> <span class="t-str">&quot;Password must contain at least one number&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">preg_match</span>(<span class="t-str">&#39;/[!@#$%^&amp;*]/&#39;</span>, <span class="t-var">$password</span>)) {
-        <span class="t-var">$errors</span>[] <span class="t-op">=</span> <span class="t-str">&quot;Password must contain at least one special character&quot;</span>;
-    }
-    
-    <span class="t-kw">return</span> <span class="t-var">$errors</span>;
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="5-input-validation-sanitization"><span class="h-num">5</span>Input validation &amp; sanitization<a class="anchor" href="#5-input-validation-sanitization" aria-label="Link to 5. Input validation &amp; sanitization">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="35"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">35 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// ✅ Validation helpers</span>
-<span class="t-kw">function</span> <span class="t-fn">validateEmail</span>(<span class="t-type">string</span> <span class="t-var">$email</span>)<span class="t-op">:</span> bool {
-    <span class="t-kw">return</span> (<span class="t-type">bool</span>) <span class="t-fn">filter_var</span>(<span class="t-var">$email</span>, <span class="t-const">FILTER_VALIDATE_EMAIL</span>);
-}
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 13.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet — Cross-Site Request Forgery (CSRF) Prevention</a> — 2026 (Verified 2026-12-16)</li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet — Cross-Site Scripting (XSS) Prevention</a> — 2026 (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
 
-<span class="t-kw">function</span> <span class="t-fn">validateUrl</span>(<span class="t-type">string</span> <span class="t-var">$url</span>)<span class="t-op">:</span> bool {
-    <span class="t-kw">return</span> (<span class="t-type">bool</span>) <span class="t-fn">filter_var</span>(<span class="t-var">$url</span>, <span class="t-const">FILTER_VALIDATE_URL</span>);
-}
-
-<span class="t-kw">function</span> <span class="t-fn">validateInt</span>(<span class="t-type">string</span> <span class="t-var">$value</span>, <span class="t-op">?</span><span class="t-type">int</span> <span class="t-var">$min</span> <span class="t-op">=</span> <span class="t-lit">null</span>, <span class="t-op">?</span><span class="t-type">int</span> <span class="t-var">$max</span> <span class="t-op">=</span> <span class="t-lit">null</span>)<span class="t-op">:</span> <span class="t-type">int</span><span class="t-op">|</span><span class="t-lit">false</span> {
-    <span class="t-var">$options</span> <span class="t-op">=</span> [];
-    <span class="t-kw">if</span> (<span class="t-var">$min</span> <span class="t-op">!==</span> <span class="t-lit">null</span>) <span class="t-var">$options</span>[<span class="t-str">&#39;min_range&#39;</span>] <span class="t-op">=</span> <span class="t-var">$min</span>;
-    <span class="t-kw">if</span> (<span class="t-var">$max</span> <span class="t-op">!==</span> <span class="t-lit">null</span>) <span class="t-var">$options</span>[<span class="t-str">&#39;max_range&#39;</span>] <span class="t-op">=</span> <span class="t-var">$max</span>;
-    
-    <span class="t-kw">return</span> <span class="t-fn">filter_var</span>(<span class="t-var">$value</span>, <span class="t-const">FILTER_VALIDATE_INT</span>, [<span class="t-str">&#39;options&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$options</span>]);
-}
-
-<span class="t-com">// ✅ Sanitization helpers</span>
-<span class="t-kw">function</span> <span class="t-fn">sanitizeString</span>(<span class="t-type">string</span> <span class="t-var">$string</span>)<span class="t-op">:</span> string {
-    <span class="t-kw">return</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-fn">trim</span>(<span class="t-var">$string</span>), <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>);
-}
-
-<span class="t-kw">function</span> <span class="t-fn">sanitizeEmail</span>(<span class="t-type">string</span> <span class="t-var">$email</span>)<span class="t-op">:</span> string {
-    <span class="t-kw">return</span> <span class="t-fn">filter_var</span>(<span class="t-var">$email</span>, <span class="t-const">FILTER_SANITIZE_EMAIL</span>);
-}
-
-<span class="t-kw">function</span> <span class="t-fn">sanitizeUrl</span>(<span class="t-type">string</span> <span class="t-var">$url</span>)<span class="t-op">:</span> string {
-    <span class="t-kw">return</span> <span class="t-fn">filter_var</span>(<span class="t-var">$url</span>, <span class="t-const">FILTER_SANITIZE_URL</span>);
-}
-
-<span class="t-kw">function</span> <span class="t-fn">sanitizeInt</span>(<span class="t-type">string</span> <span class="t-var">$value</span>)<span class="t-op">:</span> int {
-    <span class="t-kw">return</span> (<span class="t-type">int</span>) <span class="t-fn">filter_var</span>(<span class="t-var">$value</span>, <span class="t-const">FILTER_SANITIZE_NUMBER_INT</span>);
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="6-file-upload-security"><span class="h-num">6</span>File upload security<a class="anchor" href="#6-file-upload-security" aria-label="Link to 6. File upload security">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="35"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">35 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">function</span> <span class="t-fn">secureFileUpload</span>(<span class="t-kw">array</span> <span class="t-var">$file</span>, <span class="t-type">string</span> <span class="t-var">$uploadDir</span>)<span class="t-op">:</span> <span class="t-kw">array</span> {
-    <span class="t-com">// Check upload error</span>
-    <span class="t-kw">if</span> (<span class="t-var">$file</span>[<span class="t-str">&#39;error&#39;</span>] <span class="t-op">!==</span> <span class="t-const">UPLOAD_ERR_OK</span>) {
-        <span class="t-kw">return</span> [<span class="t-str">&#39;error&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;Upload failed&#39;</span>];
-    }
-    
-    <span class="t-com">// Check size (max 5MB)</span>
-    <span class="t-kw">if</span> (<span class="t-var">$file</span>[<span class="t-str">&#39;size&#39;</span>] <span class="t-tag">&gt;</span> <span class="t-num">5</span> <span class="t-op">*</span> <span class="t-num">1024</span> <span class="t-op">*</span> <span class="t-num">1024</span>) {
-        <span class="t-kw">return</span> [<span class="t-str">&#39;error&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;File too large&#39;</span>];
-    }
-    
-    <span class="t-com">// Check MIME type</span>
-    <span class="t-var">$allowedTypes</span> <span class="t-op">=</span> [<span class="t-str">&#39;image/jpeg&#39;</span>, <span class="t-str">&#39;image/png&#39;</span>, <span class="t-str">&#39;image/gif&#39;</span>];
-    <span class="t-var">$finfo</span> <span class="t-op">=</span> <span class="t-fn">finfo_open</span>(<span class="t-const">FILEINFO_MIME_TYPE</span>);
-    <span class="t-var">$mimeType</span> <span class="t-op">=</span> <span class="t-fn">finfo_file</span>(<span class="t-var">$finfo</span>, <span class="t-var">$file</span>[<span class="t-str">&#39;tmp_name&#39;</span>]);
-    <span class="t-fn">finfo_close</span>(<span class="t-var">$finfo</span>);
-    
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">in_array</span>(<span class="t-var">$mimeType</span>, <span class="t-var">$allowedTypes</span>, <span class="t-lit">true</span>)) {
-        <span class="t-kw">return</span> [<span class="t-str">&#39;error&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;Invalid file type&#39;</span>];
-    }
-    
-    <span class="t-com">// Generate safe file name</span>
-    <span class="t-var">$extension</span> <span class="t-op">=</span> <span class="t-fn">pathinfo</span>(<span class="t-var">$file</span>[<span class="t-str">&#39;name&#39;</span>], <span class="t-const">PATHINFO_EXTENSION</span>);
-    <span class="t-var">$newName</span> <span class="t-op">=</span> <span class="t-fn">bin2hex</span>(<span class="t-fn">random_bytes</span>(<span class="t-num">16</span>)) <span class="t-op">.</span> <span class="t-str">&#39;.&#39;</span> <span class="t-op">.</span> <span class="t-var">$extension</span>;
-    <span class="t-var">$destination</span> <span class="t-op">=</span> <span class="t-var">$uploadDir</span> <span class="t-op">.</span> <span class="t-str">&#39;/&#39;</span> <span class="t-op">.</span> <span class="t-var">$newName</span>;
-    
-    <span class="t-com">// Move file</span>
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">move_uploaded_file</span>(<span class="t-var">$file</span>[<span class="t-str">&#39;tmp_name&#39;</span>], <span class="t-var">$destination</span>)) {
-        <span class="t-kw">return</span> [<span class="t-str">&#39;error&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;Failed to save file&#39;</span>];
-    }
-    
-    <span class="t-kw">return</span> [<span class="t-str">&#39;success&#39;</span> <span class="t-op">=&gt;</span> <span class="t-lit">true</span>, <span class="t-str">&#39;filename&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$newName</span>];
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="7-security-headers"><span class="h-num">7</span>Security headers<a class="anchor" href="#7-security-headers" aria-label="Link to 7. Security headers">#</a></h2>
-<figure class="code-block is-code" data-language="php" data-lines="9"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">9 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Add at the top of each page or in a central place</span>
-<span class="t-fn">header</span>(<span class="t-str">&quot;X-Content-Type-Options: nosniff&quot;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&quot;X-Frame-Options: DENY&quot;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&quot;X-XSS-Protection: 1; mode=block&quot;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&quot;Strict-Transport-Security: max-age=31536000; includeSubDomains&quot;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&quot;Content-Security-Policy: default-src &#39;self&#39;&quot;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&quot;Referrer-Policy: strict-origin-when-cross-origin&quot;</span>);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-1-secure-login-form">Exercise 1: Secure Login Form<a class="anchor" href="#exercise-1-secure-login-form" aria-label="Link to Exercise 1: Secure Login Form">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Add CSRF protection</li>
-<li>Prevent SQL Injection (PDO + prepared statements)</li>
-<li>Escape output to prevent XSS</li>
-<li>Hash passwords securely</li>
-</ul>
-<h2 id="exercise-2-secure-file-upload">Exercise 2: Secure File Upload<a class="anchor" href="#exercise-2-secure-file-upload" aria-label="Link to Exercise 2: Secure File Upload">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Validate file type</li>
-<li>Limit file size</li>
-<li>Generate safe file name</li>
-<li>Store files outside public web root if possible</li>
-</ul>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Understand SQL Injection and how to prevent it</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Understand XSS and how to prevent it</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Understand CSRF and how to protect against it</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Apply password, input, and file upload security best practices</span></li>
-</ul>
-<hr class="rule">
-<p><strong>Next: <a href="../ebook/15-jquery-and-ajax.html">Session 15 - jQuery Introduction →</a></strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="13-cookies-and-sessions.html"><span class="pager-label">Previous</span><span class="pager-title">Cookies and Sessions</span></a><a class="pager-link is-next" href="15-jquery-and-ajax.html"><span class="pager-label">Next</span><span class="pager-title">jQuery and AJAX</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<div data-session-personalized="S14"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="13-cookies-and-sessions.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 13</span></a><a class="pager-link is-next" href="15-jquery-and-ajax.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 15</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

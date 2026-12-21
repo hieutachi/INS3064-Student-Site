@@ -1,0 +1,68 @@
+{
+  "id": "lab-s08",
+  "sessionId": "S08",
+  "runtime": "sql",
+  "filename": "s08_midterm_drill.sql",
+  "title": "Midterm Synthesis Drill: Departments with Zero Open Tickets",
+  "prompt": "Write a SQL query listing ALL departments `(name, open_tickets)` where `open_tickets` counts ONLY tickets with `status = 'open'`, ordered by `d.id ASC`, and filter with `HAVING`? No\u2014return ALL departments so zero-open departments show `0` (IT=1, AV=0, Academic=0).",
+  "dialectNote": "Runs in real SQLite 3.45 WASM. Identical syntax works in MySQL 8/MariaDB.",
+  "predictQuestion": "In this dataset, AV has 1 closed ticket and Academic has 0 tickets. What must `open_tickets` be for IT, AV, and Academic?",
+  "setupSql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE tickets (id INTEGER PRIMARY KEY, dept_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO departments VALUES (1, 'IT'), (2, 'AV'), (3, 'Academic');\nINSERT INTO tickets VALUES (101, 1, 'open'), (102, 1, 'closed'), (103, 2, 'closed');",
+  "starterCode": "-- MIDTERM SYNTHESIS DRILL: Fix to return (name, open_tickets) for ALL departments ordered by d.id\nSELECT d.name, COUNT(*) AS open_tickets\nFROM departments d\nINNER JOIN tickets t ON t.dept_id = d.id\nWHERE t.status = 'open'\nGROUP BY d.id, d.name\nORDER BY d.id;",
+  "hints": [
+    "Replace `INNER JOIN` with `LEFT JOIN` so AV and Academic survive.",
+    "Move `t.status = 'open'` from `WHERE` into the `ON` clause (`ON t.dept_id = d.id AND t.status = 'open'`).",
+    "Count `COUNT(t.id)` instead of `COUNT(*)` so NULL-padded departments report `0`."
+  ],
+  "explainHtml": "<p>Combining <code>LEFT JOIN</code>, putting <code>AND t.status = 'open'</code> inside <code>ON</code>, and aggregating with <code>COUNT(t.id)</code> returns <code>IT=1, AV=0, Academic=0</code>.</p>",
+  "remediation": {
+    "message": "Revisit the S07 ON vs WHERE explanation before continuing to S09.",
+    "href": "../ebook/07-advanced-sql.html#on-vs-where-trap",
+    "linkText": "Review ON vs WHERE Trap"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Starter dataset: IT=1, AV=0, Academic=0",
+      "orderMatters": true,
+      "expectedRows": [
+        [
+          "IT",
+          1
+        ],
+        [
+          "AV",
+          0
+        ],
+        [
+          "Academic",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Fresh dataset: adding Facilities (0 tickets) and 1 open AV ticket -> IT=1, AV=1, Academic=0, Facilities=0",
+      "orderMatters": true,
+      "setupSql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE tickets (id INTEGER PRIMARY KEY, dept_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO departments VALUES (1, 'IT'), (2, 'AV'), (3, 'Academic'), (4, 'Facilities');\nINSERT INTO tickets VALUES (101, 1, 'open'), (103, 2, 'closed'), (104, 2, 'open');",
+      "expectedRows": [
+        [
+          "IT",
+          1
+        ],
+        [
+          "AV",
+          1
+        ],
+        [
+          "Academic",
+          0
+        ],
+        [
+          "Facilities",
+          0
+        ]
+      ]
+    }
+  ]
+}

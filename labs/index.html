@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Labs — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="15 hands-on browser &amp; local-kit playgrounds with Predict-before-Run, automated tests, and topic transfer.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
+<a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html" aria-current="page">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
+<button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+</div></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Interactive Labs</span></nav>
+<main id="main">
+<header class="page-head"><p class="eyebrow">INS3064 · Interactive Labs</p><h1>Interactive Labs</h1><p class="lead">15 hands-on browser &amp; local-kit playgrounds with Predict-before-Run, automated tests, and topic transfer.</p></header>
+<ul class="session-grid"><li class="session-card"><div class="card-top"><span class="session-number">Lab 01</span><span class="card-part">PHP</span></div><h3><a href="session-01.html">Fix PHP Variable Interpolation, Escaping &amp; Sold-Out Edge Case</a></h3><p>Fix `renderBanner(string $club, string $film, int $seats): string` so it: (1) interpolates `$seats` properly instead of printing l…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 02</span><span class="card-part">PHP</span></div><h3><a href="session-02.html">Fix the Peak-Hour Booking Policy &amp; Boundary Condition</a></h3><p>Fix `canBookPeakSlot(array $bookings, int $limit = 2): bool` so it counts ONLY bookings with `is_peak === true` AND `status === &#x27;c…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 03</span><span class="card-part">WEB</span></div><h3><a href="session-03.html">Fix Accessible Form Labels, Range Validation &amp; XSS-Safe Rendering</a></h3><p>Fix the starter reservation form inside the isolated browser sandbox: (1) associate `&lt;label for=&#x27;guest&#x27;&gt;` with `&lt;input id=&#x27;guest&#x27;&gt;…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 04</span><span class="card-part">SQL</span></div><h3><a href="session-04.html">Design a Constrained Media Metadata Table &amp; Seed Valid Rows</a></h3><p>Fix the `CREATE TABLE media_assets` definition so `file_path` is `UNIQUE NOT NULL`, `alt_text` is `NOT NULL`, `file_size_bytes` en…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 05</span><span class="card-part">SQL</span></div><h3><a href="session-05.html">Fix NULL Filtering &amp; AND/OR Precedence in Ticket Queue Query</a></h3><p>Fix the starter query so it returns `(id, title)` for all UNASSIGNED tickets (`assigned_to IS NULL`) belonging to department `&#x27;IT&#x27;…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 06</span><span class="card-part">SQL</span></div><h3><a href="session-06.html">Normalize a Flat Table into 3NF with Enforced Foreign Keys</a></h3><p>Fix the starter schema so `PRAGMA foreign_keys = ON;` is active, `bookings.room_id` references `rooms(id) ON DELETE RESTRICT`, and…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 07</span><span class="card-part">SQL</span></div><h3><a href="session-07.html">Fix the Disappearing Empty Room Report (LEFT JOIN + ON vs WHERE)</a></h3><p>Fix the starter query so it lists EVERY room (ordered by r.id) with its count of CONFIRMED bookings only. Expected for starter dat…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 08</span><span class="card-part">SQL</span></div><h3><a href="session-08.html">Midterm Synthesis Drill: Departments with Zero Open Tickets</a></h3><p>Write a SQL query listing ALL departments `(name, open_tickets)` where `open_tickets` counts ONLY tickets with `status = &#x27;open&#x27;`, …</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 09</span><span class="card-part">PHP</span></div><h3><a href="session-09.html">Add Exception Boundary &amp; User-Safe 400 / 404 Responses</a></h3><p>Fix `lookupRecord(string $rawId, array $db): array` so: (1) non-positive or non-integer IDs return `[&#x27;http&#x27; =&gt; 400, &#x27;msg&#x27; =&gt; &#x27;Inva…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 10</span><span class="card-part">SIM</span></div><h3><a href="session-10.html">Refactor Unsafe SQL Concatenation into Native PDO Prepared Statements</a></h3><p>Fix the starter PHP snippet below so it: (1) enables `PDO::ATTR_EMULATE_PREPARES =&gt; false` and `ERRMODE_EXCEPTION`, (2) replaces s…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 11</span><span class="card-part">SIM</span></div><h3><a href="session-11.html">Refactor Tangled Script into a Clean Repository Class + `__DIR__` Require</a></h3><p>Refactor the starter code so it: (1) uses `require_once __DIR__ . &#x27;/bootstrap.php&#x27;;`, (2) defines a `class FilmRepository` accepti…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 12</span><span class="card-part">WEB</span></div><h3><a href="session-12.html">Fix Multimedia Accessibility (Alt, No Autoplay, Transcript) &amp; Safe POST Delete</a></h3><p>Fix the starter multimedia card so: (1) `&lt;img&gt;` has a non-empty descriptive `alt` attribute, (2) `&lt;audio&gt;` removes `autoplay`, inc…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 13</span><span class="card-part">SIM</span></div><h3><a href="session-13.html">Fix Broken Auth (MD5 + Fixation) &amp; Enforce Server-Side Ownership RBAC</a></h3><p>Fix the starter auth &amp; cancel handler so it: (1) verifies passwords with `password_verify()` instead of `md5()`, (2) calls `sessio…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 14</span><span class="card-part">SIM</span></div><h3><a href="session-14.html">Harden a State-Changing Endpoint with CSPRNG CSRF Tokens &amp; Headers</a></h3><p>Fix the starter security helper so it: (1) generates tokens with `bin2hex(random_bytes(32))` instead of `uniqid()`, (2) verifies t…</p></li><li class="session-card"><div class="card-top"><span class="session-number">Lab 15</span><span class="card-part">WEB</span></div><h3><a href="session-15.html">Fix Live AJAX Search: Safe DOM Text, Empty State &amp; HTTP 500 Error Handling</a></h3><p>Fix `renderSearch(query)` in the sandboxed live-search widget so: (1) matching items render safely with `textContent` (blocking `&lt;…</p></li></ul>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
+</body></html>

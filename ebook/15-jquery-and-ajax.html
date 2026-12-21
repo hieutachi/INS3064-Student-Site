@@ -3,411 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 15: jQuery and AJAX — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="DOM, events, AJAX">
-<meta name="generator" content="INS3064 static-site builder">
+<title>Chapter 15: Introducing jQuery — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Enhance a key interaction with jQuery DOM events and AJAX (compared with modern `fetch()`), handle loading/empty/error states cleanly, complete User Test Round 2, and package your Final Release for defense.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_4_security_jquery/session_15_jquery_intro.md">
-<meta name="source-sha256" content="6f10b898b737159ec2aed20e8df4006dc8ab22cc4b4554497360f26c88b6f003">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 15 · Ebook</p><h1>jQuery and AJAX</h1><p class="lead">DOM, events, AJAX</p><div class="head-meta"><span class="chip">Part 4 · Security and jQuery</span><span class="chip">jQuery</span><span class="chip">Events</span><span class="chip">AJAX</span></div><div class="head-actions"><a class="button-link primary" href="../slides/15-jquery-and-ajax.html">Open the slide deck</a><a class="button-link" href="../sessions/session-15.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">30 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#theory">Theory</a></li><li class="depth-2"><a href="#1-what-is-jquery">1. What is jQuery?</a></li><li class="depth-3"><a href="#11-installation">1.1 Installation</a></li><li class="depth-3"><a href="#12-document-ready">1.2 Document Ready</a></li><li class="depth-2"><a href="#2-selectors">2. Selectors</a></li><li class="depth-2"><a href="#3-dom-manipulation">3. DOM manipulation</a></li><li class="depth-3"><a href="#31-getset-content">3.1 Get/Set Content</a></li><li class="depth-3"><a href="#32-attributes">3.2 Attributes</a></li><li class="depth-3"><a href="#33-css">3.3 CSS</a></li><li class="depth-3"><a href="#34-addremove-elements">3.4 Add/Remove Elements</a></li><li class="depth-2"><a href="#4-events">4. Events</a></li><li class="depth-3"><a href="#41-common-events">4.1 Common Events</a></li><li class="depth-3"><a href="#42-event-delegation">4.2 Event Delegation</a></li><li class="depth-2"><a href="#5-effects">5. Effects</a></li><li class="depth-2"><a href="#6-ajax">6. AJAX</a></li><li class="depth-3"><a href="#61-ajax">6.1 $.ajax()</a></li><li class="depth-3"><a href="#62-get-and-post">6.2 $.get() and $.post()</a></li><li class="depth-3"><a href="#63-getjson">6.3 $.getJSON()</a></li><li class="depth-3"><a href="#64-ajax-with-form">6.4 AJAX with Form</a></li><li class="depth-2"><a href="#7-real-world-examples">7. Real-world examples</a></li><li class="depth-3"><a href="#71-live-search">7.1 Live Search</a></li><li class="depth-3"><a href="#72-ajax-crud">7.2 AJAX CRUD</a></li><li class="depth-3"><a href="#73-php-api-endpoint">7.3 PHP API Endpoint</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-1-interactive-ui">Exercise 1: Interactive UI</a></li><li class="depth-2"><a href="#exercise-2-ajax-crud">Exercise 2: AJAX CRUD</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li><li class="depth-2"><a href="#course-wrap-up">🎉 Course wrap-up</a></li></ol></details><article class="doc" data-source="English/part_4_security_jquery/session_15_jquery_intro.md"><aside class="callout is-goal minimum-path" aria-labelledby="minimum-path-h"><p class="callout-title" id="minimum-path-h">Minimum path</p><div class="callout-body"><p>Short on time, or stuck? These 3 steps are enough to keep up. Come back for the rest.</p><ol class="path-list"><li><a href="#1-what-is-jquery">Read one theory section</a><span class="path-target">1. What is jQuery?</span></li><li><a href="#exercise-1-interactive-ui">Build the first exercise yourself</a><span class="path-target">Exercise 1: Interactive UI</span></li><li><a href="#key-takeaways">Test yourself</a><span class="path-target">Key takeaways</span></li></ol></div></aside><p>In this final session, we will learn <strong>jQuery</strong> – a JavaScript library that makes DOM manipulation, event handling, and AJAX much easier.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 15</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 15 · Ebook · Ullman 5e Ch. 14</p>
+  <h1>Introducing jQuery</h1>
+  <p class="lead">Enhance a key interaction with jQuery DOM events and AJAX (compared with modern `fetch()`), handle loading/empty/error states cleanly, complete User Test Round 2, and package your Final Release for defense.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-15.html">Session Hub</a><a href="../ebook/15-jquery-and-ajax.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/15-jquery-and-ajax.html">Present (Slides)</a><a href="../labs/session-15.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-15/homework.html">Submit (HW15)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 15 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Understand jQuery basics</li><li>Manipulate DOM elements</li><li>Handle events</li><li>Make AJAX requests</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO8</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li>Understand <strong>jQuery basics</strong></li>
-<li><strong>Manipulate DOM elements</strong> with jQuery</li>
-<li><strong>Handle events</strong> (click, submit, etc.)</li>
-<li>Make <strong>AJAX requests</strong> to PHP backend</li>
-<li>Enhance web page interactivity</li>
-</ul>
-<h2 class="part-divider" id="theory"><span>Theory</span></h2>
-<h2 id="1-what-is-jquery"><span class="h-num">1</span>What is jQuery?<a class="anchor" href="#1-what-is-jquery" aria-label="Link to 1. What is jQuery?">#</a></h2>
-<p><strong>jQuery</strong> = A JavaScript library that simplifies DOM manipulation, event handling, and AJAX.</p>
-<h3 id="11-installation"><span class="h-num">1.1</span>Installation<a class="anchor" href="#11-installation" aria-label="Link to 1.1 Installation">#</a></h3>
-<figure class="code-block is-code" data-language="html" data-lines="5"><figcaption><span class="code-language">HTML</span><span class="code-meta"><span class="code-lines">5 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">&lt;!-- CDN --&gt;</span>
-<span class="t-tag">&lt;script</span> <span class="t-att">src</span>=<span class="t-str">&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;</span><span class="t-tag">&gt;</span><span class="t-embed"></span><span class="t-tag">&lt;/script</span><span class="t-tag">&gt;</span>
+<div class="ebook-toolbar" data-ebook-tools="S15">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-com">&lt;!-- Local --&gt;</span>
-<span class="t-tag">&lt;script</span> <span class="t-att">src</span>=<span class="t-str">&quot;js/jquery.min.js&quot;</span><span class="t-tag">&gt;</span><span class="t-embed"></span><span class="t-tag">&lt;/script</span><span class="t-tag">&gt;</span></code></pre></figure><h3 id="12-document-ready"><span class="h-num">1.2</span>Document Ready<a class="anchor" href="#12-document-ready" aria-label="Link to 1.2 Document Ready">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="9"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">9 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Full syntax</span>
-<span class="t-fn">$</span>(<span class="t-const">document</span>)<span class="t-op">.</span><span class="t-fn">ready</span>(<span class="t-kw">function</span>() {
-    <span class="t-com">// Code runs after DOM is loaded</span>
-});
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#jquery-dom-and-events">jQuery DOM Selection, Event Delegation &amp; Safe `.text()` Rendering</a></li><li class="depth-2"><a href="#ajax-vs-fetch">PHP JSON Endpoints: jQuery `$.ajax()` Compared Side-by-Side with Native `fetch()`</a></li><li class="depth-2"><a href="#round-2-and-final-release">User Test Round 2, Clean-Machine Packaging &amp; Final Defense (LO5, LO7, LO8)</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>CineClub adds live search with jQuery. The developer fires a network request on every single keystroke (sending 12 overlapping requests for &#x27;Monsoon Over&#x27;), injects `item.title` with `.html()` (re-introducing DOM XSS!), and leaves the results area frozen with no message when the server returns HTTP 500.</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>Un-debounced AJAX requests, unsafe `.html()` DOM injection, and missing loading/empty/error handlers degraded UX and opened DOM-based XSS.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Use jQuery selectors, event delegation (`.on()`), and debounced input listeners to update the DOM without page reloads.</li><li>Build a clean JSON PHP endpoint (`Content-Type: application/json`) and consume it with `$.ajax()`—and compare side-by-side with native `fetch()`.</li><li>Render explicit loading, empty, and network-error states safely using `.text()` (never raw `.html()` on untrusted JSON!).</li><li>Complete User Test Round 2 measuring UX improvement since Round 1, package your clean-machine release, and rehearse your English Final Defense.</li></ul>
+      </div>
+    </aside>
 
-<span class="t-com">// Shorthand</span>
-<span class="t-fn">$</span>(<span class="t-kw">function</span>() {
-    <span class="t-com">// Code here</span>
-});</code></pre></figure><h2 id="2-selectors"><span class="h-num">2</span>Selectors<a class="anchor" href="#2-selectors" aria-label="Link to 2. Selectors">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="javascript" data-lines="30"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">30 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// ID selector</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#myId&#39;</span>);
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Progressive AJAX Request-Response &amp; Final Release Loop" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Progressive AJAX Request-Response &amp; Final Release Loop</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Input + Debounce</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">250ms delay</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. $.ajax / fetch</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Loading state</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. PHP JSON API</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">PDO + json_encode</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Safe .text()</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Empty / Error UX</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Round 2 + Release</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Clean-machine test</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Handle loading, empty, and error states; render untrusted text with .text().</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>jQuery $.ajax() vs Native fetch() &amp; 4 Required Async UI States</strong><span class="chip">S15 AJAX vs fetch()</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Behavior</th><th>jQuery $.ajax()</th><th>Modern Native fetch()</th><th>UI Requirement</th></tr></thead><tbody><tr><td>HTTP 500 handling</td><td><span class="v-pill is-good">Auto-triggers .fail()</span></td><td><span class="v-pill is-bad">Must check if (!res.ok) throw!</span></td><td>Show calm retry banner</td></tr><tr><td>DOM text injection</td><td>$(&#x27;&lt;li&gt;&#x27;).text(val)</td><td>li.textContent = val</td><td><span class="v-pill is-good">Never .html() / innerHTML!</span></td></tr><tr><td>Typing rapidly</td><td>250ms debounce timer</td><td>250ms debounce timer</td><td>Avoids racing requests</td></tr><tr><td>Zero results</td><td>data.items.length === 0</td><td>data.items.length === 0</td><td>Friendly empty state</td></tr></tbody></table></div></div>
+    </section>
 
-<span class="t-com">// Class selector</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;.myClass&#39;</span>);
-
-<span class="t-com">// Element selector</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;div&#39;</span>);
-<span class="t-fn">$</span>(<span class="t-str">&#39;p&#39;</span>);
-
-<span class="t-com">// Attribute selector</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;input[type=&quot;text&quot;]&#39;</span>);
-<span class="t-fn">$</span>(<span class="t-str">&#39;a[href^=&quot;https&quot;]&#39;</span>);
-
-<span class="t-com">// Multiple selectors</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;h1, h2, h3&#39;</span>);
-
-<span class="t-com">// Descendant selector</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;div p&#39;</span>);
-
-<span class="t-com">// Child selector</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;ul &gt; li&#39;</span>);
-
-<span class="t-com">// First, Last</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;li:first&#39;</span>);
-<span class="t-fn">$</span>(<span class="t-str">&#39;li:last&#39;</span>);
-
-<span class="t-com">// Even, Odd</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;tr:even&#39;</span>);
-<span class="t-fn">$</span>(<span class="t-str">&#39;tr:odd&#39;</span>);</code></pre></figure><h2 id="3-dom-manipulation"><span class="h-num">3</span>DOM manipulation<a class="anchor" href="#3-dom-manipulation" aria-label="Link to 3. DOM manipulation">#</a></h2>
-<h3 id="31-getset-content"><span class="h-num">3.1</span>Get/Set Content<a class="anchor" href="#31-getset-content" aria-label="Link to 3.1 Get/Set Content">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="17"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">17 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Get text</span>
-<span class="t-kw">var</span> text <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">text</span>();
-
-<span class="t-com">// Set text</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">text</span>(<span class="t-str">&#39;New text&#39;</span>);
-
-<span class="t-com">// Get HTML</span>
-<span class="t-kw">var</span> html <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">html</span>();
-
-<span class="t-com">// Set HTML</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">html</span>(<span class="t-str">&#39;&lt;strong&gt;Bold text&lt;/strong&gt;&#39;</span>);
-
-<span class="t-com">// Get value (input)</span>
-<span class="t-kw">var</span> value <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-str">&#39;#input&#39;</span>)<span class="t-op">.</span><span class="t-fn">val</span>();
-
-<span class="t-com">// Set value</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#input&#39;</span>)<span class="t-op">.</span><span class="t-fn">val</span>(<span class="t-str">&#39;New value&#39;</span>);</code></pre></figure><h3 id="32-attributes"><span class="h-num">3.2</span>Attributes<a class="anchor" href="#32-attributes" aria-label="Link to 3.2 Attributes">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="18"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">18 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Get attribute</span>
-<span class="t-kw">var</span> href <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-str">&#39;a&#39;</span>)<span class="t-op">.</span><span class="t-fn">attr</span>(<span class="t-str">&#39;href&#39;</span>);
-
-<span class="t-com">// Set attribute</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;a&#39;</span>)<span class="t-op">.</span><span class="t-fn">attr</span>(<span class="t-str">&#39;href&#39;</span>, <span class="t-str">&#39;https://google.com&#39;</span>);
-
-<span class="t-com">// Remove attribute</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;a&#39;</span>)<span class="t-op">.</span><span class="t-fn">removeAttr</span>(<span class="t-str">&#39;target&#39;</span>);
-
-<span class="t-com">// Add/Remove/Toggle class</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">addClass</span>(<span class="t-str">&#39;active&#39;</span>);
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">removeClass</span>(<span class="t-str">&#39;active&#39;</span>);
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">toggleClass</span>(<span class="t-str">&#39;active&#39;</span>);
-
-<span class="t-com">// Check class</span>
-<span class="t-kw">if</span> (<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">hasClass</span>(<span class="t-str">&#39;active&#39;</span>)) {
-    <span class="t-com">// ...</span>
-}</code></pre></figure><h3 id="33-css"><span class="h-num">3.3</span>CSS<a class="anchor" href="#33-css" aria-label="Link to 3.3 CSS">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="12"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">12 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Get CSS property</span>
-<span class="t-kw">var</span> color <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">css</span>(<span class="t-str">&#39;color&#39;</span>);
-
-<span class="t-com">// Set CSS property</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">css</span>(<span class="t-str">&#39;color&#39;</span>, <span class="t-str">&#39;red&#39;</span>);
-
-<span class="t-com">// Set multiple CSS properties</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">css</span>({
-    <span class="t-str">&#39;color&#39;</span><span class="t-op">:</span> <span class="t-str">&#39;red&#39;</span>,
-    <span class="t-str">&#39;font-size&#39;</span><span class="t-op">:</span> <span class="t-str">&#39;20px&#39;</span>,
-    <span class="t-str">&#39;background&#39;</span><span class="t-op">:</span> <span class="t-str">&#39;#f0f0f0&#39;</span>
-});</code></pre></figure><h3 id="34-addremove-elements"><span class="h-num">3.4</span>Add/Remove Elements<a class="anchor" href="#34-addremove-elements" aria-label="Link to 3.4 Add/Remove Elements">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="17"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">17 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Append (add to end)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#list&#39;</span>)<span class="t-op">.</span><span class="t-fn">append</span>(<span class="t-str">&#39;&lt;li&gt;New item&lt;/li&gt;&#39;</span>);
-
-<span class="t-com">// Prepend (add to beginning)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#list&#39;</span>)<span class="t-op">.</span><span class="t-fn">prepend</span>(<span class="t-str">&#39;&lt;li&gt;First item&lt;/li&gt;&#39;</span>);
-
-<span class="t-com">// After (add after element)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">after</span>(<span class="t-str">&#39;&lt;p&gt;After text&lt;/p&gt;&#39;</span>);
-
-<span class="t-com">// Before (add before element)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">before</span>(<span class="t-str">&#39;&lt;p&gt;Before text&lt;/p&gt;&#39;</span>);
-
-<span class="t-com">// Remove</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">remove</span>();
-
-<span class="t-com">// Empty (remove content)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">empty</span>();</code></pre></figure><h2 id="4-events"><span class="h-num">4</span>Events<a class="anchor" href="#4-events" aria-label="Link to 4. Events">#</a></h2>
-<h3 id="41-common-events"><span class="h-num">4.1</span>Common Events<a class="anchor" href="#41-common-events" aria-label="Link to 4.1 Common Events">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="javascript" data-lines="51"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">51 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Click</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#button&#39;</span>)<span class="t-op">.</span><span class="t-fn">click</span>(<span class="t-kw">function</span>() {
-    <span class="t-fn">alert</span>(<span class="t-str">&#39;Clicked!&#39;</span>);
-});
-
-<span class="t-com">// Double click</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">dblclick</span>(<span class="t-kw">function</span>() {
-    <span class="t-com">// ...</span>
-});
-
-<span class="t-com">// Mouse events</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">mouseenter</span>(<span class="t-kw">function</span>() {
-    <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">css</span>(<span class="t-str">&#39;background&#39;</span>, <span class="t-str">&#39;yellow&#39;</span>);
-});
-
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">mouseleave</span>(<span class="t-kw">function</span>() {
-    <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">css</span>(<span class="t-str">&#39;background&#39;</span>, <span class="t-str">&#39;white&#39;</span>);
-});
-
-<span class="t-com">// Hover (mouseenter + mouseleave)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">hover</span>(
-    <span class="t-kw">function</span>() { <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">addClass</span>(<span class="t-str">&#39;hover&#39;</span>); },
-    <span class="t-kw">function</span>() { <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">removeClass</span>(<span class="t-str">&#39;hover&#39;</span>); }
-);
-
-<span class="t-com">// Focus/Blur</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;input&#39;</span>)<span class="t-op">.</span><span class="t-fn">focus</span>(<span class="t-kw">function</span>() {
-    <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">css</span>(<span class="t-str">&#39;border-color&#39;</span>, <span class="t-str">&#39;blue&#39;</span>);
-});
-
-<span class="t-fn">$</span>(<span class="t-str">&#39;input&#39;</span>)<span class="t-op">.</span><span class="t-fn">blur</span>(<span class="t-kw">function</span>() {
-    <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">css</span>(<span class="t-str">&#39;border-color&#39;</span>, <span class="t-str">&#39;gray&#39;</span>);
-});
-
-<span class="t-com">// Change (select, checkbox, radio)</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;select&#39;</span>)<span class="t-op">.</span><span class="t-fn">change</span>(<span class="t-kw">function</span>() {
-    <span class="t-kw">var</span> value <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">val</span>();
-    <span class="t-const">console</span><span class="t-op">.</span><span class="t-fn">log</span>(<span class="t-str">&#39;Selected: &#39;</span> <span class="t-op">+</span> value);
-});
-
-<span class="t-com">// Submit</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;form&#39;</span>)<span class="t-op">.</span><span class="t-fn">submit</span>(<span class="t-kw">function</span>(e) {
-    e<span class="t-op">.</span><span class="t-fn">preventDefault</span>();
-    <span class="t-com">// Handle form...</span>
-});
-
-<span class="t-com">// Keyup</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;input&#39;</span>)<span class="t-op">.</span><span class="t-fn">keyup</span>(<span class="t-kw">function</span>() {
-    <span class="t-kw">var</span> value <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">val</span>();
-    <span class="t-const">console</span><span class="t-op">.</span><span class="t-fn">log</span>(<span class="t-str">&#39;Typing: &#39;</span> <span class="t-op">+</span> value);
-});</code></pre></figure><h3 id="42-event-delegation"><span class="h-num">4.2</span>Event Delegation<a class="anchor" href="#42-event-delegation" aria-label="Link to 4.2 Event Delegation">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="4"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">4 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// For elements added dynamically</span>
-<span class="t-fn">$</span>(<span class="t-const">document</span>)<span class="t-op">.</span><span class="t-fn">on</span>(<span class="t-str">&#39;click&#39;</span>, <span class="t-str">&#39;.dynamic-button&#39;</span>, <span class="t-kw">function</span>() {
-    <span class="t-fn">alert</span>(<span class="t-str">&#39;Dynamic button clicked!&#39;</span>);
-});</code></pre></figure><h2 id="5-effects"><span class="h-num">5</span>Effects<a class="anchor" href="#5-effects" aria-label="Link to 5. Effects">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="javascript" data-lines="29"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">29 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Hide/Show</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">hide</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">show</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">toggle</span>();
-
-<span class="t-com">// Fade</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">fadeIn</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">fadeOut</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">fadeToggle</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">fadeTo</span>(<span class="t-str">&#39;slow&#39;</span>, <span class="t-num">0.5</span>);
-
-<span class="t-com">// Slide</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">slideDown</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">slideUp</span>();
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">slideToggle</span>();
-
-<span class="t-com">// Animate</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)<span class="t-op">.</span><span class="t-fn">animate</span>({
-    <span class="t-str">&#39;width&#39;</span><span class="t-op">:</span> <span class="t-str">&#39;300px&#39;</span>,
-    <span class="t-str">&#39;height&#39;</span><span class="t-op">:</span> <span class="t-str">&#39;200px&#39;</span>,
-    <span class="t-str">&#39;opacity&#39;</span><span class="t-op">:</span> <span class="t-num">0.5</span>
-}, <span class="t-num">1000</span>);
-
-<span class="t-com">// Chain animations</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#element&#39;</span>)
-    <span class="t-op">.</span><span class="t-fn">fadeOut</span>(<span class="t-num">500</span>)
-    <span class="t-op">.</span><span class="t-fn">fadeIn</span>(<span class="t-num">500</span>)
-    <span class="t-op">.</span><span class="t-fn">slideUp</span>(<span class="t-num">500</span>)
-    <span class="t-op">.</span><span class="t-fn">slideDown</span>(<span class="t-num">500</span>);</code></pre></figure><h2 id="6-ajax"><span class="h-num">6</span>AJAX<a class="anchor" href="#6-ajax" aria-label="Link to 6. AJAX">#</a></h2>
-<h3 id="61-ajax">6.1 <code>$.ajax()</code><a class="anchor" href="#61-ajax" aria-label="Link to 6.1 $.ajax()">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="11"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">11 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-fn">$.ajax</span>({
-    url<span class="t-op">:</span> <span class="t-str">&#39;api/users.php&#39;</span>,
-    method<span class="t-op">:</span> <span class="t-str">&#39;GET&#39;</span>,
-    dataType<span class="t-op">:</span> <span class="t-str">&#39;json&#39;</span>,
-    success<span class="t-op">:</span> <span class="t-kw">function</span>(data) {
-        <span class="t-const">console</span><span class="t-op">.</span><span class="t-fn">log</span>(data);
-    },
-    error<span class="t-op">:</span> <span class="t-kw">function</span>(xhr, status, error) {
-        <span class="t-const">console</span><span class="t-op">.</span><span class="t-fn">error</span>(<span class="t-str">&#39;Error:&#39;</span>, error);
-    }
-});</code></pre></figure><h3 id="62-get-and-post">6.2 <code>$.get()</code> and <code>$.post()</code><a class="anchor" href="#62-get-and-post" aria-label="Link to 6.2 $.get() and $.post()">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="9"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">9 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// GET request</span>
-<span class="t-fn">$.get</span>(<span class="t-str">&#39;api/users.php&#39;</span>, { id<span class="t-op">:</span> <span class="t-num">1</span> }, <span class="t-kw">function</span>(data) {
-    <span class="t-const">console</span><span class="t-op">.</span><span class="t-fn">log</span>(data);
-});
-
-<span class="t-com">// POST request</span>
-<span class="t-fn">$.post</span>(<span class="t-str">&#39;api/users.php&#39;</span>, { name<span class="t-op">:</span> <span class="t-str">&#39;John&#39;</span>, email<span class="t-op">:</span> <span class="t-str">&#39;john@example.com&#39;</span> }, <span class="t-kw">function</span>(data) {
-    <span class="t-const">console</span><span class="t-op">.</span><span class="t-fn">log</span>(data);
-});</code></pre></figure><h3 id="63-getjson">6.3 <code>$.getJSON()</code><a class="anchor" href="#63-getjson" aria-label="Link to 6.3 $.getJSON()">#</a></h3>
-<figure class="code-block is-code" data-language="javascript" data-lines="5"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">5 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-fn">$.getJSON</span>(<span class="t-str">&#39;api/products.php&#39;</span>, <span class="t-kw">function</span>(data) {
-    <span class="t-fn">$.each</span>(data, <span class="t-kw">function</span>(index, product) {
-        <span class="t-fn">$</span>(<span class="t-str">&#39;#products&#39;</span>)<span class="t-op">.</span><span class="t-fn">append</span>(<span class="t-str">&#39;&lt;li&gt;&#39;</span> <span class="t-op">+</span> product<span class="t-op">.</span>name <span class="t-op">+</span> <span class="t-str">&#39;&lt;/li&gt;&#39;</span>);
+    <section id="jquery-dom-and-events" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>jQuery DOM Selection, Event Delegation &amp; Safe `.text()` Rendering<a class="anchor" href="#jquery-dom-and-events" aria-label="Link to jQuery DOM Selection, Event Delegation &amp; Safe `.text()` Rendering">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> jQuery simplifies DOM traversal and event handling (<code>$('#search').on('input', ...)</code>), and delegated listeners (<code>$('#list').on('click', '.btn-cancel', ...)</code>) keep working on rows inserted dynamically by AJAX. Always insert untrusted text from JSON with <code>.text()</code> (or native <code>textContent</code>)—NEVER concatenate user strings into <code>.html()</code>.</div><p>Debounce live-search inputs by 250–300 ms using <code>clearTimeout</code> / <code>setTimeout</code> so typing a 10-letter word sends 1 clean request instead of 10 racing requests.</p></section><section id="ajax-vs-fetch" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>PHP JSON Endpoints: jQuery `$.ajax()` Compared Side-by-Side with Native `fetch()`<a class="anchor" href="#ajax-vs-fetch" aria-label="Link to PHP JSON Endpoints: jQuery `$.ajax()` Compared Side-by-Side with Native `fetch()`">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Your PHP JSON endpoint sets <code>header('Content-Type: application/json; charset=utf-8');</code>, validates inputs + auth/CSRF, queries PDO, and outputs <code>json_encode(['ok' => true, 'items' => $rows])</code>. On the frontend, jQuery <code>$.ajax()</code> automatically rejects non-2xx HTTP statuses into `.fail()`, whereas native <code>fetch()</code> only rejects network failures—so with <code>fetch()</code> you MUST check <code>if (!res.ok) throw new Error(...)</code>!</div><p>Always design four UI states for every asynchronous call: <strong>Loading</strong> (<code>aria-live='polite'</code> spinner/text), <strong>Success with rows</strong>, <strong>Empty</strong> (0 matches), and <strong>Error</strong> (calm retry button).</p><figure class="code-block is-code" data-language="javascript"><figcaption><span class="code-language">JS · jQuery $.ajax() vs Modern fetch() with Loading, Empty &amp; Error States</span><span class="code-meta"><span>jQuery 3.7 / ES2022 Browser</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-javascript">// 1. jQuery $.ajax() pattern (Syllabus Ch. 14)
+$(&#x27;#status&#x27;).text(&#x27;Loading matching films…&#x27;);
+$.ajax({ url: &#x27;api/films.php&#x27;, method: &#x27;GET&#x27;, data: { q: query }, dataType: &#x27;json&#x27; })
+  .done(function (data) {
+    $(&#x27;#results&#x27;).empty();
+    if (!data.items.length) { $(&#x27;#status&#x27;).text(&#x27;No films matched.&#x27;); return; }
+    $(&#x27;#status&#x27;).text(data.items.length + &#x27; film(s) found.&#x27;);
+    data.items.forEach(function (item) {
+      $(&#x27;&lt;li&gt;&#x27;).text(item.title + &#x27; (&#x27; + item.seats + &#x27; seats)&#x27;).appendTo(&#x27;#results&#x27;);
     });
-});</code></pre></figure><h3 id="64-ajax-with-form"><span class="h-num">6.4</span>AJAX with Form<a class="anchor" href="#64-ajax-with-form" aria-label="Link to 6.4 AJAX with Form">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="javascript" data-lines="27"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">27 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-fn">$</span>(<span class="t-str">&#39;#myForm&#39;</span>)<span class="t-op">.</span><span class="t-fn">submit</span>(<span class="t-kw">function</span>(e) {
-    e<span class="t-op">.</span><span class="t-fn">preventDefault</span>();
-    
-    <span class="t-fn">$.ajax</span>({
-        url<span class="t-op">:</span> <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">attr</span>(<span class="t-str">&#39;action&#39;</span>),
-        method<span class="t-op">:</span> <span class="t-str">&#39;POST&#39;</span>,
-        data<span class="t-op">:</span> <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">serialize</span>(),
-        dataType<span class="t-op">:</span> <span class="t-str">&#39;json&#39;</span>,
-        beforeSend<span class="t-op">:</span> <span class="t-kw">function</span>() {
-            <span class="t-fn">$</span>(<span class="t-str">&#39;#submit-btn&#39;</span>)<span class="t-op">.</span><span class="t-fn">prop</span>(<span class="t-str">&#39;disabled&#39;</span>, <span class="t-lit">true</span>)<span class="t-op">.</span><span class="t-fn">text</span>(<span class="t-str">&#39;Loading...&#39;</span>);
-        },
-        success<span class="t-op">:</span> <span class="t-kw">function</span>(response) {
-            <span class="t-kw">if</span> (response<span class="t-op">.</span>success) {
-                <span class="t-fn">alert</span>(<span class="t-str">&#39;Success!&#39;</span>);
-                <span class="t-fn">$</span>(<span class="t-str">&#39;#myForm&#39;</span>)[<span class="t-num">0</span>]<span class="t-op">.</span><span class="t-fn">reset</span>();
-            } <span class="t-kw">else</span> {
-                <span class="t-fn">alert</span>(<span class="t-str">&#39;Error: &#39;</span> <span class="t-op">+</span> response<span class="t-op">.</span>message);
-            }
-        },
-        error<span class="t-op">:</span> <span class="t-kw">function</span>() {
-            <span class="t-fn">alert</span>(<span class="t-str">&#39;Request failed&#39;</span>);
-        },
-        complete<span class="t-op">:</span> <span class="t-kw">function</span>() {
-            <span class="t-fn">$</span>(<span class="t-str">&#39;#submit-btn&#39;</span>)<span class="t-op">.</span><span class="t-fn">prop</span>(<span class="t-str">&#39;disabled&#39;</span>, <span class="t-lit">false</span>)<span class="t-op">.</span><span class="t-fn">text</span>(<span class="t-str">&#39;Submit&#39;</span>);
-        }
-    });
-});</code></pre></figure><h2 id="7-real-world-examples"><span class="h-num">7</span>Real-world examples<a class="anchor" href="#7-real-world-examples" aria-label="Link to 7. Real-world examples">#</a></h2>
-<h3 id="71-live-search"><span class="h-num">7.1</span>Live Search<a class="anchor" href="#71-live-search" aria-label="Link to 7.1 Live Search">#</a></h3>
-<figure class="code-block is-code" data-language="html" data-lines="21"><figcaption><span class="code-language">HTML</span><span class="code-meta"><span class="code-lines">21 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-tag">&lt;input</span> <span class="t-att">type</span>=<span class="t-str">&quot;text&quot;</span> <span class="t-att">id</span>=<span class="t-str">&quot;search&quot;</span> <span class="t-att">placeholder</span>=<span class="t-str">&quot;Search products...&quot;</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;div</span> <span class="t-att">id</span>=<span class="t-str">&quot;results&quot;</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
+  })
+  .fail(function () { $(&#x27;#status&#x27;).text(&#x27;Could not reach server. Please retry.&#x27;); });
 
-<span class="t-tag">&lt;script</span><span class="t-tag">&gt;</span><span class="t-embed">
-<span class="t-fn">$</span>(<span class="t-str">&#39;#search&#39;</span>)<span class="t-op">.</span><span class="t-fn">keyup</span>(<span class="t-kw">function</span>() {
-    <span class="t-kw">var</span> query <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">val</span>();
-    
-    <span class="t-kw">if</span> (query<span class="t-op">.</span>length <span class="t-op">&lt;</span> <span class="t-num">2</span>) {
-        <span class="t-fn">$</span>(<span class="t-str">&#39;#results&#39;</span>)<span class="t-op">.</span><span class="t-fn">empty</span>();
-        <span class="t-kw">return</span>;
-    }
-    
-    <span class="t-fn">$.get</span>(<span class="t-str">&#39;api/search.php&#39;</span>, { q<span class="t-op">:</span> query }, <span class="t-kw">function</span>(data) {
-        <span class="t-kw">var</span> html <span class="t-op">=</span> <span class="t-str">&#39;&#39;</span>;
-        <span class="t-fn">$.each</span>(data, <span class="t-kw">function</span>(i, item) {
-            html <span class="t-op">+=</span> <span class="t-str">&#39;&lt;div class=&quot;result-item&quot;&gt;&#39;</span> <span class="t-op">+</span> item<span class="t-op">.</span>name <span class="t-op">+</span> <span class="t-str">&#39;&lt;/div&gt;&#39;</span>;
-        });
-        <span class="t-fn">$</span>(<span class="t-str">&#39;#results&#39;</span>)<span class="t-op">.</span><span class="t-fn">html</span>(html);
-    }, <span class="t-str">&#39;json&#39;</span>);
-});
-</span><span class="t-tag">&lt;/script</span><span class="t-tag">&gt;</span></code></pre></figure><h3 id="72-ajax-crud"><span class="h-num">7.2</span>AJAX CRUD<a class="anchor" href="#72-ajax-crud" aria-label="Link to 7.2 AJAX CRUD">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="javascript" data-lines="28"><figcaption><span class="code-language">JavaScript</span><span class="code-meta"><span class="code-lines">28 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// Create</span>
-<span class="t-fn">$</span>(<span class="t-str">&#39;#createForm&#39;</span>)<span class="t-op">.</span><span class="t-fn">submit</span>(<span class="t-kw">function</span>(e) {
-    e<span class="t-op">.</span><span class="t-fn">preventDefault</span>();
-    <span class="t-fn">$.post</span>(<span class="t-str">&#39;api/products.php&#39;</span>, <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">serialize</span>(), <span class="t-kw">function</span>(response) {
-        <span class="t-kw">if</span> (response<span class="t-op">.</span>success) {
-            location<span class="t-op">.</span><span class="t-fn">reload</span>();
-        }
-    }, <span class="t-str">&#39;json&#39;</span>);
-});
+// 2. Modern native fetch() equivalent (zero library needed!)
+// const res = await fetch(&#x27;api/films.php?q=&#x27; + encodeURIComponent(query));
+// if (!res.ok) throw new Error(&#x27;HTTP &#x27; + res.status);
+// const data = await res.json();</code></pre></figure></section><section id="round-2-and-final-release" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>User Test Round 2, Clean-Machine Packaging &amp; Final Defense (LO5, LO7, LO8)<a class="anchor" href="#round-2-and-final-release" aria-label="Link to User Test Round 2, Clean-Machine Packaging &amp; Final Defense (LO5, LO7, LO8)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Complete <strong>User Test Round 2</strong> on the same 3 tasks from Session 12 and record measurable before/after improvements in <code>docs/usability-testing.md</code>. Then assemble your Final Release package and verify it runs on a clean machine (fresh DB import of `.sql`, `config.example.php`, README setup steps, ERD, test logs, media inventory, English slides, and backup demo plan).</div><p>Remember the distinction between hosting platforms: <strong>GitHub Pages</strong> hosts static HTML/CSS/JS (like this student portal), whereas your PHP + MySQL Final Project runs on a <strong>PHP + MySQL/MariaDB server</strong> (local XAMPP/Docker for defense, or a PHP/VPS host if deployed). Rehearse your <strong>Proposed 10 min presentation + 5 min Q&amp;A</strong> where every member presents: (1) one design/DB decision, (2) one live working flow, and (3) one real bug diagnosed and fixed.</p></section>
 
-<span class="t-com">// Delete</span>
-<span class="t-fn">$</span>(<span class="t-const">document</span>)<span class="t-op">.</span><span class="t-fn">on</span>(<span class="t-str">&#39;click&#39;</span>, <span class="t-str">&#39;.delete-btn&#39;</span>, <span class="t-kw">function</span>() {
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">confirm</span>(<span class="t-str">&#39;Delete this item?&#39;</span>)) <span class="t-kw">return</span>;
-    
-    <span class="t-kw">var</span> id <span class="t-op">=</span> <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">data</span>(<span class="t-str">&#39;id&#39;</span>);
-    <span class="t-fn">$.ajax</span>({
-        url<span class="t-op">:</span> <span class="t-str">&#39;api/products.php?id=&#39;</span> <span class="t-op">+</span> id,
-        method<span class="t-op">:</span> <span class="t-str">&#39;DELETE&#39;</span>,
-        dataType<span class="t-op">:</span> <span class="t-str">&#39;json&#39;</span>,
-        success<span class="t-op">:</span> <span class="t-kw">function</span>(response) {
-            <span class="t-kw">if</span> (response<span class="t-op">.</span>success) {
-                <span class="t-fn">$</span>(<span class="t-str">&#39;#product-&#39;</span> <span class="t-op">+</span> id)<span class="t-op">.</span><span class="t-fn">fadeOut</span>(<span class="t-kw">function</span>() {
-                    <span class="t-fn">$</span>(<span class="t-kw">this</span>)<span class="t-op">.</span><span class="t-fn">remove</span>();
-                });
-            }
-        }
-    });
-});</code></pre></figure><h3 id="73-php-api-endpoint"><span class="h-num">7.3</span>PHP API Endpoint<a class="anchor" href="#73-php-api-endpoint" aria-label="Link to 7.3 PHP API Endpoint">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="35"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">35 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// api/products.php</span>
-<span class="t-fn">header</span>(<span class="t-str">&#39;Content-Type: application/json&#39;</span>);
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Progressive AJAX Request-Response &amp; Final Release Loop" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Progressive AJAX Request-Response &amp; Final Release Loop</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Input + Debounce</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">250ms delay</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. $.ajax / fetch</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Loading state</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. PHP JSON API</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">PDO + json_encode</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Safe .text()</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Empty / Error UX</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Round 2 + Release</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Clean-machine test</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Handle loading, empty, and error states; render untrusted text with .text().</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why `$.ajax().fail()` catches HTTP 500 automatically while `fetch()` requires checking `if (!res.ok)`.</li><li>Explain why rendering JSON fields with `.html()` creates DOM-based XSS whereas `.text()` is safe.</li><li>List the 3 items each team member must present during the Final English Defense.</li></ul>
+    </section>
 
-<span class="t-kw">require_once</span> <span class="t-str">&#39;../classes/Database.php&#39;</span>;
-<span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#jquery-dom-and-events"><p><strong>Q1. Why does rendering `item.title` with `$(&#x27;&lt;li&gt;&#x27;).html(item.title)` create a vulnerability even if the server returned JSON?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Always use .text() / textContent for untrusted strings.">.html() parses tags/scripts inside the string, causing DOM-based XSS; use .text() instead</button><button type="button" data-quiz-opt data-correct="false" data-feedback=".html() parses HTML strings—which is precisely why attacker markup executes.">.html() only works with XML</button><button type="button" data-quiz-opt data-correct="false" data-feedback="JSON strings can contain `&lt;img src=x onerror=...&gt;` freely.">JSON cannot contain angle brackets</button><button type="button" data-quiz-opt data-correct="false" data-feedback=".html() still exists, so developers must deliberately choose .text().">jQuery removed .html()</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#ajax-vs-fetch"><p><strong>Q2. What is a key difference between jQuery `$.ajax()` and native `fetch()` when PHP returns HTTP 500?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Forgetting `if (!res.ok)` in fetch() is a very common bug.">$.ajax() triggers .fail() on HTTP 500, whereas fetch() resolves normally and requires checking `if (!res.ok)`</button><button type="button" data-quiz-opt data-correct="false" data-feedback="fetch() reads JSON cleanly via `await res.json()`.">fetch() cannot read JSON</button><button type="button" data-quiz-opt data-correct="false" data-feedback="$.ajax() supports GET, POST, PUT, DELETE, and custom headers.">$.ajax() only supports GET</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PHP responds identically to both via standard HTTP JSON.">PHP cannot respond to fetch()</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#jquery-dom-and-events"><p><strong>Q3. Why debounce a live-search input by ~250–300 ms?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Reduces server load and avoids out-of-order UI flicker.">Prevents firing unnecessary overlapping server requests on every keystroke</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Users keep typing normally; only the network request waits briefly.">To disable keyboard input</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Debouncing protects both browser UX and backend scalability.">Because MySQL cannot run LIKE queries fast</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Unrelated to CSRF.">To bypass CSRF tokens</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#round-2-and-final-release"><p><strong>Q4. Can GitHub Pages execute your PHP + MySQL Final Project directly?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Always distinguish static Pages hosting from PHP+MySQL runtime.">No—GitHub Pages serves static HTML/CSS/JS only; PHP + MySQL requires XAMPP, Docker, or a PHP/MySQL host</button><button type="button" data-quiz-opt data-correct="false" data-feedback="GitHub Pages has no PHP interpreter or MySQL server.">Yes, GitHub Pages runs MySQL 8 automatically</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Renaming does not execute PHP.">Only if you rename index.php to index.html</button><button type="button" data-quiz-opt data-correct="false" data-feedback="jQuery runs in the browser, not as a PHP/MySQL server.">Only with jQuery</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#round-2-and-final-release"><p><strong>Q5. During the Final Defense, what must EACH team member present personally?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Proves individual ownership (30/100 individual defense &amp; module rubric).">One design/schema decision, one live working flow on their owned tables, and one real bug diagnosed &amp; fixed</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Every member must demonstrate technical ownership and answer Q&amp;A.">Only the project title slide</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Individual grading evaluates your own &gt;=3 tables and commits.">Only teammates&#x27; code</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Focus on decisions, live demo, and bug-fix evidence.">Raw SQL dumps read line by line</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
 
-<span class="t-var">$method</span> <span class="t-op">=</span> <span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>];
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S15">Personal notes for S15</label>
+      <textarea id="notes-S15" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
 
-<span class="t-kw">switch</span> (<span class="t-var">$method</span>) {
-    <span class="t-kw">case</span> <span class="t-str">&#39;GET&#39;</span><span class="t-op">:</span>
-        <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$_GET</span>[<span class="t-str">&#39;id&#39;</span>])) {
-            <span class="t-var">$product</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetch</span>(<span class="t-str">&quot;SELECT * FROM products WHERE id = ?&quot;</span>, [<span class="t-var">$_GET</span>[<span class="t-str">&#39;id&#39;</span>]]);
-            <span class="t-kw">echo</span> <span class="t-fn">json_encode</span>(<span class="t-var">$product</span>);
-        } <span class="t-kw">else</span> {
-            <span class="t-var">$products</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-str">&quot;SELECT * FROM products&quot;</span>);
-            <span class="t-kw">echo</span> <span class="t-fn">json_encode</span>(<span class="t-var">$products</span>);
-        }
-        <span class="t-kw">break</span>;
-        
-    <span class="t-kw">case</span> <span class="t-str">&#39;POST&#39;</span><span class="t-op">:</span>
-        <span class="t-var">$name</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>;
-        <span class="t-var">$price</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;price&#39;</span>] <span class="t-op">??</span> <span class="t-num">0</span>;
-        
-        <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-str">&quot;INSERT INTO products (name, price) VALUES (?, ?)&quot;</span>, [<span class="t-var">$name</span>, <span class="t-var">$price</span>]);
-        <span class="t-kw">echo</span> <span class="t-fn">json_encode</span>([<span class="t-str">&#39;success&#39;</span> <span class="t-op">=&gt;</span> <span class="t-lit">true</span>, <span class="t-str">&#39;id&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">lastInsertId</span>()]);
-        <span class="t-kw">break</span>;
-        
-    <span class="t-kw">case</span> <span class="t-str">&#39;DELETE&#39;</span><span class="t-op">:</span>
-        <span class="t-var">$id</span> <span class="t-op">=</span> <span class="t-var">$_GET</span>[<span class="t-str">&#39;id&#39;</span>] <span class="t-op">??</span> <span class="t-num">0</span>;
-        <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-str">&quot;DELETE FROM products WHERE id = ?&quot;</span>, [<span class="t-var">$id</span>]);
-        <span class="t-kw">echo</span> <span class="t-fn">json_encode</span>([<span class="t-str">&#39;success&#39;</span> <span class="t-op">=&gt;</span> <span class="t-lit">true</span>]);
-        <span class="t-kw">break</span>;
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-1-interactive-ui">Exercise 1: Interactive UI<a class="anchor" href="#exercise-1-interactive-ui" aria-label="Link to Exercise 1: Interactive UI">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Accordion menu</li>
-<li>Tab navigation</li>
-<li>Modal popup using jQuery</li>
-</ul>
-<h2 id="exercise-2-ajax-crud">Exercise 2: AJAX CRUD<a class="anchor" href="#exercise-2-ajax-crud" aria-label="Link to Exercise 2: AJAX CRUD">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Load products with AJAX</li>
-<li>Add product without reloading page</li>
-<li>Delete product with confirmation</li>
-<li>Implement live search</li>
-</ul>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Use jQuery selectors effectively</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Manipulate DOM elements</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Handle user events</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Perform AJAX requests with jQuery</span></li>
-</ul>
-<h2 id="course-wrap-up"><span class="h-icon" aria-hidden="true">🎉</span>Course wrap-up<a class="anchor" href="#course-wrap-up" aria-label="Link to 🎉 Course wrap-up">#</a></h2>
-<p>Congratulations on completing the course <strong>INS3064 – Multimedia Design &amp; Web Development</strong>!</p>
-<p>You have learned:</p>
-<ul><li>✅ PHP from basic to advanced  </li>
-<li>✅ MySQL and SQL  </li>
-<li>✅ Connecting PHP with MySQL  </li>
-<li>✅ Building CRUD applications  </li>
-<li>✅ Authentication systems with sessions  </li>
-<li>✅ Securing web applications  </li>
-<li>✅ jQuery and AJAX for interactivity</li>
-</ul>
-<p>Next steps:</p>
-<ul><li>Learn a PHP framework (Laravel, CodeIgniter)</li>
-<li>Learn modern JavaScript (React, Vue)</li>
-<li>Explore APIs (RESTful, GraphQL)</li>
-<li>Practice DevOps basics (Docker, CI/CD)</li>
-</ul>
-<p><strong>Good luck on your journey to become a Web Developer! 🚀</strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="14-security-methods.html"><span class="pager-label">Previous</span><span class="pager-title">Security Methods</span></a><span class="pager-link is-empty"></span></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 14.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://api.jquery.com/jQuery.ajax/" target="_blank" rel="noopener noreferrer">jQuery API Documentation — jQuery.ajax()</a> — jQuery 3.7 (Verified 2026-12-16)</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer">MDN Web Docs — Using the Fetch API</a> — Living Standard (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
+
+<div data-session-personalized="S15"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="14-security-methods.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 14</span></a><span class="pager-link is-empty"></span></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

@@ -1,0 +1,45 @@
+{
+  "id": "lab-s04",
+  "sessionId": "S04",
+  "runtime": "sql",
+  "filename": "s04_schema_media.sql",
+  "title": "Design a Constrained Media Metadata Table & Seed Valid Rows",
+  "prompt": "Fix the `CREATE TABLE media_assets` definition so `file_path` is `UNIQUE NOT NULL`, `alt_text` is `NOT NULL`, `file_size_bytes` enforces `CHECK (file_size_bytes > 0)`, and insert 2 valid rows then `SELECT file_path, alt_text, file_size_bytes FROM media_assets ORDER BY id;`.",
+  "dialectNote": "Runs in real SQLite 3.45 WASM. SQLite uses `INTEGER PRIMARY KEY AUTOINCREMENT`; in MySQL 8/MariaDB use `INT UNSIGNED AUTO_INCREMENT PRIMARY KEY` and `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`.",
+  "predictQuestion": "If `file_size_bytes` has no CHECK constraint and `alt_text` allows NULL, what invalid data could slip into the database?",
+  "setupSql": "-- Clean empty database ready for your DDL + INSERT + SELECT",
+  "starterCode": "-- BUGGY STARTER: missing constraints and only 1 row inserted\nCREATE TABLE media_assets (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  file_path TEXT,\n  alt_text TEXT,\n  file_size_bytes INTEGER,\n  license_source TEXT\n);\n\nINSERT INTO media_assets (file_path, alt_text, file_size_bytes, license_source)\nVALUES ('img/room-a.webp', 'Study Room A with whiteboard and 6 chairs', 48200, 'Original campus photo');\n\nSELECT file_path, alt_text, file_size_bytes FROM media_assets ORDER BY id;",
+  "hints": [
+    "Add `NOT NULL UNIQUE` to `file_path`, `NOT NULL` to `alt_text` and `license_source`, and `NOT NULL CHECK (file_size_bytes > 0)` to `file_size_bytes`.",
+    "Insert a second valid row (e.g., `'audio/tour-a.mp3'`, `'Audio guide for Study Room A'`, `125000`, `'CC-BY 4.0'`).",
+    "Keep the final `SELECT file_path, alt_text, file_size_bytes FROM media_assets ORDER BY id;` so the test harness checks your rows."
+  ],
+  "explainHtml": "<p>Enforcing <code>UNIQUE NOT NULL</code> on <code>file_path</code>, <code>NOT NULL</code> on <code>alt_text</code>, and <code>CHECK (file_size_bytes &gt; 0)</code> guarantees that no duplicate path, empty alt text, or zero-byte file can be persisted.</p>",
+  "remediation": {
+    "message": "Review MySQL constraints and media metadata design in Chapter 04.",
+    "href": "../ebook/04-introduction-to-mysql.html#multimedia-metadata",
+    "linkText": "Read Multimedia Metadata"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Table contains at least 2 valid media rows with positive byte sizes",
+      "verifySql": "SELECT COUNT(*) FROM media_assets WHERE file_size_bytes > 0 AND alt_text IS NOT NULL AND length(trim(alt_text)) > 0;",
+      "expectedRows": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Schema enforces UNIQUE constraint on file_path",
+      "verifySql": "SELECT CASE WHEN instr(lower(sql), 'unique') > 0 AND instr(lower(sql), 'check') > 0 THEN 'OK' ELSE 'MISSING' END FROM sqlite_master WHERE type='table' AND name='media_assets';",
+      "expectedRows": [
+        [
+          "OK"
+        ]
+      ]
+    }
+  ]
+}

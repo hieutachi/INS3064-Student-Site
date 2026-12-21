@@ -1,0 +1,24 @@
+{
+  "id": "lab-s03",
+  "sessionId": "S03",
+  "runtime": "web",
+  "filename": "s03_form_ux_validation.html",
+  "title": "Fix Accessible Form Labels, Range Validation & XSS-Safe Rendering",
+  "prompt": "Fix the starter reservation form inside the isolated browser sandbox: (1) associate `<label for='guest'>` with `<input id='guest'>`, (2) reject seat counts outside 1\u20134 with a clear error message, and (3) render the guest name using `textContent` (never `innerHTML`) so `<img src=x onerror=...>` is neutralized.",
+  "dialectNote": "Runs in an isolated `<iframe sandbox='allow-scripts'>` (zero access to your profile/localStorage). Apply the exact same escaping rule in PHP using `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`.",
+  "predictQuestion": "In the buggy starter below, what happens if a user types `<b>Alice</b>` and `seats = 9`?",
+  "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><style>\nbody{font-family:system-ui,sans-serif;padding:12px;margin:0}\nlabel{display:block;font-weight:600;margin-top:8px}\ninput,button{padding:6px 8px;margin-top:4px}\n.err{color:#b91c1c;font-weight:600}\n</style></head><body>\n<form id=\"f\" novalidate>\n  <!-- BUG 1: label is missing for=\"guest\" -->\n  <label>Guest Name</label>\n  <input id=\"guest\" name=\"guest\" type=\"text\">\n  <label for=\"seats\">Seats (1-4)</label>\n  <input id=\"seats\" name=\"seats\" type=\"number\" value=\"1\">\n  <button type=\"submit\">Reserve</button>\n</form>\n<p id=\"err\" class=\"err\" role=\"alert\"></p>\n<div id=\"out\"></div>\n<script>\ndocument.getElementById('f').addEventListener('submit', function(ev) {\n  ev.preventDefault();\n  var guest = document.getElementById('guest').value.trim();\n  var seats = Number(document.getElementById('seats').value);\n  var err = document.getElementById('err');\n  var out = document.getElementById('out');\n  err.textContent = '';\n  // BUG 2: does not validate seats between 1 and 4 or empty guest\n  // BUG 3: uses innerHTML instead of textContent (XSS!)\n  out.innerHTML = 'Reserved ' + seats + ' seat(s) for ' + guest;\n});\n</script></body></html>",
+  "webTestScript": "\nvar tests = [];\nvar lbl = document.querySelector('label[for=\"guest\"]');\ntests.push({\n  id: 'T1', name: 'Accessible <label for=\"guest\"> exists',\n  passed: !!lbl, expected: 'label[for=\"guest\"] present', actual: lbl ? 'Found' : 'Missing',\n  diff: lbl ? '' : 'Add for=\"guest\" to the Guest Name <label>.'\n});\nvar g = document.getElementById('guest'), s = document.getElementById('seats'), f = document.getElementById('f');\nvar err = document.getElementById('err'), out = document.getElementById('out');\ng.value = 'Alice'; s.value = '9';\nf.dispatchEvent(new Event('submit', {cancelable:true}));\nvar rejectedBadSeats = err.textContent.trim().length > 0 && out.textContent.indexOf('Reserved 9') === -1;\ntests.push({\n  id: 'T2', name: 'Rejects seats=9 with clear error message',\n  passed: rejectedBadSeats, expected: 'Non-empty #err message and no reservation', actual: 'err=\"' + err.textContent.trim() + '\" out=\"' + out.textContent.trim() + '\"',\n  diff: rejectedBadSeats ? '' : 'Validate that seats is an integer from 1 to 4 and show an error in #err.'\n});\ng.value = '<img src=x id=xss>Alice'; s.value = '2';\nf.dispatchEvent(new Event('submit', {cancelable:true}));\nvar noXss = !out.querySelector('img') && out.textContent.indexOf('Alice') !== -1;\ntests.push({\n  id: 'T3', name: 'Neutralizes HTML/XSS payload using textContent',\n  passed: noXss, expected: 'Zero <img> elements injected; literal text shown safely', actual: out.querySelector('img') ? 'XSS <img> injected!' : out.textContent.trim(),\n  diff: noXss ? '' : 'Replace out.innerHTML with out.textContent.'\n});\nwindow.parent.postMessage({type:'ins3064-web-test', tests: tests}, '*');\n",
+  "hints": [
+    "Add `for=\"guest\"` to `<label for=\"guest\">Guest Name</label>`.",
+    "Before setting `out`, check `if (!guest || !Number.isInteger(seats) || seats < 1 || seats > 4) { err.textContent = 'Enter a name and 1\u20134 seats.'; out.textContent = ''; return; }`.",
+    "Replace `out.innerHTML = ...` with `out.textContent = 'Reserved ' + seats + ' seat(s) for ' + guest;`."
+  ],
+  "explainHtml": "<p>Explicit <code>&lt;label for&gt;</code> wires screen readers and click targets; range validation stops invalid seats; and <code>textContent</code> (like PHP's <code>htmlspecialchars()</code>) guarantees user text is never parsed as HTML.</p>",
+  "remediation": {
+    "message": "Review accessible sticky forms and XSS escaping in Chapter 03.",
+    "href": "../ebook/03-dynamic-websites-and-forms.html#accessible-sticky-forms",
+    "linkText": "Read Accessible Sticky Forms"
+  },
+  "tests": []
+}

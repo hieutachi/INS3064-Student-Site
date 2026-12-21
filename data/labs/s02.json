@@ -1,0 +1,42 @@
+{
+  "id": "lab-s02",
+  "sessionId": "S02",
+  "runtime": "php",
+  "filename": "s02_domain_policy.php",
+  "title": "Fix the Peak-Hour Booking Policy & Boundary Condition",
+  "prompt": "Fix `canBookPeakSlot(array $bookings, int $limit = 2): bool` so it counts ONLY bookings with `is_peak === true` AND `status === 'confirmed'`, and returns `false` once `$count >= $limit` (rejecting a 3rd peak booking).",
+  "dialectNote": "Runs in an isolated PHP WebAssembly Web Worker. If offline, download and run `php s02_domain_policy.php` locally.",
+  "predictQuestion": "With the buggy starter below, what does `canBookPeakSlot()` return when a student already has 2 confirmed peak bookings? What about 1 confirmed + 2 cancelled?",
+  "starterCode": "<?php\ndeclare(strict_types=1);\n\nfunction canBookPeakSlot(array $bookings, int $limit = 2): bool {\n    $peakCount = 0;\n    foreach ($bookings as $b) {\n        // BUG 1: Ignores status (counts cancelled bookings too!)\n        if (($b['is_peak'] ?? false) === true) {\n            $peakCount++;\n        }\n    }\n    // BUG 2: Off-by-one (> allows a 3rd booking when count is 2!)\n    return $peakCount <= $limit;\n}\n\n$sample = [\n    ['is_peak' => true, 'status' => 'confirmed'],\n    ['is_peak' => true, 'status' => 'confirmed'],\n];\necho canBookPeakSlot($sample) ? 'ALLOW' : 'REJECT';\n",
+  "hints": [
+    "Check BOTH `($b['is_peak'] ?? false) === true` AND `($b['status'] ?? '') === 'confirmed'` inside the loop.",
+    "When `$peakCount` is already `2` and `$limit` is `2`, the student must NOT be allowed to add another peak booking.",
+    "Return `$peakCount < $limit` (which is true for 0 or 1, and false for 2 or more)."
+  ],
+  "explainHtml": "<p>Only confirmed peak bookings consume the weekly cap. Returning <code>$peakCount &lt; $limit</code> allows bookings #1 (count 0) and #2 (count 1), and rejects booking #3 (count 2).</p>",
+  "remediation": {
+    "message": "Review strict checks and boundary testing in Chapter 02.",
+    "href": "../ebook/02-programming-with-php.html#arrays-and-foreach",
+    "linkText": "Read Arrays & Pure Rule Functions"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "2 confirmed peak bookings -> REJECT 3rd request",
+      "harnessPhp": "<?php echo canBookPeakSlot([['is_peak'=>true,'status'=>'confirmed'],['is_peak'=>true,'status'=>'confirmed']]) ? 'ALLOW' : 'REJECT';",
+      "expectedOutput": "REJECT"
+    },
+    {
+      "id": "T2",
+      "name": "1 confirmed + 2 cancelled peak bookings -> ALLOW",
+      "harnessPhp": "<?php echo canBookPeakSlot([['is_peak'=>true,'status'=>'confirmed'],['is_peak'=>true,'status'=>'cancelled'],['is_peak'=>true,'status'=>'cancelled']]) ? 'ALLOW' : 'REJECT';",
+      "expectedOutput": "ALLOW"
+    },
+    {
+      "id": "T3",
+      "name": "2 confirmed OFF-peak bookings -> ALLOW peak booking",
+      "harnessPhp": "<?php echo canBookPeakSlot([['is_peak'=>false,'status'=>'confirmed'],['is_peak'=>false,'status'=>'confirmed']]) ? 'ALLOW' : 'REJECT';",
+      "expectedOutput": "ALLOW"
+    }
+  ]
+}

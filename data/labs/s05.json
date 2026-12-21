@@ -1,0 +1,52 @@
+{
+  "id": "lab-s05",
+  "sessionId": "S05",
+  "runtime": "sql",
+  "filename": "s05_crud_queries.sql",
+  "title": "Fix NULL Filtering & AND/OR Precedence in Ticket Queue Query",
+  "prompt": "Fix the starter query so it returns `(id, title)` for all UNASSIGNED tickets (`assigned_to IS NULL`) belonging to department `'IT'` OR `'AV'`, ordered by `id ASC`.",
+  "dialectNote": "Runs in real SQLite 3.45 WASM. Standard WHERE, IS NULL, IN, parentheses, and ORDER BY work identically in MySQL 8/MariaDB.",
+  "predictQuestion": "Why does the buggy starter return 0 rows, and what extra bug happens if you fix `= NULL` without adding parentheses around `OR`?",
+  "setupSql": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT NOT NULL, dept TEXT NOT NULL, assigned_to INTEGER);\nINSERT INTO tickets (id, title, dept, assigned_to) VALUES\n  (1, 'Projector has no signal', 'AV', NULL),\n  (2, 'Campus WiFi drops in Lab 3', 'IT', NULL),\n  (3, 'LMS password reset', 'IT', 9),\n  (4, 'Broken chair in Room 201', 'Facilities', NULL),\n  (5, 'HDMI cable missing', 'AV', 4);",
+  "starterCode": "-- BUGGY STARTER: uses = NULL and lacks parentheses around OR!\nSELECT id, title\nFROM tickets\nWHERE dept = 'IT' OR dept = 'AV' AND assigned_to = NULL\nORDER BY id ASC;",
+  "hints": [
+    "Replace `assigned_to = NULL` with `assigned_to IS NULL`.",
+    "Remember `AND` runs before `OR`! Wrap `(dept = 'IT' OR dept = 'AV')` in parentheses\u2014or write `dept IN ('IT', 'AV')`.",
+    "Final query: `SELECT id, title FROM tickets WHERE dept IN ('IT', 'AV') AND assigned_to IS NULL ORDER BY id ASC;`"
+  ],
+  "explainHtml": "<p><code>IS NULL</code> accurately matches unassigned rows, and <code>dept IN ('IT', 'AV')</code> (or parentheses around <code>OR</code>) ensures assigned IT ticket #3 is excluded while unassigned AV #1 and IT #2 are returned.</p>",
+  "remediation": {
+    "message": "Review SQL three-valued NULL logic and AND/OR precedence in Chapter 05.",
+    "href": "../ebook/05-introduction-to-sql.html#null-three-valued-logic",
+    "linkText": "Read NULL Three-Valued Logic"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Returns only unassigned IT and AV tickets (IDs 1 and 2)",
+      "orderMatters": true,
+      "expectedRows": [
+        [
+          1,
+          "Projector has no signal"
+        ],
+        [
+          2,
+          "Campus WiFi drops in Lab 3"
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Fresh dataset: excludes assigned IT ticket and includes new unassigned AV ticket #6",
+      "orderMatters": true,
+      "setupSql": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT NOT NULL, dept TEXT NOT NULL, assigned_to INTEGER);\nINSERT INTO tickets (id, title, dept, assigned_to) VALUES\n  (3, 'LMS reset', 'IT', 9),\n  (6, 'Mic static', 'AV', NULL);",
+      "expectedRows": [
+        [
+          6,
+          "Mic static"
+        ]
+      ]
+    }
+  ]
+}

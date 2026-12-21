@@ -4,30 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 4: Introduction to MySQL — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Databases and phpMyAdmin">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Create UTF-8 relational databases, select precise column data types, define primary/unique keys, store multimedia metadata, and write reproducible seed scripts.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="">
+
+</head><body class="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Sessions</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Session 04 of 15</p><h1>Introduction to MySQL</h1><p class="lead">Databases and phpMyAdmin</p></header><div class="session-context"><div><p class="eyebrow">You are here</p><strong>Course map / Session 04</strong><span>MySQL and databases · Sessions 4–7</span></div><div class="session-progress"><span>Course position · not completion</span><strong>4 / 15</strong><div class="course-progress" aria-hidden="true"><span style="width:27%"></span></div></div></div>
-<div class="head-meta"><span class="chip">Part 2 · MySQL and databases</span><span class="chip">MySQL</span><span class="chip">phpMyAdmin</span><span class="chip">Tables</span></div>
-<section class="session-details" aria-labelledby="session-details-title"><div class="session-detail-lead"><p class="eyebrow">Session at a glance</p><h2 id="session-details-title">Know what success looks like.</h2><p>Use this outcome as your checkpoint before moving to the next session.</p></div><dl class="session-detail-list"><div><dt>Time</dt><dd>3 hours</dd></div><div><dt>Before you start</dt><dd>XAMPP installed</dd></div><div><dt>Course outcomes</dt><dd>CLO3</dd></div><div><dt>Deliverable</dt><dd>A club_hub database with its first three tables</dd></div></dl><div class="session-objectives"><h3>By the end, you can…</h3><ul><li>Explain tables, rows, columns, and keys</li><li>Use phpMyAdmin to inspect MySQL</li><li>Create a database and tables with suitable types</li></ul></div></section>
-<p class="study-estimate">The 3-hour class and weekly milestone follow the course plan. Preparation/practice estimates are suggestions; graded homework may take longer and follows its own requirements, not this milestone. <a href="../guides/installation.html">Need help with local setup?</a></p>
-<ol class="session-flow"><li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · suggested 15–25 min</span><h2>Prepare one small step</h2><p>Start MySQL in XAMPP and open phpMyAdmin. Review the difference between a database, a table, a row, and a column.</p><a class="button-link primary" href="../ebook/04-introduction-to-mysql.html">Read the chapter</a></li><li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 3 hours scheduled</span><h2>Follow, predict, then try</h2><p>Create tables in a practice database. Explain each column type and primary key, then inspect the structure in phpMyAdmin.</p><a class="button-link" href="../slides/04-introduction-to-mysql.html">Open the lecture deck</a></li><li class="flow-card"><span class="step"><span class="step-number">03</span>After class · suggested 30–60 min</span><h2>Make the pattern yours</h2><p>Create the first three Club Hub tables from the weekly plan. Export a schema copy and check that your saved SQL recreates those tables in a separate practice database.</p><a class="button-link" href="../ebook/04-introduction-to-mysql.html">Return to practice examples</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Homework · The assignment</span><h2>Introduction to MySQL</h2><p><strong>University database — design 6 tables in SQL and seed them with data.</strong></p><p>In this assignment you will <strong>design and create</strong> a relational database schema for a <strong>University Course Registration System</strong> using MySQL. You will practice database design concepts including tables, primary keys, foreign keys, data types, constraints, and inserting sample data. The deliverable is a single <code>.sql</code> file that, when executed, creates the entire database from scratch.</p><p class="hw-due"><strong>Due:</strong> Sunday 23:59 | <strong>File:</strong> <code>university_db.sql</code></p><a class="button-link primary" href="../homework/session-04/homework.html">Open homework sheet</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">05</span>Homework · How to do it</span><h2>Work the task</h2><ol class="hw-steps"><li>Read the sheet <em>first</em> — Overview, Requirements, and the grading rubric are the contract you are marked against.</li><li>Build the task in your XAMPP <code>htdocs</code> folder until it runs at <code>http://localhost/…</code> without errors.</li><li>Test against <strong>every</strong> functional and technical requirement, then use the sheet's Tips &amp; Resources when stuck.</li><li>Rehearse the <strong>Video Checklist — What to Show</strong> at the bottom of the sheet; it is exactly what you will record.</li></ol><a class="button-link" href="../homework/session-04/homework.html">Open requirements &amp; tips</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">06</span>Homework · How to submit</span><h2>Submit through GitHub + Sheet</h2><ol class="hw-steps"><li><strong>Push the source.</strong> Commit the required files to the correctly named GitHub repository announced by the instructor.</li><li><strong>Link the demo.</strong> Record a 1–2 minute narrated video, put its viewable URL in the repository README.md, and enter the repository and video links in the class Google Sheet.</li><li><strong>Deadline:</strong> Sunday 23:59; the exact deadline, repository naming, Sheet URL, and access settings come from Telegram. Test both links before submitting.</li></ol><a class="button-link" href="../homework/session-04/homework.html">Open submission steps</a></li></ol>
-<section class="session-self-check" aria-labelledby="self-check-title"><p class="eyebrow">Pause before moving on</p><h2 id="self-check-title">Can you show it, not just recognise it?</h2><p>Use these as a personal check, not a grade. Ticks are saved only in this browser when storage is available; they do not mark a session complete.</p><div class="self-check-list"><label><input type="checkbox" data-study-check="04-1"><span>I can choose a suitable data type and primary key for a table.</span></label><label><input type="checkbox" data-study-check="04-2"><span>I can recreate my practice tables from saved SQL rather than only using the interface.</span></label></div><p class="check-storage-status" data-check-storage-status role="status">With JavaScript off, ticks last only while this page stays open.</p><div class="hero-actions"><a class="button-link" href="../ebook/04-introduction-to-mysql.html">Revisit the examples</a><a class="button-link primary" href="../homework/session-04/homework.html">Ready? Open the graded brief →</a></div></section>
-<aside class="notice"><p> Complete the tasks in your local project. Homework requirements are in the linked sheet; push the required files to GitHub, put the viewable video URL in README.md, and enter both links in the class Google Sheet. Grades, exam papers, and answer keys are not hosted here.</p></aside>
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-03.html"><span class="pager-label">Previous</span><span class="pager-title">Dynamic Websites and Forms</span></a><a class="pager-link is-next" href="session-05.html"><span class="pager-label">Next</span><span class="pager-title">Introduction to SQL</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S04</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Session 04 of 15 · Ullman 5e Ch. 4</p>
+  <h1>Introduction to MySQL</h1>
+  <p class="lead">Create UTF-8 relational databases, select precise column data types, define primary/unique keys, store multimedia metadata, and write reproducible seed scripts.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-04.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/04-introduction-to-mysql.html">Read (Ebook)</a><a href="../slides/04-introduction-to-mysql.html">Present (Slides)</a><a href="../labs/session-04.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-04/homework.html">Submit (HW04)</a></nav>
+<div class="head-meta">
+  <span class="chip">2h Lecture / 1h Practice / 9h Self-Study</span>
+  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
+</div>
+
+<section class="session-details" aria-labelledby="sd-title">
+  <div class="session-detail-lead">
+    <p class="eyebrow">Four Questions Answered</p>
+    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
+    <p>Wrong column types—like storing money in FLOAT, dates as free text, or media files without alt text and licensing—corrupt calculations, break sorting, and create legal/accessibility risks.</p>
+  </div>
+  <dl class="session-detail-list">
+    <div><dt>Class &amp; Self-Study</dt><dd>3h class (2L / 1P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Design a Constrained Media Metadata Table &amp; Seed Valid Rows (<a href="../labs/session-04.html">Open Lab</a>)</dd></div>
+    <div><dt>Reusable Final Evidence</dt><dd>sql/schema.sql + sql/seed.sql + docs/data-dictionary.md with verified clean-database import.</dd></div>
+  </dl>
+  <div class="session-objectives">
+    <h3>Verifiable Learning Objectives</h3>
+    <ul><li>Create a MySQL/MariaDB database using utf8mb4_unicode_ci and InnoDB.</li><li>Choose accurate column types (INT, DECIMAL(10,2), VARCHAR, DATETIME/TIMESTAMP, TINYINT) with NOT NULL and constraints.</li><li>Model multimedia metadata cleanly (file path, MIME type, byte size, alt text, transcript, copyright license) without bloating DB BLOBs.</li><li>Write an idempotent schema + seed script and a clear data dictionary.</li></ul>
+  </div>
+</section>
+
+<div data-session-personalized="S04"></div>
+
+<section class="app-panel">
+  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
+  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <ol class="session-flow">
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>Verify MySQL/MariaDB starts in XAMPP or Docker and read Chapter 04 Core sections.</p><a class="button-link primary" href="../ebook/04-introduction-to-mysql.html">Read Chapter 04</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 2h Lecture + 1h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>2h Lecture (relational tables, utf8mb4, DECIMAL vs FLOAT, media metadata design) + 1h Practice fixing a broken DDL schema in SQLite WASM.</p><a class="button-link" href="../slides/04-introduction-to-mysql.html">Open 16:9 Slide Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S04 SQL Schema Lab and write the initial schema, data dictionary, and seed script for your Final Project.</p><a class="button-link primary" href="../labs/session-04.html">Launch Interactive Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW04 · Database Schema, Media Metadata Table, Data Dictionary &amp; Seed Script</h3><p>Author clean DDL (`sql/schema.sql`), a data dictionary covering your owned tables + media metadata fields, and realistic synthetic seed data (`sql/seed.sql`).</p><a class="button-link primary" href="../homework/session-04/homework.html">Open Homework Brief & Manifest</a></li>
+  </ol>
+</section>
+
+<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
+  <p class="eyebrow">Personal Mastery Check</p>
+  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
+  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
+  <div class="self-check-list">
+    <label><input type="checkbox" data-study-check="04-1"><span>I can explain why DECIMAL(10,2) is mandatory for currency/fees while FLOAT causes rounding errors.</span></label>
+    <label><input type="checkbox" data-study-check="04-2"><span>I can explain why storing media file paths + alt_text + license metadata in MySQL is better than stuffing raw MP4s into BLOB columns.</span></label>
+  </div>
+  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
+</section>
+
+<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-03.html"><span class="pager-label">Previous</span><span class="pager-title">Session 03</span></a><a class="pager-link is-next" href="session-05.html"><span class="pager-label">Next</span><span class="pager-title">Session 05</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

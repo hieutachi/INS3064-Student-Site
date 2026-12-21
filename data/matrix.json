@@ -1,0 +1,1382 @@
+{
+  "01": {
+    "S01": {
+      "goal": "Initialize the Git repository for Capstone Supervisor Portal, define actors (Student, Lecturer (Supervisor), Department Admin), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 01 (Capstone Supervisor Portal).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 01 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Capstone Supervisor Portal with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Given a supervisor with 8 assigned students, reject the 9th assignment and return the next matching supervisor with remaining capacity.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `topics` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `topics` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Capstone Supervisor Portal.",
+      "input": "Member A tables (users, students, lecturers) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `topics` and `students` with before/after assertions.",
+      "input": "Seeded rows for Topic 01 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Capstone Supervisor Portal to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, students, lecturers), B(topics, topic_registrations, topic_assignments), C(milestones, milestone_submissions, evaluation_scores).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `topics`, `topic_registrations`, and `topic_assignments` so rejected proposals keep history while active assignments enforce unique student ownership.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Capstone Supervisor Portal.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: List all supervisors including those with 0 assigned capstone students this semester (LEFT JOIN `lecturers` -> `topic_assignments`).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Capstone Supervisor Portal prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 01.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Capstone Supervisor Portal workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `topics` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Capstone Supervisor Portal flow.",
+      "input": "Live form request executing: Run a PDO transaction that checks supervisor quota + title uniqueness before inserting into `topic_registrations`.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Capstone Supervisor Portal module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `topics` and `milestones`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, topics, milestones...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Capstone Supervisor Portal.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students can only edit their own unapproved proposal; Lecturers approve only topics in their expertise; Admins manage quotas and lock dates.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Capstone Supervisor Portal: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 01.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Capstone Supervisor Portal interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo quota cap rejection at 8/8, duplicate title check in the same major, and department milestone completion report."
+    }
+  },
+  "02": {
+    "S01": {
+      "goal": "Initialize the Git repository for PBL Sprint Tracker, define actors (Student Member, Team Lead, Course Lecturer), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 02 (PBL Sprint Tracker).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 02 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for PBL Sprint Tracker with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Sum story points in a sprint array; return an over-capacity warning when total points exceed the team's 25-point sprint cap.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `sprints` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `sprints` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for PBL Sprint Tracker.",
+      "input": "Member A tables (users, courses, project_groups) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `sprints` and `courses` with before/after assertions.",
+      "input": "Seeded rows for Topic 02 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize PBL Sprint Tracker to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, courses, project_groups), B(sprints, user_stories, tasks), C(task_assignments, activity_logs, peer_reviews).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `tasks`, `task_assignments`, and `activity_logs` so reassigning a task never erases who completed earlier work.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for PBL Sprint Tracker.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all team members including members with 0 completed tasks in Sprint 2 (LEFT JOIN `users` -> `task_assignments`).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your PBL Sprint Tracker prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 02.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your PBL Sprint Tracker workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `sprints` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete PBL Sprint Tracker flow.",
+      "input": "Live form request executing: Update task status and insert an `activity_logs` row inside one PDO transaction so no status change is unlogged.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your PBL Sprint Tracker module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `sprints` and `task_assignments`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, sprints, task_assignments...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in PBL Sprint Tracker.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students update tasks only inside their own group; Lecturers view all groups and export contribution reports.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on PBL Sprint Tracker: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 02.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value PBL Sprint Tracker interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo sprint capacity warning, immutable status change audit trail, and exported individual contribution score table."
+    }
+  },
+  "03": {
+    "S01": {
+      "goal": "Initialize the Git repository for Attendance & Engagement, define actors (Student, Lecturer, Academic Advisor), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 03 (Attendance & Engagement).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 03 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Attendance & Engagement with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Compute attendance percentage and engagement points from session arrays; flag students below 80% attendance as Final-Exam Ineligible.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `attendance_records` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `attendance_records` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Attendance & Engagement.",
+      "input": "Member A tables (users, courses, class_sessions) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `attendance_records` and `courses` with before/after assertions.",
+      "input": "Seeded rows for Topic 03 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Attendance & Engagement to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, courses, class_sessions), B(attendance_records, attendance_methods, quiz_sessions), C(quiz_submissions, interaction_logs, engagement_scores).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `class_sessions`, `attendance_methods`, and `attendance_records` with a unique `(session_id, student_id)` constraint.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Attendance & Engagement.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: List all enrolled students including those with 0 Q&A interactions so quiet students appear in advisor alerts.",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Attendance & Engagement prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 03.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Attendance & Engagement workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `attendance_records` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Attendance & Engagement flow.",
+      "input": "Live form request executing: Verify an active session code and insert into `attendance_records` with duplicate-checkin protection via PDO.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Attendance & Engagement module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `attendance_records` and `quiz_submissions`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, attendance_records, quiz_submissions...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Attendance & Engagement.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students submit check-ins and view only their own records; Lecturers edit attendance; Advisors view cross-course risk alerts.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Attendance & Engagement: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 03.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Attendance & Engagement interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo expired code rejection, configurable engagement score calculation, and automatic <80% absence alert list."
+    }
+  },
+  "04": {
+    "S01": {
+      "goal": "Initialize the Git repository for Dormitory Booking, define actors (Student, Dormitory Manager, Finance Officer), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 04 (Dormitory Booking).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 04 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Dormitory Booking with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Sort applicants by policy priority tier and reject room assignment if occupied beds already equal room capacity.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `rooms` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `rooms` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Dormitory Booking.",
+      "input": "Member A tables (users, students, buildings) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `rooms` and `students` with before/after assertions.",
+      "input": "Seeded rows for Topic 04 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Dormitory Booking to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, students, buildings), B(rooms, room_registrations, contracts), C(invoices, utility_readings, violation_records).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `rooms`, `room_registrations`, and `contracts` so rejected applications and past semester contracts stay auditable.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Dormitory Booking.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all dormitory rooms including rooms with 0 active contracts (empty rooms available for allocation).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Dormitory Booking prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 04.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Dormitory Booking workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `rooms` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Dormitory Booking flow.",
+      "input": "Live form request executing: Check active bed count in a PDO transaction before inserting a new `contracts` row.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Dormitory Booking module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `rooms` and `invoices`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, rooms, invoices...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Dormitory Booking.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students view only their own contract and invoices; Dorm Managers assign rooms and log violations; Finance marks invoices paid.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Dormitory Booking: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 04.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Dormitory Booking interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo priority bed allocation hitting capacity cap, utility delta billing calculation, and violation termination flag."
+    }
+  },
+  "05": {
+    "S01": {
+      "goal": "Initialize the Git repository for Club & Event Platform, define actors (Student, Club Board, Student Affairs Office (SAO)), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 05 (Club & Event Platform).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 05 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Club & Event Platform with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Reject a registration when `registered_count >= capacity` and reject a second check-in scan for the same registration token.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `events` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `events` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Club & Event Platform.",
+      "input": "Member A tables (users, clubs, club_members) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `events` and `clubs` with before/after assertions.",
+      "input": "Seeded rows for Topic 05 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Club & Event Platform to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, clubs, club_members), B(events, event_registrations, checkin_logs), C(activity_point_rules, student_points, certificates).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `events`, `event_registrations`, and `checkin_logs` so registration never implies attendance without check-in.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Club & Event Platform.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report every published event including newly announced events with 0 registrations (LEFT JOIN `events` -> `event_registrations`).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Club & Event Platform prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 05.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Club & Event Platform workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `events` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Club & Event Platform flow.",
+      "input": "Live form request executing: Record a check-in and increment `student_points` atomically in a PDO transaction.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Club & Event Platform module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `events` and `activity_point_rules`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, events, activity_point_rules...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Club & Event Platform.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Club Board A receives HTTP 403 when attempting to edit Club B's event; SAO can approve all clubs.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Club & Event Platform: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 05.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Club & Event Platform interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo capacity limit block, duplicate check-in rejection, club-scoped permission enforcement, and semester point export."
+    }
+  },
+  "06": {
+    "S01": {
+      "goal": "Initialize the Git repository for Campus Services Booking, define actors (Student, Lab Supervisor / Staff, Campus Facilities Admin), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 06 (Campus Services Booking).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 06 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Campus Services Booking with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: A student who already booked 2 peak-hour slots this week must have their 3rd peak-hour booking rejected by the policy function.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `time_slots` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `time_slots` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Campus Services Booking.",
+      "input": "Member A tables (users, resource_categories, resources) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `time_slots` and `resource_categories` with before/after assertions.",
+      "input": "Seeded rows for Topic 06 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Campus Services Booking to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, resource_categories, resources), B(time_slots, bookings, booking_policies), C(approvals, cancellations, usage_reports).",
+      "output": "3NF ERD + foreign-key SQL addressing: Model `resources` \u2013 `time_slots` \u2013 `bookings` with `booking_date` and `status` so cancelled bookings free the slot for re-booking without deleting history.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Campus Services Booking.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Count confirmed bookings per room while keeping empty Room B at 0 (`LEFT JOIN` + `COUNT(b.id)` + `status = 'confirmed'` in `ON`).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Campus Services Booking prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 06.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Campus Services Booking workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `time_slots` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Campus Services Booking flow.",
+      "input": "Live form request executing: Two concurrent booking requests for the same resource + date + slot result in exactly one confirmed booking and one clean conflict error.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Campus Services Booking module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `time_slots` and `approvals`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, time_slots, approvals...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Campus Services Booking.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students can cancel only their own upcoming bookings; Supervisors approve only resources within their assigned category/lab.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Campus Services Booking: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 06.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Campus Services Booking interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo double-booking conflict rejection, 2-peak-slots/week policy enforcement, and peak-hour usage report with empty rooms."
+    }
+  },
+  "07": {
+    "S01": {
+      "goal": "Initialize the Git repository for Teaching Load Planner, define actors (Academic Scheduler, Lecturer, Dean / Department Head), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 07 (Teaching Load Planner).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 07 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Teaching Load Planner with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Check a proposed `(lecturer_id, room_id, day, slot)` against existing schedule arrays and return the exact collision type.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `semesters` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `semesters` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Teaching Load Planner.",
+      "input": "Member A tables (users, lecturers, subjects) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `semesters` and `lecturers` with before/after assertions.",
+      "input": "Seeded rows for Topic 07 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Teaching Load Planner to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, lecturers, subjects), B(semesters, class_sections, teaching_assignments), C(classrooms, schedules, workload_reports).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `class_sections`, `teaching_assignments`, and `schedules` so multiple scenarios share the same course catalog cleanly.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Teaching Load Planner.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all lecturers including those with 0 assigned hours this semester (under-load alert via LEFT JOIN).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Teaching Load Planner prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 07.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Teaching Load Planner workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `semesters` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Teaching Load Planner flow.",
+      "input": "Live form request executing: Insert a schedule row inside a PDO transaction after verifying zero room or lecturer overlap.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Teaching Load Planner module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `semesters` and `classrooms`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, semesters, classrooms...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Teaching Load Planner.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Lecturers view their own timetable and submit availability; Schedulers edit drafts; Deans finalize the winning scenario.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Teaching Load Planner: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 07.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Teaching Load Planner interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo room/lecturer conflict rejection, over-load/under-load calculation, and side-by-side scenario metrics."
+    }
+  },
+  "08": {
+    "S01": {
+      "goal": "Initialize the Git repository for CLO\u2013PLO Rubric System, define actors (Course Lecturer, Program Coordinator, QA Accreditation Officer), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 08 (CLO\u2013PLO Rubric System).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 08 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for CLO\u2013PLO Rubric System with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Validate that rubric criterion weights sum to 100% and compute weighted CLO attainment percentage from sample student scores.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `clos` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `clos` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for CLO\u2013PLO Rubric System.",
+      "input": "Member A tables (programs, plos, subjects) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `clos` and `plos` with before/after assertions.",
+      "input": "Seeded rows for Topic 08 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize CLO\u2013PLO Rubric System to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(programs, plos, subjects), B(clos, clo_plo_mappings, assessments), C(rubrics, rubric_scores, attainment_reports).",
+      "output": "3NF ERD + foreign-key SQL addressing: Use `clo_plo_mappings` as an explicit N:M junction table carrying `contribution_weight` instead of comma-separated PLO lists.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for CLO\u2013PLO Rubric System.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report every PLO including any PLO with 0 mapped CLOs or 0 scored assessments (accreditation gap finder).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your CLO\u2013PLO Rubric System prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 08.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your CLO\u2013PLO Rubric System workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `clos` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete CLO\u2013PLO Rubric System flow.",
+      "input": "Live form request executing: Save rubric scores via PDO prepared statements and recalculate the course's CLO attainment summary.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your CLO\u2013PLO Rubric System module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `clos` and `rubrics`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (programs, clos, rubrics...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in CLO\u2013PLO Rubric System.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Lecturers score only their assigned courses; QA Officers lock mappings and export program-wide reports.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on CLO\u2013PLO Rubric System: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 08.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value CLO\u2013PLO Rubric System interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo weight validation, live rubric-to-CLO calculation, and PLO gap/attainment export."
+    }
+  },
+  "09": {
+    "S01": {
+      "goal": "Initialize the Git repository for Internship & Evaluation, define actors (Student Intern, Company Mentor, Faculty Supervisor), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 09 (Internship & Evaluation).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 09 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Internship & Evaluation with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Merge company (60%) and lecturer (40%) scores, returning 'Pending' if either evaluation is missing rather than treating missing as 0.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `internship_registrations` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `internship_registrations` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Internship & Evaluation.",
+      "input": "Member A tables (users, companies, internship_positions) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `internship_registrations` and `companies` with before/after assertions.",
+      "input": "Seeded rows for Topic 09 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Internship & Evaluation to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, companies, internship_positions), B(internship_registrations, internship_assignments, weekly_journals), C(company_evaluations, lecturer_evaluations, final_grades).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `company_evaluations`, `lecturer_evaluations`, and `final_grades` so each evaluator's record is independently auditable.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Internship & Evaluation.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: List all active interns including those with 0 submitted weekly journals in the last 14 days (compliance risk report).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Internship & Evaluation prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 09.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Internship & Evaluation workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `internship_registrations` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Internship & Evaluation flow.",
+      "input": "Live form request executing: Approve an internship registration while decrementing available company seats inside a PDO transaction.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Internship & Evaluation module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `internship_registrations` and `company_evaluations`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, internship_registrations, company_evaluations...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Internship & Evaluation.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Company Mentors see only their assigned interns; Students cannot edit locked evaluations; Faculty Supervisors finalize grades.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Internship & Evaluation: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 09.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Internship & Evaluation interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo quota-checked approval, missing-journal risk alert, and 60/40 weighted grade calculation."
+    }
+  },
+  "10": {
+    "S01": {
+      "goal": "Initialize the Git repository for Lab Equipment Manager, define actors (Student Borrower, Lab Technician, Lab Manager), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 10 (Lab Equipment Manager).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 10 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Lab Equipment Manager with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Compute damage compensation from asset value \u00d7 severity rate (minor 15%, major 50%, total loss 100%) and block checkout if status != 'available'.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `equipment` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `equipment` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Lab Equipment Manager.",
+      "input": "Member A tables (users, labs, equipment_categories) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `equipment` and `labs` with before/after assertions.",
+      "input": "Seeded rows for Topic 10 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Lab Equipment Manager to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, labs, equipment_categories), B(equipment, borrow_requests, borrow_records), C(maintenance_schedules, maintenance_logs, damage_reports).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `equipment`, `borrow_requests`, and `borrow_records` so declined requests never pollute physical checkout logs.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Lab Equipment Manager.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all lab equipment including items with 0 borrows (idle assets) or 0 maintenance logs.",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Lab Equipment Manager prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 10.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Lab Equipment Manager workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `equipment` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Lab Equipment Manager flow.",
+      "input": "Live form request executing: Check out an item and update `equipment.status = 'borrowed'` atomically inside a PDO transaction.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Lab Equipment Manager module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `equipment` and `maintenance_schedules`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, equipment, maintenance_schedules...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Lab Equipment Manager.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students create borrow requests only; Lab Technicians perform checkout/return and log damage; Lab Managers approve penalties.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Lab Equipment Manager: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 10.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Lab Equipment Manager interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo unavailable-item checkout block, calibration schedule generation, and damage penalty calculation."
+    }
+  },
+  "11": {
+    "S01": {
+      "goal": "Initialize the Git repository for Software License Tracker, define actors (Student / Faculty, IT License Admin, Finance / Procurement), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 11 (Software License Tracker).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 11 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Software License Tracker with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Reject seat issuance when `active_allocations >= pool.seat_limit` or user role fails `allocation_rules`.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `license_allocations` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `license_allocations` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Software License Tracker.",
+      "input": "Member A tables (users, software_titles, license_pools) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `license_allocations` and `software_titles` with before/after assertions.",
+      "input": "Seeded rows for Topic 11 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Software License Tracker to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, software_titles, license_pools), B(license_allocations, allocation_rules, activation_logs), C(expiry_notifications, revocation_logs, usage_stats).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `license_pools`, `license_allocations`, and `revocation_logs` so revoked seats return to the pool while preserving audit history.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Software License Tracker.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all software pools including pools with 0 activations (100% waste alert via LEFT JOIN).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Software License Tracker prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 11.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Software License Tracker workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `license_allocations` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Software License Tracker flow.",
+      "input": "Live form request executing: Issue a seat only after checking `seat_limit - active_count > 0` in a PDO transaction.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Software License Tracker module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `license_allocations` and `expiry_notifications`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, license_allocations, expiry_notifications...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Software License Tracker.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Users view only their own issued licenses; IT Admins allocate/revoke seats; Procurement views aggregated analytics.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Software License Tracker: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 11.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Software License Tracker interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo pool exhaustion block, 7-day/1-day expiry reminder queue, and activation-rate waste report."
+    }
+  },
+  "12": {
+    "S01": {
+      "goal": "Initialize the Git repository for Hybrid Room & AV Booking, define actors (Lecturer / Staff, AV Technician, Room Admin), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 12 (Hybrid Room & AV Booking).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 12 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Hybrid Room & AV Booking with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Reject a multi-resource booking if the room is free but one requested microphone is marked 'broken'.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `room_bookings` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `room_bookings` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Hybrid Room & AV Booking.",
+      "input": "Member A tables (users, meeting_rooms, av_equipment) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `room_bookings` and `meeting_rooms` with before/after assertions.",
+      "input": "Seeded rows for Topic 12 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Hybrid Room & AV Booking to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, meeting_rooms, av_equipment), B(room_bookings, equipment_bookings, booking_conflicts), C(equipment_status_logs, room_maintenance, usage_logs).",
+      "output": "3NF ERD + foreign-key SQL addressing: Link `room_bookings` and `equipment_bookings` cleanly while tracking status changes in `equipment_status_logs`.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Hybrid Room & AV Booking.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all hybrid rooms including rooms with 0 bookings this week so admins spot underused rooms.",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Hybrid Room & AV Booking prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 12.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Hybrid Room & AV Booking workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `room_bookings` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Hybrid Room & AV Booking flow.",
+      "input": "Live form request executing: Insert both `room_bookings` and `equipment_bookings` inside one PDO transaction \u2014 roll back both if any item conflicts.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Hybrid Room & AV Booking module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `room_bookings` and `equipment_status_logs`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, room_bookings, equipment_status_logs...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Hybrid Room & AV Booking.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Staff book and cancel their own sessions; AV Technicians update equipment health; Admins manage rooms and maintenance.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Hybrid Room & AV Booking: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 12.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Hybrid Room & AV Booking interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo atomic rollback when AV kit is broken, conflict logging, and mock JSON Zoom/Teams hook response."
+    }
+  },
+  "13": {
+    "S01": {
+      "goal": "Initialize the Git repository for Campus Helpdesk, define actors (Requester (Student/Lecturer), Department Staff (IT/AV/Facilities), Helpdesk Manager), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 13 (Campus Helpdesk).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 13 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Campus Helpdesk with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Route 'Projector has no signal' to the AV unit via the keyword map; route unknown descriptions into the Triage queue.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `tickets` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `tickets` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Campus Helpdesk.",
+      "input": "Member A tables (users, departments, ticket_categories) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `tickets` and `departments` with before/after assertions.",
+      "input": "Seeded rows for Topic 13 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Campus Helpdesk to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, departments, ticket_categories), B(tickets, ticket_assignments, ticket_comments), C(ticket_status_logs, escalation_logs, satisfaction_surveys).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `tickets`, `ticket_assignments`, and `ticket_status_logs` so reassigning staff preserves the full audit trail.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Campus Helpdesk.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report ticket counts and average survey scores for ALL departments including departments with 0 tickets (`LEFT JOIN`).",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Campus Helpdesk prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 13.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Campus Helpdesk workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `tickets` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Campus Helpdesk flow.",
+      "input": "Live form request executing: Insert a new `tickets` row AND its initial `ticket_status_logs` ('open') entry atomically in a PDO transaction \u2014 never leave a ticket without a log.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Campus Helpdesk module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `tickets` and `ticket_status_logs`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, tickets, ticket_status_logs...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Campus Helpdesk.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Requesters track only their own tickets; Department Staff process tickets assigned to their department; Managers view escalations.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Campus Helpdesk: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 13.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Campus Helpdesk interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo keyword routing ('Projector has no signal' vs unknown), SLA overdue escalation, and post-closure satisfaction report."
+    }
+  },
+  "14": {
+    "S01": {
+      "goal": "Initialize the Git repository for Document Request Portal, define actors (Student, Office Approver (SAO/Academic/Board), Registrar Admin), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 14 (Document Request Portal).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 14 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Document Request Portal with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Advance a workflow only when Step N is approved; reject an attempt by Step 2 (Academic Office) to approve before Step 1 (SAO) completes.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `document_requests` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `document_requests` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Document Request Portal.",
+      "input": "Member A tables (users, document_types, workflow_steps) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `document_requests` and `document_types` with before/after assertions.",
+      "input": "Seeded rows for Topic 14 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Document Request Portal to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, document_types, workflow_steps), B(document_requests, workflow_instances, approvals), C(issued_documents, verification_codes, notification_logs).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `workflow_steps` (blueprint) from `workflow_instances` and `approvals` (runtime history) so templates can evolve safely.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Document Request Portal.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all document types including types with 0 requests this month and average turnaround times.",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Document Request Portal prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 14.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Document Request Portal workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `document_requests` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Document Request Portal flow.",
+      "input": "Live form request executing: Record final-step approval, create `issued_documents`, and generate `verification_codes` atomically in a PDO transaction.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Document Request Portal module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `document_requests` and `issued_documents`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, document_requests, issued_documents...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Document Request Portal.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Students see only their own requests; each office approves only its designated step; public verifier sees minimal non-PII validity status.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Document Request Portal: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 14.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Document Request Portal interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo sequential 3-step approval, out-of-order rejection, and public verification code lookup."
+    }
+  },
+  "15": {
+    "S01": {
+      "goal": "Initialize the Git repository for Scholarship & Grant Portal, define actors (Student Applicant, Review Committee Member, Scholarship Admin), and serve your first PHP status page.",
+      "input": "Actors list + 3 core rules for Topic 15 (Scholarship & Grant Portal).",
+      "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
+      "evidence": "Initial commit SHA + `README.md` with Topic 15 problem statement and user task table."
+    },
+    "S02": {
+      "goal": "Implement a pure PHP domain-rule function for Scholarship & Grant Portal with boundary inputs and visual pass/fail feedback.",
+      "input": "Boundary dataset testing: Evaluate an applicant against `(GPA >= 3.2, f_count == 0, activities >= 2)` and return exact failing reasons on boundary values like GPA 3.19.",
+      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
+      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+    },
+    "S03": {
+      "goal": "Design the primary user flow and responsive HTML5 form for `applications` with server-side PHP validation and escaped sticky inputs.",
+      "input": "Form submission for `applications` with both valid data and invalid/XSS payloads.",
+      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
+      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+    },
+    "S04": {
+      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Scholarship & Grant Portal.",
+      "input": "Member A tables (users, scholarship_programs, eligibility_rules) + media asset metadata fields (filename, mime, alt_text, license).",
+      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
+      "evidence": "Data dictionary markdown + verified clean database import log."
+    },
+    "S05": {
+      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `applications` and `scholarship_programs` with before/after assertions.",
+      "input": "Seeded rows for Topic 15 covering at least 2 statuses and 1 edge case.",
+      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
+      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+    },
+    "S06": {
+      "goal": "Normalize Scholarship & Grant Portal to 3NF, produce the ERD, and assign >=3 linked tables per member.",
+      "input": "All 9+ tables: A(users, scholarship_programs, eligibility_rules), B(applications, scoring_criteria, evaluation_scores), C(ranking_results, disbursements, award_certificates).",
+      "output": "3NF ERD + foreign-key SQL addressing: Separate `eligibility_rules`, `scoring_criteria`, and `evaluation_scores` so different scholarship programs use different weights in 3NF.",
+      "evidence": "ERD diagram + 3NF justification notes + signed table-ownership matrix."
+    },
+    "S07": {
+      "goal": "Build multi-table JOIN, GROUP BY/HAVING, and transactional reporting queries for Scholarship & Grant Portal.",
+      "input": "Seed data containing at least one zero-activity parent row to test LEFT JOIN preservation.",
+      "output": "Accurate report: Report all scholarship programs including programs with 0 applicants or 0 disbursements so unused funds are visible.",
+      "evidence": "`sql/hw07_reports.sql` + duplicate/empty-entity verification log."
+    },
+    "S08": {
+      "goal": "Midterm Review & Snapshot (review-only personalization): audit S01\u2013S07 knowledge and capture your Scholarship & Grant Portal prototype & DB checkpoint.",
+      "input": "Self-diagnosis of errors from S01\u2013S07 + current ERD & UI wireframe for Topic 15.",
+      "output": "Error reflection sheet + frozen midterm DB schema & prototype snapshot (no exam leaks).",
+      "evidence": "Personal reflection note + tagged midterm checkpoint in project repo."
+    },
+    "S09": {
+      "goal": "Reproduce, log, fix, and regression-test a real defect in your Scholarship & Grant Portal workflow without leaking raw stack traces to users.",
+      "input": "A reproducible bug in `applications` validation or SQL handling.",
+      "output": "Friendly user error banner, server-side error log entry, root-cause fix, and regression test.",
+      "evidence": "Before/after bug log + user impact note + passing regression test."
+    },
+    "S10": {
+      "goal": "Connect HTML form -> PHP PDO prepared statements -> MySQL -> escaped HTML for one complete Scholarship & Grant Portal flow.",
+      "input": "Live form request executing: Compute weighted totals and record `disbursements` only when cumulative awards stay within `scholarship_programs.budget`.",
+      "output": "Live DB read/write with clean empty state, parameter binding, and no SQL string concatenation.",
+      "evidence": "Working PDO module + `tests/HW10.md` covering happy path, empty state, and conflict/error."
+    },
+    "S11": {
+      "goal": "Refactor your Scholarship & Grant Portal module into clean config, Repository/DAO, and Controller/View separation while keeping all S10 tests green.",
+      "input": "Procedural S10 PHP scripts for `applications` and `ranking_results`.",
+      "output": "Modular folder structure (`config/`, `src/Repository/`, `views/`) with zero duplicated DB connection code.",
+      "evidence": "Before/after directory tree + passing S10 regression checklist."
+    },
+    "S12": {
+      "goal": "Integrate full CRUD across all owned tables, add purposeful accessible media (alt text/transcript, no autoplay), and run User Test Round 1.",
+      "input": "All owned tables (users, applications, ranking_results...) + mobile 360px viewport + 1 peer tester.",
+      "output": "Working end-to-end CRUD + Round 1 usability log (tasks, observed friction, planned fixes).",
+      "evidence": "CRUD matrix check + media licensing/accessibility table + Round 1 test notes."
+    },
+    "S13": {
+      "goal": "Implement session-based authentication and server-side RBAC for at least two roles in Scholarship & Grant Portal.",
+      "input": "Login/logout + unauthorized URL/POST attempt across roles: Applicants view only their own application; Committee Members score assigned applications; Admins disburse funds.",
+      "output": "`session_regenerate_id(true)`, `password_verify()`, and server-enforced HTTP 403 on unauthorized actions.",
+      "evidence": "Role \u00d7 Action permission test table proving server rejection even when UI buttons are bypassed."
+    },
+    "S14": {
+      "goal": "Conduct a defensive security audit on Scholarship & Grant Portal: dual validation, output encoding, CSRF tokens, password hashing, and access control.",
+      "input": "OWASP checklist applied to every form and endpoint in Topic 15.",
+      "output": "CSRF token verification on all state-changing POSTs, zero unescaped output, verified secure headers.",
+      "evidence": "Security audit table (before/after findings) + retest log proving CSRF/XSS/SQLi attempts are blocked."
+    },
+    "S15": {
+      "goal": "Upgrade one high-value Scholarship & Grant Portal interaction with jQuery AJAX (and compare with `fetch`), complete User Test Round 2, and package Final Release.",
+      "input": "Live filter/status action with loading, empty, and error states + Round 2 user retest.",
+      "output": "Smooth progressive AJAX UX + Round 2 before/after UX metrics + clean-machine release package.",
+      "evidence": "Final demo rehearsal: Demo boundary GPA 3.19 rejection, weighted ranking within budget cap, and cohort disbursement summary."
+    }
+  }
+}

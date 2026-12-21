@@ -1,0 +1,45 @@
+{
+  "id": "lab-s06",
+  "sessionId": "S06",
+  "runtime": "sql",
+  "filename": "s06_3nf_foreign_keys.sql",
+  "title": "Normalize a Flat Table into 3NF with Enforced Foreign Keys",
+  "prompt": "Fix the starter schema so `PRAGMA foreign_keys = ON;` is active, `bookings.room_id` references `rooms(id) ON DELETE RESTRICT`, and insert 2 rooms + 1 valid booking, then `SELECT r.name, b.booking_date FROM bookings b JOIN rooms r ON r.id = b.room_id;`.",
+  "dialectNote": "Runs in real SQLite 3.45 WASM. SQLite requires `PRAGMA foreign_keys = ON;` per connection; MySQL InnoDB enforces foreign keys automatically.",
+  "predictQuestion": "Without `FOREIGN KEY (room_id) REFERENCES rooms(id)`, what happens if a bug inserts `room_id = 999`?",
+  "setupSql": "-- Clean empty database",
+  "starterCode": "-- BUGGY STARTER: PRAGMA foreign_keys is off and FOREIGN KEY constraint is missing!\nCREATE TABLE rooms (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL UNIQUE,\n  capacity INTEGER NOT NULL\n);\n\nCREATE TABLE bookings (\n  id INTEGER PRIMARY KEY,\n  room_id INTEGER NOT NULL,\n  booking_date TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'confirmed'\n);\n\nINSERT INTO rooms (id, name, capacity) VALUES (1, 'Study Room A', 6), (2, 'Media Studio B', 4);\nINSERT INTO bookings (id, room_id, booking_date, status) VALUES (10, 1, '2026-12-20', 'confirmed');\n\nSELECT r.name, b.booking_date FROM bookings b JOIN rooms r ON r.id = b.room_id;",
+  "hints": [
+    "Add `PRAGMA foreign_keys = ON;` at the very top of your SQL script.",
+    "Inside `CREATE TABLE bookings`, add `FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE RESTRICT`.",
+    "Keep the valid inserts and final SELECT intact so both schema integrity and query output pass."
+  ],
+  "explainHtml": "<p>Activating <code>PRAGMA foreign_keys = ON;</code> and declaring <code>FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE RESTRICT</code> ensures the database blocks orphan bookings and prevents accidental deletion of rooms with booking history.</p>",
+  "remediation": {
+    "message": "Review Foreign Keys and Safe Delete strategies in Chapter 06.",
+    "href": "../ebook/06-database-design.html#foreign-keys-and-safe-delete",
+    "linkText": "Read Foreign Keys & Safe Deletes"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Returns joined booking row (Study Room A, 2026-12-20)",
+      "expectedRows": [
+        [
+          "Study Room A",
+          "2026-12-20"
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Bookings DDL declares FOREIGN KEY referencing rooms(id) with RESTRICT",
+      "verifySql": "SELECT CASE WHEN instr(lower(sql), 'foreign key') > 0 AND instr(lower(sql), 'references rooms') > 0 THEN 'OK' ELSE 'MISSING' END FROM sqlite_master WHERE type='table' AND name='bookings';",
+      "expectedRows": [
+        [
+          "OK"
+        ]
+      ]
+    }
+  ]
+}

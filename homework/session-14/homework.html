@@ -3,166 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homework 14: Security Methods — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Security audit — CSRF, XSS, SQL injection fixes plus a security checklist.">
-<meta name="generator" content="INS3064 static-site builder">
+<title>HW14: Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="homework/session-14/homework.md">
-<meta name="source-sha256" content="b88659b0ebfa17f96b036b4848b039f5b81a34e5b28585df358326b2045eebbc">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+<link rel="stylesheet" href="../../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
 <a class="brand" href="../../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../../index.html">Dashboard</a><a data-nav="sessions" href="../../sessions/index.html">Sessions</a><a data-nav="homework" href="../../homework/index.html">Homework</a><a data-nav="ebook" href="../../ebook/index.html">Ebook</a><a data-nav="slides" href="../../slides/index.html">Slides</a><a data-nav="guides" href="../../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../../index.html">Dashboard</a>
+<a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../../labs/index.html">Labs</a>
+<a data-nav="project" href="../../project.html">My Project</a>
+<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../../slides/index.html">Slides</a>
+<a data-nav="guides" href="../../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>Homework</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Homework · Session 14</p><h1>Homework 14</h1><p class="lead">Security audit — CSRF, XSS, SQL injection fixes plus a security checklist.</p></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">9 sections</span></summary><ol><li class="depth-2"><a href="#how-to-submit">How to Submit</a></li><li class="depth-2"><a href="#overview">Overview</a></li><li class="depth-2"><a href="#requirements">Requirements</a></li><li class="depth-3"><a href="#functional-requirements">Functional Requirements</a></li><li class="depth-3"><a href="#security-checklist-template-securitychecklistmd">Security Checklist Template (SECURITYCHECKLIST.md)</a></li><li class="depth-2"><a href="#deliverables">Deliverables</a></li><li class="depth-2"><a href="#grading-rubric">Grading Rubric</a></li><li class="depth-2"><a href="#tips">Tips</a></li><li class="depth-2"><a href="#video-checklist-what-to-show">Video Checklist — What to Show</a></li></ol></details><article class="doc" data-source="homework/session-14/homework.md"><blockquote class="quote"><p><strong>Due:</strong> Sunday 23:59 | <strong>Files:</strong> <code>product_app/</code>, <code>SECURITY_CHECKLIST.md</code></p>
-</blockquote>
-<h2 id="how-to-submit">How to Submit<a class="anchor" href="#how-to-submit" aria-label="Link to How to Submit">#</a></h2>
-<p><strong>Submit this homework through GitHub and the class Google Sheet. Do not submit a ZIP or use LMS for the hand-in.</strong> Follow the deadline and access instructions announced by the instructor in the class Telegram group.</p>
-<ol><li><strong>Prepare and test your files.</strong> Keep all required source/project files and supporting deliverables listed below. Test each file in the browser via <code>http://localhost/INS3064/product_app/</code>. Do not submit screenshots instead of source files.</li>
-<li><strong>Push the work to GitHub.</strong> Use the exact account and repository naming rule from the Telegram announcement; do not guess a username or repository name. Push this homework&#39;s required files and apply the announced access settings.</li>
-<li><strong>Record a short narrated demo (1–2 minutes).</strong> Show the items in the Video Checklist below while explaining what you built. Upload the video to your own YouTube channel or Google Drive and make the link viewable to the instructor. Test it as a viewer or while signed out.</li>
-<li><strong>Put the video URL in the repository README.</strong> Add a clearly labelled link, such as &quot;Homework 14 demo&quot;, to the homework repository&#39;s README.md. Do not commit the video file itself.</li>
-<li><strong>Enter both links in the class Google Sheet.</strong> Use the Sheet shared in the Telegram announcement and enter the GitHub repository link and video link in the correct row and columns.</li>
-<li><strong>Verify the submission.</strong> Check the pushed files, repository README, viewable video URL, and both links in the correct Sheet row before the deadline.</li>
-</ol>
-<blockquote class="quote"><p><strong>Checklist:</strong> required files are pushed to the correctly named GitHub repository · the repository README contains the working video URL · the instructor can view the video · both links are entered in the correct Google Sheet row. The exact GitHub name, Sheet URL, deadline, and access settings come from the instructor&#39;s Telegram announcement; do not guess them.</p>
-</blockquote>
-<h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to Overview">#</a></h2>
-<p>Perform a <strong>comprehensive security audit and hardening</strong> of your Product Management System. This assignment focuses on identifying and mitigating the most common web application vulnerabilities — CSRF, XSS, SQL injection, insecure file uploads, and brute-force attacks. You will also document every security measure in a checklist. Treat this as a real-world security review of your own codebase.</p>
-<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to Requirements">#</a></h2>
-<h3 id="functional-requirements">Functional Requirements<a class="anchor" href="#functional-requirements" aria-label="Link to Functional Requirements">#</a></h3>
-<ol><li><p><strong>CSRF Protection on ALL Forms</strong></p>
-<ul><li>Generate a unique CSRF token per session and embed it as a hidden field in <strong>every</strong> form (login, register, create/edit product, create/edit category, change password, profile update).</li>
-<li>Validate the token on every POST request before processing.</li>
-<li>If the token is missing or invalid, reject the request with a <code>403 Forbidden</code> response.</li>
-</ul>
-</li>
-<li><p><strong>Output Escaping</strong></p>
-<ul><li>Audit every view file: <strong>all</strong> user-generated or database-sourced output must be wrapped in <code>htmlspecialchars($value, ENT_QUOTES, &#39;UTF-8&#39;)</code>.</li>
-<li>Check for any place where raw output might occur (table cells, form values, page titles, error messages, image <code>alt</code> attributes, etc.).</li>
-</ul>
-</li>
-<li><p><strong>SQL Injection Prevention</strong></p>
-<ul><li>Verify that <strong>every</strong> database query uses <strong>prepared statements</strong> with bound parameters.</li>
-<li>Search for and eliminate any string concatenation or variable interpolation inside SQL queries.</li>
-<li>If using PDO, confirm <code>PDO::ATTR_EMULATE_PREPARES</code> is set to <code>false</code>.</li>
-</ul>
-</li>
-<li><p><strong>Security Headers</strong></p>
-<ul><li>Add the following HTTP headers to every response (in your bootstrap or layout):</li>
-</ul>
-<figure class="code-block is-code" data-language="php" data-lines="5"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">5 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-fn">header</span>(<span class="t-str">&#39;X-Content-Type-Options: nosniff&#39;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&#39;X-Frame-Options: DENY&#39;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&#39;X-XSS-Protection: 1; mode=block&#39;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&#39;Referrer-Policy: strict-origin-when-cross-origin&#39;</span>);
-<span class="t-fn">header</span>(<span class="t-str">&#39;Content-Security-Policy: default-src \&#39;self\&#39;; style-src \&#39;self\&#39; \&#39;unsafe-inline\&#39; https://cdn.jsdelivr.net; script-src \&#39;self\&#39; https://cdn.jsdelivr.net&#39;</span>);</code></pre></figure></li>
-<li><p><strong>Rate Limiting on Login</strong></p>
-<ul><li>Implement rate limiting on the login endpoint: <strong>maximum 5 failed attempts per IP address within a 15-minute window</strong>.</li>
-<li>Store failed attempts in the database or in a file (<code>storage/ratelimit/</code>).</li>
-<li>After 5 failures, display a message like &quot;Too many login attempts. Please try again in X minutes.&quot; and block the login.</li>
-<li>Reset the counter after a successful login.</li>
-</ul>
-</li>
-<li><p><strong>Secure File Upload Validation</strong></p>
-<ul><li>Validate uploaded files using <strong>multiple methods</strong>:<ul><li>Check file extension against an allowlist (<code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.gif</code>).</li>
-<li>Check MIME type with <code>finfo_file()</code> (not just <code>$_FILES[&#39;type&#39;]</code>).</li>
-<li>Check file size (max 2 MB).</li>
-<li>Verify the file is actually an image using <code>getimagesize()</code>.</li>
-</ul>
-</li>
-<li>Rename uploaded files to prevent path traversal (e.g., use <code>uniqid()</code> or <code>bin2hex(random_bytes(16))</code>).</li>
-<li>Store uploads <strong>outside</strong> the web root if possible, or protect the uploads directory with <code>.htaccess</code> to prevent script execution.</li>
-</ul>
-</li>
-<li><p><strong>Security Checklist Document</strong></p>
-<ul><li>Create a <code>SECURITY_CHECKLIST.md</code> file documenting every security measure implemented, organized by category.</li>
-</ul>
-</li>
-</ol>
-<h3 id="security-checklist-template-securitychecklistmd">Security Checklist Template (<code>SECURITY_CHECKLIST.md</code>)<a class="anchor" href="#security-checklist-template-securitychecklistmd" aria-label="Link to Security Checklist Template (SECURITYCHECKLIST.md)">#</a></h3>
-<figure class="code-block is-plain is-tall" data-language="output" data-lines="44"><figcaption><span class="code-language">Output</span><span class="code-meta"><span class="code-lines">44 lines</span></span></figcaption><pre tabindex="0"><code>
-## 1. CSRF Protection
-- [ ] Token generated per session
-- [ ] Token embedded in all forms
-- [ ] Token validated on all POST requests
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW14</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">HW14 · Session 14 · Proposed Rubric (/10)</p>
+  <h1>HW14: Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification</h1>
+  <p class="lead">Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-14.html">Session Hub</a><a href="../../ebook/14-security-methods.html">Read (Ebook)</a><a href="../../slides/14-security-methods.html">Present (Slides)</a><a href="../../labs/session-14.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-14/homework.html" class="is-current" aria-current="page">Submit (HW14)</a></nav>
 
-## 2. XSS Prevention
-- [ ] All output escaped with htmlspecialchars()
-- [ ] List of files audited: ...
+<div data-session-personalized="S14"></div>
 
-## 3. SQL Injection Prevention
-- [ ] All queries use prepared statements
-- [ ] PDO emulate prepares disabled
-- [ ] List of models/queries verified: ...
+<article class="doc">
+  <blockquote class="quote"><p><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced (configurable by instructor in <code>data/config.json</code>) · <strong>Estimated Effort:</strong> ~4 hours (part of weekly 9h self-study) · <strong>Next Milestone:</strong> HW15 · jQuery/AJAX Progressive UX, Round 2 Retest &amp; Final Release Package</p></blockquote>
 
-## 4. Security Headers
-- [ ] X-Content-Type-Options: nosniff
-- [ ] X-Frame-Options: DENY
-- [ ] X-XSS-Protection
-- [ ] Referrer-Policy
-- [ ] Content-Security-Policy
+  <h2>1. Context &amp; Objectives</h2>
+  <p>Before launching your Final Project, run a real defensive OWASP security audit across your team&#x27;s repository and fix every vulnerability found.</p>
+  <ul><li>Add CSPRNG CSRF tokens to every state-changing POST form.</li><li>Audit SQLi, XSS, RBAC, dual validation, headers, and Git secrets across your module.</li><li>Document before/after findings and retest verification in `docs/security-audit.md`.</li></ul>
 
-## 5. Rate Limiting
-- [ ] Max 5 login attempts per 15 minutes
-- [ ] Lockout message displayed
-- [ ] Counter resets on success
+  <h2>2. Starter Data &amp; Catch-Up Path</h2>
+  <p>Audit your complete HW13 codebase locally.</p>
+  <p><strong>Behind from last week?</strong> Add `src/csrf.php` and verify CSRF + XSS + SQLi on your primary Create and Delete routes.</p>
 
-## 6. File Upload Security
-- [ ] Extension allowlist
-- [ ] MIME type validation with finfo
-- [ ] Image verification with getimagesize()
-- [ ] Randomized file names
-- [ ] Upload directory protected
+  <h2>3. Core &amp; Extension Requirements</h2>
+  <h3>Core Requirements (Required for Full Functional Credit)</h3>
+  <ul><li>Implement `src/csrf.php` (`random_bytes(32)` + `hash_equals()` + HTTP 403) on all POST forms.</li><li>Emit defensive headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`).</li><li>Complete `docs/security-audit.md` documenting at least 4 verified defensive tests (CSRF, XSS, SQLi, RBAC).</li></ul>
+  <h3>Extension Requirements (For Stronger Engineering &amp; Defense Readiness)</h3>
+  <ul><li>Add safe `finfo_file()` validation if your app supports file uploads.</li></ul>
 
-## 7. Authentication Security
-- [ ] password_hash() with PASSWORD_DEFAULT
-- [ ] session_regenerate_id() on login
-- [ ] Session timeout / expiry
-- [ ] Remember-me tokens hashed in DB
+  <h2>4. Team Split &amp; Individual Deliverables</h2>
+  <p>Each member audits and hardens all endpoints belonging to their &gt;=3 owned tables.</p>
+  <ul><li><code>src/csrf.php</code></li><li><code>docs/security-audit.md</code></li><li><code>tests/HW14.md</code></li><li><code>submissions/HW14/member-&lt;X&gt;.json</code></li></ul>
 
-## 8. Additional Measures
-- [ ] Error messages don&#39;t leak sensitive info
-- [ ] Database credentials in config (not in code)
-- [ ] display_errors = Off in production</code></pre></figure><h2 id="deliverables">Deliverables<a class="anchor" href="#deliverables" aria-label="Link to Deliverables">#</a></h2>
-<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>File</th><th>Description</th></tr></thead><tbody><tr><td><code>app/core/Csrf.php</code></td><td>CSRF token generation and validation helper class</td></tr><tr><td><code>app/core/Security.php</code></td><td>Security headers middleware/helper</td></tr><tr><td><code>app/core/RateLimiter.php</code></td><td>Login rate limiting class</td></tr><tr><td>Updated <code>app/core/Auth.php</code></td><td>Integrated CSRF validation, rate limit check</td></tr><tr><td>Updated <code>app/controllers/AuthController.php</code></td><td>CSRF and rate limiting on login/register</td></tr><tr><td>Updated all <code>app/views/**/*.php</code></td><td>CSRF tokens in all forms; <code>htmlspecialchars()</code> on all output</td></tr><tr><td>Updated <code>app/models/**/*.php</code></td><td>Verified prepared statements; PDO emulate prepares = false</td></tr><tr><td>Updated <code>public/index.php</code> or <code>app/core/Router.php</code></td><td>Security headers sent on every response</td></tr><tr><td>Updated file upload logic</td><td>Multi-method validation, randomized names, upload protection</td></tr><tr><td><code>SECURITY_CHECKLIST.md</code></td><td>Complete security documentation with all measures listed</td></tr><tr><td><code>README.md</code></td><td>Updated setup instructions noting security features</td></tr></tbody></table></div>
-<h2 id="grading-rubric">Grading Rubric<a class="anchor" href="#grading-rubric" aria-label="Link to Grading Rubric">#</a></h2>
-<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Criteria</th><th>Points</th><th>Description</th></tr></thead><tbody><tr><td>CSRF Protection</td><td>30</td><td>CSRF tokens generated and validated on every form/POST; missing/invalid tokens rejected; covers all CRUD operations and auth forms</td></tr><tr><td>Output Escaping</td><td>25</td><td><code>htmlspecialchars()</code> applied consistently to all dynamic output in all views; no raw output of user data anywhere in the application</td></tr><tr><td>Security Headers</td><td>20</td><td>All required headers set on every response; CSP configured to allow only necessary sources; headers verified via browser DevTools</td></tr><tr><td>Rate Limiting</td><td>15</td><td>Login limited to 5 attempts per 15 min per IP; lockout message with remaining time; counter resets on success; works correctly under testing</td></tr><tr><td>Documentation</td><td>10</td><td><code>SECURITY_CHECKLIST.md</code> is complete, accurate, and matches the actual implementation; each item checked off corresponds to real code</td></tr></tbody></table></div>
-<h2 id="tips">Tips<a class="anchor" href="#tips" aria-label="Link to Tips">#</a></h2>
-<ul><li><p><strong>Start by auditing your existing code</strong>: open every view file and search for any <code>echo</code>, <code>&lt;?=</code>, or <code>&lt;td&gt;</code> that outputs data from the database or user input without <code>htmlspecialchars()</code>.</p>
-</li>
-<li><p><strong>CSRF implementation is straightforward</strong>: create a token with <code>bin2hex(random_bytes(32))</code>, store it in <code>$_SESSION[&#39;csrf_token&#39;]</code>, and include <code>&lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;&lt;?= $_SESSION[&#39;csrf_token&#39;] ?&gt;&quot;&gt;</code> in every form. Validate with <code>hash_equals()</code>.</p>
-</li>
-<li><p><strong>For rate limiting</strong>, a simple file-based approach works:</p>
-<figure class="code-block is-code" data-language="php" data-lines="2"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">2 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">// storage/ratelimit/{ip_address}.json</span>
-<span class="t-com">// Store: { &quot;attempts&quot;: [...timestamps...], &quot;locked_until&quot;: timestamp }</span></code></pre></figure><p>Clean up old entries on each check to prevent disk bloat.</p>
-</li>
-<li><p><strong><code>finfo_file()</code></strong> is the correct way to check MIME types — do not trust <code>$_FILES[&#39;file&#39;][&#39;type&#39;]</code> as it is client-supplied and easily spoofed.</p>
-</li>
-<li><p><strong>Test your security measures</strong>: try submitting a form without a CSRF token (should fail), try outputting <code>&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;</code> in a product name (should display as text, not execute), try logging in 6 times rapidly (should lock out).</p>
-</li>
-<li><p><strong>Use <code>hash_equals()</code></strong> for comparing CSRF tokens and remember-me tokens to prevent timing attacks.</p>
-</li>
-<li><p><strong><code>display_errors = Off</code></strong> in <code>php.ini</code> for production — errors should be logged, not shown to users.</p>
-</li>
-</ul>
-<h2 id="video-checklist-what-to-show">Video Checklist — What to Show<a class="anchor" href="#video-checklist-what-to-show" aria-label="Link to Video Checklist — What to Show">#</a></h2>
-<p>In your 1–2 minute OBS recording, demonstrate <strong>all</strong> of the following on screen while narrating out loud:</p>
-<ul><li>Your hardened Product Management System open in the browser.</li>
-<li>One vulnerability you fixed (CSRF, XSS, or SQL injection): show the &quot;before&quot; pattern in code, then the &quot;after&quot; pattern.</li>
-<li>The attack rejected live — e.g., submitting a form without a CSRF token and showing the 403 response.</li>
-<li>(Optional) A quick flash of your <code>SECURITY_CHECKLIST.md</code> summarizing everything you hardened.</li>
-<li>A quick scroll through the main code file(s) in your editor so the grader sees the code is yours.</li>
-</ul>
-</article></div>
-<nav class="pager" aria-label="Adjacent homework"><a class="pager-link is-prev" href="../../sessions/session-14.html"><span class="pager-label">Session hub</span><span class="pager-title">Security Methods</span></a><span class="pager-link is-empty"></span></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+  <h2>5. Verification Tests (Given / When / Then)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
+    <tbody><tr><td><code>GWT-1</code></td><td>A valid logged-in POST form</td><td>Tampering with or deleting `csrf_token` in DevTools and submitting</td><td>PHP rejects the request with HTTP 403 and zero DB writes occur</td></tr><tr><td><code>GWT-2</code></td><td>Inspecting HTTP response headers in Network tab</td><td>Loading any page</td><td>`X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` are present</td></tr></tbody>
+  </table></div>
+
+  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
+  <ul><li>Using `uniqid()` or `rand()` for CSRF tokens.</li><li>Skipping CSRF check on Delete forms.</li><li>Testing security payloads against external sites (ONLY test your own local server!).</li></ul>
+  <p><strong>Definition of Done:</strong> All POST forms CSRF-protected, headers verified, `docs/security-audit.md` complete, OBS demo proves CSRF 403 block + headers, tag `hw14-teamXX-x-v1` pushed.</p>
+
+  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
+  <p class="lab-muted">This 10-point rubric is labeled <strong>Proposed</strong> and configurable by the instructor. Weekly homework is scored separately and is NOT automatically folded into the 10% Regular Assessment unless instructor-approved. Video demos that only read code without running/explaining the feature earn at most 0.5/2.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
+    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Adds CSRF to 1 form but misses Delete forms, headers, or retest documentation.</td><td>CSPRNG CSRF + hash_equals() on all POST routes, security headers active, and 4+ defensive retests verified.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clear before/after audit reasoning and clean helper integration.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>docs/security-audit.md + tests/HW14.md record exact payloads, expected 403/escaped outcomes, and retest proof.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw14-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo tampers with CSRF token live -&gt; shows 403, inspects headers, and explains audit findings.</td></tr></tbody>
+  </table></div>
+
+  <h2>8. OBS / YouTube Recording Guide (3–5 Minutes, English, No Face Required)</h2>
+  <ol>
+    <li>Check microphone clarity; record only the browser + editor window; hide private tabs, tokens, and passwords.</li>
+    <li>Follow chapters: <strong>00:00 Goal</strong> → <strong>00:30 Working Demo</strong> → <strong>01:45 Edge Case / Error Flow</strong> → <strong>02:45 Code &amp; Data Explanation</strong> → <strong>03:45 Personal Contribution &amp; Known Limitations</strong>.</li>
+    <li>Upload as <strong>Unlisted</strong> (default proposed; note anyone with the link can view/share). Test playback in an incognito/private browser window.</li>
+    <li>Do not put private/unlisted video URLs inside a public GitHub repository; if your code repo is public, store the manifest containing the video link in the instructor-accessible private submission repo.</li>
+  </ol>
+
+  <div data-hw-manifest="HW14" data-hw-session="S14"></div>
+</article>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../../assets/site.js" defer></script>
+<script src="../../assets/project-app.js" defer></script>
 </body></html>

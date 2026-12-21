@@ -3,333 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 11: Programming Techniques — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="OOP and MVC">
-<meta name="generator" content="INS3064 static-site builder">
+<title>Chapter 11: Common Programming Techniques — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Refactor procedural PHP scripts into clean configuration, Repository/DAO data-access layers, and MVC separation while keeping all existing tests green.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_3_integration_advanced/session_11_programming_techniques.md">
-<meta name="source-sha256" content="e69c8813be3ee4564ede628ce24ee715fa2dbaa4844375cfb9183d2b9a9bd131">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 11 · Ebook</p><h1>Programming Techniques</h1><p class="lead">OOP and MVC</p><div class="head-meta"><span class="chip">Part 3 · Integration and advanced</span><span class="chip">OOP</span><span class="chip">MVC</span><span class="chip">Includes</span></div><div class="head-actions"><a class="button-link primary" href="../slides/11-programming-techniques.html">Open the slide deck</a><a class="button-link" href="../sessions/session-11.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">18 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#theory">Theory</a></li><li class="depth-2"><a href="#1-oop-in-php">1. OOP IN PHP</a></li><li class="depth-3"><a href="#11-class-and-object">1.1 Class and Object</a></li><li class="depth-3"><a href="#12-inheritance">1.2 Inheritance</a></li><li class="depth-3"><a href="#13-interface">1.3 Interface</a></li><li class="depth-3"><a href="#14-abstract-class">1.4 Abstract Class</a></li><li class="depth-2"><a href="#2-mvc-pattern">2. MVC pattern</a></li><li class="depth-3"><a href="#21-mvc-structure">2.1 MVC Structure</a></li><li class="depth-3"><a href="#22-base-controller">2.2 Base Controller</a></li><li class="depth-3"><a href="#23-user-controller">2.3 User Controller</a></li><li class="depth-3"><a href="#24-simple-router">2.4 Simple Router</a></li><li class="depth-2"><a href="#3-autoloading">3. Autoloading</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-1-create-model-class">Exercise 1: Create Model Class</a></li><li class="depth-2"><a href="#exercise-2-mvc-mini-project">Exercise 2: MVC Mini Project</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li></ol></details><article class="doc" data-source="English/part_3_integration_advanced/session_11_programming_techniques.md"><aside class="callout is-goal minimum-path" aria-labelledby="minimum-path-h"><p class="callout-title" id="minimum-path-h">Minimum path</p><div class="callout-body"><p>Short on time, or stuck? These 3 steps are enough to keep up. Come back for the rest.</p><ol class="path-list"><li><a href="#1-oop-in-php">Read one theory section</a><span class="path-target">1. OOP IN PHP</span></li><li><a href="#exercise-1-create-model-class">Build the first exercise yourself</a><span class="path-target">Exercise 1: Create Model Class</span></li><li><a href="#key-takeaways">Test yourself</a><span class="path-target">Key takeaways</span></li></ol></div></aside><p>In this session, we will learn advanced programming techniques in PHP: <strong>Object-Oriented Programming (OOP)</strong> and the <strong>MVC pattern</strong> to write cleaner, more maintainable code.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 11</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 11 · Ebook · Ullman 5e Ch. 10</p>
+  <h1>Common Programming Techniques</h1>
+  <p class="lead">Refactor procedural PHP scripts into clean configuration, Repository/DAO data-access layers, and MVC separation while keeping all existing tests green.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-11.html">Session Hub</a><a href="../ebook/11-programming-techniques.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/11-programming-techniques.html">Present (Slides)</a><a href="../labs/session-11.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-11/homework.html">Submit (HW11)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 11 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Understand OOP concepts in PHP</li><li>Create classes and objects</li><li>Understand MVC pattern</li><li>Organize code structure</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO5</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li>Understand <strong>OOP concepts</strong>: classes, objects, inheritance</li>
-<li>Create <strong>classes and objects</strong> in PHP</li>
-<li>Understand <strong>MVC pattern</strong> (Model-View-Controller)</li>
-<li><strong>Organize code</strong> structure effectively</li>
-<li>Apply best practices in PHP programming</li>
-</ul>
-<h2 class="part-divider" id="theory"><span>Theory</span></h2>
-<h2 id="1-oop-in-php"><span class="h-num">1</span>OOP IN PHP<a class="anchor" href="#1-oop-in-php" aria-label="Link to 1. OOP IN PHP">#</a></h2>
-<h3 id="11-class-and-object"><span class="h-num">1.1</span>Class and Object<a class="anchor" href="#11-class-and-object" aria-label="Link to 1.1 Class and Object">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="38"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">38 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">class</span> User {
-    <span class="t-com">// Properties</span>
-    <span class="t-kw">private</span> <span class="t-type">int</span> <span class="t-var">$id</span>;
-    <span class="t-kw">private</span> <span class="t-type">string</span> <span class="t-var">$name</span>;
-    <span class="t-kw">private</span> <span class="t-type">string</span> <span class="t-var">$email</span>;
-    
-    <span class="t-com">// Constructor</span>
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>(<span class="t-type">string</span> <span class="t-var">$name</span>, <span class="t-type">string</span> <span class="t-var">$email</span>) {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>name <span class="t-op">=</span> <span class="t-var">$name</span>;
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>email <span class="t-op">=</span> <span class="t-var">$email</span>;
-    }
-    
-    <span class="t-com">// Getters</span>
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">getName</span>()<span class="t-op">:</span> string {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>name;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">getEmail</span>()<span class="t-op">:</span> string {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>email;
-    }
-    
-    <span class="t-com">// Setters</span>
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">setName</span>(<span class="t-type">string</span> <span class="t-var">$name</span>)<span class="t-op">:</span> void {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>name <span class="t-op">=</span> <span class="t-var">$name</span>;
-    }
-    
-    <span class="t-com">// Methods</span>
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">getInfo</span>()<span class="t-op">:</span> string {
-        <span class="t-kw">return</span> <span class="t-str">&quot;Name: {$this-&gt;name}, Email: {$this-&gt;email}&quot;</span>;
-    }
-}
+<div class="ebook-toolbar" data-ebook-tools="S11">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-com">// Usage</span>
-<span class="t-var">$user</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">User</span>(<span class="t-str">&quot;John&quot;</span>, <span class="t-str">&quot;john@example.com&quot;</span>);
-<span class="t-kw">echo</span> <span class="t-var">$user</span><span class="t-op">-&gt;</span><span class="t-fn">getName</span>();
-<span class="t-kw">echo</span> <span class="t-var">$user</span><span class="t-op">-&gt;</span><span class="t-fn">getInfo</span>();
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="12-inheritance"><span class="h-num">1.2</span>Inheritance<a class="anchor" href="#12-inheritance" aria-label="Link to 1.2 Inheritance">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="29"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">29 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">class</span> Person {
-    <span class="t-kw">protected</span> <span class="t-type">string</span> <span class="t-var">$name</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>(<span class="t-type">string</span> <span class="t-var">$name</span>) {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>name <span class="t-op">=</span> <span class="t-var">$name</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">greet</span>()<span class="t-op">:</span> string {
-        <span class="t-kw">return</span> <span class="t-str">&quot;Hello, I&#39;m {$this-&gt;name}&quot;</span>;
-    }
-}
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#why-mvc-and-repository">Separating Concerns: Config, Repository/DAO, Controller &amp; View</a></li><li class="depth-2"><a href="#safe-includes-and-paths">Eliminating Broken Paths with `require_once __DIR__`</a></li><li class="depth-2"><a href="#refactoring-without-regressions">The Safe Refactoring Loop: Keep Old Tests Green (LO5)</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>By Week 11, CineClub has 12 pages. Each file repeats `new PDO(...)`, duplicates the navigation bar HTML, and mixes `$_POST` validation directly inside `&lt;table&gt;` markup. When the team adds a &#x27;My Reservations&#x27; link to the top menu, 4 pages are forgotten and 2 pages break with `Failed to open stream: No such file or directory`.</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>Duplicated DB setup, fragile relative `include &#x27;../db.php&#x27;` paths, and tangled SQL + HTML made every small change risky and caused constant Git merge conflicts between teammates.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Separate configuration, database access (Repository/DAO), request controllers, and HTML view templates cleanly.</li><li>Use `require_once __DIR__ . &#x27;/...&#x27;` to eliminate fragile relative-path bugs across nested directories.</li><li>Apply the safe refactoring loop: run existing S10 tests -&gt; extract one layer -&gt; re-run tests to confirm zero regressions.</li><li>Organize a 3-member team codebase so each member owns clean modules for their &gt;=3 tables.</li></ul>
+      </div>
+    </aside>
 
-<span class="t-kw">class</span> Student <span class="t-kw">extends</span> Person {
-    <span class="t-kw">private</span> <span class="t-type">string</span> <span class="t-var">$studentId</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>(<span class="t-type">string</span> <span class="t-var">$name</span>, <span class="t-type">string</span> <span class="t-var">$studentId</span>) {
-        parent<span class="t-op">::</span><span class="t-fn">__construct</span>(<span class="t-var">$name</span>);
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>studentId <span class="t-op">=</span> <span class="t-var">$studentId</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">greet</span>()<span class="t-op">:</span> string {
-        <span class="t-kw">return</span> parent<span class="t-op">::</span><span class="t-fn">greet</span>() <span class="t-op">.</span> <span class="t-str">&quot;, Student ID: {$this-&gt;studentId}&quot;</span>;
-    }
-}
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Plain PHP Layered MVC + Repository Architecture" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Plain PHP Layered MVC + Repository Architecture</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">public/*.php</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Entry + Controller</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">src/Repository</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">All PDO SQL</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">src/Service</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Pure Domain Rules</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">views/*.php</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Escaped HTML Only</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">config.local</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Gitignored Secrets</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Zero SQL in views; zero HTML in repositories; zero secrets in Git.</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>Layered Plain-PHP MVC + Repository Architecture (Team of 3)</strong><span class="chip">S11 MVC Boundaries</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Folder / Layer</th><th>Exact Responsibility</th><th>Allowed Inside?</th><th>Forbidden Inside!</th></tr></thead><tbody><tr><td>config.local.php</td><td>Local DB credentials (gitignored)</td><td>Host, user, pass array</td><td><span class="v-pill is-bad">Never commit to Git</span></td></tr><tr><td>src/Repository/</td><td>All SQL + PDO prepared queries</td><td>PDO prepare/execute/fetch</td><td><span class="v-pill is-bad">Zero HTML or echo</span></td></tr><tr><td>public/ (Controller)</td><td>HTTP input, validation, PRG redirect</td><td>Call Service + Repository</td><td><span class="v-pill is-bad">Zero raw SQL strings</span></td></tr><tr><td>views/</td><td>Shared layout + escaped HTML</td><td>htmlspecialchars(), loops</td><td><span class="v-pill is-bad">Zero PDO or SQL</span></td></tr></tbody></table></div></div>
+    </section>
 
-<span class="t-var">$student</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">Student</span>(<span class="t-str">&quot;John&quot;</span>, <span class="t-str">&quot;SV001&quot;</span>);
-<span class="t-kw">echo</span> <span class="t-var">$student</span><span class="t-op">-&gt;</span><span class="t-fn">greet</span>();
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="13-interface"><span class="h-num">1.3</span>Interface<a class="anchor" href="#13-interface" aria-label="Link to 1.3 Interface">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="23"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">23 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">interface</span> Authenticatable {
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">login</span>(<span class="t-type">string</span> <span class="t-var">$email</span>, <span class="t-type">string</span> <span class="t-var">$password</span>)<span class="t-op">:</span> bool;
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">logout</span>()<span class="t-op">:</span> void;
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">isAuthenticated</span>()<span class="t-op">:</span> bool;
-}
+    <section id="why-mvc-and-repository" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Separating Concerns: Config, Repository/DAO, Controller &amp; View<a class="anchor" href="#why-mvc-and-repository" aria-label="Link to Separating Concerns: Config, Repository/DAO, Controller &amp; View">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Organize plain PHP into four clear responsibilities: <strong>Config</strong> (gitignored DB settings), <strong>Repository / Model</strong> (all SQL + PDO prepared statements), <strong>Controller</strong> (reads HTTP input, validates, calls Repository, chooses response/redirect), and <strong>View</strong> (pure escaped HTML templates with zero SQL).</div><p>This separation requires zero external frameworks—it works cleanly in plain PHP 8.2! Even better, each of your 3 team members can own their own Repository classes (for their 3 assigned tables) while sharing one <code>Database</code> helper and one <code>views/layout.php</code> shell, virtually eliminating Git merge conflicts.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/src/Repository/FilmRepository.php</span><span class="code-meta"><span>PHP 8.2+ · Plain PHP Repository Pattern</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+declare(strict_types=1);
 
-<span class="t-kw">class</span> UserAuth <span class="t-kw">implements</span> Authenticatable {
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">login</span>(<span class="t-type">string</span> <span class="t-var">$email</span>, <span class="t-type">string</span> <span class="t-var">$password</span>)<span class="t-op">:</span> bool {
-        <span class="t-com">// Implementation</span>
-        <span class="t-kw">return</span> <span class="t-lit">true</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">logout</span>()<span class="t-op">:</span> void {
-        <span class="t-com">// Implementation</span>
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">isAuthenticated</span>()<span class="t-op">:</span> bool {
-        <span class="t-com">// Implementation</span>
-        <span class="t-kw">return</span> <span class="t-kw">isset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>]);
-    }
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="14-abstract-class"><span class="h-num">1.4</span>Abstract Class<a class="anchor" href="#14-abstract-class" aria-label="Link to 1.4 Abstract Class">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="31"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">31 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">abstract</span> <span class="t-kw">class</span> Model {
-    <span class="t-kw">protected</span> <span class="t-type">string</span> <span class="t-var">$table</span>;
-    <span class="t-kw">protected</span> Database <span class="t-var">$db</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>() {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>db <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-    }
-    
-    <span class="t-kw">abstract</span> <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">validate</span>(<span class="t-kw">array</span> <span class="t-var">$data</span>)<span class="t-op">:</span> <span class="t-kw">array</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">all</span>()<span class="t-op">:</span> <span class="t-kw">array</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>db<span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-str">&quot;SELECT * FROM {$this-&gt;table}&quot;</span>);
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">find</span>(<span class="t-type">int</span> <span class="t-var">$id</span>)<span class="t-op">:</span> <span class="t-kw">array</span><span class="t-op">|</span><span class="t-lit">false</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>db<span class="t-op">-&gt;</span><span class="t-fn">fetch</span>(<span class="t-str">&quot;SELECT * FROM {$this-&gt;table} WHERE id = ?&quot;</span>, [<span class="t-var">$id</span>]);
-    }
-}
+final class FilmRepository {
+    public function __construct(private PDO $pdo) {}
 
-<span class="t-kw">class</span> UserModel <span class="t-kw">extends</span> Model {
-    <span class="t-kw">protected</span> <span class="t-type">string</span> <span class="t-var">$table</span> <span class="t-op">=</span> <span class="t-str">&#39;users&#39;</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">validate</span>(<span class="t-kw">array</span> <span class="t-var">$data</span>)<span class="t-op">:</span> <span class="t-kw">array</span> {
-        <span class="t-var">$errors</span> <span class="t-op">=</span> [];
-        <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;name&#39;</span>])) <span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Name is required&quot;</span>;
-        <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;email&#39;</span>])) <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Email is required&quot;</span>;
-        <span class="t-kw">return</span> <span class="t-var">$errors</span>;
+    public function searchWithConfirmedCounts(string $q): array {
+        $sql = &#x27;SELECT f.id, f.title, COUNT(r.id) AS confirmed_count
+                FROM films f
+                LEFT JOIN reservations r ON r.film_id = f.id AND r.status = :st
+                WHERE f.title LIKE :q
+                GROUP BY f.id, f.title
+                ORDER BY f.title ASC&#x27;;
+        $stmt = $this-&gt;pdo-&gt;prepare($sql);
+        $stmt-&gt;execute([&#x27;st&#x27; =&gt; &#x27;confirmed&#x27;, &#x27;q&#x27; =&gt; &#x27;%&#x27; . $q . &#x27;%&#x27;]);
+        return $stmt-&gt;fetchAll();
     }
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="2-mvc-pattern"><span class="h-num">2</span>MVC pattern<a class="anchor" href="#2-mvc-pattern" aria-label="Link to 2. MVC pattern">#</a></h2>
-<h3 id="21-mvc-structure"><span class="h-num">2.1</span>MVC Structure<a class="anchor" href="#21-mvc-structure" aria-label="Link to 2.1 MVC Structure">#</a></h3>
-<figure class="code-block is-plain" data-language="diagram" data-lines="21"><figcaption><span class="code-language">Structure</span><span class="code-meta"><span class="code-lines">21 lines</span></span></figcaption><pre tabindex="0"><code>project/
-├── app/
-│   ├── Controllers/
-│   │   ├── HomeController.php
-│   │   └── UserController.php
-│   ├── Models/
-│   │   └── User.php
-│   └── Views/
-│       ├── layouts/
-│       │   └── main.php
-│       └── users/
-│           ├── index.php
-│           └── create.php
-├── config/
-│   └── database.php
-├── public/
-│   └── index.php
-└── core/
-    ├── Controller.php
-    ├── Model.php
-    └── Router.php</code></pre></figure><h3 id="22-base-controller"><span class="h-num">2.2</span>Base Controller<a class="anchor" href="#22-base-controller" aria-label="Link to 2.2 Base Controller">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="22"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">22 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// core/Controller.php</span>
-<span class="t-kw">class</span> Controller {
-    <span class="t-kw">protected</span> <span class="t-kw">function</span> <span class="t-fn">view</span>(<span class="t-type">string</span> <span class="t-var">$view</span>, <span class="t-kw">array</span> <span class="t-var">$data</span> <span class="t-op">=</span> [])<span class="t-op">:</span> void {
-        <span class="t-fn">extract</span>(<span class="t-var">$data</span>);
-        <span class="t-var">$content</span> <span class="t-op">=</span> <span class="t-str">&quot;app/Views/$view.php&quot;</span>;
-        <span class="t-kw">require</span> <span class="t-str">&quot;app/Views/layouts/main.php&quot;</span>;
-    }
-    
-    <span class="t-kw">protected</span> <span class="t-kw">function</span> <span class="t-fn">redirect</span>(<span class="t-type">string</span> <span class="t-var">$url</span>)<span class="t-op">:</span> void {
-        <span class="t-fn">header</span>(<span class="t-str">&quot;Location: $url&quot;</span>);
-        exit;
-    }
-    
-    <span class="t-kw">protected</span> <span class="t-kw">function</span> <span class="t-fn">json</span>(<span class="t-kw">array</span> <span class="t-var">$data</span>, <span class="t-type">int</span> <span class="t-var">$status</span> <span class="t-op">=</span> <span class="t-num">200</span>)<span class="t-op">:</span> void {
-        <span class="t-fn">http_response_code</span>(<span class="t-var">$status</span>);
-        <span class="t-fn">header</span>(<span class="t-str">&#39;Content-Type: application/json&#39;</span>);
-        <span class="t-kw">echo</span> <span class="t-fn">json_encode</span>(<span class="t-var">$data</span>);
-        exit;
-    }
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="23-user-controller"><span class="h-num">2.3</span>User Controller<a class="anchor" href="#23-user-controller" aria-label="Link to 2.3 User Controller">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="43"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">43 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// app/Controllers/UserController.php</span>
-<span class="t-kw">class</span> UserController <span class="t-kw">extends</span> Controller {
-    <span class="t-kw">private</span> UserModel <span class="t-var">$userModel</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>() {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>userModel <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">UserModel</span>();
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">index</span>()<span class="t-op">:</span> void {
-        <span class="t-var">$users</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>userModel<span class="t-op">-&gt;</span><span class="t-fn">all</span>();
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">view</span>(<span class="t-str">&#39;users/index&#39;</span>, [<span class="t-str">&#39;users&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$users</span>]);
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">create</span>()<span class="t-op">:</span> void {
-        <span class="t-kw">if</span> (<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>] <span class="t-op">===</span> <span class="t-str">&#39;POST&#39;</span>) {
-            <span class="t-var">$data</span> <span class="t-op">=</span> [
-                <span class="t-str">&#39;name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>,
-                <span class="t-str">&#39;email&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>,
-            ];
-            
-            <span class="t-var">$errors</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>userModel<span class="t-op">-&gt;</span><span class="t-fn">validate</span>(<span class="t-var">$data</span>);
-            
-            <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$errors</span>)) {
-                <span class="t-com">// $this-&gt;userModel-&gt;create($data); // Implement create</span>
-                <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">redirect</span>(<span class="t-str">&#39;/users&#39;</span>);
-            }
-            
-            <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">view</span>(<span class="t-str">&#39;users/create&#39;</span>, [<span class="t-str">&#39;errors&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$errors</span>, <span class="t-str">&#39;data&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$data</span>]);
-        } <span class="t-kw">else</span> {
-            <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">view</span>(<span class="t-str">&#39;users/create&#39;</span>);
-        }
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">show</span>(<span class="t-type">int</span> <span class="t-var">$id</span>)<span class="t-op">:</span> void {
-        <span class="t-var">$user</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>userModel<span class="t-op">-&gt;</span><span class="t-fn">find</span>(<span class="t-var">$id</span>);
-        <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-var">$user</span>) {
-            <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">redirect</span>(<span class="t-str">&#39;/users&#39;</span>);
-        }
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">view</span>(<span class="t-str">&#39;users/show&#39;</span>, [<span class="t-str">&#39;user&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$user</span>]);
-    }
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="24-simple-router"><span class="h-num">2.4</span>Simple Router<a class="anchor" href="#24-simple-router" aria-label="Link to 2.4 Simple Router">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="47"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">47 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// core/Router.php</span>
-<span class="t-kw">class</span> Router {
-    <span class="t-kw">private</span> <span class="t-kw">array</span> <span class="t-var">$routes</span> <span class="t-op">=</span> [];
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">get</span>(<span class="t-type">string</span> <span class="t-var">$path</span>, <span class="t-var">$callback</span>)<span class="t-op">:</span> void {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>routes[<span class="t-str">&#39;GET&#39;</span>][<span class="t-var">$path</span>] <span class="t-op">=</span> <span class="t-var">$callback</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">post</span>(<span class="t-type">string</span> <span class="t-var">$path</span>, <span class="t-var">$callback</span>)<span class="t-op">:</span> void {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>routes[<span class="t-str">&#39;POST&#39;</span>][<span class="t-var">$path</span>] <span class="t-op">=</span> <span class="t-var">$callback</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">dispatch</span>()<span class="t-op">:</span> void {
-        <span class="t-var">$method</span> <span class="t-op">=</span> <span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>];
-        <span class="t-var">$path</span> <span class="t-op">=</span> <span class="t-fn">parse_url</span>(<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_URI&#39;</span>], <span class="t-const">PHP_URL_PATH</span>);
-        
-        <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$this</span><span class="t-op">-&gt;</span>routes[<span class="t-var">$method</span>][<span class="t-var">$path</span>])) {
-            <span class="t-var">$callback</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>routes[<span class="t-var">$method</span>][<span class="t-var">$path</span>];
-            
-            <span class="t-kw">if</span> (<span class="t-fn">is_callable</span>(<span class="t-var">$callback</span>)) {
-                <span class="t-fn">call_user_func</span>(<span class="t-var">$callback</span>);
-            } <span class="t-kw">elseif</span> (<span class="t-fn">is_string</span>(<span class="t-var">$callback</span>)) {
-                [<span class="t-var">$controller</span>, <span class="t-var">$action</span>] <span class="t-op">=</span> <span class="t-fn">explode</span>(<span class="t-str">&#39;@&#39;</span>, <span class="t-var">$callback</span>);
-                <span class="t-var">$controller</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-var">$controller</span>();
-                <span class="t-var">$controller</span><span class="t-op">-&gt;</span><span class="t-var">$action</span>();
-            }
-        } <span class="t-kw">else</span> {
-            <span class="t-fn">http_response_code</span>(<span class="t-num">404</span>);
-            <span class="t-kw">echo</span> <span class="t-str">&quot;404 Not Found&quot;</span>;
-        }
-    }
-}
+}</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">Controller calls $films = $repo-&gt;searchWithConfirmedCounts($q); and passes $films to views/films_list.php. Zero SQL in HTML!</pre></div></div></section><section id="safe-includes-and-paths" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Eliminating Broken Paths with `require_once __DIR__`<a class="anchor" href="#safe-includes-and-paths" aria-label="Link to Eliminating Broken Paths with `require_once __DIR__`">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Always use <code>require_once __DIR__ . '/../src/bootstrap.php';</code> instead of bare relative paths like <code>include 'db.php';</code>. Bare relative paths resolve against the current working directory (which changes between Apache, `php -S`, and CLI tests), whereas <code>__DIR__</code> always resolves reliably relative to the current file.</div><p>Prefer <code>require_once</code> over <code>include</code> for code dependencies: if a critical file is missing, <code>require_once</code> stops immediately with a clear error instead of continuing half-broken.</p></section><section id="refactoring-without-regressions" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>The Safe Refactoring Loop: Keep Old Tests Green (LO5)<a class="anchor" href="#refactoring-without-regressions" aria-label="Link to The Safe Refactoring Loop: Keep Old Tests Green (LO5)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Refactoring means improving internal code structure <em>without changing external behavior</em>. Never refactor and add brand-new features in the same commit! First run your HW10 test checklist (all green), move SQL into a Repository class, move HTML into a View template, and re-run every HW10 test to prove zero regressions.</div></section>
 
-<span class="t-com">// public/index.php</span>
-<span class="t-kw">require_once</span> <span class="t-str">&#39;../core/Router.php&#39;</span>;
-<span class="t-kw">require_once</span> <span class="t-str">&#39;../app/Controllers/UserController.php&#39;</span>;
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Plain PHP Layered MVC + Repository Architecture" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Plain PHP Layered MVC + Repository Architecture</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">public/*.php</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Entry + Controller</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">src/Repository</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">All PDO SQL</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">src/Service</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Pure Domain Rules</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">views/*.php</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Escaped HTML Only</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">config.local</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Gitignored Secrets</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Zero SQL in views; zero HTML in repositories; zero secrets in Git.</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why Views should never call `$pdo-&gt;prepare()` directly.</li><li>Explain why `require_once __DIR__ . &#x27;/...&#x27;` prevents broken paths between web requests and CLI tests.</li><li>Explain why refactoring commits should keep existing HW10 tests green before adding new features.</li></ul>
+    </section>
 
-<span class="t-var">$router</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">Router</span>();
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#why-mvc-and-repository"><p><strong>Q1. Where should PDO prepared statements live in a cleanly layered plain-PHP MVC application?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Mixing SQL into Views couples presentation to database schema and hurts testability.">Inside HTML view templates right above &lt;table&gt;</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Centralizes SQL, simplifies reuse, and keeps views clean.">Inside Repository / Model classes receiving a PDO instance</button><button type="button" data-quiz-opt data-correct="false" data-feedback="CSS only styles HTML.">Inside CSS files</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never expose SQL queries or DB access in browser JavaScript.">Inside JavaScript files</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#safe-includes-and-paths"><p><strong>Q2. Why is `require_once __DIR__ . &#x27;/../src/db.php&#x27;;` safer than `include &#x27;../src/db.php&#x27;;`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Works reliably across Apache, php -S, and CLI test runners.">__DIR__ anchors paths to the file itself, and require_once prevents duplicate loading and silent missing-file failures</button><button type="button" data-quiz-opt data-correct="false" data-feedback="include still exists, but require_once is safer for mandatory code dependencies.">include is deprecated in PHP 8</button><button type="button" data-quiz-opt data-correct="false" data-feedback="__DIR__ is simply the absolute directory path of the current script.">__DIR__ automatically encrypts PHP files</button><button type="button" data-quiz-opt data-correct="false" data-feedback="It improves reliability and path safety.">require_once runs queries faster</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#refactoring-without-regressions"><p><strong>Q3. What defines a safe refactoring step?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Separate structural refactors from new feature changes.">Improving internal structure while verifying all existing HW10 tests continue to pass</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Existing tests are your safety net during refactoring!">Deleting all old tests so nothing fails</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Changing everything at once makes regressions impossible to isolate.">Rewriting the entire database schema at the same time</button><button type="button" data-quiz-opt data-correct="false" data-feedback="That reduces modularity and creates team merge conflicts.">Putting all code back into one giant index.php</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#why-mvc-and-repository"><p><strong>Q4. How does a shared `views/layout.php` help a 3-member team?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Eliminates copy-paste drift across pages.">Header, navigation, CSS, and footer are defined once and stay consistent across all 3 members&#x27; modules</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Passwords never belong in views or Git.">It lets teammates share database passwords in Git</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Layout templates only handle UI structure.">It replaces SQL foreign keys</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Templates must still escape every dynamic value.">It disables HTML escaping</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#why-mvc-and-repository"><p><strong>Q5. What should a Controller do after validating a POST request and calling `$repo-&gt;create(...)`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Keeps navigation clean and prevents duplicate POST on refresh.">Redirect (PRG) to a GET view URL and call exit</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never echo SQL to end users.">Echo raw SQL queries for debugging</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Always give clear feedback or redirect to the updated view.">Leave the page blank</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Validation belongs before persistence.">Skip validation because Repository handles HTML</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
 
-<span class="t-var">$router</span><span class="t-op">-&gt;</span><span class="t-fn">get</span>(<span class="t-str">&#39;/&#39;</span>, <span class="t-str">&#39;HomeController@index&#39;</span>);
-<span class="t-var">$router</span><span class="t-op">-&gt;</span><span class="t-fn">get</span>(<span class="t-str">&#39;/users&#39;</span>, <span class="t-str">&#39;UserController@index&#39;</span>);
-<span class="t-var">$router</span><span class="t-op">-&gt;</span><span class="t-fn">get</span>(<span class="t-str">&#39;/users/create&#39;</span>, <span class="t-str">&#39;UserController@create&#39;</span>);
-<span class="t-var">$router</span><span class="t-op">-&gt;</span><span class="t-fn">post</span>(<span class="t-str">&#39;/users/create&#39;</span>, <span class="t-str">&#39;UserController@create&#39;</span>);
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S11">Personal notes for S11</label>
+      <textarea id="notes-S11" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
 
-<span class="t-var">$router</span><span class="t-op">-&gt;</span><span class="t-fn">dispatch</span>();
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="3-autoloading"><span class="h-num">3</span>Autoloading<a class="anchor" href="#3-autoloading" aria-label="Link to 3. Autoloading">#</a></h2>
-<figure class="code-block is-code" data-language="php" data-lines="18"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">18 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// autoload.php</span>
-<span class="t-fn">spl_autoload_register</span>(<span class="t-kw">function</span> (<span class="t-var">$class</span>) {
-    <span class="t-var">$paths</span> <span class="t-op">=</span> [
-        <span class="t-str">&#39;app/Controllers/&#39;</span>,
-        <span class="t-str">&#39;app/Models/&#39;</span>,
-        <span class="t-str">&#39;core/&#39;</span>,
-    ];
-    
-    <span class="t-kw">foreach</span> (<span class="t-var">$paths</span> <span class="t-kw">as</span> <span class="t-var">$path</span>) {
-        <span class="t-var">$file</span> <span class="t-op">=</span> <span class="t-var">$path</span> <span class="t-op">.</span> <span class="t-var">$class</span> <span class="t-op">.</span> <span class="t-str">&#39;.php&#39;</span>;
-        <span class="t-kw">if</span> (<span class="t-fn">file_exists</span>(<span class="t-var">$file</span>)) {
-            <span class="t-kw">require_once</span> <span class="t-var">$file</span>;
-            <span class="t-kw">return</span>;
-        }
-    }
-});
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-1-create-model-class">Exercise 1: Create Model Class<a class="anchor" href="#exercise-1-create-model-class" aria-label="Link to Exercise 1: Create Model Class">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Base <code>Model</code> class with CRUD methods</li>
-<li><code>ProductModel</code> extends <code>Model</code></li>
-<li>Add simple validation methods</li>
-</ul>
-<h2 id="exercise-2-mvc-mini-project">Exercise 2: MVC Mini Project<a class="anchor" href="#exercise-2-mvc-mini-project" aria-label="Link to Exercise 2: MVC Mini Project">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Implement MVC structure</li>
-<li>CRUD for <code>products</code></li>
-<li>Simple router with at least 4 routes</li>
-</ul>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Understand OOP in PHP (class, object, inheritance, interfaces, abstract classes)</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Apply MVC pattern in a small project</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Organize code into controllers, models, and views</span></li>
-</ul>
-<hr class="rule">
-<p><strong>Next: <a href="../ebook/12-web-application-development.html">Session 12 - Web App Development →</a></strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="10-php-with-mysql.html"><span class="pager-label">Previous</span><span class="pager-title">PHP with MySQL</span></a><a class="pager-link is-next" href="12-web-application-development.html"><span class="pager-label">Next</span><span class="pager-title">Web Application Development</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 10.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://www.php.net/manual/en/function.require-once.php" target="_blank" rel="noopener noreferrer">PHP Manual — require_once &amp; __DIR__ Magic Constant</a> — PHP 8.2/8.3 (Verified 2026-12-16)</li><li><a href="https://phptherightway.com/" target="_blank" rel="noopener noreferrer">PHP: The Right Way — Dependency Injection &amp; Organization</a> — 2026 (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
+
+<div data-session-personalized="S11"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="10-php-with-mysql.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 10</span></a><a class="pager-link is-next" href="12-web-application-development.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 12</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

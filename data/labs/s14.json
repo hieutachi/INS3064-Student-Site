@@ -1,0 +1,57 @@
+{
+  "id": "lab-s14",
+  "sessionId": "S14",
+  "runtime": "sim",
+  "filename": "s14_csrf_security.php",
+  "localCommand": "docker compose up -d && php tests/run_tests.php",
+  "title": "Harden a State-Changing Endpoint with CSPRNG CSRF Tokens & Headers",
+  "prompt": "Fix the starter security helper so it: (1) generates tokens with `bin2hex(random_bytes(32))` instead of `uniqid()`, (2) verifies tokens with `hash_equals()` and aborts with HTTP `403`, and (3) emits `X-Content-Type-Options: nosniff`.",
+  "dialectNote": "Interactive Security Simulation on GitHub Pages. Test live cross-origin/tampered CSRF rejection in your local PHP + MySQL Starter Kit.",
+  "predictQuestion": "Why can an attacker guess a `uniqid()` token, and why is `==` weaker than `hash_equals()`?",
+  "starterCode": "<?php\ndeclare(strict_types=1);\n\n// BUG 1: Predictable token using uniqid()\nfunction generateCsrf(): string {\n    $_SESSION['csrf_token'] = uniqid('tok_', true);\n    return $_SESSION['csrf_token'];\n}\n\n// BUG 2: Uses loose == and does not emit 403 or nosniff header\nfunction checkCsrf(string $submitted): bool {\n    return $submitted == ($_SESSION['csrf_token'] ?? '');\n}\n",
+  "simScenarios": [
+    {
+      "label": "CSRF Forgery Simulation: Missing / tampered token on POST /delete.php",
+      "passTrace": "Defense verified: CSPRNG random_bytes(32) token generated, constant-time hash_equals() rejects tampered tokens with HTTP 403, and nosniff header is active.",
+      "failTrace": "Security gap found: predictable token, missing hash_equals()/403 guard, or missing nosniff header.",
+      "checks": [
+        {
+          "name": "Generates token using random_bytes(32)",
+          "pattern": "random_bytes\\s*\\(\\s*32\\s*\\)",
+          "expectedDesc": "random_bytes(32) used",
+          "passActual": "CSPRNG random_bytes(32) present",
+          "failActual": "Predictable uniqid() still used",
+          "failHint": "Replace uniqid(...) with bin2hex(random_bytes(32))."
+        },
+        {
+          "name": "Verifies token with constant-time hash_equals() and returns 403 on failure",
+          "pattern": "hash_equals\\s*\\([\\s\\S]*403|403[\\s\\S]*hash_equals\\s*\\(",
+          "expectedDesc": "hash_equals() + HTTP 403 abort",
+          "passActual": "hash_equals() + 403 guard present",
+          "failActual": "Missing hash_equals() or 403 response",
+          "failHint": "Use `if (!hash_equals($_SESSION['csrf_token'] ?? '', $submitted)) { http_response_code(403); return false; }`."
+        },
+        {
+          "name": "Sets X-Content-Type-Options: nosniff header",
+          "pattern": "X-Content-Type-Options:\\s*nosniff",
+          "expectedDesc": "nosniff security header set",
+          "passActual": "nosniff header configured",
+          "failActual": "Missing X-Content-Type-Options header",
+          "failHint": "Add `header('X-Content-Type-Options: nosniff');`."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    "Add `header('X-Content-Type-Options: nosniff');` at the top.",
+    "Replace `uniqid('tok_', true)` with `bin2hex(random_bytes(32))`.",
+    "In `checkCsrf`, verify with `hash_equals((string)($_SESSION['csrf_token'] ?? ''), $submitted)` and call `http_response_code(403)` when false."
+  ],
+  "explainHtml": "<p><code>bin2hex(random_bytes(32))</code> provides 256 bits of cryptographic entropy, <code>hash_equals()</code> prevents timing leaks, HTTP <code>403</code> blocks forged POSTs, and <code>nosniff</code> prevents MIME-type confusion.</p>",
+  "remediation": {
+    "message": "Review CSRF synchronizer tokens in Chapter 14.",
+    "href": "../ebook/14-security-methods.html#csrf-synchronizer-tokens",
+    "linkText": "Read CSRF Prevention"
+  },
+  "tests": []
+}

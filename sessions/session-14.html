@@ -4,30 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 14: Security Methods — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="SQL injection, XSS, CSRF">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="">
+
+</head><body class="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Sessions</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Session 14 of 15</p><h1>Security Methods</h1><p class="lead">SQL injection, XSS, CSRF</p></header><div class="session-context"><div><p class="eyebrow">You are here</p><strong>Course map / Session 14</strong><span>Security and jQuery · Sessions 13–15</span></div><div class="session-progress"><span>Course position · not completion</span><strong>14 / 15</strong><div class="course-progress" aria-hidden="true"><span style="width:93%"></span></div></div></div>
-<div class="head-meta"><span class="chip">Part 4 · Security and jQuery</span><span class="chip">SQL injection</span><span class="chip">XSS</span><span class="chip">CSRF</span></div>
-<section class="session-details" aria-labelledby="session-details-title"><div class="session-detail-lead"><p class="eyebrow">Session at a glance</p><h2 id="session-details-title">Know what success looks like.</h2><p>Use this outcome as your checkpoint before moving to the next session.</p></div><dl class="session-detail-list"><div><dt>Time</dt><dd>3 hours</dd></div><div><dt>Before you start</dt><dd>Sessions 10–13</dd></div><div><dt>Course outcomes</dt><dd>CLO6</dd></div><div><dt>Deliverable</dt><dd>A secured form flow with hashed passwords and CSRF protection</dd></div></dl><div class="session-objectives"><h3>By the end, you can…</h3><ul><li>Recognise injection and XSS risks</li><li>Protect forms with CSRF tokens</li><li>Hash passwords and validate uploads</li></ul></div></section>
-<p class="study-estimate">The 3-hour class and weekly milestone follow the course plan. Preparation/practice estimates are suggestions; graded homework may take longer and follows its own requirements, not this milestone. <a href="../guides/installation.html">Need help with local setup?</a></p>
-<ol class="session-flow"><li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · suggested 15–25 min</span><h2>Prepare one small step</h2><p>Review your own local forms, prepared statements, output escaping, and authentication. List the inputs and state-changing actions that need protection.</p><a class="button-link primary" href="../ebook/14-security-methods.html">Read the chapter</a></li><li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 3 hours scheduled</span><h2>Follow, predict, then try</h2><p>Map each defensive control to its purpose: parameter binding, context-appropriate output escaping, CSRF verification, password hashing, and upload validation.</p><a class="button-link" href="../slides/14-security-methods.html">Open the lecture deck</a></li><li class="flow-card"><span class="step"><span class="step-number">03</span>After class · suggested 30–60 min</span><h2>Make the pattern yours</h2><p>Review only your own local application. Verify that state-changing forms require valid CSRF tokens, passwords are hashed, and untrusted output is escaped; record the fixes.</p><a class="button-link" href="../ebook/14-security-methods.html">Return to practice examples</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Homework · The assignment</span><h2>Security Methods</h2><p><strong>Security audit — CSRF, XSS, SQL injection fixes plus a security checklist.</strong></p><p>Perform a <strong>comprehensive security audit and hardening</strong> of your Product Management System. This assignment focuses on identifying and mitigating the most common web application vulnerabilities — CSRF, XSS, SQL injection, insecure file uploads, and brute-force attacks. You will also document every security measure in a checklist. Treat this as a real-world security review of your own codebase.</p><p class="hw-due"><strong>Due:</strong> Sunday 23:59 | <strong>Files:</strong> <code>product_app/</code>, <code>SECURITY_CHECKLIST.md</code></p><a class="button-link primary" href="../homework/session-14/homework.html">Open homework sheet</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">05</span>Homework · How to do it</span><h2>Work the task</h2><ol class="hw-steps"><li>Read the sheet <em>first</em> — Overview, Requirements, and the grading rubric are the contract you are marked against.</li><li>Build the task in your XAMPP <code>htdocs</code> folder until it runs at <code>http://localhost/…</code> without errors.</li><li>Test against <strong>every</strong> functional and technical requirement, then use the sheet's Tips &amp; Resources when stuck.</li><li>Rehearse the <strong>Video Checklist — What to Show</strong> at the bottom of the sheet; it is exactly what you will record.</li></ol><a class="button-link" href="../homework/session-14/homework.html">Open requirements &amp; tips</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">06</span>Homework · How to submit</span><h2>Submit through GitHub + Sheet</h2><ol class="hw-steps"><li><strong>Push the source.</strong> Commit the required files to the correctly named GitHub repository announced by the instructor.</li><li><strong>Link the demo.</strong> Record a 1–2 minute narrated video, put its viewable URL in the repository README.md, and enter the repository and video links in the class Google Sheet.</li><li><strong>Deadline:</strong> Sunday 23:59; the exact deadline, repository naming, Sheet URL, and access settings come from Telegram. Test both links before submitting.</li></ol><a class="button-link" href="../homework/session-14/homework.html">Open submission steps</a></li></ol>
-<section class="session-self-check" aria-labelledby="self-check-title"><p class="eyebrow">Pause before moving on</p><h2 id="self-check-title">Can you show it, not just recognise it?</h2><p>Use these as a personal check, not a grade. Ticks are saved only in this browser when storage is available; they do not mark a session complete.</p><div class="self-check-list"><label><input type="checkbox" data-study-check="14-1"><span>I can distinguish input validation, SQL parameter binding, and HTML output escaping.</span></label><label><input type="checkbox" data-study-check="14-2"><span>I can explain why a state-changing request needs CSRF protection as well as authentication.</span></label></div><p class="check-storage-status" data-check-storage-status role="status">With JavaScript off, ticks last only while this page stays open.</p><div class="hero-actions"><a class="button-link" href="../ebook/14-security-methods.html">Revisit the examples</a><a class="button-link primary" href="../homework/session-14/homework.html">Ready? Open the graded brief →</a></div></section>
-<aside class="notice"><p> Complete the tasks in your local project. Homework requirements are in the linked sheet; push the required files to GitHub, put the viewable video URL in README.md, and enter both links in the class Google Sheet. Grades, exam papers, and answer keys are not hosted here.</p></aside>
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-13.html"><span class="pager-label">Previous</span><span class="pager-title">Cookies and Sessions</span></a><a class="pager-link is-next" href="session-15.html"><span class="pager-label">Next</span><span class="pager-title">jQuery and AJAX</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S14</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Session 14 of 15 · Ullman 5e Ch. 13</p>
+  <h1>Security Methods</h1>
+  <p class="lead">Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-14.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/14-security-methods.html">Read (Ebook)</a><a href="../slides/14-security-methods.html">Present (Slides)</a><a href="../labs/session-14.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-14/homework.html">Submit (HW14)</a></nav>
+<div class="head-meta">
+  <span class="chip">2h Lecture / 1h Practice / 9h Self-Study</span>
+  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span><span class="chip">LO6</span><span class="chip">LO7</span><span class="chip">LO8</span>
+</div>
+
+<section class="session-details" aria-labelledby="sd-title">
+  <div class="session-detail-lead">
+    <p class="eyebrow">Four Questions Answered</p>
+    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
+    <p>One unescaped field, one missing CSRF token on a delete form, or one unvalidated file upload can compromise an entire campus system. Running a structured defensive checklist before launch catches vulnerabilities while they are cheap to fix.</p>
+  </div>
+  <dl class="session-detail-list">
+    <div><dt>Class &amp; Self-Study</dt><dd>3h class (2L / 1P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5, LO6, LO7, LO8 (Supplemental: Covered by official LOs)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Harden a State-Changing Endpoint with CSPRNG CSRF Tokens &amp; Headers (<a href="../labs/session-14.html">Open Lab</a>)</dd></div>
+    <div><dt>Reusable Final Evidence</dt><dd>docs/security-audit.md (before/after findings + retest log) + CSRF protection on all POST endpoints.</dd></div>
+  </dl>
+  <div class="session-objectives">
+    <h3>Verifiable Learning Objectives</h3>
+    <ul><li>Implement CSRF synchronizer tokens (`random_bytes(32)` + `hash_equals()`) on every state-changing POST form.</li><li>Audit every SQL query (native PDO prepared statements), every HTML echo (`htmlspecialchars()`), and every route (RBAC).</li><li>Add defensive HTTP response headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`).</li><li>Complete a before/after defensive security audit log on your own Final Project and retest every fix.</li></ul>
+  </div>
+</section>
+
+<div data-session-personalized="S14"></div>
+
+<section class="app-panel">
+  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
+  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <ol class="session-flow">
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>List every `&lt;form method=&#x27;POST&#x27;&gt;` in your Final Project and check whether it has a CSRF token.</p><a class="button-link primary" href="../ebook/14-security-methods.html">Read Chapter 14</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 2h Lecture + 1h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>2h Lecture (OWASP Top 10 for PHP: SQLi, XSS, CSRF, Broken Access Control, Safe Uploads, Security Headers) + 1h Practice in S14 CSRF &amp; Security Lab.</p><a class="button-link" href="../slides/14-security-methods.html">Open 16:9 Slide Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S14 Security Lab and run a full defensive security audit across your Final Project repository.</p><a class="button-link primary" href="../labs/session-14.html">Launch Interactive Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW14 · Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification</h3><p>Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p><a class="button-link primary" href="../homework/session-14/homework.html">Open Homework Brief & Manifest</a></li>
+  </ol>
+</section>
+
+<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
+  <p class="eyebrow">Personal Mastery Check</p>
+  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
+  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
+  <div class="self-check-list">
+    <label><input type="checkbox" data-study-check="14-1"><span>I can explain how a CSRF attack works and why `hash_equals($_SESSION[&#x27;csrf_token&#x27;], $_POST[&#x27;csrf_token&#x27;])` blocks it.</span></label>
+    <label><input type="checkbox" data-study-check="14-2"><span>I have audited my project for SQLi, XSS, CSRF, RBAC bypass, and committed secrets—and retested every fix.</span></label>
+  </div>
+  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
+</section>
+
+<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-13.html"><span class="pager-label">Previous</span><span class="pager-title">Session 13</span></a><a class="pager-link is-next" href="session-15.html"><span class="pager-label">Next</span><span class="pager-title">Session 15</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

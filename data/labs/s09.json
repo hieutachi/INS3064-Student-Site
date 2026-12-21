@@ -1,0 +1,42 @@
+{
+  "id": "lab-s09",
+  "sessionId": "S09",
+  "runtime": "php",
+  "filename": "s09_error_handling.php",
+  "title": "Add Exception Boundary & User-Safe 400 / 404 Responses",
+  "prompt": "Fix `lookupRecord(string $rawId, array $db): array` so: (1) non-positive or non-integer IDs return `['http' => 400, 'msg' => 'Invalid ID']` without crashing, (2) missing IDs return `['http' => 404, 'msg' => 'Not found']`, and (3) valid IDs return `['http' => 200, 'title' => $db[$id]]`.",
+  "dialectNote": "Runs in an isolated PHP WebAssembly worker. If offline, download and run `php s09_error_handling.php` locally.",
+  "predictQuestion": "With the buggy starter below, what happens when `$rawId` is `'abc'` or `'99'`?",
+  "starterCode": "<?php\ndeclare(strict_types=1);\n\nfunction lookupRecord(string $rawId, array $db): array {\n    // BUG: casts 'abc' to 0 and accesses missing array key without checking!\n    $id = (int)$rawId;\n    return ['http' => 200, 'title' => $db[$id]];\n}\n\n$films = [1 => 'Monsoon Over Hanoi', 2 => 'Quiet Campus'];\necho json_encode(lookupRecord('1', $films));\n",
+  "hints": [
+    "Validate `$rawId` using `$id = filter_var($rawId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);`.",
+    "If `$id === false`, return `['http' => 400, 'msg' => 'Invalid ID']`.",
+    "If `!array_key_exists($id, $db)`, return `['http' => 404, 'msg' => 'Not found']`."
+  ],
+  "explainHtml": "<p>Checking <code>filter_var(..., FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false</code> catches <code>'abc'</code> and <code>'0'</code> cleanly with HTTP 400, and <code>array_key_exists()</code> returns HTTP 404 instead of an Undefined array key warning.</p>",
+  "remediation": {
+    "message": "Review try/catch boundaries and HTTP 400/404 handling in Chapter 09.",
+    "href": "../ebook/09-error-handling-and-debugging.html#display-vs-log-and-exceptions",
+    "linkText": "Read Error Boundaries & Logging"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Valid ID '1' returns HTTP 200 and film title",
+      "harnessPhp": "<?php echo json_encode(lookupRecord('1', [1=>'Monsoon Over Hanoi']));",
+      "expectedOutput": "{\"http\":200,\"title\":\"Monsoon Over Hanoi\"}"
+    },
+    {
+      "id": "T2",
+      "name": "Invalid string 'abc' returns HTTP 400 calmly",
+      "harnessPhp": "<?php echo json_encode(lookupRecord('abc', [1=>'Monsoon Over Hanoi']));",
+      "expectedOutput": "{\"http\":400,\"msg\":\"Invalid ID\"}"
+    },
+    {
+      "id": "T3",
+      "name": "Missing ID '99' returns HTTP 404 calmly",
+      "harnessPhp": "<?php echo json_encode(lookupRecord('99', [1=>'Monsoon Over Hanoi']));",
+      "expectedOutput": "{\"http\":404,\"msg\":\"Not found\"}"
+    }
+  ]
+}

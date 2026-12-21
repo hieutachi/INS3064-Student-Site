@@ -1,0 +1,68 @@
+{
+  "id": "lab-s07",
+  "sessionId": "S07",
+  "runtime": "sql",
+  "filename": "s07_empty_room_report.sql",
+  "title": "Fix the Disappearing Empty Room Report (LEFT JOIN + ON vs WHERE)",
+  "prompt": "Fix the starter query so it lists EVERY room (ordered by r.id) with its count of CONFIRMED bookings only. Expected for starter data: A = 1, B = 0, C = 0. Your query is also tested against a fresh dataset adding empty Room D (D = 0) and an all-bookings check.",
+  "dialectNote": "Runs in real SQLite 3.45 WASM inside an isolated Web Worker. Standard JOIN, ON, WHERE, GROUP BY, HAVING, COUNT(), and CASE syntax matches MySQL 8.0. Note: MySQL 8 enforces ONLY_FULL_GROUP_BY, so always include r.id, r.name in GROUP BY.",
+  "predictQuestion": "With the buggy starter INNER JOIN below, which room(s) will disappear from the output, and what would COUNT(*) show for Room B if you only changed INNER to LEFT?",
+  "setupSql": "CREATE TABLE rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE bookings (id INTEGER PRIMARY KEY, room_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO rooms (id, name) VALUES (1, 'A'), (2, 'B'), (3, 'C');\nINSERT INTO bookings (id, room_id, status) VALUES\n  (10, 1, 'confirmed'),\n  (11, 1, 'cancelled'),\n  (12, 3, 'cancelled');",
+  "starterCode": "-- BUGGY STARTER: Room B disappears, and cancelled bookings are still counted!\n-- Fix this query to return (name, confirmed_count) for ALL rooms, ordered by r.id.\nSELECT r.name, COUNT(*) AS confirmed_count\nFROM rooms r\nINNER JOIN bookings b ON b.room_id = r.id\nGROUP BY r.id, r.name\nORDER BY r.id;",
+  "hints": [
+    "Look at the left table: you must keep every row in `rooms` even when `bookings` has no matching row. Replace `INNER JOIN` with `LEFT JOIN`.",
+    "Check what you are counting: `COUNT(*)` counts NULL-padded rows as 1! Count `b.id` instead (`COUNT(b.id)`), or use `SUM(CASE WHEN b.status = 'confirmed' THEN 1 ELSE 0 END)`.",
+    "Where does `b.status = 'confirmed'` belong? Putting it in `WHERE` drops Room B and Room C! Put `AND b.status = 'confirmed'` inside the `LEFT JOIN ... ON` clause."
+  ],
+  "explainHtml": "<p><strong>Step 1 (LEFT JOIN with ON filter):</strong> <code>FROM rooms r LEFT JOIN bookings b ON b.room_id = r.id AND b.status = 'confirmed'</code> produces:</p><ul><li><code>(1, 'A', 10, 'confirmed')</code></li><li><code>(2, 'B', NULL, NULL)</code> \u2014 preserved!</li><li><code>(3, 'C', NULL, NULL)</code> \u2014 preserved because booking 12 was cancelled!</li></ul><p><strong>Step 2 (GROUP BY + COUNT(b.id)):</strong> Counting <code>b.id</code> ignores NULL, yielding <code>A=1, B=0, C=0</code>. Equivalent solutions using <code>SUM(CASE WHEN b.status = 'confirmed' THEN 1 ELSE 0 END)</code> also pass all tests!</p>",
+  "remediation": {
+    "message": "Review how SQL evaluates ON before WHERE and why COUNT(b.id) ignores NULL.",
+    "href": "../ebook/07-advanced-sql.html#on-vs-where-trap",
+    "linkText": "Read Section: The ON vs WHERE Trap"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Starter dataset: A=1, B=0, C=0 (confirmed bookings only, empty rooms preserved)",
+      "orderMatters": true,
+      "expectedRows": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Fresh dataset: adding Room D (no bookings) and a second confirmed booking on Room C -> A=1, B=0, C=1, D=0",
+      "orderMatters": true,
+      "setupSql": "CREATE TABLE rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE bookings (id INTEGER PRIMARY KEY, room_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO rooms (id, name) VALUES (1, 'A'), (2, 'B'), (3, 'C'), (4, 'D');\nINSERT INTO bookings (id, room_id, status) VALUES\n  (10, 1, 'confirmed'),\n  (11, 1, 'cancelled'),\n  (12, 3, 'cancelled'),\n  (13, 3, 'confirmed');",
+      "expectedRows": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "D",
+          0
+        ]
+      ]
+    }
+  ]
+}

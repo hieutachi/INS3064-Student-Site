@@ -1,0 +1,1386 @@
+{
+  "groups": [
+    {
+      "id": "G1",
+      "name": "Group 1: Students & Academic Life",
+      "topics": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "Group 2: Student Services & Campus Life",
+      "topics": [
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "Group 3: Academic Management & Curriculum",
+      "topics": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "Group 4: Technology, Labs & Assets",
+      "topics": [
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "G5",
+      "name": "Group 5: Administration & Support Services",
+      "topics": [
+        "13",
+        "14",
+        "15"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "01",
+      "group": "G1",
+      "title": "Student Capstone Project & Supervisor Assignment System",
+      "shortTitle": "Capstone Supervisor Portal",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Academic",
+        "Matching",
+        "Quota"
+      ],
+      "context": "Each semester, hundreds of students register for capstone projects. The system must assign supervisors, enforce per-supervisor student limits, and prevent duplicate project titles.",
+      "webGoal": "A portal where students register topics, lecturers approve them, and the department assigns supervisors and monitors milestone progress.",
+      "actors": [
+        "Student",
+        "Lecturer (Supervisor)",
+        "Department Admin"
+      ],
+      "userStories": [
+        "As a Student, I want to propose a capstone title with technology keywords so the system suggests available supervisors.",
+        "As a Lecturer, I want to approve or request changes on registrations without exceeding my 8-student quota.",
+        "As a Department Admin, I want to lock milestone forms after deadlines and export department-wide progress."
+      ],
+      "rules": [
+        "Matching Logic: Suggest suitable supervisors by matching technology keywords and checking remaining quota (max 8 students/supervisor/semester).",
+        "Constraint Checking: Reject duplicate titles within the same major and block a student from holding two active registrations simultaneously.",
+        "Milestone Tracking: Lock Proposal, Mid-term, and Final submission forms once deadlines pass and aggregate department progress."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts (Student, Lecturer, Admin)",
+          "member": "A"
+        },
+        {
+          "name": "students",
+          "desc": "Student profiles and majors",
+          "member": "A"
+        },
+        {
+          "name": "lecturers",
+          "desc": "Lecturer profiles, expertise keywords, quota",
+          "member": "A"
+        },
+        {
+          "name": "topics",
+          "desc": "Capstone project topics and keywords",
+          "member": "B"
+        },
+        {
+          "name": "topic_registrations",
+          "desc": "Student topic registrations and approval status",
+          "member": "B"
+        },
+        {
+          "name": "topic_assignments",
+          "desc": "Supervisor assignments per topic",
+          "member": "B"
+        },
+        {
+          "name": "milestones",
+          "desc": "Milestone definitions and lock deadlines",
+          "member": "C"
+        },
+        {
+          "name": "milestone_submissions",
+          "desc": "Student deliverables per milestone",
+          "member": "C"
+        },
+        {
+          "name": "evaluation_scores",
+          "desc": "Supervisor and committee scores per milestone",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Given a supervisor with 8 assigned students, reject the 9th assignment and return the next matching supervisor with remaining capacity.",
+        "s06Entity": "Separate `topics`, `topic_registrations`, and `topic_assignments` so rejected proposals keep history while active assignments enforce unique student ownership.",
+        "s07Empty": "List all supervisors including those with 0 assigned capstone students this semester (LEFT JOIN `lecturers` -> `topic_assignments`).",
+        "s10Flow": "Run a PDO transaction that checks supervisor quota + title uniqueness before inserting into `topic_registrations`.",
+        "s13Rbac": "Students can only edit their own unapproved proposal; Lecturers approve only topics in their expertise; Admins manage quotas and lock dates.",
+        "finalDemo": "Demo quota cap rejection at 8/8, duplicate title check in the same major, and department milestone completion report."
+      },
+      "defenseQuestions": [
+        "How does your database prevent two students in the same major from registering the exact same capstone title concurrently?",
+        "Why did you separate `topic_registrations` from `topic_assignments` instead of storing supervisor_id on `students`?",
+        "What happens if a lecturer's quota is reduced from 8 to 6 after 7 students are already assigned?"
+      ]
+    },
+    {
+      "id": "02",
+      "group": "G1",
+      "title": "Project-Based Learning Tracker",
+      "shortTitle": "PBL Sprint Tracker",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Agile",
+        "Audit Log",
+        "Scoring"
+      ],
+      "context": "Many ISchool courses run project-based learning with sprints, backlogs, demos, and peer reviews. Managing them via Excel and chat groups causes lost audit trails.",
+      "webGoal": "Manage course backlogs, user stories, sprints, task assignments, and real-time contribution metrics for fair grading.",
+      "actors": [
+        "Student Member",
+        "Team Lead",
+        "Course Lecturer"
+      ],
+      "userStories": [
+        "As a Team Lead, I want to pull user stories into a sprint and see a warning if total story points exceed team capacity.",
+        "As a Student, I want every task status change logged automatically so my work is visible at grading time.",
+        "As a Lecturer, I want to export individual contribution scores calculated from completed tasks, story points, and peer reviews."
+      ],
+      "rules": [
+        "Sprint & Backlog Logic: Sum story points pulled into a sprint and warn or block when team capacity is exceeded.",
+        "Activity Log: Automatically record actor, old status, new status, and timestamp for every task transition.",
+        "Contribution Score: Compute each member's contribution score from completed tasks, story points, and peer reviews."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Student and lecturer accounts",
+          "member": "A"
+        },
+        {
+          "name": "courses",
+          "desc": "Courses using PBL",
+          "member": "A"
+        },
+        {
+          "name": "project_groups",
+          "desc": "Project teams per course",
+          "member": "A"
+        },
+        {
+          "name": "sprints",
+          "desc": "Group sprints with capacity and dates",
+          "member": "B"
+        },
+        {
+          "name": "user_stories",
+          "desc": "Backlog user stories with story points",
+          "member": "B"
+        },
+        {
+          "name": "tasks",
+          "desc": "Detailed tasks under user stories",
+          "member": "B"
+        },
+        {
+          "name": "task_assignments",
+          "desc": "Task ownership per member",
+          "member": "C"
+        },
+        {
+          "name": "activity_logs",
+          "desc": "Immutable audit log of status transitions",
+          "member": "C"
+        },
+        {
+          "name": "peer_reviews",
+          "desc": "Cross-member evaluation scores and comments",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Sum story points in a sprint array; return an over-capacity warning when total points exceed the team's 25-point sprint cap.",
+        "s06Entity": "Separate `tasks`, `task_assignments`, and `activity_logs` so reassigning a task never erases who completed earlier work.",
+        "s07Empty": "Report all team members including members with 0 completed tasks in Sprint 2 (LEFT JOIN `users` -> `task_assignments`).",
+        "s10Flow": "Update task status and insert an `activity_logs` row inside one PDO transaction so no status change is unlogged.",
+        "s13Rbac": "Students update tasks only inside their own group; Lecturers view all groups and export contribution reports.",
+        "finalDemo": "Demo sprint capacity warning, immutable status change audit trail, and exported individual contribution score table."
+      },
+      "defenseQuestions": [
+        "How do you prevent a student from gaming the contribution score by toggling a task between Done and In Progress repeatedly?",
+        "Why must `activity_logs` be append-only rather than overwriting a single `updated_by` column on `tasks`?",
+        "How does your SQL handle a member who received peer reviews but completed zero tasks?"
+      ]
+    },
+    {
+      "id": "03",
+      "group": "G1",
+      "title": "Attendance & Classroom Engagement Tracker",
+      "shortTitle": "Attendance & Engagement",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Attendance",
+        "Scoring",
+        "Alerts"
+      ],
+      "context": "Classes combine QR, time-based codes, and manual attendance with Q&A and mini-quizzes, making it difficult to compute fair participation indexes.",
+      "webGoal": "Manage sessions, multi-method attendance, interaction logs, and early-warning alerts for at-risk students.",
+      "actors": [
+        "Student",
+        "Lecturer",
+        "Academic Advisor"
+      ],
+      "userStories": [
+        "As a Student, I want to check in with a time-limited code and view my verified attendance history.",
+        "As a Lecturer, I want to configure point weights for Q&A answers and quizzes to generate a participation index.",
+        "As an Academic Advisor, I want automatic alerts for students falling below the 80% attendance threshold."
+      ],
+      "rules": [
+        "Flexible Attendance: Support QR, time-based code, and manual check-ins while preserving dispute history.",
+        "Engagement Score: Compute participation index using configurable weights (e.g., correct answer = 2 pts, discussion = 1 pt).",
+        "Alert Engine: Flag students exceeding absence thresholds (<80% attendance) or low engagement for advisor review."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Student, lecturer, advisor accounts",
+          "member": "A"
+        },
+        {
+          "name": "courses",
+          "desc": "Course catalog",
+          "member": "A"
+        },
+        {
+          "name": "class_sessions",
+          "desc": "Individual scheduled sessions",
+          "member": "A"
+        },
+        {
+          "name": "attendance_records",
+          "desc": "Student attendance status per session",
+          "member": "B"
+        },
+        {
+          "name": "attendance_methods",
+          "desc": "Method definitions (QR, Code, Manual)",
+          "member": "B"
+        },
+        {
+          "name": "quiz_sessions",
+          "desc": "In-class mini-quiz definitions",
+          "member": "B"
+        },
+        {
+          "name": "quiz_submissions",
+          "desc": "Student quiz responses and scores",
+          "member": "C"
+        },
+        {
+          "name": "interaction_logs",
+          "desc": "Q&A and discussion interaction events",
+          "member": "C"
+        },
+        {
+          "name": "engagement_scores",
+          "desc": "Aggregated participation scores per semester",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Compute attendance percentage and engagement points from session arrays; flag students below 80% attendance as Final-Exam Ineligible.",
+        "s06Entity": "Separate `class_sessions`, `attendance_methods`, and `attendance_records` with a unique `(session_id, student_id)` constraint.",
+        "s07Empty": "List all enrolled students including those with 0 Q&A interactions so quiet students appear in advisor alerts.",
+        "s10Flow": "Verify an active session code and insert into `attendance_records` with duplicate-checkin protection via PDO.",
+        "s13Rbac": "Students submit check-ins and view only their own records; Lecturers edit attendance; Advisors view cross-course risk alerts.",
+        "finalDemo": "Demo expired code rejection, configurable engagement score calculation, and automatic <80% absence alert list."
+      },
+      "defenseQuestions": [
+        "How do you prevent a student from checking in twice for the same session using two different methods (QR + manual)?",
+        "How do you store an attendance correction without losing the original check-in timestamp for dispute resolution?",
+        "How does your query compute attendance percentage when a course has held 10 of 15 sessions so far?"
+      ]
+    },
+    {
+      "id": "04",
+      "group": "G2",
+      "title": "Dormitory Management & Room Booking System",
+      "shortTitle": "Dormitory Booking",
+      "difficulty": "Advanced",
+      "tags": [
+        "Allocation",
+        "Billing",
+        "Priority"
+      ],
+      "context": "Local and international students apply for dormitory beds with strict building/room capacity limits, gender rules, and policy priority tiers.",
+      "webGoal": "Manage room registrations, capacity-safe bed assignments, rental contracts, monthly utility billing, and rule violation tracking.",
+      "actors": [
+        "Student",
+        "Dormitory Manager",
+        "Finance Officer"
+      ],
+      "userStories": [
+        "As a Student, I want to apply for a room type and view my contract and monthly utility invoice.",
+        "As a Dormitory Manager, I want auto-allocation to respect gender, program, policy priority, and maximum bed count.",
+        "As a Finance Officer, I want invoices generated from room rates plus monthly electricity/water readings."
+      ],
+      "rules": [
+        "Room Allocation Logic: Assign beds by gender, program, and policy priority without ever exceeding room max bed count.",
+        "Billing Engine: Compute monthly invoices from contract duration, room type rate, and utility meter deltas.",
+        "Violation Tracking: Deduct behavior points per violation and flag contracts for termination review past threshold."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts",
+          "member": "A"
+        },
+        {
+          "name": "students",
+          "desc": "Student profiles, gender, priority tier",
+          "member": "A"
+        },
+        {
+          "name": "buildings",
+          "desc": "Dormitory buildings and rules",
+          "member": "A"
+        },
+        {
+          "name": "rooms",
+          "desc": "Rooms with bed capacity and base rate",
+          "member": "B"
+        },
+        {
+          "name": "room_registrations",
+          "desc": "Semester room applications",
+          "member": "B"
+        },
+        {
+          "name": "contracts",
+          "desc": "Active and historical bed contracts",
+          "member": "B"
+        },
+        {
+          "name": "invoices",
+          "desc": "Room and utility invoices",
+          "member": "C"
+        },
+        {
+          "name": "utility_readings",
+          "desc": "Monthly electricity/water meter readings",
+          "member": "C"
+        },
+        {
+          "name": "violation_records",
+          "desc": "Rule violations and point deductions",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Sort applicants by policy priority tier and reject room assignment if occupied beds already equal room capacity.",
+        "s06Entity": "Separate `rooms`, `room_registrations`, and `contracts` so rejected applications and past semester contracts stay auditable.",
+        "s07Empty": "Report all dormitory rooms including rooms with 0 active contracts (empty rooms available for allocation).",
+        "s10Flow": "Check active bed count in a PDO transaction before inserting a new `contracts` row.",
+        "s13Rbac": "Students view only their own contract and invoices; Dorm Managers assign rooms and log violations; Finance marks invoices paid.",
+        "finalDemo": "Demo priority bed allocation hitting capacity cap, utility delta billing calculation, and violation termination flag."
+      },
+      "defenseQuestions": [
+        "How does your billing logic prevent negative utility charges if a meter reading is entered out of order?",
+        "Why should `invoices` store the billed room rate instead of always recalculating from `rooms.base_rate`?",
+        "How do you prevent two managers from assigning the last bed in Room 204 to two students at the same time?"
+      ]
+    },
+    {
+      "id": "05",
+      "group": "G2",
+      "title": "Student Club & Event Management Platform",
+      "shortTitle": "Club & Event Platform",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Events",
+        "Check-in",
+        "Points"
+      ],
+      "context": "Student clubs and the Student Affairs Office run dozens of events per semester, requiring capacity-safe registration, anti-duplicate check-in, and activity point tracking.",
+      "webGoal": "Centralize club membership, event registration, check-in verification, activity point accrual, and participation certificates.",
+      "actors": [
+        "Student",
+        "Club Board",
+        "Student Affairs Office (SAO)"
+      ],
+      "userStories": [
+        "As a Student, I want to register for campus events, see my accumulated activity points, and download certificates.",
+        "As a Club Board member, I want to manage only my own club's events and prevent duplicate check-in scans.",
+        "As an SAO Officer, I want to configure point rules by event category and export semester point summaries."
+      ],
+      "rules": [
+        "Event Registration & Check-in: Enforce capacity limits on registration and prevent duplicate check-ins per attendee.",
+        "Activity Points: Automatically award configured event points upon verified check-in and aggregate per semester.",
+        "Role & Permission: Club Board can edit only their own club's events; SAO oversees all clubs and point rules."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts",
+          "member": "A"
+        },
+        {
+          "name": "clubs",
+          "desc": "Registered student clubs",
+          "member": "A"
+        },
+        {
+          "name": "club_members",
+          "desc": "Club memberships and board roles",
+          "member": "A"
+        },
+        {
+          "name": "events",
+          "desc": "Club events with capacity and point rule",
+          "member": "B"
+        },
+        {
+          "name": "event_registrations",
+          "desc": "Student event signups and ticket tokens",
+          "member": "B"
+        },
+        {
+          "name": "checkin_logs",
+          "desc": "Verified check-in timestamps",
+          "member": "B"
+        },
+        {
+          "name": "activity_point_rules",
+          "desc": "Point weights by event type",
+          "member": "C"
+        },
+        {
+          "name": "student_points",
+          "desc": "Aggregated activity points per semester",
+          "member": "C"
+        },
+        {
+          "name": "certificates",
+          "desc": "Issued participation certificates",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Reject a registration when `registered_count >= capacity` and reject a second check-in scan for the same registration token.",
+        "s06Entity": "Separate `events`, `event_registrations`, and `checkin_logs` so registration never implies attendance without check-in.",
+        "s07Empty": "Report every published event including newly announced events with 0 registrations (LEFT JOIN `events` -> `event_registrations`).",
+        "s10Flow": "Record a check-in and increment `student_points` atomically in a PDO transaction.",
+        "s13Rbac": "Club Board A receives HTTP 403 when attempting to edit Club B's event; SAO can approve all clubs.",
+        "finalDemo": "Demo capacity limit block, duplicate check-in rejection, club-scoped permission enforcement, and semester point export."
+      },
+      "defenseQuestions": [
+        "How does your backend guarantee Club A's board member cannot edit Club B's event by changing `?event_id=` in the URL?",
+        "Why should check-in logs be stored separately from event registrations?",
+        "What happens to a student's points if an event is cancelled after registrations opened?"
+      ]
+    },
+    {
+      "id": "06",
+      "group": "G2",
+      "title": "Campus Services Booking System",
+      "shortTitle": "Campus Services Booking",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Booking",
+        "Policies",
+        "Usage Reports"
+      ],
+      "context": "Campus study rooms, specialized labs, sports courts, and media studios suffer from double-bookings, unfair peak-hour hogging, and missing utilization data.",
+      "webGoal": "A centralized booking portal enforcing conflict checks, weekly peak-hour limits, supervisor approvals, and utilization reporting.",
+      "actors": [
+        "Student",
+        "Lab Supervisor / Staff",
+        "Campus Facilities Admin"
+      ],
+      "userStories": [
+        "As a Student, I want to see available slots and book a study room or court without double-booking conflicts.",
+        "As a Lab Supervisor, I want lab bookings routed to my approval queue before confirmation.",
+        "As a Facilities Admin, I want weekly peak-hour usage reports including unused resources so we optimize opening hours."
+      ],
+      "rules": [
+        "Resource Booking Engine: Prevent overlapping bookings so at most one active booking exists per resource, date, and time slot.",
+        "Policy Rules: Enforce 'max 2 peak-hour bookings per student per week' and require supervisor approval for specialized labs.",
+        "Usage Reporting: Aggregate booking frequency and peak-hour occupancy across all resources, including zero-booking rooms."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Student, supervisor, admin accounts",
+          "member": "A"
+        },
+        {
+          "name": "resource_categories",
+          "desc": "Categories (study rooms, labs, courts, studios)",
+          "member": "A"
+        },
+        {
+          "name": "resources",
+          "desc": "Bookable campus resources with capacity",
+          "member": "A"
+        },
+        {
+          "name": "time_slots",
+          "desc": "Operating slots and peak-hour flags",
+          "member": "B"
+        },
+        {
+          "name": "bookings",
+          "desc": "Resource bookings by date, slot, and status",
+          "member": "B"
+        },
+        {
+          "name": "booking_policies",
+          "desc": "Weekly caps and approval rules per category",
+          "member": "B"
+        },
+        {
+          "name": "approvals",
+          "desc": "Supervisor approval/rejection audit trail",
+          "member": "C"
+        },
+        {
+          "name": "cancellations",
+          "desc": "Cancellation records with timestamps and reasons",
+          "member": "C"
+        },
+        {
+          "name": "usage_reports",
+          "desc": "Weekly and monthly utilization summaries",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "A student who already booked 2 peak-hour slots this week must have their 3rd peak-hour booking rejected by the policy function.",
+        "s06Entity": "Model `resources` \u2013 `time_slots` \u2013 `bookings` with `booking_date` and `status` so cancelled bookings free the slot for re-booking without deleting history.",
+        "s07Empty": "Count confirmed bookings per room while keeping empty Room B at 0 (`LEFT JOIN` + `COUNT(b.id)` + `status = 'confirmed'` in `ON`).",
+        "s10Flow": "Two concurrent booking requests for the same resource + date + slot result in exactly one confirmed booking and one clean conflict error.",
+        "s13Rbac": "Students can cancel only their own upcoming bookings; Supervisors approve only resources within their assigned category/lab.",
+        "finalDemo": "Demo double-booking conflict rejection, 2-peak-slots/week policy enforcement, and peak-hour usage report with empty rooms."
+      },
+      "defenseQuestions": [
+        "Why did you keep cancelled bookings in `bookings` (plus `cancellations`) instead of deleting the row, and how do you still allow re-booking that slot?",
+        "Where must `b.status = 'confirmed'` be placed in a LEFT JOIN report so unused rooms are not dropped?",
+        "How does your server stop a student from cancelling another student's booking by forging `booking_id` in POST?"
+      ]
+    },
+    {
+      "id": "07",
+      "group": "G3",
+      "title": "Class Scheduling & Teaching Load Planner",
+      "shortTitle": "Teaching Load Planner",
+      "difficulty": "Advanced",
+      "tags": [
+        "Scheduling",
+        "Constraints",
+        "Scenarios"
+      ],
+      "context": "Each semester the academic office opens class sections and assigns rooms and lecturers while avoiding time conflicts and balancing full-time vs. adjunct loads.",
+      "webGoal": "Manage semester sections, conflict-free schedules, teaching hour load tracking, and draft scenario comparisons.",
+      "actors": [
+        "Academic Scheduler",
+        "Lecturer",
+        "Dean / Department Head"
+      ],
+      "userStories": [
+        "As an Academic Scheduler, I want the backend to reject any room, lecturer, or time-slot collision immediately.",
+        "As a Dean, I want automatic under-load and over-load reports compared against each lecturer's standard hours.",
+        "As a Scheduler, I want to save two draft assignment scenarios and compare total adjunct hours before publishing."
+      ],
+      "rules": [
+        "Constraint-based Scheduling: Reject class assignments that cause room, lecturer, or time-slot overlap.",
+        "Workload Calculation: Sum assigned teaching hours per lecturer per semester and flag under-load or over-load.",
+        "Scenario Comparison: Save multiple draft scenarios and compare adjunct hours and max classes per lecturer."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts",
+          "member": "A"
+        },
+        {
+          "name": "lecturers",
+          "desc": "Lecturer profiles, expertise, hour standards",
+          "member": "A"
+        },
+        {
+          "name": "subjects",
+          "desc": "Subject catalog and credit hours",
+          "member": "A"
+        },
+        {
+          "name": "semesters",
+          "desc": "Semesters and academic years",
+          "member": "B"
+        },
+        {
+          "name": "class_sections",
+          "desc": "Opened class sections per semester",
+          "member": "B"
+        },
+        {
+          "name": "teaching_assignments",
+          "desc": "Lecturer-to-section assignments by scenario",
+          "member": "B"
+        },
+        {
+          "name": "classrooms",
+          "desc": "Classrooms with seating capacity",
+          "member": "C"
+        },
+        {
+          "name": "schedules",
+          "desc": "Weekly day/slot room schedule per section",
+          "member": "C"
+        },
+        {
+          "name": "workload_reports",
+          "desc": "Semester teaching hour summaries",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Check a proposed `(lecturer_id, room_id, day, slot)` against existing schedule arrays and return the exact collision type.",
+        "s06Entity": "Separate `class_sections`, `teaching_assignments`, and `schedules` so multiple scenarios share the same course catalog cleanly.",
+        "s07Empty": "Report all lecturers including those with 0 assigned hours this semester (under-load alert via LEFT JOIN).",
+        "s10Flow": "Insert a schedule row inside a PDO transaction after verifying zero room or lecturer overlap.",
+        "s13Rbac": "Lecturers view their own timetable and submit availability; Schedulers edit drafts; Deans finalize the winning scenario.",
+        "finalDemo": "Demo room/lecturer conflict rejection, over-load/under-load calculation, and side-by-side scenario metrics."
+      },
+      "defenseQuestions": [
+        "How do you model overlapping time ranges (e.g., 08:00\u201310:30 vs 09:30\u201311:30) in SQL?",
+        "Why should `workload_reports` be reproducible from `teaching_assignments` rather than manually edited?",
+        "How do you prevent a draft scenario's assignments from colliding with another draft scenario?"
+      ]
+    },
+    {
+      "id": "08",
+      "group": "G3",
+      "title": "Learning Outcome & Rubric Assessment System (CLO\u2013PLO Mapping)",
+      "shortTitle": "CLO\u2013PLO Rubric System",
+      "difficulty": "Advanced",
+      "tags": [
+        "Accreditation",
+        "Rubrics",
+        "Analytics"
+      ],
+      "context": "AUN-QA and ABET accredited programs require transparent mapping between Course Learning Outcomes (CLOs), Program Learning Outcomes (PLOs), rubrics, and student score evidence.",
+      "webGoal": "Manage CLO\u2013PLO weight matrices, build assessment rubrics, compute CLO scores, and export program attainment reports.",
+      "actors": [
+        "Course Lecturer",
+        "Program Coordinator",
+        "QA Accreditation Officer"
+      ],
+      "userStories": [
+        "As a Program Coordinator, I want to maintain weighted CLO\u2013PLO mappings and verify weights sum correctly.",
+        "As a Lecturer, I want to enter rubric criterion scores and have CLO attainment calculated automatically.",
+        "As a QA Officer, I want semester attainment reports aggregated by course and program for accreditation audits."
+      ],
+      "rules": [
+        "CLO\u2013PLO Matrix: Store weighted many-to-many CLO\u2013PLO mappings and validate weight totals.",
+        "Rubric Engine: Define criteria, levels, and weights per assessment; auto-compute weighted CLO scores from rubric inputs.",
+        "Attainment Reporting: Aggregate class-level CLO and program-level PLO attainment per semester."
+      ],
+      "tables": [
+        {
+          "name": "programs",
+          "desc": "Degree programs",
+          "member": "A"
+        },
+        {
+          "name": "plos",
+          "desc": "Program learning outcomes",
+          "member": "A"
+        },
+        {
+          "name": "subjects",
+          "desc": "Courses/subjects",
+          "member": "A"
+        },
+        {
+          "name": "clos",
+          "desc": "Course learning outcomes",
+          "member": "B"
+        },
+        {
+          "name": "clo_plo_mappings",
+          "desc": "Weighted CLO\u2013PLO junction table",
+          "member": "B"
+        },
+        {
+          "name": "assessments",
+          "desc": "Graded assessments per course",
+          "member": "B"
+        },
+        {
+          "name": "rubrics",
+          "desc": "Rubric criteria and weights per assessment",
+          "member": "C"
+        },
+        {
+          "name": "rubric_scores",
+          "desc": "Student scores per rubric criterion",
+          "member": "C"
+        },
+        {
+          "name": "attainment_reports",
+          "desc": "Aggregated CLO/PLO attainment summaries",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Validate that rubric criterion weights sum to 100% and compute weighted CLO attainment percentage from sample student scores.",
+        "s06Entity": "Use `clo_plo_mappings` as an explicit N:M junction table carrying `contribution_weight` instead of comma-separated PLO lists.",
+        "s07Empty": "Report every PLO including any PLO with 0 mapped CLOs or 0 scored assessments (accreditation gap finder).",
+        "s10Flow": "Save rubric scores via PDO prepared statements and recalculate the course's CLO attainment summary.",
+        "s13Rbac": "Lecturers score only their assigned courses; QA Officers lock mappings and export program-wide reports.",
+        "finalDemo": "Demo weight validation, live rubric-to-CLO calculation, and PLO gap/attainment export."
+      },
+      "defenseQuestions": [
+        "Why is storing PLO IDs as a comma-separated string inside `clos` a 1NF violation?",
+        "How does your query avoid dividing by zero when a CLO has no scored assessments yet?",
+        "How do you handle historical attainment reports if a CLO\u2013PLO weight changes next academic year?"
+      ]
+    },
+    {
+      "id": "09",
+      "group": "G3",
+      "title": "Internship Management & Company Evaluation System",
+      "shortTitle": "Internship & Evaluation",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Internship",
+        "Dual Grading",
+        "Compliance"
+      ],
+      "context": "ISchool students intern at local and international companies; managing company quotas, weekly journals, and dual company/lecturer grading requires structured tracking.",
+      "webGoal": "Track the full internship lifecycle from company registration and supervisor matching to weekly journals and weighted final grades.",
+      "actors": [
+        "Student Intern",
+        "Company Mentor",
+        "Faculty Supervisor"
+      ],
+      "userStories": [
+        "As a Student, I want to apply for an approved company position and submit weekly journals on schedule.",
+        "As a Company Mentor, I want to submit my structured evaluation score for my assigned intern only.",
+        "As a Faculty Supervisor, I want weighted final grades (e.g., 60% Company / 40% Lecturer) and alerts for missing journals."
+      ],
+      "rules": [
+        "Matching & Approval: Validate field alignment and remaining company seat quota before approving registrations.",
+        "Dual Evaluation: Merge Company and Lecturer scores with configurable weights (e.g., 60/40) into final internship grades.",
+        "Compliance Check: Flag interns missing consecutive weekly journals as at-risk of failing compliance."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Student, mentor, supervisor accounts",
+          "member": "A"
+        },
+        {
+          "name": "companies",
+          "desc": "Partner companies and field tags",
+          "member": "A"
+        },
+        {
+          "name": "internship_positions",
+          "desc": "Open positions with seat quotas",
+          "member": "A"
+        },
+        {
+          "name": "internship_registrations",
+          "desc": "Student applications and approval status",
+          "member": "B"
+        },
+        {
+          "name": "internship_assignments",
+          "desc": "Faculty supervisor and mentor links",
+          "member": "B"
+        },
+        {
+          "name": "weekly_journals",
+          "desc": "Weekly progress logs by interns",
+          "member": "B"
+        },
+        {
+          "name": "company_evaluations",
+          "desc": "Company mentor rubric evaluations",
+          "member": "C"
+        },
+        {
+          "name": "lecturer_evaluations",
+          "desc": "Faculty supervisor evaluations",
+          "member": "C"
+        },
+        {
+          "name": "final_grades",
+          "desc": "Weighted merged internship grades",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Merge company (60%) and lecturer (40%) scores, returning 'Pending' if either evaluation is missing rather than treating missing as 0.",
+        "s06Entity": "Separate `company_evaluations`, `lecturer_evaluations`, and `final_grades` so each evaluator's record is independently auditable.",
+        "s07Empty": "List all active interns including those with 0 submitted weekly journals in the last 14 days (compliance risk report).",
+        "s10Flow": "Approve an internship registration while decrementing available company seats inside a PDO transaction.",
+        "s13Rbac": "Company Mentors see only their assigned interns; Students cannot edit locked evaluations; Faculty Supervisors finalize grades.",
+        "finalDemo": "Demo quota-checked approval, missing-journal risk alert, and 60/40 weighted grade calculation."
+      },
+      "defenseQuestions": [
+        "How do you distinguish between a student who scored 0 from a company versus a company that has not submitted an evaluation yet?",
+        "Why should weekly journal submission timestamps be set by the server rather than trusting a hidden form field?",
+        "How do you ensure Company Mentor A cannot view Company Mentor B's intern evaluations?"
+      ]
+    },
+    {
+      "id": "10",
+      "group": "G4",
+      "title": "Lab & Equipment Management System",
+      "shortTitle": "Lab Equipment Manager",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Inventory",
+        "Maintenance",
+        "Incidents"
+      ],
+      "context": "AI, IoT, and Multimedia labs share expensive cameras, sensors, and GPUs that need borrow tracking, periodic calibration, and damage incident accounting.",
+      "webGoal": "Manage lab equipment inventory, check-in/check-out records, maintenance schedules, and damage penalty logs.",
+      "actors": [
+        "Student Borrower",
+        "Lab Technician",
+        "Lab Manager"
+      ],
+      "userStories": [
+        "As a Student, I want to check available lab equipment and submit borrow requests.",
+        "As a Lab Technician, I want checkout blocked if an item is already borrowed or overdue for calibration.",
+        "As a Lab Manager, I want damage reports to calculate compensation from damage severity and asset value."
+      ],
+      "rules": [
+        "Check-in/Check-out Logic: Track live availability and block borrowing when an item is checked out or in maintenance.",
+        "Maintenance & Calibration: Auto-schedule periodic calibration based on usage hours or time cycles.",
+        "Damage & Penalty: Log returned damage incidents and compute compensation from severity tier and asset value."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts",
+          "member": "A"
+        },
+        {
+          "name": "labs",
+          "desc": "AI, IoT, Multimedia labs",
+          "member": "A"
+        },
+        {
+          "name": "equipment_categories",
+          "desc": "Equipment types and calibration cycles",
+          "member": "A"
+        },
+        {
+          "name": "equipment",
+          "desc": "Serialized assets with value and status",
+          "member": "B"
+        },
+        {
+          "name": "borrow_requests",
+          "desc": "Student equipment borrow requests",
+          "member": "B"
+        },
+        {
+          "name": "borrow_records",
+          "desc": "Actual check-out and return logs",
+          "member": "B"
+        },
+        {
+          "name": "maintenance_schedules",
+          "desc": "Upcoming calibration/service schedules",
+          "member": "C"
+        },
+        {
+          "name": "maintenance_logs",
+          "desc": "Completed maintenance history",
+          "member": "C"
+        },
+        {
+          "name": "damage_reports",
+          "desc": "Damage incidents and calculated penalties",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Compute damage compensation from asset value \u00d7 severity rate (minor 15%, major 50%, total loss 100%) and block checkout if status != 'available'.",
+        "s06Entity": "Separate `equipment`, `borrow_requests`, and `borrow_records` so declined requests never pollute physical checkout logs.",
+        "s07Empty": "Report all lab equipment including items with 0 borrows (idle assets) or 0 maintenance logs.",
+        "s10Flow": "Check out an item and update `equipment.status = 'borrowed'` atomically inside a PDO transaction.",
+        "s13Rbac": "Students create borrow requests only; Lab Technicians perform checkout/return and log damage; Lab Managers approve penalties.",
+        "finalDemo": "Demo unavailable-item checkout block, calibration schedule generation, and damage penalty calculation."
+      },
+      "defenseQuestions": [
+        "How do you guarantee an equipment item cannot be checked out twice before being returned?",
+        "Why should `damage_reports` store the asset value snapshot at incident time?",
+        "How does your SQL find items due for calibration within the next 7 days?"
+      ]
+    },
+    {
+      "id": "11",
+      "group": "G4",
+      "title": "Software License Tracker",
+      "shortTitle": "Software License Tracker",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Licenses",
+        "Expiry",
+        "Analytics"
+      ],
+      "context": "ISchool allocates paid software seats (IDEs, MATLAB, Adobe, Cloud credits) to students and faculty, risking license waste when seats expire unused.",
+      "webGoal": "Manage software license pools, seat allocation, expiry reminders, revocations, and activation analytics.",
+      "actors": [
+        "Student / Faculty",
+        "IT License Admin",
+        "Finance / Procurement"
+      ],
+      "userStories": [
+        "As a Student, I want to request a course software license and see my expiry date.",
+        "As an IT Admin, I want seat allocation blocked when a pool reaches 0 remaining seats and automated 7-day/1-day expiry alerts.",
+        "As Procurement, I want activation-rate analytics to avoid renewing unused license pools."
+      ],
+      "rules": [
+        "Allocation Engine: Enforce target-group eligibility and remaining pool seat counts before issuing a license.",
+        "Expiry Notification & Revocation: Flag licenses expiring in 7 days or 1 day and auto-revoke expired seats.",
+        "Usage Analytics: Compute activation rate (activated / allocated) per software title to guide next-year purchasing."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts and target groups",
+          "member": "A"
+        },
+        {
+          "name": "software_titles",
+          "desc": "Software catalog",
+          "member": "A"
+        },
+        {
+          "name": "license_pools",
+          "desc": "Purchased pools, seat limits, expiry dates",
+          "member": "A"
+        },
+        {
+          "name": "license_allocations",
+          "desc": "Seat assignments to users",
+          "member": "B"
+        },
+        {
+          "name": "allocation_rules",
+          "desc": "Eligibility rules by role or course",
+          "member": "B"
+        },
+        {
+          "name": "activation_logs",
+          "desc": "Confirmed software activations",
+          "member": "B"
+        },
+        {
+          "name": "expiry_notifications",
+          "desc": "7-day and 1-day reminder history",
+          "member": "C"
+        },
+        {
+          "name": "revocation_logs",
+          "desc": "Manual and automatic revocations",
+          "member": "C"
+        },
+        {
+          "name": "usage_stats",
+          "desc": "Semester activation and utilization summaries",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Reject seat issuance when `active_allocations >= pool.seat_limit` or user role fails `allocation_rules`.",
+        "s06Entity": "Separate `license_pools`, `license_allocations`, and `revocation_logs` so revoked seats return to the pool while preserving audit history.",
+        "s07Empty": "Report all software pools including pools with 0 activations (100% waste alert via LEFT JOIN).",
+        "s10Flow": "Issue a seat only after checking `seat_limit - active_count > 0` in a PDO transaction.",
+        "s13Rbac": "Users view only their own issued licenses; IT Admins allocate/revoke seats; Procurement views aggregated analytics.",
+        "finalDemo": "Demo pool exhaustion block, 7-day/1-day expiry reminder queue, and activation-rate waste report."
+      },
+      "defenseQuestions": [
+        "How do you prevent double-sending the 7-day expiry notification if the reminder script runs twice in one day?",
+        "Why should license keys never be exposed in public GET query strings or browser console logs?",
+        "How does your SQL calculate remaining seats when some allocations were revoked?"
+      ]
+    },
+    {
+      "id": "12",
+      "group": "G4",
+      "title": "Meeting Room & Hybrid Classroom Booking System",
+      "shortTitle": "Hybrid Room & AV Booking",
+      "difficulty": "Advanced",
+      "tags": [
+        "Multi-Resource",
+        "AV Health",
+        "API Hook"
+      ],
+      "context": "Hybrid classrooms combine physical rooms with cameras, microphones, and displays; booking a room without verifying AV health causes failed hybrid classes.",
+      "webGoal": "Coordinate multi-resource room + AV bookings, track equipment health status, and expose a mock meeting-platform integration hook.",
+      "actors": [
+        "Lecturer / Staff",
+        "AV Technician",
+        "Room Admin"
+      ],
+      "userStories": [
+        "As a Lecturer, I want to book a hybrid room together with a camera/mic kit in one atomic request.",
+        "As an AV Technician, I want broken equipment automatically blocked from new bookings.",
+        "As a Room Admin, I want a mock JSON API hook simulating Zoom/Teams link creation for confirmed sessions."
+      ],
+      "rules": [
+        "Multi-resource Booking: Atomically verify that BOTH the meeting room AND all requested AV equipment are free.",
+        "Health Status Log: Block booking of any equipment whose latest status is 'broken' or 'maintenance'.",
+        "Mock Integration Hook: Expose a structured JSON endpoint simulating external Zoom/Teams meeting creation."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "System accounts",
+          "member": "A"
+        },
+        {
+          "name": "meeting_rooms",
+          "desc": "Hybrid rooms with capacity",
+          "member": "A"
+        },
+        {
+          "name": "av_equipment",
+          "desc": "Cameras, microphones, displays",
+          "member": "A"
+        },
+        {
+          "name": "room_bookings",
+          "desc": "Room reservations",
+          "member": "B"
+        },
+        {
+          "name": "equipment_bookings",
+          "desc": "AV equipment linked to room bookings",
+          "member": "B"
+        },
+        {
+          "name": "booking_conflicts",
+          "desc": "Logged conflict attempts for audit",
+          "member": "B"
+        },
+        {
+          "name": "equipment_status_logs",
+          "desc": "Health status history (OK/maintenance/broken)",
+          "member": "C"
+        },
+        {
+          "name": "room_maintenance",
+          "desc": "Scheduled room maintenance windows",
+          "member": "C"
+        },
+        {
+          "name": "usage_logs",
+          "desc": "Actual session usage logs",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Reject a multi-resource booking if the room is free but one requested microphone is marked 'broken'.",
+        "s06Entity": "Link `room_bookings` and `equipment_bookings` cleanly while tracking status changes in `equipment_status_logs`.",
+        "s07Empty": "Report all hybrid rooms including rooms with 0 bookings this week so admins spot underused rooms.",
+        "s10Flow": "Insert both `room_bookings` and `equipment_bookings` inside one PDO transaction \u2014 roll back both if any item conflicts.",
+        "s13Rbac": "Staff book and cancel their own sessions; AV Technicians update equipment health; Admins manage rooms and maintenance.",
+        "finalDemo": "Demo atomic rollback when AV kit is broken, conflict logging, and mock JSON Zoom/Teams hook response."
+      },
+      "defenseQuestions": [
+        "What happens if `room_bookings` inserts successfully but `equipment_bookings` fails \u2014 how does a transaction prevent half-booked meetings?",
+        "Why should the mock Zoom/Teams integration return proper HTTP status codes and JSON headers?",
+        "How do you ensure a broken microphone cannot be booked even if someone submits its ID manually?"
+      ]
+    },
+    {
+      "id": "13",
+      "group": "G5",
+      "title": "Campus Helpdesk \u2013 IT & Facility Ticket System",
+      "shortTitle": "Campus Helpdesk",
+      "difficulty": "Intermediate",
+      "tags": [
+        "Tickets",
+        "Routing",
+        "SLA"
+      ],
+      "context": "Broken projectors, weak WiFi, LMS lockouts, and AC faults are currently reported over scattered emails and phone calls with no SLA accountability.",
+      "webGoal": "A centralized IT and facility helpdesk with keyword routing, SLA escalation, immutable status logs, and post-closure satisfaction surveys.",
+      "actors": [
+        "Requester (Student/Lecturer)",
+        "Department Staff (IT/AV/Facilities)",
+        "Helpdesk Manager"
+      ],
+      "userStories": [
+        "As a Student/Lecturer, I want to report 'Projector has no signal' and have it routed automatically to the AV/Facilities unit.",
+        "As Department Staff, I want to see only tickets assigned to my department and log every status transition.",
+        "As a Helpdesk Manager, I want overdue tickets escalated automatically and post-closure survey scores aggregated by department."
+      ],
+      "rules": [
+        "Ticket Routing: Auto-classify tickets by keyword table (e.g., 'projector' -> AV/Facilities, 'wifi' -> IT); unknown keywords go to Triage queue.",
+        "SLA & Escalation: Compute SLA deadline per category and auto-escalate overdue open tickets to management.",
+        "Satisfaction Survey: Trigger a post-closure rating survey and aggregate average service quality per department."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Requester, staff, and manager accounts",
+          "member": "A"
+        },
+        {
+          "name": "departments",
+          "desc": "Handling units (IT, Facilities/AV, Academic, Triage)",
+          "member": "A"
+        },
+        {
+          "name": "ticket_categories",
+          "desc": "Category catalog with keywords and SLA hours",
+          "member": "A"
+        },
+        {
+          "name": "tickets",
+          "desc": "Support tickets with priority, SLA due, and status",
+          "member": "B"
+        },
+        {
+          "name": "ticket_assignments",
+          "desc": "Staff assignments per ticket",
+          "member": "B"
+        },
+        {
+          "name": "ticket_comments",
+          "desc": "Threaded updates between requester and staff",
+          "member": "B"
+        },
+        {
+          "name": "ticket_status_logs",
+          "desc": "Full history of status changes and actors",
+          "member": "C"
+        },
+        {
+          "name": "escalation_logs",
+          "desc": "Overdue SLA escalation records",
+          "member": "C"
+        },
+        {
+          "name": "satisfaction_surveys",
+          "desc": "Post-closure ratings and feedback",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Route 'Projector has no signal' to the AV unit via the keyword map; route unknown descriptions into the Triage queue.",
+        "s06Entity": "Separate `tickets`, `ticket_assignments`, and `ticket_status_logs` so reassigning staff preserves the full audit trail.",
+        "s07Empty": "Report ticket counts and average survey scores for ALL departments including departments with 0 tickets (`LEFT JOIN`).",
+        "s10Flow": "Insert a new `tickets` row AND its initial `ticket_status_logs` ('open') entry atomically in a PDO transaction \u2014 never leave a ticket without a log.",
+        "s13Rbac": "Requesters track only their own tickets; Department Staff process tickets assigned to their department; Managers view escalations.",
+        "finalDemo": "Demo keyword routing ('Projector has no signal' vs unknown), SLA overdue escalation, and post-closure satisfaction report."
+      },
+      "defenseQuestions": [
+        "Why did you separate `ticket_assignments` and `ticket_status_logs` from `tickets` instead of keeping one `assigned_to` column?",
+        "How does a PDO transaction prevent an orphan ticket with no initial `ticket_status_logs` row if the second query fails?",
+        "How do you prevent a requester from submitting a satisfaction survey twice or before the ticket is closed?"
+      ]
+    },
+    {
+      "id": "14",
+      "group": "G5",
+      "title": "Document & Certificate Request System",
+      "shortTitle": "Document Request Portal",
+      "difficulty": "Advanced",
+      "tags": [
+        "Workflow",
+        "Queue",
+        "QR Verification"
+      ],
+      "context": "Students submit paper forms for enrollment letters, transcripts, and scholarship confirmations with no visibility into multi-office approval queues.",
+      "webGoal": "Online request portal with configurable multi-step approval workflows, queue metrics, and public verification codes.",
+      "actors": [
+        "Student",
+        "Office Approver (SAO/Academic/Board)",
+        "Registrar Admin"
+      ],
+      "userStories": [
+        "As a Student, I want to request an enrollment letter and track which approval step it is currently waiting on.",
+        "As an Office Approver, I want to approve or reject only the step assigned to my office in sequence.",
+        "As an External Verifier, I want to check a document's verification code on a public page to confirm authenticity."
+      ],
+      "rules": [
+        "Template & Workflow: Execute ordered multi-step approvals (Student Affairs -> Academic Office -> Board) per document type.",
+        "Queue Management: Process requests in queue order and track average turnaround time per step.",
+        "Verification Code: Generate a unique verification code on issued documents with a public read-only verification lookup."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Student and office staff accounts",
+          "member": "A"
+        },
+        {
+          "name": "document_types",
+          "desc": "Official document catalog and templates",
+          "member": "A"
+        },
+        {
+          "name": "workflow_steps",
+          "desc": "Ordered approval steps per document type",
+          "member": "A"
+        },
+        {
+          "name": "document_requests",
+          "desc": "Submitted student requests",
+          "member": "B"
+        },
+        {
+          "name": "workflow_instances",
+          "desc": "Live workflow state per request",
+          "member": "B"
+        },
+        {
+          "name": "approvals",
+          "desc": "Approve/reject decisions per step",
+          "member": "B"
+        },
+        {
+          "name": "issued_documents",
+          "desc": "Final signed document records",
+          "member": "C"
+        },
+        {
+          "name": "verification_codes",
+          "desc": "Cryptographically random codes linked to issued docs",
+          "member": "C"
+        },
+        {
+          "name": "notification_logs",
+          "desc": "Status update notifications sent to students",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Advance a workflow only when Step N is approved; reject an attempt by Step 2 (Academic Office) to approve before Step 1 (SAO) completes.",
+        "s06Entity": "Separate `workflow_steps` (blueprint) from `workflow_instances` and `approvals` (runtime history) so templates can evolve safely.",
+        "s07Empty": "Report all document types including types with 0 requests this month and average turnaround times.",
+        "s10Flow": "Record final-step approval, create `issued_documents`, and generate `verification_codes` atomically in a PDO transaction.",
+        "s13Rbac": "Students see only their own requests; each office approves only its designated step; public verifier sees minimal non-PII validity status.",
+        "finalDemo": "Demo sequential 3-step approval, out-of-order rejection, and public verification code lookup."
+      },
+      "defenseQuestions": [
+        "Why must `verification_codes` use `random_bytes()` instead of sequential integer IDs?",
+        "What minimal fields should the public verification endpoint reveal to protect student privacy?",
+        "How does your workflow prevent Step 3 from approving a request that Step 2 already rejected?"
+      ]
+    },
+    {
+      "id": "15",
+      "group": "G5",
+      "title": "Scholarship, Grant & Achievement Management System",
+      "shortTitle": "Scholarship & Grant Portal",
+      "difficulty": "Advanced",
+      "tags": [
+        "Eligibility",
+        "Ranking",
+        "Disbursement"
+      ],
+      "context": "Scholarships and grants require transparent eligibility screening (GPA, no F grades, activities), weighted committee scoring, budget-aware ranking, and disbursement tracking.",
+      "webGoal": "Manage scholarship programs, automated eligibility checks, weighted ranking within budget, and disbursement audit logs.",
+      "actors": [
+        "Student Applicant",
+        "Review Committee Member",
+        "Scholarship Admin"
+      ],
+      "userStories": [
+        "As a Student, I want immediate eligibility feedback before submitting my scholarship application.",
+        "As a Committee Member, I want to score applications against weighted criteria and view budget-capped rankings.",
+        "As a Scholarship Admin, I want to track payment disbursements and export awards by program and cohort."
+      ],
+      "rules": [
+        "Eligibility Rules: Automatically check configurable thresholds (e.g., GPA >= 3.2, 0 F grades, >= 2 activities) and flag ineligible applications.",
+        "Scoring & Ranking: Compute weighted committee totals, rank eligible applicants, and recommend awardees within program budget.",
+        "Disbursement Log: Track payment lifecycle (processing/paid) and aggregate totals by program, cohort, and faculty."
+      ],
+      "tables": [
+        {
+          "name": "users",
+          "desc": "Applicant, committee, and admin accounts",
+          "member": "A"
+        },
+        {
+          "name": "scholarship_programs",
+          "desc": "Programs with budgets and deadlines",
+          "member": "A"
+        },
+        {
+          "name": "eligibility_rules",
+          "desc": "Configurable GPA, grade, and activity rules",
+          "member": "A"
+        },
+        {
+          "name": "applications",
+          "desc": "Student scholarship applications",
+          "member": "B"
+        },
+        {
+          "name": "scoring_criteria",
+          "desc": "Weighted scoring rubric per program",
+          "member": "B"
+        },
+        {
+          "name": "evaluation_scores",
+          "desc": "Committee scores per criterion",
+          "member": "B"
+        },
+        {
+          "name": "ranking_results",
+          "desc": "Computed totals, ranks, and award recommendations",
+          "member": "C"
+        },
+        {
+          "name": "disbursements",
+          "desc": "Payment status and amounts",
+          "member": "C"
+        },
+        {
+          "name": "award_certificates",
+          "desc": "Issued scholarship certificates",
+          "member": "C"
+        }
+      ],
+      "domainExample": {
+        "s02Rule": "Evaluate an applicant against `(GPA >= 3.2, f_count == 0, activities >= 2)` and return exact failing reasons on boundary values like GPA 3.19.",
+        "s06Entity": "Separate `eligibility_rules`, `scoring_criteria`, and `evaluation_scores` so different scholarship programs use different weights in 3NF.",
+        "s07Empty": "Report all scholarship programs including programs with 0 applicants or 0 disbursements so unused funds are visible.",
+        "s10Flow": "Compute weighted totals and record `disbursements` only when cumulative awards stay within `scholarship_programs.budget`.",
+        "s13Rbac": "Applicants view only their own application; Committee Members score assigned applications; Admins disburse funds.",
+        "finalDemo": "Demo boundary GPA 3.19 rejection, weighted ranking within budget cap, and cohort disbursement summary."
+      },
+      "defenseQuestions": [
+        "How do you handle a tie in total score when remaining program budget only covers one more student?",
+        "Why must eligibility checks run again on the PHP backend even if JavaScript checked GPA in the browser?",
+        "How do you prevent double-disbursement of the same scholarship award?"
+      ]
+    }
+  ]
+}

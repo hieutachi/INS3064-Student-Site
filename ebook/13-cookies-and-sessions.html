@@ -4,378 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 13: Cookies and Sessions — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="State and authentication">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Implement secure login/logout, hardened session lifecycles, password hashing, and strict server-side Role-Based Access Control (RBAC) for at least two user roles.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_4_security_jquery/session_13_cookies_sessions.md">
-<meta name="source-sha256" content="f10b66f10f177cdc2fa7f96d30f4e5c8b8a25d91b1be553893ec26b7ea2f7f36">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 13 · Ebook</p><h1>Cookies and Sessions</h1><p class="lead">State and authentication</p><div class="head-meta"><span class="chip">Part 4 · Security and jQuery</span><span class="chip">Cookies</span><span class="chip">Sessions</span><span class="chip">Login</span></div><div class="head-actions"><a class="button-link primary" href="../slides/13-cookies-and-sessions.html">Open the slide deck</a><a class="button-link" href="../sessions/session-13.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">23 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#theory">Theory</a></li><li class="depth-2"><a href="#1-cookies">1. Cookies</a></li><li class="depth-3"><a href="#11-what-is-a-cookie">1.1 What is a Cookie?</a></li><li class="depth-3"><a href="#12-creating-cookies">1.2 Creating Cookies</a></li><li class="depth-3"><a href="#13-reading-cookies">1.3 Reading Cookies</a></li><li class="depth-3"><a href="#14-deleting-cookies">1.4 Deleting Cookies</a></li><li class="depth-2"><a href="#2-sessions">2. Sessions</a></li><li class="depth-3"><a href="#21-what-is-a-session">2.1 What is a Session?</a></li><li class="depth-3"><a href="#22-starting-a-session">2.2 Starting a Session</a></li><li class="depth-3"><a href="#23-cookie-vs-session">2.3 Cookie vs Session</a></li><li class="depth-2"><a href="#3-login-system">3. Login system</a></li><li class="depth-3"><a href="#31-database">3.1 Database</a></li><li class="depth-3"><a href="#32-register">3.2 Register</a></li><li class="depth-3"><a href="#33-login">3.3 Login</a></li><li class="depth-3"><a href="#34-auth-middleware">3.4 Auth Middleware</a></li><li class="depth-3"><a href="#35-logout">3.5 Logout</a></li><li class="depth-3"><a href="#36-protected-page">3.6 Protected Page</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-1-complete-auth-system">Exercise 1: Complete Auth System</a></li><li class="depth-2"><a href="#exercise-2-role-based-access">Exercise 2: Role-based Access</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li></ol></details><article class="doc" data-source="English/part_4_security_jquery/session_13_cookies_sessions.md"><aside class="callout is-goal minimum-path" aria-labelledby="minimum-path-h"><p class="callout-title" id="minimum-path-h">Minimum path</p><div class="callout-body"><p>Short on time, or stuck? These 3 steps are enough to keep up. Come back for the rest.</p><ol class="path-list"><li><a href="#1-cookies">Read one theory section</a><span class="path-target">1. Cookies</span></li><li><a href="#exercise-1-complete-auth-system">Build the first exercise yourself</a><span class="path-target">Exercise 1: Complete Auth System</span></li><li><a href="#key-takeaways">Test yourself</a><span class="path-target">Key takeaways</span></li></ol></div></aside><p>In this session, we will learn how to manage <strong>user state</strong> with <strong>Cookies</strong> and <strong>Sessions</strong>, and how to build a simple authentication system.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 13</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 13 · Ebook · Ullman 5e Ch. 12</p>
+  <h1>Cookies and Sessions</h1>
+  <p class="lead">Implement secure login/logout, hardened session lifecycles, password hashing, and strict server-side Role-Based Access Control (RBAC) for at least two user roles.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-13.html">Session Hub</a><a href="../ebook/13-cookies-and-sessions.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/13-cookies-and-sessions.html">Present (Slides)</a><a href="../labs/session-13.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-13/homework.html">Submit (HW13)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 13 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Understand cookies and sessions</li><li>Implement user authentication</li><li>Manage session data</li><li>Create login/logout functionality</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO7</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li>Understand <strong>cookies and sessions</strong> in PHP</li>
-<li><strong>Implement user authentication</strong></li>
-<li><strong>Manage session data</strong> effectively</li>
-<li>Create <strong>login/logout functionality</strong></li>
-<li>Build secure user sessions</li>
-</ul>
-<h2 class="part-divider" id="theory"><span>Theory</span></h2>
-<h2 id="1-cookies"><span class="h-num">1</span>Cookies<a class="anchor" href="#1-cookies" aria-label="Link to 1. Cookies">#</a></h2>
-<h3 id="11-what-is-a-cookie"><span class="h-num">1.1</span>What is a Cookie?<a class="anchor" href="#11-what-is-a-cookie" aria-label="Link to 1.1 What is a Cookie?">#</a></h3>
-<p><strong>Cookie</strong> = Small piece of data stored in the user&#39;s browser.</p>
-<p>Common use cases:</p>
-<ul><li>Remember user preferences (language, theme)</li>
-<li>&quot;Remember me&quot; login</li>
-<li>Tracking (analytics)</li>
-</ul>
-<h3 id="12-creating-cookies"><span class="h-num">1.2</span>Creating Cookies<a class="anchor" href="#12-creating-cookies" aria-label="Link to 1.2 Creating Cookies">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="15"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">15 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Create simple cookies</span>
-<span class="t-fn">setcookie</span>(<span class="t-str">&quot;username&quot;</span>, <span class="t-str">&quot;john&quot;</span>, <span class="t-fn">time</span>() <span class="t-op">+</span> <span class="t-num">3600</span>);          <span class="t-com">// 1 hour</span>
-<span class="t-fn">setcookie</span>(<span class="t-str">&quot;theme&quot;</span>, <span class="t-str">&quot;dark&quot;</span>, <span class="t-fn">time</span>() <span class="t-op">+</span> (<span class="t-num">86400</span> <span class="t-op">*</span> <span class="t-num">30</span>));     <span class="t-com">// 30 days</span>
+<div class="ebook-toolbar" data-ebook-tools="S13">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-com">// Cookie with options (PHP 7.3+)</span>
-<span class="t-fn">setcookie</span>(<span class="t-str">&quot;remember&quot;</span>, <span class="t-str">&quot;yes&quot;</span>, [
-    <span class="t-str">&#39;expires&#39;</span>  <span class="t-op">=&gt;</span> <span class="t-fn">time</span>() <span class="t-op">+</span> (<span class="t-num">86400</span> <span class="t-op">*</span> <span class="t-num">30</span>),
-    <span class="t-str">&#39;path&#39;</span>     <span class="t-op">=&gt;</span> <span class="t-str">&#39;/&#39;</span>,
-    <span class="t-str">&#39;domain&#39;</span>   <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>,
-    <span class="t-str">&#39;secure&#39;</span>   <span class="t-op">=&gt;</span> <span class="t-lit">true</span>,   <span class="t-com">// only over HTTPS</span>
-    <span class="t-str">&#39;httponly&#39;</span> <span class="t-op">=&gt;</span> <span class="t-lit">true</span>,   <span class="t-com">// not accessible via JavaScript</span>
-    <span class="t-str">&#39;samesite&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;Strict&#39;</span>
-]);
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="13-reading-cookies"><span class="h-num">1.3</span>Reading Cookies<a class="anchor" href="#13-reading-cookies" aria-label="Link to 1.3 Reading Cookies">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="9"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">9 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Read cookie</span>
-<span class="t-var">$username</span> <span class="t-op">=</span> <span class="t-var">$_COOKIE</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;Guest&#39;</span>;
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#cookies-vs-sessions">Cookies vs Sessions: Never Trust Client-Editable Cookies for Roles</a></li><li class="depth-2"><a href="#password-hashing-and-lifecycle">Password Hashing &amp; Full Login/Logout Lifecycle</a></li><li class="depth-2"><a href="#server-side-rbac-and-ownership">Server-Side RBAC &amp; Resource Ownership (Stopping IDOR)</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>CineClub hides the &#x27;Cancel Any Reservation&#x27; button when a normal member logs in. Curious, Member 7 opens DevTools, copies the POST URL `/cancel.php`, submits `reservation_id=12` (belonging to Member 3), and succeeds—because `cancel.php` only checked `if (isset($_SESSION[&#x27;user_id&#x27;]))` without verifying ownership or admin role!</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>UI-only button hiding + missing server-side ownership check created an Insecure Direct Object Reference (IDOR) vulnerability; meanwhile, login did not call `session_regenerate_id(true)`.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Explain how HTTP cookies carry an opaque session ID while real auth state stays on the server in `$_SESSION`.</li><li>Hash and verify passwords exclusively with `password_hash(..., PASSWORD_DEFAULT)` and `password_verify()`—never MD5, SHA1, or plaintext.</li><li>Harden sessions with `httponly`, `samesite=Lax`, `session_regenerate_id(true)` on login, and full cookie/session destruction on logout.</li><li>Enforce server-side RBAC + resource ownership checks for &gt;=2 roles, returning HTTP 403 even when UI links are bypassed.</li></ul>
+      </div>
+    </aside>
 
-<span class="t-com">// Check if exists</span>
-<span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$_COOKIE</span>[<span class="t-str">&#39;theme&#39;</span>])) {
-    <span class="t-var">$theme</span> <span class="t-op">=</span> <span class="t-var">$_COOKIE</span>[<span class="t-str">&#39;theme&#39;</span>];
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="14-deleting-cookies"><span class="h-num">1.4</span>Deleting Cookies<a class="anchor" href="#14-deleting-cookies" aria-label="Link to 1.4 Deleting Cookies">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="4"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">4 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Delete cookie (set expiration in the past)</span>
-<span class="t-fn">setcookie</span>(<span class="t-str">&quot;username&quot;</span>, <span class="t-str">&quot;&quot;</span>, <span class="t-fn">time</span>() <span class="t-op">-</span> <span class="t-num">3600</span>);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="2-sessions"><span class="h-num">2</span>Sessions<a class="anchor" href="#2-sessions" aria-label="Link to 2. Sessions">#</a></h2>
-<h3 id="21-what-is-a-session"><span class="h-num">2.1</span>What is a Session?<a class="anchor" href="#21-what-is-a-session" aria-label="Link to 2.1 What is a Session?">#</a></h3>
-<p><strong>Session</strong> = Data stored on the <strong>server</strong>, identified by a <strong>session ID</strong> stored in a cookie.</p>
-<p>Used for:</p>
-<ul><li>User authentication</li>
-<li>Shopping cart</li>
-<li>Temporary data between requests</li>
-</ul>
-<h3 id="22-starting-a-session"><span class="h-num">2.2</span>Starting a Session<a class="anchor" href="#22-starting-a-session" aria-label="Link to 2.2 Starting a Session">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="23"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">23 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Must be called before any output</span>
-<span class="t-fn">session_start</span>();
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Hardened Session Auth &amp; Server-Side RBAC Flow" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Hardened Session Auth &amp; Server-Side RBAC Flow</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Login POST</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">password_verify()</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Regenerate ID</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Anti-fixation</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. Opaque Cookie</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">HttpOnly + SameSite</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Route Guard</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Check role + owner</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Deny -&gt; 403</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Even if URL forged</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Hiding UI buttons is UX; checking role + ownership in PHP is security.</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>Authentication &amp; Server-Side RBAC Matrix (Stopping IDOR)</strong><span class="chip">S13 RBAC Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Actor / Attempt</th><th>Expected HTTP</th><th>Server Check in PHP</th><th>Result</th></tr></thead><tbody><tr><td>Anonymous -&gt; /book.php</td><td><span class="v-pill is-info">401 / 302 Login</span></td><td>empty($_SESSION[&#x27;user_id&#x27;])</td><td>Redirect to login</td></tr><tr><td>Student A cancels own booking</td><td><span class="v-pill is-good">200 / 303 OK</span></td><td>$row[&#x27;user_id&#x27;] === $_SESSION[&#x27;user_id&#x27;]</td><td><span class="v-pill is-good">Allowed</span></td></tr><tr><td>Student A forges Student B&#x27;s ID</td><td><span class="v-pill is-bad">403 Forbidden</span></td><td>Owner mismatch &amp;&amp; role !== &#x27;admin&#x27;</td><td><span class="v-pill is-good">Blocked on server!</span></td></tr><tr><td>Admin approves/manages</td><td><span class="v-pill is-good">200 / 303 OK</span></td><td>in_array($role, [&#x27;admin&#x27;], true)</td><td><span class="v-pill is-good">Allowed</span></td></tr></tbody></table></div></div>
+    </section>
 
-<span class="t-com">// Store data</span>
-<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>] <span class="t-op">=</span> <span class="t-num">1</span>;
-<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">=</span> <span class="t-str">&#39;john&#39;</span>;
-<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;role&#39;</span>] <span class="t-op">=</span> <span class="t-str">&#39;admin&#39;</span>;
+    <section id="cookies-vs-sessions" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Cookies vs Sessions: Never Trust Client-Editable Cookies for Roles<a class="anchor" href="#cookies-vs-sessions" aria-label="Link to Cookies vs Sessions: Never Trust Client-Editable Cookies for Roles">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> HTTP is stateless. A <strong>cookie</strong> lives in the browser and can be edited by any user in DevTools—so NEVER store `is_admin=1` or `user_id=5` directly in a plain cookie. A <strong>PHP session</strong> stores only a random opaque `PHPSESSID` cookie in the browser while keeping `$_SESSION['user_id']` and `$_SESSION['role']` safely on the server.</div><p>Configure session cookies defensively before `session_start()`: set `'httponly' => true` (blocks JS `document.cookie` theft), `'samesite' => 'Lax'` (reduces cross-site CSRF), and `'secure' => true` whenever serving over HTTPS.</p></section><section id="password-hashing-and-lifecycle" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Password Hashing &amp; Full Login/Logout Lifecycle<a class="anchor" href="#password-hashing-and-lifecycle" aria-label="Link to Password Hashing &amp; Full Login/Logout Lifecycle">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Always hash passwords with <code>password_hash($plain, PASSWORD_DEFAULT)</code> (Bcrypt/Argon2 with built-in salt) and check logins with <code>password_verify($plain, $hash)</code>. Never use plaintext, <code>md5()</code>, or <code>sha1()</code>. Immediately after successful login, call <code>session_regenerate_id(true)</code> to defeat session-fixation attacks.</div><p>On logout, clear <code>$_SESSION = []</code>, expire the session cookie via <code>setcookie(...)</code>, and call <code>session_destroy()</code>.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/src/auth.php</span><span class="code-meta"><span>PHP 8.2+</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+declare(strict_types=1);
 
-<span class="t-com">// Read data</span>
-<span class="t-var">$userId</span> <span class="t-op">=</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>] <span class="t-op">??</span> <span class="t-lit">null</span>;
-
-<span class="t-com">// Check if exists</span>
-<span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>])) {
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Logged in as: &quot;</span> <span class="t-op">.</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;username&#39;</span>];
+function startHardenedSession(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    session_set_cookie_params([
+        &#x27;lifetime&#x27; =&gt; 0,
+        &#x27;path&#x27;     =&gt; &#x27;/&#x27;,
+        &#x27;httponly&#x27; =&gt; true,
+        &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,
+        &#x27;secure&#x27;   =&gt; !empty($_SERVER[&#x27;HTTPS&#x27;]) &amp;&amp; $_SERVER[&#x27;HTTPS&#x27;] !== &#x27;off&#x27;,
+    ]);
+    session_start();
 }
 
-<span class="t-com">// Remove a session variable</span>
-<span class="t-kw">unset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;temp_data&#39;</span>]);
-
-<span class="t-com">// Destroy all session data</span>
-<span class="t-fn">session_destroy</span>();
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="23-cookie-vs-session"><span class="h-num">2.3</span>Cookie vs Session<a class="anchor" href="#23-cookie-vs-session" aria-label="Link to 2.3 Cookie vs Session">#</a></h3>
-<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Feature</th><th>Cookie</th><th>Session</th></tr></thead><tbody><tr><td>Storage</td><td>Browser</td><td>Server</td></tr><tr><td>Size</td><td>~4KB</td><td>No strict limit</td></tr><tr><td>Security</td><td>Lower (client-side)</td><td>Higher (server-side)</td></tr><tr><td>Lifetime</td><td>Configurable</td><td>Until browser close (by default)</td></tr><tr><td>Usage</td><td>Remember me, preferences</td><td>Authentication, sensitive data</td></tr></tbody></table></div>
-<h2 id="3-login-system"><span class="h-num">3</span>Login system<a class="anchor" href="#3-login-system" aria-label="Link to 3. Login system">#</a></h2>
-<h3 id="31-database"><span class="h-num">3.1</span>Database<a class="anchor" href="#31-database" aria-label="Link to 3.1 Database">#</a></h3>
-<figure class="code-block is-code" data-language="sql" data-lines="12"><figcaption><span class="code-language">SQL</span><span class="code-meta"><span class="code-lines">12 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-kw">CREATE</span> <span class="t-kw">TABLE</span> users (
-    id <span class="t-type">INT</span> <span class="t-kw">AUTO_INCREMENT</span> <span class="t-kw">PRIMARY</span> <span class="t-kw">KEY</span><span class="t-op">,</span>
-    username <span class="t-type">VARCHAR</span>(<span class="t-num">50</span>) <span class="t-kw">UNIQUE</span> <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    email <span class="t-type">VARCHAR</span>(<span class="t-num">100</span>) <span class="t-kw">UNIQUE</span> <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    password <span class="t-type">VARCHAR</span>(<span class="t-num">255</span>) <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    role <span class="t-type">ENUM</span>(<span class="t-str">&#39;admin&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;user&#39;</span>) <span class="t-kw">DEFAULT</span> <span class="t-str">&#39;user&#39;</span><span class="t-op">,</span>
-    created_at <span class="t-type">TIMESTAMP</span> <span class="t-kw">DEFAULT</span> <span class="t-lit">CURRENT_TIMESTAMP</span>
-)<span class="t-op">;</span>
-
-<span class="t-com">-- Sample user (password: 123456, hash not shown here)</span>
-<span class="t-kw">INSERT</span> <span class="t-kw">INTO</span> users (username<span class="t-op">,</span> email<span class="t-op">,</span> password<span class="t-op">,</span> role) <span class="t-kw">VALUES</span>
-(<span class="t-str">&#39;admin&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;admin@example.com&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;$2y$10$...&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;admin&#39;</span>)<span class="t-op">;</span></code></pre></figure><h3 id="32-register"><span class="h-num">3.2</span>Register<a class="anchor" href="#32-register" aria-label="Link to 3.2 Register">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="66"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">66 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// register.php</span>
-<span class="t-fn">session_start</span>();
-<span class="t-kw">require_once</span> <span class="t-str">&#39;classes/Database.php&#39;</span>;
-
-<span class="t-var">$errors</span> <span class="t-op">=</span> [];
-<span class="t-var">$data</span> <span class="t-op">=</span> [<span class="t-str">&#39;username&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>, <span class="t-str">&#39;email&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>];
-
-<span class="t-kw">if</span> (<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>] <span class="t-op">===</span> <span class="t-str">&#39;POST&#39;</span>) {
-    <span class="t-var">$data</span> <span class="t-op">=</span> [
-        <span class="t-str">&#39;username&#39;</span> <span class="t-op">=&gt;</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>),
-        <span class="t-str">&#39;email&#39;</span> <span class="t-op">=&gt;</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>),
-        <span class="t-str">&#39;password&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>,
-        <span class="t-str">&#39;confirm_password&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;confirm_password&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>,
-    ];
-    
-    <span class="t-com">// Validation</span>
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;username&#39;</span>])) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Username is required&quot;</span>;
-    } <span class="t-kw">elseif</span> (<span class="t-fn">strlen</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;username&#39;</span>]) <span class="t-op">&lt;</span> <span class="t-num">3</span>) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Username must be at least 3 characters&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;email&#39;</span>])) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Email is required&quot;</span>;
-    } <span class="t-kw">elseif</span> (<span class="t-op">!</span><span class="t-fn">filter_var</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;email&#39;</span>], <span class="t-const">FILTER_VALIDATE_EMAIL</span>)) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Invalid email&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-fn">strlen</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;password&#39;</span>]) <span class="t-op">&lt;</span> <span class="t-num">6</span>) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Password must be at least 6 characters&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-var">$data</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-op">!==</span> <span class="t-var">$data</span>[<span class="t-str">&#39;confirm_password&#39;</span>]) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;confirm_password&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Passwords do not match&quot;</span>;
-    }
-    
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$errors</span>)) {
-        <span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-        
-        <span class="t-com">// Check existing user</span>
-        <span class="t-var">$existing</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetch</span>(
-            <span class="t-str">&quot;SELECT id FROM users WHERE username = ? OR email = ?&quot;</span>,
-            [<span class="t-var">$data</span>[<span class="t-str">&#39;username&#39;</span>], <span class="t-var">$data</span>[<span class="t-str">&#39;email&#39;</span>]]
-        );
-        
-        <span class="t-kw">if</span> (<span class="t-var">$existing</span>) {
-            <span class="t-var">$errors</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Username or email already exists&quot;</span>;
-        } <span class="t-kw">else</span> {
-            <span class="t-com">// Insert user</span>
-            <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(
-                <span class="t-str">&quot;INSERT INTO users (username, email, password) VALUES (?, ?, ?)&quot;</span>,
-                [
-                    <span class="t-var">$data</span>[<span class="t-str">&#39;username&#39;</span>],
-                    <span class="t-var">$data</span>[<span class="t-str">&#39;email&#39;</span>],
-                    <span class="t-fn">password_hash</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;password&#39;</span>], <span class="t-const">PASSWORD_DEFAULT</span>),
-                ]
-            );
-            
-            <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;success&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Registration successful! Please login.&quot;</span>;
-            <span class="t-fn">header</span>(<span class="t-str">&#39;Location: login.php&#39;</span>);
-            exit;
-        }
-    }
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="33-login"><span class="h-num">3.3</span>Login<a class="anchor" href="#33-login" aria-label="Link to 3.3 Login">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="100"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">100 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// login.php</span>
-<span class="t-fn">session_start</span>();
-<span class="t-kw">require_once</span> <span class="t-str">&#39;classes/Database.php&#39;</span>;
-
-<span class="t-com">// Redirect if already logged in</span>
-<span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>])) {
-    <span class="t-fn">header</span>(<span class="t-str">&#39;Location: dashboard.php&#39;</span>);
-    exit;
-}
-
-<span class="t-var">$errors</span> <span class="t-op">=</span> [];
-<span class="t-var">$username</span> <span class="t-op">=</span> <span class="t-str">&#39;&#39;</span>;
-
-<span class="t-kw">if</span> (<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>] <span class="t-op">===</span> <span class="t-str">&#39;POST&#39;</span>) {
-    <span class="t-var">$username</span> <span class="t-op">=</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>);
-    <span class="t-var">$password</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>;
-    <span class="t-var">$remember</span> <span class="t-op">=</span> <span class="t-kw">isset</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;remember&#39;</span>]);
-    
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$username</span>) <span class="t-op">||</span> <span class="t-kw">empty</span>(<span class="t-var">$password</span>)) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;login&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Please enter username and password&quot;</span>;
-    } <span class="t-kw">else</span> {
-        <span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-        <span class="t-var">$user</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetch</span>(
-            <span class="t-str">&quot;SELECT * FROM users WHERE username = ? OR email = ?&quot;</span>,
-            [<span class="t-var">$username</span>, <span class="t-var">$username</span>]
-        );
-        
-        <span class="t-kw">if</span> (<span class="t-var">$user</span> <span class="t-op">&amp;&amp;</span> <span class="t-fn">password_verify</span>(<span class="t-var">$password</span>, <span class="t-var">$user</span>[<span class="t-str">&#39;password&#39;</span>])) {
-            <span class="t-com">// Login success</span>
-            <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>] <span class="t-op">=</span> <span class="t-var">$user</span>[<span class="t-str">&#39;id&#39;</span>];
-            <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;username&#39;</span>] <span class="t-op">=</span> <span class="t-var">$user</span>[<span class="t-str">&#39;username&#39;</span>];
-            <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;role&#39;</span>] <span class="t-op">=</span> <span class="t-var">$user</span>[<span class="t-str">&#39;role&#39;</span>];
-            
-            <span class="t-com">// Remember me via cookie (simple version)</span>
-            <span class="t-kw">if</span> (<span class="t-var">$remember</span>) {
-                <span class="t-var">$token</span> <span class="t-op">=</span> <span class="t-fn">bin2hex</span>(<span class="t-fn">random_bytes</span>(<span class="t-num">32</span>));
-                <span class="t-fn">setcookie</span>(<span class="t-str">&#39;remember_token&#39;</span>, <span class="t-var">$token</span>, <span class="t-fn">time</span>() <span class="t-op">+</span> (<span class="t-num">86400</span> <span class="t-op">*</span> <span class="t-num">30</span>), <span class="t-str">&#39;/&#39;</span>, <span class="t-str">&#39;&#39;</span>, <span class="t-lit">false</span>, <span class="t-lit">true</span>);
-                <span class="t-com">// Save token to database for this user (not shown)</span>
-            }
-            
-            <span class="t-fn">header</span>(<span class="t-str">&#39;Location: dashboard.php&#39;</span>);
-            exit;
-        } <span class="t-kw">else</span> {
-            <span class="t-var">$errors</span>[<span class="t-str">&#39;login&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Invalid username or password&quot;</span>;
-        }
-    }
-}
-<span class="t-meta">?&gt;</span>
-
-<span class="t-op">&lt;!</span><span class="t-const">DOCTYPE</span> html<span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;html</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;head</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;title</span><span class="t-tag">&gt;</span>Login<span class="t-tag">&lt;/title</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;link</span> href<span class="t-op">=</span><span class="t-str">&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css&quot;</span> rel<span class="t-op">=</span><span class="t-str">&quot;stylesheet&quot;</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/head</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;body</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;bg-light&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;container&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;row justify-content-center mt-5&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-4&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card&quot;</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card-header text-center&quot;</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;h4</span><span class="t-tag">&gt;</span>🔐 Login<span class="t-tag">&lt;/h4</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card-body&quot;</span><span class="t-tag">&gt;</span>
-                        <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;success&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;alert alert-success&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;success&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                            <span class="t-meta">&lt;?php</span> <span class="t-kw">unset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;success&#39;</span>]); <span class="t-meta">?&gt;</span>
-                        <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-                        
-                        <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$errors</span>[<span class="t-str">&#39;login&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;alert alert-danger&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$errors</span>[<span class="t-str">&#39;login&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                        <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-                        
-                        <span class="t-tag">&lt;form</span> method<span class="t-op">=</span><span class="t-str">&quot;POST&quot;</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;mb-3&quot;</span><span class="t-tag">&gt;</span>
-                                <span class="t-tag">&lt;label</span><span class="t-tag">&gt;</span>Username <span class="t-kw">or</span> Email<span class="t-tag">&lt;/label</span><span class="t-tag">&gt;</span>
-                                <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;text&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;username&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control&quot;</span> 
-                                       value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($username) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;mb-3&quot;</span><span class="t-tag">&gt;</span>
-                                <span class="t-tag">&lt;label</span><span class="t-tag">&gt;</span>Password<span class="t-tag">&lt;/label</span><span class="t-tag">&gt;</span>
-                                <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;password&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;password&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control&quot;</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;mb-3 form-check&quot;</span><span class="t-tag">&gt;</span>
-                                <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;checkbox&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;remember&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-check-input&quot;</span> id<span class="t-op">=</span><span class="t-str">&quot;remember&quot;</span><span class="t-tag">&gt;</span>
-                                <span class="t-tag">&lt;label</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-check-label&quot;</span> <span class="t-kw">for</span><span class="t-op">=</span><span class="t-str">&quot;remember&quot;</span><span class="t-tag">&gt;</span>Remember me<span class="t-tag">&lt;/label</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                            <span class="t-tag">&lt;button</span> type<span class="t-op">=</span><span class="t-str">&quot;submit&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-primary w-100&quot;</span><span class="t-tag">&gt;</span>Login<span class="t-tag">&lt;/button</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;p</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;mt-3 text-center&quot;</span><span class="t-tag">&gt;</span>
-                            Don&#39;t have an account<span class="t-op">?</span> <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;register.php&quot;</span><span class="t-tag">&gt;</span>Register<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/body</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/html</span><span class="t-tag">&gt;</span></code></pre></figure><h3 id="34-auth-middleware"><span class="h-num">3.4</span>Auth Middleware<a class="anchor" href="#34-auth-middleware" aria-label="Link to 3.4 Auth Middleware">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="32"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">32 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// includes/auth.php</span>
-<span class="t-fn">session_start</span>();
-
-<span class="t-kw">function</span> <span class="t-fn">isLoggedIn</span>()<span class="t-op">:</span> bool {
-    <span class="t-kw">return</span> <span class="t-kw">isset</span>(<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>]);
-}
-
-<span class="t-kw">function</span> <span class="t-fn">requireLogin</span>()<span class="t-op">:</span> void {
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">isLoggedIn</span>()) {
-        <span class="t-fn">header</span>(<span class="t-str">&#39;Location: login.php&#39;</span>);
+function requireRole(array $allowedRoles): void {
+    startHardenedSession();
+    if (empty($_SESSION[&#x27;user_id&#x27;])) {
+        http_response_code(401);
+        header(&#x27;Location: /login.php&#x27;);
         exit;
     }
-}
-
-<span class="t-kw">function</span> <span class="t-fn">requireAdmin</span>()<span class="t-op">:</span> void {
-    <span class="t-fn">requireLogin</span>();
-    <span class="t-kw">if</span> ((<span class="t-var">$_SESSION</span>[<span class="t-str">&#39;role&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;user&#39;</span>) <span class="t-op">!==</span> <span class="t-str">&#39;admin&#39;</span>) {
-        <span class="t-fn">header</span>(<span class="t-str">&#39;Location: unauthorized.php&#39;</span>);
-        exit;
+    if (!in_array($_SESSION[&#x27;role&#x27;] ?? &#x27;&#x27;, $allowedRoles, true)) {
+        http_response_code(403);
+        exit(&#x27;403 Forbidden: Your role cannot perform this action.&#x27;);
     }
-}
+}</code></pre></figure></section><section id="server-side-rbac-and-ownership" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>Server-Side RBAC &amp; Resource Ownership (Stopping IDOR)<a class="anchor" href="#server-side-rbac-and-ownership" aria-label="Link to Server-Side RBAC &amp; Resource Ownership (Stopping IDOR)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Authentication (<em>who are you?</em>) is not Authorization (<em>are you allowed to touch THIS specific record?</em>). Every protected endpoint must verify BOTH role AND record ownership on the server.</div><p><strong>Topic 06 (Campus Services):</strong> A student may cancel ONLY a booking where <code>$booking['user_id'] === $_SESSION['user_id']</code>; a lab supervisor may approve ONLY resources in their assigned category. <strong>Topic 13 (Campus Helpdesk):</strong> A requester tracks ONLY their own tickets; staff process tickets routed to their assigned department.</p></section>
 
-<span class="t-kw">function</span> <span class="t-fn">getCurrentUser</span>()<span class="t-op">:</span> <span class="t-op">?</span><span class="t-kw">array</span> {
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">isLoggedIn</span>()) <span class="t-kw">return</span> <span class="t-lit">null</span>;
-    <span class="t-kw">return</span> [
-        <span class="t-str">&#39;id&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;user_id&#39;</span>],
-        <span class="t-str">&#39;username&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;username&#39;</span>],
-        <span class="t-str">&#39;role&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_SESSION</span>[<span class="t-str">&#39;role&#39;</span>],
-    ];
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="35-logout"><span class="h-num">3.5</span>Logout<a class="anchor" href="#35-logout" aria-label="Link to 3.5 Logout">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="22"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">22 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// logout.php</span>
-<span class="t-fn">session_start</span>();
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Hardened Session Auth &amp; Server-Side RBAC Flow" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Hardened Session Auth &amp; Server-Side RBAC Flow</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Login POST</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">password_verify()</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Regenerate ID</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Anti-fixation</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. Opaque Cookie</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">HttpOnly + SameSite</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Route Guard</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Check role + owner</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Deny -&gt; 403</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Even if URL forged</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Hiding UI buttons is UX; checking role + ownership in PHP is security.</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why `session_regenerate_id(true)` must be called right after a user logs in.</li><li>Explain the difference between 401 Unauthorized (not logged in) and 403 Forbidden (logged in, wrong role/owner).</li><li>Explain how an ownership check prevents a student from cancelling someone else&#x27;s booking by forging `booking_id`.</li></ul>
+    </section>
 
-<span class="t-com">// Clear session array</span>
-<span class="t-var">$_SESSION</span> <span class="t-op">=</span> [];
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#cookies-vs-sessions"><p><strong>Q1. Why is storing `setcookie(&#x27;role&#x27;, &#x27;student&#x27;)` insecure for authorization?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Store roles server-side in $_SESSION.">Any user can open Browser DevTools and change the cookie value from &#x27;student&#x27; to &#x27;admin&#x27;</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Cookies hold strings easily—the problem is that browsers control them.">Cookies cannot hold strings</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PHP reads $_COOKIE, which is why trusting it for roles is dangerous.">PHP cannot read $_COOKIE</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Expiration is configurable; client tampering is the flaw.">Cookies expire after 1 second</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#password-hashing-and-lifecycle"><p><strong>Q2. Which PHP function pair is the modern standard for storing and checking user passwords?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="MD5 is fast, unsalted, and trivially cracked in seconds.">md5() and ===</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Uses slow adaptive hashing (Bcrypt/Argon2) with unique random salts.">password_hash($pw, PASSWORD_DEFAULT) and password_verify($pw, $hash)</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Base64 is reversible encoding, NOT cryptographic hashing.">base64_encode() and base64_decode()</button><button type="button" data-quiz-opt data-correct="false" data-feedback="htmlspecialchars() prevents XSS, not password cracking.">htmlspecialchars()</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#password-hashing-and-lifecycle"><p><strong>Q3. Why call `session_regenerate_id(true)` right after verifying a user&#x27;s login credentials?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Essential login security step.">It prevents session fixation by issuing a fresh server session ID and deleting the pre-login ID</button><button type="button" data-quiz-opt data-correct="false" data-feedback="It preserves $_SESSION data under a fresh ID.">It logs the user out immediately</button><button type="button" data-quiz-opt data-correct="false" data-feedback="It is a session security defense.">It speeds up SQL queries</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Unrelated to media.">It enables autoplay audio</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#server-side-rbac-and-ownership"><p><strong>Q4. Student A logs in and submits `POST /cancel.php` with `booking_id=99` (which belongs to Student B). What MUST the server do?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="That is an IDOR vulnerability!">Allow it because Student A is logged in</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Server-side ownership enforcement stops horizontal privilege escalation.">Verify `$booking[&#x27;user_id&#x27;] === $_SESSION[&#x27;user_id&#x27;]` (or admin role), reject with HTTP 403, and leave booking #99 untouched</button><button type="button" data-quiz-opt data-correct="false" data-feedback="CSS/HTML hiding never stops forged POST requests.">Hide the button in CSS and skip the PHP check</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never mutate another user&#x27;s record.">Return 200 OK and delete booking #99</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#cookies-vs-sessions"><p><strong>Q5. What does the `httponly` flag on a session cookie protect against?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Limits session-cookie theft if an XSS bug ever occurred.">Prevents client-side JavaScript (`document.cookie`) from reading the session ID</button><button type="button" data-quiz-opt data-correct="false" data-feedback="httponly restricts JavaScript access; it works with HTTPS (pair with `secure`).">Blocks HTTPS connections</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Prepared statements prevent SQLi.">Prevents SQL injection</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never store passwords in cookies.">Stores the password in the cookie</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
 
-<span class="t-com">// Delete session cookie</span>
-<span class="t-kw">if</span> (<span class="t-fn">ini_get</span>(<span class="t-str">&quot;session.use_cookies&quot;</span>)) {
-    <span class="t-var">$params</span> <span class="t-op">=</span> <span class="t-fn">session_get_cookie_params</span>();
-    <span class="t-fn">setcookie</span>(<span class="t-fn">session_name</span>(), <span class="t-str">&#39;&#39;</span>, <span class="t-fn">time</span>() <span class="t-op">-</span> <span class="t-num">42000</span>, <span class="t-var">$params</span>[<span class="t-str">&quot;path&quot;</span>]);
-}
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S13">Personal notes for S13</label>
+      <textarea id="notes-S13" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
 
-<span class="t-com">// Delete remember cookie</span>
-<span class="t-fn">setcookie</span>(<span class="t-str">&#39;remember_token&#39;</span>, <span class="t-str">&#39;&#39;</span>, <span class="t-fn">time</span>() <span class="t-op">-</span> <span class="t-num">3600</span>, <span class="t-str">&#39;/&#39;</span>);
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 12.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://www.php.net/manual/en/book.password.php" target="_blank" rel="noopener noreferrer">PHP Manual — Password Hashing (password_hash / password_verify)</a> — PHP 8.2/8.3 (Verified 2026-12-16)</li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet — Session Management</a> — 2026 (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
 
-<span class="t-com">// Destroy session</span>
-<span class="t-fn">session_destroy</span>();
-
-<span class="t-fn">header</span>(<span class="t-str">&#39;Location: login.php&#39;</span>);
-exit;
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="36-protected-page"><span class="h-num">3.6</span>Protected Page<a class="anchor" href="#36-protected-page" aria-label="Link to 3.6 Protected Page">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="17"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">17 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// dashboard.php</span>
-<span class="t-kw">require_once</span> <span class="t-str">&#39;includes/auth.php&#39;</span>;
-<span class="t-fn">requireLogin</span>();
-
-<span class="t-var">$user</span> <span class="t-op">=</span> <span class="t-fn">getCurrentUser</span>();
-<span class="t-meta">?&gt;</span>
-
-<span class="t-op">&lt;!</span><span class="t-const">DOCTYPE</span> html<span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;html</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;head</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;title</span><span class="t-tag">&gt;</span>Dashboard<span class="t-tag">&lt;/title</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/head</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;body</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>Welcome, <span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$user</span>[<span class="t-str">&#39;username&#39;</span>]) <span class="t-meta">?&gt;</span><span class="t-op">!&lt;/</span>h1<span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span>Role<span class="t-op">:</span> <span class="t-meta">&lt;?=</span> <span class="t-var">$user</span>[<span class="t-str">&#39;role&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;logout.php&quot;</span><span class="t-tag">&gt;</span>Logout<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/body</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/html</span><span class="t-tag">&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-1-complete-auth-system">Exercise 1: Complete Auth System<a class="anchor" href="#exercise-1-complete-auth-system" aria-label="Link to Exercise 1: Complete Auth System">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Registration with validation</li>
-<li>Login with &quot;remember me&quot;</li>
-<li>Profile page</li>
-<li>Change password feature</li>
-</ul>
-<h2 id="exercise-2-role-based-access">Exercise 2: Role-based Access<a class="anchor" href="#exercise-2-role-based-access" aria-label="Link to Exercise 2: Role-based Access">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Admin dashboard (admin only)</li>
-<li>User dashboard</li>
-<li>Show an &quot;Unauthorized&quot; page for restricted access</li>
-</ul>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Understand Cookies and Sessions</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Build a basic authentication system</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Manage and protect session data</span></li>
-</ul>
-<hr class="rule">
-<p><strong>Next: <a href="../ebook/14-security-methods.html">Session 14 - Security Methods →</a></strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="12-web-application-development.html"><span class="pager-label">Previous</span><span class="pager-title">Web Application Development</span></a><a class="pager-link is-next" href="14-security-methods.html"><span class="pager-label">Next</span><span class="pager-title">Security Methods</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<div data-session-personalized="S13"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="12-web-application-development.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 12</span></a><a class="pager-link is-next" href="14-security-methods.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 14</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

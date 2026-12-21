@@ -3,31 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 3: Dynamic Websites and Forms — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Forms and validation">
-<meta name="generator" content="INS3064 static-site builder">
+<title>Session 3: Creating Dynamic Web Sites — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="">
+
+</head><body class="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Sessions</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Session 03 of 15</p><h1>Dynamic Websites and Forms</h1><p class="lead">Forms and validation</p></header><div class="session-context"><div><p class="eyebrow">You are here</p><strong>Course map / Session 03</strong><span>PHP foundation · Sessions 1–3</span></div><div class="session-progress"><span>Course position · not completion</span><strong>3 / 15</strong><div class="course-progress" aria-hidden="true"><span style="width:20%"></span></div></div></div>
-<div class="head-meta"><span class="chip">Part 1 · PHP foundation</span><span class="chip">Forms</span><span class="chip">GET/POST</span><span class="chip">Validation</span></div>
-<section class="session-details" aria-labelledby="session-details-title"><div class="session-detail-lead"><p class="eyebrow">Session at a glance</p><h2 id="session-details-title">Know what success looks like.</h2><p>Use this outcome as your checkpoint before moving to the next session.</p></div><dl class="session-detail-list"><div><dt>Time</dt><dd>3 hours</dd></div><div><dt>Before you start</dt><dd>Sessions 01–02</dd></div><div><dt>Course outcomes</dt><dd>CLO1 · CLO2</dd></div><div><dt>Deliverable</dt><dd>A form that validates input and echoes it safely</dd></div></dl><div class="session-objectives"><h3>By the end, you can…</h3><ul><li>Receive and validate form input</li><li>Choose GET or POST deliberately</li><li>Return safe output and reusable page fragments</li></ul></div></section>
-<p class="study-estimate">The 3-hour class and weekly milestone follow the course plan. Preparation/practice estimates are suggestions; graded homework may take longer and follows its own requirements, not this milestone. <a href="../guides/installation.html">Need help with local setup?</a></p>
-<ol class="session-flow"><li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · suggested 15–25 min</span><h2>Prepare one small step</h2><p>Review HTML form attributes and Session 02 conditions. Identify which input values should be required before writing a handler.</p><a class="button-link primary" href="../ebook/03-dynamic-websites-and-forms.html">Read the chapter</a></li><li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 3 hours scheduled</span><h2>Follow, predict, then try</h2><p>Follow a request from form to handler. Compare GET and POST, validate on the server, and escape values when displaying them in HTML.</p><a class="button-link" href="../slides/03-dynamic-websites-and-forms.html">Open the lecture deck</a></li><li class="flow-card"><span class="step"><span class="step-number">03</span>After class · suggested 30–60 min</span><h2>Make the pattern yours</h2><p>Build the weekly form checkpoint. Test a normal submission, missing fields, and invalid values; make the feedback useful without losing safe input.</p><a class="button-link" href="../ebook/03-dynamic-websites-and-forms.html">Return to practice examples</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Homework · The assignment</span><h2>Dynamic Websites and Forms</h2><p><strong>Registration &amp; survey forms — multi-page flow with validation and sessions.</strong></p><p>In this assignment you will build a <strong>multi-page Registration &amp; Survey Form</strong> application. This exercise covers HTML forms, the PHP superglobals <code>$_GET</code> and <code>$_POST</code>, server-side form validation, and session management. The application spans three pages that guide the user through registration, a short survey, and a final summary of all collected data.</p><p class="hw-due"><strong>Due:</strong> Sunday 23:59 | <strong>Files:</strong> <code>register.php</code>, <code>survey.php</code>, <code>summary.php</code></p><a class="button-link primary" href="../homework/session-03/homework.html">Open homework sheet</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">05</span>Homework · How to do it</span><h2>Work the task</h2><ol class="hw-steps"><li>Read the sheet <em>first</em> — Overview, Requirements, and the grading rubric are the contract you are marked against.</li><li>Build the task in your XAMPP <code>htdocs</code> folder until it runs at <code>http://localhost/…</code> without errors.</li><li>Test against <strong>every</strong> functional and technical requirement, then use the sheet's Tips &amp; Resources when stuck.</li><li>Rehearse the <strong>Video Checklist — What to Show</strong> at the bottom of the sheet; it is exactly what you will record.</li></ol><a class="button-link" href="../homework/session-03/homework.html">Open requirements &amp; tips</a></li><li class="flow-card homework-card"><span class="step"><span class="step-number">06</span>Homework · How to submit</span><h2>Submit through GitHub + Sheet</h2><ol class="hw-steps"><li><strong>Push the source.</strong> Commit the required files to the correctly named GitHub repository announced by the instructor.</li><li><strong>Link the demo.</strong> Record a 1–2 minute narrated video, put its viewable URL in the repository README.md, and enter the repository and video links in the class Google Sheet.</li><li><strong>Deadline:</strong> Sunday 23:59; the exact deadline, repository naming, Sheet URL, and access settings come from Telegram. Test both links before submitting.</li></ol><a class="button-link" href="../homework/session-03/homework.html">Open submission steps</a></li></ol>
-<section class="session-self-check" aria-labelledby="self-check-title"><p class="eyebrow">Pause before moving on</p><h2 id="self-check-title">Can you show it, not just recognise it?</h2><p>Use these as a personal check, not a grade. Ticks are saved only in this browser when storage is available; they do not mark a session complete.</p><div class="self-check-list"><label><input type="checkbox" data-study-check="03-1"><span>I can explain why POST does not replace server-side validation.</span></label><label><input type="checkbox" data-study-check="03-2"><span>I can reject invalid input and display accepted text safely in an HTML page.</span></label></div><p class="check-storage-status" data-check-storage-status role="status">With JavaScript off, ticks last only while this page stays open.</p><div class="hero-actions"><a class="button-link" href="../ebook/03-dynamic-websites-and-forms.html">Revisit the examples</a><a class="button-link primary" href="../homework/session-03/homework.html">Ready? Open the graded brief →</a></div></section>
-<aside class="notice"><p> Complete the tasks in your local project. Homework requirements are in the linked sheet; push the required files to GitHub, put the viewable video URL in README.md, and enter both links in the class Google Sheet. Grades, exam papers, and answer keys are not hosted here.</p></aside>
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-02.html"><span class="pager-label">Previous</span><span class="pager-title">Programming with PHP</span></a><a class="pager-link is-next" href="session-04.html"><span class="pager-label">Next</span><span class="pager-title">Introduction to MySQL</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S03</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Session 03 of 15 · Ullman 5e Ch. 3</p>
+  <h1>Creating Dynamic Web Sites</h1>
+  <p class="lead">Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../labs/session-03.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-03/homework.html">Submit (HW03)</a></nav>
+<div class="head-meta">
+  <span class="chip">2h Lecture / 1h Practice / 9h Self-Study</span>
+  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
+</div>
+
+<section class="session-details" aria-labelledby="sd-title">
+  <div class="session-detail-lead">
+    <p class="eyebrow">Four Questions Answered</p>
+    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
+    <p>Forms are where real users interact with your web app. Poor labels, wiped-out inputs after an error, or missing validation frustrate users—and echoing unescaped form data opens immediate XSS attacks.</p>
+  </div>
+  <dl class="session-detail-list">
+    <div><dt>Class &amp; Self-Study</dt><dd>3h class (2L / 1P) + 9h self-study = 12h total</dd></div>
+    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Fix Accessible Form Labels, Range Validation &amp; XSS-Safe Rendering (<a href="../labs/session-03.html">Open Lab</a>)</dd></div>
+    <div><dt>Reusable Final Evidence</dt><dd>User flow storyboard + responsive form prototype (360px &amp; desktop) + XSS &amp; invalid-input test log.</dd></div>
+  </dl>
+  <div class="session-objectives">
+    <h3>Verifiable Learning Objectives</h3>
+    <ul><li>Choose HTTP GET for safe, bookmarkable reads/searches and POST for state-changing submissions.</li><li>Design a responsive form with explicit &lt;label for&gt;, aria-describedby error messages, and sticky values.</li><li>Validate all inputs on the server in PHP (never trusting HTML5 required/min attributes alone).</li><li>Escape every reflected user value with htmlspecialchars() to block reflected XSS.</li></ul>
+  </div>
+</section>
+
+<div data-session-personalized="S03"></div>
+
+<section class="app-panel">
+  <h2>Session Schedule (3h Class + 9h Self-Study = 12h)</h2>
+  <p class="lab-muted">Lecture portion is designed to be taught projector-only with paper prediction checks; personal laptops are used during authorized practice/discussion segments per VNU-IS syllabus policy.</p>
+  <ol class="session-flow">
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 2.5h self-study</span><h3>Read &amp; Predict</h3><p>Sketch a 3-step user flow on paper for your Final Project&#x27;s primary form and read Chapter 03 Core sections.</p><a class="button-link primary" href="../ebook/03-dynamic-websites-and-forms.html">Read Chapter 03</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 2h Lecture + 1h Practice</span><h3>Follow, Predict, Run &amp; Debug</h3><p>2h Lecture (GET vs POST, Post-Redirect-Get, accessible error UX, XSS demo) + 1h Practice fixing a broken form in the sandboxed web lab.</p><a class="button-link" href="../slides/03-dynamic-websites-and-forms.html">Open 16:9 Slide Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In lab / After class · 2.5h self-study</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S03 Sandboxed Form UX Lab and build the responsive prototype form for your chosen Final Project topic.</p><a class="button-link primary" href="../labs/session-03.html">Launch Interactive Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>After class · 4.0h self-study</span><h3>HW03 · User Flow, Responsive Form Prototype, Dual Validation &amp; Escaping</h3><p>Design a user flow and responsive HTML5 + PHP form for your Final Project&#x27;s core workflow with sticky inputs, clear inline errors, server-side validation, and XSS escaping.</p><a class="button-link primary" href="../homework/session-03/homework.html">Open Homework Brief & Manifest</a></li>
+  </ol>
+</section>
+
+<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
+  <p class="eyebrow">Personal Mastery Check</p>
+  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
+  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
+  <div class="self-check-list">
+    <label><input type="checkbox" data-study-check="03-1"><span>I can explain why HTML5 client validation is for UX convenience while PHP server validation is mandatory for integrity.</span></label>
+    <label><input type="checkbox" data-study-check="03-2"><span>I can make a form sticky on validation error without introducing a reflected XSS vulnerability.</span></label>
+  </div>
+  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
+</section>
+
+<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-02.html"><span class="pager-label">Previous</span><span class="pager-title">Session 02</span></a><a class="pager-link is-next" href="session-04.html"><span class="pager-label">Next</span><span class="pager-title">Session 04</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

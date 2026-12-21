@@ -1,0 +1,57 @@
+{
+  "id": "lab-s13",
+  "sessionId": "S13",
+  "runtime": "sim",
+  "filename": "s13_session_rbac.php",
+  "localCommand": "docker compose up -d && php tests/run_tests.php",
+  "title": "Fix Broken Auth (MD5 + Fixation) & Enforce Server-Side Ownership RBAC",
+  "prompt": "Fix the starter auth & cancel handler so it: (1) verifies passwords with `password_verify()` instead of `md5()`, (2) calls `session_regenerate_id(true)` on login, and (3) enforces server-side ownership (`$booking['user_id'] === $_SESSION['user_id']` or `admin` role) returning `http_response_code(403)` when Student A tries to cancel Student B's booking.",
+  "dialectNote": "Interactive RBAC Simulation on GitHub Pages. Test live sessions and cookies locally with the downloadable PHP + MySQL Starter Kit.",
+  "predictQuestion": "In the buggy starter below, what happens if Student A (user_id=7) submits `booking_id=99` owned by Student B (user_id=3)?",
+  "starterCode": "<?php\ndeclare(strict_types=1);\nsession_start();\n\n// BUG 1: Uses md5() and skips session_regenerate_id(true)\nfunction loginUser(array $user, string $plainPassword): bool {\n    if (md5($plainPassword) === $user['password_hash']) {\n        $_SESSION['user_id'] = $user['id'];\n        $_SESSION['role'] = $user['role'];\n        return true;\n    }\n    return false;\n}\n\n// BUG 2: Checks only login, NOT ownership or admin role (IDOR!)\nfunction canCancelBooking(array $booking): int {\n    if (empty($_SESSION['user_id'])) return 401;\n    return 200;\n}\n",
+  "simScenarios": [
+    {
+      "label": "RBAC Attack Simulation: Student A (id=7) attempts to cancel Student B's booking (id=99)",
+      "passTrace": "Simulation verified: password_verify() checks adaptive hash, session_regenerate_id(true) stops fixation, and server-side ownership check returns HTTP 403 for Student A's forged request!",
+      "failTrace": "Vulnerability active: weak password check, session fixation, or IDOR bypass detected.",
+      "checks": [
+        {
+          "name": "Uses password_verify() instead of md5()",
+          "pattern": "password_verify\\s*\\(",
+          "expectedDesc": "password_verify() present",
+          "passActual": "password_verify() used",
+          "failActual": "Still using insecure md5()",
+          "failHint": "Replace `md5($plainPassword) === ...` with `password_verify($plainPassword, $user['password_hash'])`."
+        },
+        {
+          "name": "Calls session_regenerate_id(true) after login",
+          "pattern": "session_regenerate_id\\s*\\(\\s*true\\s*\\)",
+          "expectedDesc": "session_regenerate_id(true) called",
+          "passActual": "Session ID regenerated on login",
+          "failActual": "Missing session_regenerate_id(true)",
+          "failHint": "Add `session_regenerate_id(true);` inside the successful login branch."
+        },
+        {
+          "name": "Checks ownership or admin role and returns 403 when unauthorized",
+          "pattern": "403",
+          "expectedDesc": "HTTP 403 returned on unauthorized ownership/role",
+          "passActual": "Server-side 403 RBAC check present",
+          "failActual": "Missing 403 authorization guard",
+          "failHint": "Check `if ($booking['user_id'] !== $_SESSION['user_id'] && ($_SESSION['role'] ?? '') !== 'admin') return 403;`."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    "Replace `md5($plainPassword) === $user['password_hash']` with `password_verify($plainPassword, $user['password_hash'])`.",
+    "Right after `password_verify(...)` succeeds, call `session_regenerate_id(true);`.",
+    "In `canCancelBooking`, return `403` unless `$booking['user_id'] === $_SESSION['user_id'] || ($_SESSION['role'] ?? '') === 'admin'`."
+  ],
+  "explainHtml": "<p><code>password_verify()</code> validates Bcrypt/Argon2 hashes safely, <code>session_regenerate_id(true)</code> defeats session fixation, and checking both ownership and role server-side stops horizontal &amp; vertical privilege escalation with HTTP 403.</p>",
+  "remediation": {
+    "message": "Review session lifecycle and server-side RBAC in Chapter 13.",
+    "href": "../ebook/13-cookies-and-sessions.html#server-side-rbac-and-ownership",
+    "linkText": "Read Server-Side RBAC & Ownership"
+  },
+  "tests": []
+}

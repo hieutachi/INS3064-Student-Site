@@ -3,404 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 10: PHP with MySQL — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="PDO and database integration">
-<meta name="generator" content="INS3064 static-site builder">
+<title>Chapter 10: Using PHP with MySQL — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_3_integration_advanced/session_10_php_mysql.md">
-<meta name="source-sha256" content="ef856892d8335bcf53a0e774e2a1d87b078ebf9d26fbb7739eea997532726a3f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 10 · Ebook</p><h1>PHP with MySQL</h1><p class="lead">PDO and database integration</p><div class="head-meta"><span class="chip">Part 3 · Integration and advanced</span><span class="chip">PDO</span><span class="chip">Prepared</span><span class="chip">CRUD</span></div><div class="head-actions"><a class="button-link primary" href="../slides/10-php-with-mysql.html">Open the slide deck</a><a class="button-link" href="../sessions/session-10.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">20 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#theory">Theory</a></li><li class="depth-2"><a href="#before-you-start-the-test-database">📋 Before you start: The test database</a></li><li class="depth-2"><a href="#1-database-connection">1. Database connection</a></li><li class="depth-3"><a href="#11-using-pdo-recommended">1.1 Using PDO (Recommended)</a></li><li class="depth-3"><a href="#12-config-file">1.2 Config File</a></li><li class="depth-2"><a href="#2-crud-operations">2. CRUD operations</a></li><li class="depth-3"><a href="#21-create-insert">2.1 CREATE (Insert)</a></li><li class="depth-3"><a href="#22-read-select">2.2 Read (Select)</a></li><li class="depth-3"><a href="#23-update">2.3 UPDATE</a></li><li class="depth-3"><a href="#24-delete">2.4 DELETE</a></li><li class="depth-2"><a href="#3-database-class">3. Database class</a></li><li class="depth-2"><a href="#4-complete-crud-example-users">4. Complete CRUD example (users)</a></li><li class="depth-3"><a href="#41-users-list">4.1 Users List</a></li><li class="depth-3"><a href="#42-create-user">4.2 Create User</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-1-product-crud">Exercise 1: Product CRUD</a></li><li class="depth-2"><a href="#exercise-2-pagination">Exercise 2: Pagination</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li></ol></details><article class="doc" data-source="English/part_3_integration_advanced/session_10_php_mysql.md"><aside class="callout is-goal minimum-path" aria-labelledby="minimum-path-h"><p class="callout-title" id="minimum-path-h">Minimum path</p><div class="callout-body"><p>Short on time, or stuck? These 4 steps are enough to keep up. Come back for the rest.</p><ol class="path-list"><li><a href="#before-you-start-the-test-database">Set up the database first</a><span class="path-target">Before you start: The test database</span></li><li><a href="#1-database-connection">Read one theory section</a><span class="path-target">1. Database connection</span></li><li><a href="#exercise-1-product-crud">Build the first exercise yourself</a><span class="path-target">Exercise 1: Product CRUD</span></li><li><a href="#key-takeaways">Test yourself</a><span class="path-target">Key takeaways</span></li></ol></div></aside><p>In this session, we will learn how to connect PHP with MySQL using <strong>PDO</strong>, and how to build real CRUD features backed by a database.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 10</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 10 · Ebook · Ullman 5e Ch. 9</p>
+  <h1>Using PHP with MySQL</h1>
+  <p class="lead">Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-10.html">Session Hub</a><a href="../ebook/10-php-with-mysql.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/10-php-with-mysql.html">Present (Slides)</a><a href="../labs/session-10.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-10/homework.html">Submit (HW10)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 10 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Connect PHP to MySQL</li><li>Use PDO for database operations</li><li>Perform CRUD operations</li><li>Use prepared statements</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO5</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li><strong>Connect PHP to MySQL</strong> database</li>
-<li>Use <strong>PDO</strong> (PHP Data Objects) for database operations</li>
-<li>Perform <strong>CRUD operations</strong>: Create, Read, Update, Delete</li>
-<li>Use <strong>prepared statements</strong> for security</li>
-<li>Build a reusable <strong>Database class</strong></li>
-</ul>
-<h2 class="part-divider" id="theory"><span>Theory</span></h2>
-<h2 id="before-you-start-the-test-database"><span class="h-icon" aria-hidden="true">📋</span>Before you start: The test database<a class="anchor" href="#before-you-start-the-test-database" aria-label="Link to 📋 Before you start: The test database">#</a></h2>
-<p>Every example in this chapter connects to <code>test_db</code> and reads or writes a <code>users</code>
-table. Run this block in phpMyAdmin first, or every PHP file below will stop at
-<code>Base table or view not found</code>.</p>
-<figure class="code-block is-code" data-language="sql" data-lines="19"><figcaption><span class="code-language">SQL</span><span class="code-meta"><span class="code-lines">19 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">-- Setup for Session 10. Safe to run more than once.</span>
-<span class="t-kw">CREATE</span> <span class="t-kw">DATABASE</span> <span class="t-kw">IF</span> <span class="t-kw">NOT</span> <span class="t-kw">EXISTS</span> test_db
-<span class="t-kw">CHARACTER</span> <span class="t-kw">SET</span> utf8mb4 <span class="t-kw">COLLATE</span> utf8mb4_unicode_ci<span class="t-op">;</span>
-<span class="t-kw">USE</span> test_db<span class="t-op">;</span>
+<div class="ebook-toolbar" data-ebook-tools="S10">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-kw">CREATE</span> <span class="t-kw">TABLE</span> <span class="t-kw">IF</span> <span class="t-kw">NOT</span> <span class="t-kw">EXISTS</span> users (
-    id <span class="t-type">INT</span> <span class="t-kw">AUTO_INCREMENT</span> <span class="t-kw">PRIMARY</span> <span class="t-kw">KEY</span><span class="t-op">,</span>
-    name <span class="t-type">VARCHAR</span>(<span class="t-num">100</span>) <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    email <span class="t-type">VARCHAR</span>(<span class="t-num">100</span>) <span class="t-kw">UNIQUE</span> <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    password <span class="t-type">VARCHAR</span>(<span class="t-num">255</span>)<span class="t-op">,</span>
-    role <span class="t-type">VARCHAR</span>(<span class="t-num">20</span>) <span class="t-kw">DEFAULT</span> <span class="t-str">&#39;user&#39;</span><span class="t-op">,</span>
-    status <span class="t-type">VARCHAR</span>(<span class="t-num">20</span>) <span class="t-kw">DEFAULT</span> <span class="t-str">&#39;active&#39;</span><span class="t-op">,</span>
-    created_at <span class="t-type">TIMESTAMP</span> <span class="t-kw">DEFAULT</span> <span class="t-lit">CURRENT_TIMESTAMP</span>
-)<span class="t-op">;</span>
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#pdo-connection-config">Configuring PDO Correctly &amp; Keeping Credentials Out of Git</a></li><li class="depth-2"><a href="#prepared-statements-and-empty-state">Prepared Statements, Parameter Binding &amp; Helpful Empty States</a></li><li class="depth-2"><a href="#pdo-transactions">Atomic Multi-Step Writes with PDO Transactions</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>A developer connects CineClub&#x27;s search box to MySQL using `&quot;SELECT * FROM films WHERE title LIKE &#x27;%&quot; . $_GET[&#x27;q&#x27;] . &quot;%&#x27;&quot;`. Typing `&#x27; OR &#x27;1&#x27;=&#x27;1` dumps hidden draft films, and when a search matches 0 films the page shows an awkward broken table header with no guidance.</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>String-concatenating user input into SQL caused SQL injection; leaving `EMULATE_PREPARES` at default and omitting empty-state checks degraded both security and UX.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Open a secure PDO connection with utf8mb4, ERRMODE_EXCEPTION, FETCH_ASSOC, and EMULATE_PREPARES = false.</li><li>Use PDO prepared statements (`prepare()` + `execute([...])`) for 100% of queries carrying dynamic input—zero SQL string concatenation.</li><li>Render live MySQL rows safely with htmlspecialchars() plus a helpful empty-state message when 0 rows match.</li><li>Wrap multi-step writes (such as booking conflict checks or ticket + initial status log) in `$pdo-&gt;beginTransaction()` / `commit()` / `rollBack()`.</li></ul>
+      </div>
+    </aside>
 
-<span class="t-kw">INSERT</span> <span class="t-kw">IGNORE</span> <span class="t-kw">INTO</span> users (id<span class="t-op">,</span> name<span class="t-op">,</span> email<span class="t-op">,</span> password<span class="t-op">,</span> role<span class="t-op">,</span> status) <span class="t-kw">VALUES</span>
-(<span class="t-num">1</span><span class="t-op">,</span> <span class="t-str">&#39;Anna Tran&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;anna@example.com&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;not-a-real-hash&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;admin&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;active&#39;</span>)<span class="t-op">,</span>
-(<span class="t-num">2</span><span class="t-op">,</span> <span class="t-str">&#39;Ben Le&#39;</span><span class="t-op">,</span>    <span class="t-str">&#39;ben@example.com&#39;</span><span class="t-op">,</span>  <span class="t-str">&#39;not-a-real-hash&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;user&#39;</span><span class="t-op">,</span>  <span class="t-str">&#39;active&#39;</span>)<span class="t-op">,</span>
-(<span class="t-num">3</span><span class="t-op">,</span> <span class="t-str">&#39;Chi Pham&#39;</span><span class="t-op">,</span>  <span class="t-str">&#39;chi@example.com&#39;</span><span class="t-op">,</span>  <span class="t-str">&#39;not-a-real-hash&#39;</span><span class="t-op">,</span> <span class="t-str">&#39;user&#39;</span><span class="t-op">,</span>  <span class="t-str">&#39;inactive&#39;</span>)<span class="t-op">;</span></code></pre></figure><p><strong>Expected result:</strong> three rows in <code>test_db.users</code>. Passwords here are
-placeholders — Section 2.1 shows how real ones are hashed with
-<code>password_hash()</code>.</p>
-<h2 id="1-database-connection"><span class="h-num">1</span>Database connection<a class="anchor" href="#1-database-connection" aria-label="Link to 1. Database connection">#</a></h2>
-<h3 id="11-using-pdo-recommended"><span class="h-num">1.1</span>Using PDO (Recommended)<a class="anchor" href="#11-using-pdo-recommended" aria-label="Link to 1.1 Using PDO (Recommended)">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="23"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">23 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-var">$host</span> <span class="t-op">=</span> <span class="t-str">&#39;localhost&#39;</span>;
-<span class="t-var">$dbname</span> <span class="t-op">=</span> <span class="t-str">&#39;test_db&#39;</span>;
-<span class="t-var">$username</span> <span class="t-op">=</span> <span class="t-str">&#39;root&#39;</span>;
-<span class="t-var">$password</span> <span class="t-op">=</span> <span class="t-str">&#39;&#39;</span>;
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="End-to-End Safe PDO Request Flow" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">End-to-End Safe PDO Request Flow</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Form / GET</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">User input</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. PHP Validate</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Type &amp; range</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. PDO Prepare</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">SQL + bound params</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. MySQL InnoDB</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Transaction / Query</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Escaped View</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Rows or Empty State</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Prepared statements protect MySQL; htmlspecialchars() protects HTML.</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>PDO Security &amp; UX Comparison: Unsafe Concatenation vs Native Prepared Statements</strong><span class="chip">S10 PDO Blueprint</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Layer</th><th>Unsafe Pattern (Vulnerable)</th><th>Safe INS3064 Pattern</th><th>What It Stops</th></tr></thead><tbody><tr><td>SQL Input</td><td>&quot;... LIKE &#x27;%$q%&#x27;&quot;</td><td>$pdo-&gt;prepare(&#x27;... LIKE :q&#x27;) + execute()</td><td><span class="v-pill is-good">SQL Injection (&#x27; OR &#x27;1&#x27;=&#x27;1)</span></td></tr><tr><td>PDO Config</td><td>Default emulated prepares</td><td>ATTR_EMULATE_PREPARES =&gt; false</td><td><span class="v-pill is-good">Native DB prepare safety</span></td></tr><tr><td>0 Rows</td><td>Blank broken table</td><td>if ($rows === []) { empty-state UI }</td><td><span class="v-pill is-good">User confusion (UX)</span></td></tr><tr><td>HTML Output</td><td>echo $row[&#x27;title&#x27;]</td><td>htmlspecialchars($v, ENT_QUOTES, &#x27;UTF-8&#x27;)</td><td><span class="v-pill is-good">Stored XSS</span></td></tr></tbody></table></div></div>
+    </section>
 
-<span class="t-kw">try</span> {
-    <span class="t-var">$pdo</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">PDO</span>(
-        <span class="t-str">&quot;mysql:host=$host;dbname=$dbname;charset=utf8mb4&quot;</span>,
-        <span class="t-var">$username</span>,
-        <span class="t-var">$password</span>,
-        [
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_ERRMODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ERRMODE_EXCEPTION</span>,
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_DEFAULT_FETCH_MODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">FETCH_ASSOC</span>,
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_EMULATE_PREPARES</span> <span class="t-op">=&gt;</span> <span class="t-lit">false</span>,
-        ]
+    <section id="pdo-connection-config" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Configuring PDO Correctly &amp; Keeping Credentials Out of Git<a class="anchor" href="#pdo-connection-config" aria-label="Link to Configuring PDO Correctly &amp; Keeping Credentials Out of Git">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Use <strong>PDO (PHP Data Objects)</strong> with four mandatory options: <code>utf8mb4</code> in the DSN, <code>PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION</code>, <code>PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC</code>, and <code>PDO::ATTR_EMULATE_PREPARES => false</code>. Load host/user/password from a gitignored <code>config.local.php</code> (or environment variables) and commit only <code>config.example.php</code>.</div><p>Why disable emulated prepares? By default, PDO substitutes parameters inside PHP strings instead of sending the SQL template and parameter values separately to MySQL. Setting <code>ATTR_EMULATE_PREPARES => false</code> forces native database-level prepared statements so SQL syntax and user data stay strictly separated.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/src/db.php</span><span class="code-meta"><span>PHP 8.2+ · PDO MySQL</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+declare(strict_types=1);
+
+function getPdo(array $cfg): PDO {
+    $dsn = sprintf(
+        &#x27;mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4&#x27;,
+        $cfg[&#x27;host&#x27;], $cfg[&#x27;port&#x27;], $cfg[&#x27;dbname&#x27;]
     );
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Connection successful!&quot;</span>;
-} <span class="t-kw">catch</span> (PDOException <span class="t-var">$e</span>) {
-    <span class="t-fn">error_log</span>(<span class="t-str">&quot;DB connection failed: &quot;</span> <span class="t-op">.</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>());
-    <span class="t-fn">die</span>(<span class="t-str">&quot;Database connection failed. Please try again later.&quot;</span>);
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="12-config-file"><span class="h-num">1.2</span>Config File<a class="anchor" href="#12-config-file" aria-label="Link to 1.2 Config File">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="15"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">15 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// config/database.php</span>
-<span class="t-kw">return</span> [
-    <span class="t-str">&#39;host&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;localhost&#39;</span>,
-    <span class="t-str">&#39;dbname&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;test_db&#39;</span>,
-    <span class="t-str">&#39;username&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;root&#39;</span>,
-    <span class="t-str">&#39;password&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>,
-    <span class="t-str">&#39;charset&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;utf8mb4&#39;</span>
-];
+    return new PDO($dsn, $cfg[&#x27;user&#x27;], $cfg[&#x27;pass&#x27;], [
+        PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   =&gt; false,
+    ]);
+}</code></pre></figure></section><section id="prepared-statements-and-empty-state" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Prepared Statements, Parameter Binding &amp; Helpful Empty States<a class="anchor" href="#prepared-statements-and-empty-state" aria-label="Link to Prepared Statements, Parameter Binding &amp; Helpful Empty States">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Never interpolate <code>$_GET</code>, <code>$_POST</code>, or any variable directly into a SQL string. Always write placeholders (<code>:title</code> or <code>?</code>), call <code>$pdo->prepare($sql)</code>, and pass values in <code>$stmt->execute([...])</code>. Always check <code>if ($rows === [])</code> before rendering a table so users see a friendly empty state.</div><p>Remember: prepared statements protect SQL queries, while <code>htmlspecialchars()</code> protects HTML output. You need <strong>both</strong>—prepared statements stop SQL injection on the way into MySQL, and output encoding stops stored XSS on the way out to the browser.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/public/screenings.php</span><span class="code-meta"><span>PHP 8.2+ · Local PHP + MySQL Kit</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+$q = trim((string)($_GET[&#x27;q&#x27;] ?? &#x27;&#x27;));
+$sql = &#x27;SELECT f.id, f.title, COUNT(r.id) AS booked
+        FROM films f
+        LEFT JOIN reservations r ON r.film_id = f.id AND r.status = :st
+        WHERE f.title LIKE :q
+        GROUP BY f.id, f.title
+        ORDER BY f.title ASC&#x27;;
+$stmt = $pdo-&gt;prepare($sql);
+$stmt-&gt;execute([&#x27;st&#x27; =&gt; &#x27;confirmed&#x27;, &#x27;q&#x27; =&gt; &#x27;%&#x27; . $q . &#x27;%&#x27;]);
+$rows = $stmt-&gt;fetchAll();
+// In view: if ($rows === []) { echo &#x27;&lt;p&gt;No screenings matched your search. Clear filter to view all.&lt;/p&gt;&#x27;; }</code></pre></figure></section><section id="pdo-transactions" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>Atomic Multi-Step Writes with PDO Transactions<a class="anchor" href="#pdo-transactions" aria-label="Link to Atomic Multi-Step Writes with PDO Transactions">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Translate Session 07's ACID transactions into PHP with <code>$pdo->beginTransaction()</code>, <code>$pdo->commit()</code>, and <code>if ($pdo->inTransaction()) { $pdo->rollBack(); }</code> inside <code>catch (Throwable $e)</code>.</div><p><strong>Topic 06 (Campus Services):</strong> Lock/check the resource + date + slot inside a transaction so two concurrent requests produce at most one confirmed booking. <strong>Topic 13 (Campus Helpdesk):</strong> Insert into <code>tickets</code> and insert the initial <code>'open'</code> row into <code>ticket_status_logs</code> inside one transaction so a ticket can never exist without its opening status log.</p></section>
 
-<span class="t-com">// Usage</span>
-<span class="t-var">$config</span> <span class="t-op">=</span> <span class="t-kw">require</span> <span class="t-str">&#39;config/database.php&#39;</span>;
-<span class="t-var">$dsn</span> <span class="t-op">=</span> <span class="t-str">&quot;mysql:host={$config[&#39;host&#39;]};dbname={$config[&#39;dbname&#39;]};charset={$config[&#39;charset&#39;]}&quot;</span>;
-<span class="t-var">$pdo</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">PDO</span>(<span class="t-var">$dsn</span>, <span class="t-var">$config</span>[<span class="t-str">&#39;username&#39;</span>], <span class="t-var">$config</span>[<span class="t-str">&#39;password&#39;</span>]);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="2-crud-operations"><span class="h-num">2</span>CRUD operations<a class="anchor" href="#2-crud-operations" aria-label="Link to 2. CRUD operations">#</a></h2>
-<h3 id="21-create-insert"><span class="h-num">2.1</span>CREATE (Insert)<a class="anchor" href="#21-create-insert" aria-label="Link to 2.1 CREATE (Insert)">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="17"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">17 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Insert a single record</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;INSERT INTO users (name, email, password) VALUES (?, ?, ?)&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([<span class="t-var">$name</span>, <span class="t-var">$email</span>, <span class="t-fn">password_hash</span>(<span class="t-var">$password</span>, <span class="t-const">PASSWORD_DEFAULT</span>)]);
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="End-to-End Safe PDO Request Flow" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">End-to-End Safe PDO Request Flow</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Form / GET</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">User input</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. PHP Validate</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Type &amp; range</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. PDO Prepare</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">SQL + bound params</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. MySQL InnoDB</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Transaction / Query</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Escaped View</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Rows or Empty State</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Prepared statements protect MySQL; htmlspecialchars() protects HTML.</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why ATTR_EMULATE_PREPARES =&gt; false strengthens prepared statements.</li><li>Explain why you still need htmlspecialchars() even when every SQL query uses prepared statements.</li><li>Explain what happens if an exception occurs between two INSERTs inside a PDO transaction.</li></ul>
+    </section>
 
-<span class="t-com">// Get last inserted ID</span>
-<span class="t-var">$lastId</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">lastInsertId</span>();
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#prepared-statements-and-empty-state"><p><strong>Q1. Which PDO pattern safely runs a user search query without SQL injection risk?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Direct variable interpolation into SQL causes SQL injection.">$pdo-&gt;query(&quot;SELECT * FROM films WHERE title = &#x27;$q&#x27;&quot;)</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Parameterized queries separate SQL structure from user data.">$stmt = $pdo-&gt;prepare(&#x27;SELECT id, title FROM films WHERE title LIKE :q&#x27;); $stmt-&gt;execute([&#x27;q&#x27; =&gt; &quot;%$q%&quot;]);</button><button type="button" data-quiz-opt data-correct="false" data-feedback="htmlspecialchars() is for HTML output (XSS), NOT SQL injection defense.">Use htmlspecialchars() inside the SQL query</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Blocklist string replacement is easily bypassed; always use prepared statements.">Strip the word SELECT with str_replace()</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#pdo-connection-config"><p><strong>Q2. Why set `PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Works seamlessly with try/catch and transaction rollBack().">So failed queries throw catchable PDOExceptions instead of silently returning false</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never display PDOException details to end users—catch and log them server-side.">To display SQL passwords on screen</button><button type="button" data-quiz-opt data-correct="false" data-feedback="It improves reliability and error visibility, not query speed.">To speed up SELECT queries</button><button type="button" data-quiz-opt data-correct="false" data-feedback="It is a PHP PDO driver setting (default since PHP 8.0, still best set explicitly).">Because MySQL requires it</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#pdo-connection-config"><p><strong>Q3. Where should real local database credentials live in your team repository?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Never commit real credentials to Git.">Hardcoded in index.php and pushed to GitHub</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Protects secrets and lets each teammate use their own local port/password.">In a gitignored config.local.php (or .env), with only config.example.php committed</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Hidden inputs are publicly visible in View Source!">Inside HTML hidden inputs</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Document only placeholder values in README.md.">Inside README.md</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#prepared-statements-and-empty-state"><p><strong>Q4. If `$stmt-&gt;fetchAll()` returns `[]`, what should your UI render?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Zero matching rows is a normal user state, not a crash.">An uncaught exception</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Good empty states prevent user confusion (LO1/LO2).">A clear empty-state message with a helpful next action (e.g., reset filter or create first record)</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never lie to users with fake rows in a real list.">Fake hardcoded rows</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Always keep navigation and an informative message visible.">A blank white page</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#pdo-transactions"><p><strong>Q5. Inside a PDO transaction, Statement 1 inserts a ticket and Statement 2 fails to insert its initial status log. What must the catch block do?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Committing would save an orphan ticket without a status log.">Call $pdo-&gt;commit() anyway</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Rollback restores consistency cleanly.">Call $pdo-&gt;rollBack(), log the exception, and show a calm retry message</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Ignoring leaves inconsistent data.">Ignore the error</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never drop tables on runtime errors.">Drop the tickets table</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
 
-<span class="t-com">// Named parameters</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;INSERT INTO users (name, email) VALUES (:name, :email)&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([
-    <span class="t-str">&#39;:name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$name</span>,
-    <span class="t-str">&#39;:email&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$email</span>,
-]);
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="22-read-select"><span class="h-num">2.2</span>Read (Select)<a class="anchor" href="#22-read-select" aria-label="Link to 2.2 Read (Select)">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="22"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">22 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Get all</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT * FROM users&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$users</span> <span class="t-op">=</span> <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>();
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S10">Personal notes for S10</label>
+      <textarea id="notes-S10" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
 
-<span class="t-com">// Get one record</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT * FROM users WHERE id = ?&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([<span class="t-var">$id</span>]);
-<span class="t-var">$user</span> <span class="t-op">=</span> <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">fetch</span>();
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 9.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://www.php.net/manual/en/pdo.prepared-statements.php" target="_blank" rel="noopener noreferrer">PHP Manual — PDO Prepared Statements</a> — PHP 8.2/8.3 (Verified 2026-12-16)</li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet — SQL Injection Prevention</a> — 2026 (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
 
-<span class="t-com">// Get with conditions</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT * FROM users WHERE status = ? AND role = ?&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([<span class="t-str">&#39;active&#39;</span>, <span class="t-str">&#39;admin&#39;</span>]);
-<span class="t-var">$admins</span> <span class="t-op">=</span> <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>();
-
-<span class="t-com">// Count records</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT COUNT(*) FROM users&quot;</span>;
-<span class="t-var">$count</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>)<span class="t-op">-&gt;</span><span class="t-fn">fetchColumn</span>();
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="23-update"><span class="h-num">2.3</span>UPDATE<a class="anchor" href="#23-update" aria-label="Link to 2.3 UPDATE">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="11"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">11 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;UPDATE users SET name = ?, email = ? WHERE id = ?&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([<span class="t-var">$name</span>, <span class="t-var">$email</span>, <span class="t-var">$id</span>]);
-
-<span class="t-com">// Check affected rows</span>
-<span class="t-var">$rowCount</span> <span class="t-op">=</span> <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">rowCount</span>();
-<span class="t-kw">if</span> (<span class="t-var">$rowCount</span> <span class="t-tag">&gt;</span> <span class="t-num">0</span>) {
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Update successful!&quot;</span>;
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="24-delete"><span class="h-num">2.4</span>DELETE<a class="anchor" href="#24-delete" aria-label="Link to 2.4 DELETE">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="9"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">9 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;DELETE FROM users WHERE id = ?&quot;</span>;
-<span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$pdo</span><span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>([<span class="t-var">$id</span>]);
-
-<span class="t-kw">if</span> (<span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">rowCount</span>() <span class="t-tag">&gt;</span> <span class="t-num">0</span>) {
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Delete successful!&quot;</span>;
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="3-database-class"><span class="h-num">3</span>Database class<a class="anchor" href="#3-database-class" aria-label="Link to 3. Database class">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="93"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">93 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// classes/Database.php</span>
-<span class="t-kw">class</span> Database {
-    <span class="t-kw">private</span> <span class="t-kw">static</span> <span class="t-op">?</span>Database <span class="t-var">$instance</span> <span class="t-op">=</span> <span class="t-lit">null</span>;
-    <span class="t-kw">private</span> <span class="t-const">PDO</span> <span class="t-var">$pdo</span>;
-    
-    <span class="t-kw">private</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>() {
-        <span class="t-var">$config</span> <span class="t-op">=</span> <span class="t-kw">require</span> <span class="t-str">&#39;config/database.php&#39;</span>;
-        <span class="t-var">$dsn</span> <span class="t-op">=</span> <span class="t-str">&quot;mysql:host={$config[&#39;host&#39;]};dbname={$config[&#39;dbname&#39;]};charset={$config[&#39;charset&#39;]}&quot;</span>;
-        
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">PDO</span>(<span class="t-var">$dsn</span>, <span class="t-var">$config</span>[<span class="t-str">&#39;username&#39;</span>], <span class="t-var">$config</span>[<span class="t-str">&#39;password&#39;</span>], [
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_ERRMODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ERRMODE_EXCEPTION</span>,
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_DEFAULT_FETCH_MODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">FETCH_ASSOC</span>,
-        ]);
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">static</span> <span class="t-kw">function</span> <span class="t-fn">getInstance</span>()<span class="t-op">:</span> Database {
-        <span class="t-kw">if</span> (self<span class="t-op">::</span><span class="t-var">$instance</span> <span class="t-op">===</span> <span class="t-lit">null</span>) {
-            self<span class="t-op">::</span><span class="t-var">$instance</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">self</span>();
-        }
-        <span class="t-kw">return</span> self<span class="t-op">::</span><span class="t-var">$instance</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">getConnection</span>()<span class="t-op">:</span> <span class="t-const">PDO</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">query</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> PDOStatement {
-        <span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo<span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-        <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>(<span class="t-var">$params</span>);
-        <span class="t-kw">return</span> <span class="t-var">$stmt</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">fetchAll</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> <span class="t-kw">array</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-var">$params</span>)<span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>();
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">fetch</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> <span class="t-kw">array</span><span class="t-op">|</span><span class="t-lit">false</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-var">$params</span>)<span class="t-op">-&gt;</span><span class="t-fn">fetch</span>();
-    }
-    
-    <span class="t-kw">private</span> <span class="t-kw">function</span> <span class="t-fn">quoteIdentifier</span>(<span class="t-type">string</span> <span class="t-var">$name</span>)<span class="t-op">:</span> string {
-        <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">preg_match</span>(<span class="t-str">&#39;/^[a-zA-Z_][a-zA-Z0-9_]*$/&#39;</span>, <span class="t-var">$name</span>)) {
-            <span class="t-kw">throw</span> <span class="t-kw">new</span> <span class="t-fn">InvalidArgumentException</span>(<span class="t-str">&quot;Invalid identifier: $name&quot;</span>);
-        }
-        <span class="t-kw">return</span> <span class="t-str">&quot;`$name`&quot;</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">insert</span>(<span class="t-type">string</span> <span class="t-var">$table</span>, <span class="t-kw">array</span> <span class="t-var">$data</span>)<span class="t-op">:</span> string {
-        <span class="t-var">$columns</span> <span class="t-op">=</span> <span class="t-fn">implode</span>(<span class="t-str">&#39;, &#39;</span>, <span class="t-fn">array_map</span>([<span class="t-var">$this</span>, <span class="t-str">&#39;quoteIdentifier&#39;</span>], <span class="t-fn">array_keys</span>(<span class="t-var">$data</span>)));
-        <span class="t-var">$placeholders</span> <span class="t-op">=</span> <span class="t-fn">implode</span>(<span class="t-str">&#39;, &#39;</span>, <span class="t-fn">array_fill</span>(<span class="t-num">0</span>, <span class="t-fn">count</span>(<span class="t-var">$data</span>), <span class="t-str">&#39;?&#39;</span>));
-        
-        <span class="t-var">$table</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">quoteIdentifier</span>(<span class="t-var">$table</span>);
-        <span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;INSERT INTO $table ($columns) VALUES ($placeholders)&quot;</span>;
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-fn">array_values</span>(<span class="t-var">$data</span>));
-        
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo<span class="t-op">-&gt;</span><span class="t-fn">lastInsertId</span>();
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">update</span>(<span class="t-type">string</span> <span class="t-var">$table</span>, <span class="t-kw">array</span> <span class="t-var">$data</span>, <span class="t-type">string</span> <span class="t-var">$where</span>, <span class="t-kw">array</span> <span class="t-var">$whereParams</span> <span class="t-op">=</span> [])<span class="t-op">:</span> int {
-        <span class="t-var">$set</span> <span class="t-op">=</span> <span class="t-fn">implode</span>(<span class="t-str">&#39; = ?, &#39;</span>, <span class="t-fn">array_map</span>([<span class="t-var">$this</span>, <span class="t-str">&#39;quoteIdentifier&#39;</span>], <span class="t-fn">array_keys</span>(<span class="t-var">$data</span>))) <span class="t-op">.</span> <span class="t-str">&#39; = ?&#39;</span>;
-        <span class="t-var">$table</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">quoteIdentifier</span>(<span class="t-var">$table</span>);
-        <span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;UPDATE $table SET $set WHERE $where&quot;</span>;
-        
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-fn">array_merge</span>(<span class="t-fn">array_values</span>(<span class="t-var">$data</span>), <span class="t-var">$whereParams</span>))<span class="t-op">-&gt;</span><span class="t-fn">rowCount</span>();
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">delete</span>(<span class="t-type">string</span> <span class="t-var">$table</span>, <span class="t-type">string</span> <span class="t-var">$where</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> int {
-        <span class="t-var">$table</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">quoteIdentifier</span>(<span class="t-var">$table</span>);
-        <span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;DELETE FROM $table WHERE $where&quot;</span>;
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-var">$params</span>)<span class="t-op">-&gt;</span><span class="t-fn">rowCount</span>();
-    }
-}
-
-<span class="t-com">// Usage example</span>
-<span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-
-<span class="t-com">// Insert</span>
-<span class="t-var">$id</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">insert</span>(<span class="t-str">&#39;users&#39;</span>, [
-    <span class="t-str">&#39;name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;John&#39;</span>,
-    <span class="t-str">&#39;email&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;john@example.com&#39;</span>,
-]);
-
-<span class="t-com">// Select</span>
-<span class="t-var">$users</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-str">&quot;SELECT * FROM users WHERE status = ?&quot;</span>, [<span class="t-str">&#39;active&#39;</span>]);
-<span class="t-var">$user</span>  <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetch</span>(<span class="t-str">&quot;SELECT * FROM users WHERE id = ?&quot;</span>, [<span class="t-num">1</span>]);
-
-<span class="t-com">// Update</span>
-<span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">update</span>(<span class="t-str">&#39;users&#39;</span>, [<span class="t-str">&#39;name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;Jane&#39;</span>], <span class="t-str">&#39;id = ?&#39;</span>, [<span class="t-num">1</span>]);
-
-<span class="t-com">// Delete</span>
-<span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">delete</span>(<span class="t-str">&#39;users&#39;</span>, <span class="t-str">&#39;id = ?&#39;</span>, [<span class="t-num">1</span>]);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="4-complete-crud-example-users"><span class="h-num">4</span>Complete CRUD example (users)<a class="anchor" href="#4-complete-crud-example-users" aria-label="Link to 4. Complete CRUD example (users)">#</a></h2>
-<h3 id="41-users-list"><span class="h-num">4.1</span>Users List<a class="anchor" href="#41-users-list" aria-label="Link to 4.1 Users List">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="51"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">51 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// users/index.php</span>
-<span class="t-kw">require_once</span> <span class="t-str">&#39;classes/Database.php&#39;</span>;
-
-<span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-<span class="t-var">$users</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-str">&quot;SELECT * FROM users ORDER BY created_at DESC&quot;</span>);
-<span class="t-meta">?&gt;</span>
-
-<span class="t-op">&lt;!</span><span class="t-const">DOCTYPE</span> html<span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;html</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;head</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;title</span><span class="t-tag">&gt;</span>User Management<span class="t-tag">&lt;/title</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;style</span><span class="t-tag">&gt;</span>
-        table { width<span class="t-op">:</span> <span class="t-num">100</span><span class="t-op">%</span>; border<span class="t-op">-</span>collapse<span class="t-op">:</span> collapse; }
-        th, td { padding<span class="t-op">:</span> 10px; border<span class="t-op">:</span> 1px solid <span class="t-com">#ddd; }</span>
-        th { background<span class="t-op">:</span> <span class="t-com">#4CAF50; color: white; }</span>
-        <span class="t-op">.</span>btn { padding<span class="t-op">:</span> 5px 10px; text<span class="t-op">-</span>decoration<span class="t-op">:</span> none; border<span class="t-op">-</span>radius<span class="t-op">:</span> 3px; }
-        <span class="t-op">.</span>btn<span class="t-op">-</span>edit { background<span class="t-op">:</span> <span class="t-com">#2196F3; color: white; }</span>
-        <span class="t-op">.</span>btn<span class="t-op">-</span>delete { background<span class="t-op">:</span> <span class="t-com">#f44336; color: white; }</span>
-        <span class="t-op">.</span>btn<span class="t-op">-</span>add { background<span class="t-op">:</span> <span class="t-com">#4CAF50; color: white; margin-bottom: 20px; display: inline-block; }</span>
-    <span class="t-tag">&lt;/style</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/head</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;body</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>User Management<span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
-    
-    <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;create.php&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-add&quot;</span><span class="t-tag">&gt;</span><span class="t-op">+</span> Add User<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-    
-    <span class="t-tag">&lt;table</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;tr</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>ID<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Name<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Email<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Created<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Actions<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/tr</span><span class="t-tag">&gt;</span>
-        <span class="t-meta">&lt;?php</span> <span class="t-kw">foreach</span> (<span class="t-var">$users</span> <span class="t-kw">as</span> <span class="t-var">$user</span>)<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-        <span class="t-tag">&lt;tr</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> (<span class="t-type">int</span>)<span class="t-var">$user</span>[<span class="t-str">&#39;id&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$user</span>[<span class="t-str">&#39;name&#39;</span>], <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$user</span>[<span class="t-str">&#39;email&#39;</span>], <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$user</span>[<span class="t-str">&#39;created_at&#39;</span>], <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;edit.php?id=&lt;?= (int)$user[&#39;id&#39;] ?&gt;&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-edit&quot;</span><span class="t-tag">&gt;</span>Edit<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;delete.php?id=&lt;?= (int)$user[&#39;id&#39;] ?&gt;&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-delete&quot;</span> 
-                   onclick<span class="t-op">=</span><span class="t-str">&quot;return confirm(&#39;Are you sure?&#39;)&quot;</span><span class="t-tag">&gt;</span>Delete<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/tr</span><span class="t-tag">&gt;</span>
-        <span class="t-meta">&lt;?php</span> <span class="t-kw">endforeach</span>; <span class="t-meta">?&gt;</span>
-    <span class="t-tag">&lt;/table</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/body</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/html</span><span class="t-tag">&gt;</span></code></pre></figure><h3 id="42-create-user"><span class="h-num">4.2</span>Create User<a class="anchor" href="#42-create-user" aria-label="Link to 4.2 Create User">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="75"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">75 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// users/create.php</span>
-<span class="t-kw">require_once</span> <span class="t-str">&#39;classes/Database.php&#39;</span>;
-
-<span class="t-var">$errors</span> <span class="t-op">=</span> [];
-<span class="t-var">$name</span> <span class="t-op">=</span> <span class="t-var">$email</span> <span class="t-op">=</span> <span class="t-str">&#39;&#39;</span>;
-
-<span class="t-kw">if</span> (<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>] <span class="t-op">===</span> <span class="t-str">&#39;POST&#39;</span>) {
-    <span class="t-var">$name</span> <span class="t-op">=</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>);
-    <span class="t-var">$email</span> <span class="t-op">=</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>);
-    <span class="t-var">$password</span> <span class="t-op">=</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>;
-    
-    <span class="t-com">// Validation</span>
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$name</span>)) <span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Name is required&quot;</span>;
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$email</span>)) <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Email is required&quot;</span>;
-    <span class="t-kw">elseif</span> (<span class="t-op">!</span><span class="t-fn">filter_var</span>(<span class="t-var">$email</span>, <span class="t-const">FILTER_VALIDATE_EMAIL</span>)) <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Invalid email&quot;</span>;
-    <span class="t-kw">if</span> (<span class="t-fn">strlen</span>(<span class="t-var">$password</span>) <span class="t-op">&lt;</span> <span class="t-num">6</span>) <span class="t-var">$errors</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Password min 6 characters&quot;</span>;
-    
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$errors</span>)) {
-        <span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-        
-        <span class="t-com">// Check if email exists</span>
-        <span class="t-var">$existing</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetch</span>(<span class="t-str">&quot;SELECT id FROM users WHERE email = ?&quot;</span>, [<span class="t-var">$email</span>]);
-        <span class="t-kw">if</span> (<span class="t-var">$existing</span>) {
-            <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Email already exists&quot;</span>;
-        } <span class="t-kw">else</span> {
-            <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">insert</span>(<span class="t-str">&#39;users&#39;</span>, [
-                <span class="t-str">&#39;name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$name</span>,
-                <span class="t-str">&#39;email&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$email</span>,
-                <span class="t-str">&#39;password&#39;</span> <span class="t-op">=&gt;</span> <span class="t-fn">password_hash</span>(<span class="t-var">$password</span>, <span class="t-const">PASSWORD_DEFAULT</span>),
-            ]);
-            
-            <span class="t-fn">header</span>(<span class="t-str">&#39;Location: index.php?success=1&#39;</span>);
-            exit;
-        }
-    }
-}
-<span class="t-meta">?&gt;</span>
-
-<span class="t-op">&lt;!</span><span class="t-const">DOCTYPE</span> html<span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;html</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;head</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;title</span><span class="t-tag">&gt;</span>Add User<span class="t-tag">&lt;/title</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/head</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;body</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>Add New User<span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
-    
-    <span class="t-tag">&lt;form</span> method<span class="t-op">=</span><span class="t-str">&quot;POST&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;label</span><span class="t-tag">&gt;</span>Name<span class="t-op">:&lt;/</span>label<span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;text&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;name&quot;</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($name) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                <span class="t-tag">&lt;span</span> style<span class="t-op">=</span><span class="t-str">&quot;color:red&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/span</span><span class="t-tag">&gt;</span>
-            <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-        <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-        
-        <span class="t-tag">&lt;div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;label</span><span class="t-tag">&gt;</span>Email<span class="t-op">:&lt;/</span>label<span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;email&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;email&quot;</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($email) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                <span class="t-tag">&lt;span</span> style<span class="t-op">=</span><span class="t-str">&quot;color:red&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$errors</span>[<span class="t-str">&#39;email&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/span</span><span class="t-tag">&gt;</span>
-            <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-        <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-        
-        <span class="t-tag">&lt;div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;label</span><span class="t-tag">&gt;</span>Password<span class="t-op">:&lt;/</span>label<span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;password&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;password&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$errors</span>[<span class="t-str">&#39;password&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                <span class="t-tag">&lt;span</span> style<span class="t-op">=</span><span class="t-str">&quot;color:red&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$errors</span>[<span class="t-str">&#39;password&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/span</span><span class="t-tag">&gt;</span>
-            <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-        <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-        
-        <span class="t-tag">&lt;button</span> type<span class="t-op">=</span><span class="t-str">&quot;submit&quot;</span><span class="t-tag">&gt;</span>Save<span class="t-tag">&lt;/button</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;index.php&quot;</span><span class="t-tag">&gt;</span>Cancel<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/body</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/html</span><span class="t-tag">&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-1-product-crud">Exercise 1: Product CRUD<a class="anchor" href="#exercise-1-product-crud" aria-label="Link to Exercise 1: Product CRUD">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Create a <code>products</code> table</li>
-<li>Build list page with search</li>
-<li>Add, edit, delete products</li>
-<li>Show success message after each action</li>
-</ul>
-<h2 id="exercise-2-pagination">Exercise 2: Pagination<a class="anchor" href="#exercise-2-pagination" aria-label="Link to Exercise 2: Pagination">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Show 10 records per page</li>
-<li>Add pagination controls (Previous, Next, page numbers)</li>
-</ul>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Connect PHP to MySQL using PDO</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Use prepared statements safely</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Implement full CRUD operations</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Build a reusable database layer</span></li>
-</ul>
-<hr class="rule">
-<p><strong>Next: <a href="../ebook/11-programming-techniques.html">Session 11 - Programming Techniques →</a></strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="09-error-handling-and-debugging.html"><span class="pager-label">Previous</span><span class="pager-title">Error Handling and Debugging</span></a><a class="pager-link is-next" href="11-programming-techniques.html"><span class="pager-label">Next</span><span class="pager-title">Programming Techniques</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<div data-session-personalized="S10"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="09-error-handling-and-debugging.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 09</span></a><a class="pager-link is-next" href="11-programming-techniques.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 11</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

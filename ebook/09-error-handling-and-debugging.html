@@ -4,216 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 9: Error Handling and Debugging — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Exceptions, logs, debugging">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_3_integration_advanced/session_09_error_handling.md">
-<meta name="source-sha256" content="0301767c411dbfd49b4a5f97cf5c8375f9ca6c141efb53bfd8c5f0cd3c26383b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 09 · Ebook</p><h1>Error Handling and Debugging</h1><p class="lead">Exceptions, logs, debugging</p><div class="head-meta"><span class="chip">Part 3 · Integration and advanced</span><span class="chip">try/catch</span><span class="chip">Logs</span><span class="chip">Debugging</span></div><div class="head-actions"><a class="button-link primary" href="../slides/09-error-handling-and-debugging.html">Open the slide deck</a><a class="button-link" href="../sessions/session-09.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">19 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#theory">Theory</a></li><li class="depth-2"><a href="#1-types-of-errors">1. Types of errors</a></li><li class="depth-3"><a href="#11-error-types-in-php">1.1 Error Types in PHP</a></li><li class="depth-3"><a href="#12-error-reporting">1.2 Error Reporting</a></li><li class="depth-2"><a href="#2-try-catch">2. Try-catch</a></li><li class="depth-3"><a href="#21-basic-syntax">2.1 Basic Syntax</a></li><li class="depth-3"><a href="#22-throwing-exceptions">2.2 Throwing Exceptions</a></li><li class="depth-3"><a href="#23-custom-exception">2.3 Custom Exception</a></li><li class="depth-2"><a href="#3-custom-error-exception-handlers">3. Custom error &amp; exception handlers</a></li><li class="depth-2"><a href="#4-debugging-techniques">4. Debugging techniques</a></li><li class="depth-3"><a href="#41-useful-debug-functions">4.1 Useful Debug Functions</a></li><li class="depth-3"><a href="#42-xdebug-optional">4.2 Xdebug (optional)</a></li><li class="depth-2"><a href="#5-real-world-example-database-class-with-error-handling">5. Real-world example: Database class with error handling</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-1-form-with-error-handling">Exercise 1: Form with Error Handling</a></li><li class="depth-2"><a href="#exercise-2-custom-exceptions">Exercise 2: Custom Exceptions</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li></ol></details><article class="doc" data-source="English/part_3_integration_advanced/session_09_error_handling.md"><aside class="callout is-goal minimum-path" aria-labelledby="minimum-path-h"><p class="callout-title" id="minimum-path-h">Minimum path</p><div class="callout-body"><p>Short on time, or stuck? These 3 steps are enough to keep up. Come back for the rest.</p><ol class="path-list"><li><a href="#1-types-of-errors">Read one theory section</a><span class="path-target">1. Types of errors</span></li><li><a href="#exercise-1-form-with-error-handling">Build the first exercise yourself</a><span class="path-target">Exercise 1: Form with Error Handling</span></li><li><a href="#key-takeaways">Test yourself</a><span class="path-target">Key takeaways</span></li></ol></div></aside><p>In this session, we will learn how to handle errors professionally in PHP: error types, <code>try-catch</code>, custom exceptions, and debugging techniques.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 09</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 09 · Ebook · Ullman 5e Ch. 8</p>
+  <h1>Error Handling and Debugging</h1>
+  <p class="lead">Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-09.html">Session Hub</a><a href="../ebook/09-error-handling-and-debugging.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/09-error-handling-and-debugging.html">Present (Slides)</a><a href="../labs/session-09.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-09/homework.html">Submit (HW09)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 9 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Handle errors and exceptions</li><li>Use try-catch blocks</li><li>Debug PHP code</li><li>Create custom error handlers</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO6</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li>Handle <strong>errors and exceptions</strong> in PHP</li>
-<li>Use <strong>try-catch</strong> blocks</li>
-<li>Create <strong>custom exceptions</strong></li>
-<li>Create <strong>custom error/exception handlers</strong></li>
-<li><strong>Debug</strong> PHP code effectively and log errors</li>
-</ul>
-<h2 class="part-divider" id="theory"><span>Theory</span></h2>
-<h2 id="1-types-of-errors"><span class="h-num">1</span>Types of errors<a class="anchor" href="#1-types-of-errors" aria-label="Link to 1. Types of errors">#</a></h2>
-<h3 id="11-error-types-in-php"><span class="h-num">1.1</span>Error Types in PHP<a class="anchor" href="#11-error-types-in-php" aria-label="Link to 1.1 Error Types in PHP">#</a></h3>
-<div class="table-wrap" role="region" tabindex="0"><table><thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><strong>Parse Error</strong></td><td>Syntax error</td><td>Missing <code>;</code>, <code>}</code></td></tr><tr><td><strong>Fatal Error</strong></td><td>Serious error, script stops</td><td>Calling a non-existing function</td></tr><tr><td><strong>Warning</strong></td><td>Warning, script continues</td><td>Including a missing file</td></tr><tr><td><strong>Notice</strong></td><td>Notice, script continues</td><td>Using undefined variable</td></tr></tbody></table></div>
-<h3 id="12-error-reporting"><span class="h-num">1.2</span>Error Reporting<a class="anchor" href="#12-error-reporting" aria-label="Link to 1.2 Error Reporting">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="13"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">13 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Show all errors (development)</span>
-<span class="t-fn">error_reporting</span>(<span class="t-const">E_ALL</span>);
-<span class="t-fn">ini_set</span>(<span class="t-str">&#39;display_errors&#39;</span>, <span class="t-num">1</span>);
+<div class="ebook-toolbar" data-ebook-tools="S09">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-com">// Hide errors (production)</span>
-<span class="t-fn">error_reporting</span>(<span class="t-num">0</span>);
-<span class="t-fn">ini_set</span>(<span class="t-str">&#39;display_errors&#39;</span>, <span class="t-num">0</span>);
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#debugging-loop">The 4-Step Scientific Debugging Loop (Stop Guessing!)</a></li><li class="depth-2"><a href="#display-vs-log-and-exceptions">Separate Server Logs from Calm User-Facing Error States (LO1, LO2)</a></li><li class="depth-2"><a href="#user-impact-and-defense">Documenting Before/After User Impact (Reused in Final Defense!)</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>A CineClub member enters an invalid screening ID (`?id=abc`) or triggers a failed lookup. The site crashes with `Fatal error: Uncaught TypeError in C:\xampp\htdocs\cineclub\src\db.php on line 42`, revealing internal Windows folder paths and leaving the user stranded on a white screen with no navigation.</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>`display_errors=1` was left enabled for end users, no `try/catch` boundary existed around input parsing and database calls, and no regression test prevented the bug from returning.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Follow the 4-step scientific debugging loop: Reproduce -&gt; Inspect Log -&gt; Isolate Root Cause -&gt; Fix &amp; Regression Test.</li><li>Configure PHP error logging (`log_errors=1`, `display_errors=0` in production) so details stay in server logs, never on user screens.</li><li>Use try/catch (`Throwable`, `InvalidArgumentException`, `PDOException`) to return clear HTTP status codes and actionable UI recovery messages.</li><li>Document before/after behavior and user impact for a real bug fixed in your Final Project.</li></ul>
+      </div>
+    </aside>
 
-<span class="t-com">// Log errors to a file</span>
-<span class="t-fn">ini_set</span>(<span class="t-str">&#39;log_errors&#39;</span>, <span class="t-num">1</span>);
-<span class="t-fn">ini_set</span>(<span class="t-str">&#39;error_log&#39;</span>, __DIR__ <span class="t-op">.</span> <span class="t-str">&#39;/error.log&#39;</span>);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="2-try-catch"><span class="h-num">2</span>Try-catch<a class="anchor" href="#2-try-catch" aria-label="Link to 2. Try-catch">#</a></h2>
-<h3 id="21-basic-syntax"><span class="h-num">2.1</span>Basic Syntax<a class="anchor" href="#21-basic-syntax" aria-label="Link to 2.1 Basic Syntax">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="12"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">12 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">try</span> {
-    <span class="t-com">// Code that may throw an error/exception</span>
-    <span class="t-var">$result</span> <span class="t-op">=</span> <span class="t-num">10</span> <span class="t-op">/</span> <span class="t-num">0</span>;
-} <span class="t-kw">catch</span> (Exception <span class="t-var">$e</span>) {
-    <span class="t-com">// Handle error</span>
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Error: &quot;</span> <span class="t-op">.</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>();
-} <span class="t-kw">finally</span> {
-    <span class="t-com">// Always executed</span>
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Done&quot;</span>;
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="22-throwing-exceptions"><span class="h-num">2.2</span>Throwing Exceptions<a class="anchor" href="#22-throwing-exceptions" aria-label="Link to 2.2 Throwing Exceptions">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="14"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">14 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">function</span> <span class="t-fn">divide</span>(<span class="t-var">$a</span>, <span class="t-var">$b</span>) {
-    <span class="t-kw">if</span> (<span class="t-var">$b</span> <span class="t-op">==</span> <span class="t-num">0</span>) {
-        <span class="t-kw">throw</span> <span class="t-kw">new</span> <span class="t-fn">Exception</span>(<span class="t-str">&quot;Cannot divide by zero&quot;</span>);
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Exception Boundary: User UX vs Developer Log" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Exception Boundary: User UX vs Developer Log</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">Bad Input / Failure</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">?id=abc or DB down</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">try / catch</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Throwable boundary</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">error_log()</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Private server log</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">HTTP 400/404/500</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Accurate status</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">Calm UI</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Actionable recovery</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Log full details privately; show calm, helpful guidance publicly.</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>Error Handling Boundary: Local Dev vs Production + HTTP Statuses</strong><span class="chip">S09 Error Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Scenario</th><th>HTTP Code</th><th>User Screen (Public)</th><th>Server error_log() (Private)</th></tr></thead><tbody><tr><td>Invalid ID (?id=abc)</td><td><span class="v-pill is-info">400 Bad Request</span></td><td>Calm message + link to list</td><td>[400] Invalid ID: abc</td></tr><tr><td>Missing record (?id=999)</td><td><span class="v-pill is-info">404 Not Found</span></td><td>Record not found + search CTA</td><td>Optional info log</td></tr><tr><td>DB crash / TypeError</td><td><span class="v-pill is-bad">500 Server Error</span></td><td>Friendly retry page (NO stack trace!)</td><td>Full file:line + exception msg</td></tr></tbody></table></div></div>
+    </section>
+
+    <section id="debugging-loop" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>The 4-Step Scientific Debugging Loop (Stop Guessing!)<a class="anchor" href="#debugging-loop" aria-label="Link to The 4-Step Scientific Debugging Loop (Stop Guessing!)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Never edit code randomly hoping a bug disappears. Follow four steps every time: (1) <strong>Reproduce</strong> with minimal exact steps, (2) <strong>Observe</strong> server logs + HTTP status + inputs, (3) <strong>Hypothesize & Isolate</strong> the exact failing line, and (4) <strong>Fix & Add a Regression Test</strong> so that exact bug can never silently return.</div><p>A <strong>regression test</strong> is a small repeatable check encoding the exact input that previously broke your app. Before your fix, the test FAILS; after your fix, it PASSES—and you re-run it after every future refactor (especially Session 11!).</p></section><section id="display-vs-log-and-exceptions" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Separate Server Logs from Calm User-Facing Error States (LO1, LO2)<a class="anchor" href="#display-vs-log-and-exceptions" aria-label="Link to Separate Server Logs from Calm User-Facing Error States (LO1, LO2)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> In development, show full errors so you fix them fast. In production, set <code>display_errors = 0</code> and <code>log_errors = 1</code>, catch exceptions at the request boundary, write diagnostic context via <code>error_log()</code>, and render a styled error page with the right HTTP status (<code>400</code>, <code>404</code>, or <code>500</code>) and a clear action link back to safety.</div><p>Avoid swallowing errors silently with <code>@</code> (the error suppression operator) or empty <code>catch (Throwable $e) {}</code> blocks—silent failures hide corrupted data and make debugging ten times harder.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/src/error_boundary.php</span><span class="code-meta"><span>PHP 8.2+</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+declare(strict_types=1);
+
+function parsePositiveId(string $raw): int {
+    $id = filter_var($raw, FILTER_VALIDATE_INT, [&#x27;options&#x27; =&gt; [&#x27;min_range&#x27; =&gt; 1]]);
+    if ($id === false) {
+        throw new InvalidArgumentException(&quot;Invalid ID parameter: &#x27;{$raw}&#x27;&quot;);
     }
-    <span class="t-kw">return</span> <span class="t-var">$a</span> <span class="t-op">/</span> <span class="t-var">$b</span>;
+    return $id;
 }
 
-<span class="t-kw">try</span> {
-    <span class="t-kw">echo</span> <span class="t-fn">divide</span>(<span class="t-num">10</span>, <span class="t-num">0</span>);
-} <span class="t-kw">catch</span> (Exception <span class="t-var">$e</span>) {
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Error: &quot;</span> <span class="t-op">.</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>();
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="23-custom-exception"><span class="h-num">2.3</span>Custom Exception<a class="anchor" href="#23-custom-exception" aria-label="Link to 2.3 Custom Exception">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="27"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">27 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">class</span> ValidationException <span class="t-kw">extends</span> Exception {
-    <span class="t-kw">private</span> <span class="t-kw">array</span> <span class="t-var">$errors</span> <span class="t-op">=</span> [];
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>(<span class="t-kw">array</span> <span class="t-var">$errors</span>) {
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>errors <span class="t-op">=</span> <span class="t-var">$errors</span>;
-        parent<span class="t-op">::</span><span class="t-fn">__construct</span>(<span class="t-str">&quot;Validation failed&quot;</span>);
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">getErrors</span>()<span class="t-op">:</span> <span class="t-kw">array</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>errors;
-    }
-}
-
-<span class="t-com">// Usage</span>
-<span class="t-kw">try</span> {
-    <span class="t-var">$errors</span> <span class="t-op">=</span> [];
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$name</span>)) {
-        <span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Name is required&quot;</span>;
-    }
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-kw">empty</span>(<span class="t-var">$errors</span>)) {
-        <span class="t-kw">throw</span> <span class="t-kw">new</span> <span class="t-fn">ValidationException</span>(<span class="t-var">$errors</span>);
-    }
-} <span class="t-kw">catch</span> (ValidationException <span class="t-var">$e</span>) {
-    <span class="t-var">$errors</span> <span class="t-op">=</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getErrors</span>();
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="3-custom-error-exception-handlers"><span class="h-num">3</span>Custom error &amp; exception handlers<a class="anchor" href="#3-custom-error-exception-handlers" aria-label="Link to 3. Custom error &amp; exception handlers">#</a></h2>
-<figure class="code-block is-code" data-language="php" data-lines="24"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">24 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Custom error handler</span>
-<span class="t-kw">function</span> <span class="t-fn">customErrorHandler</span>(<span class="t-var">$errno</span>, <span class="t-var">$errstr</span>, <span class="t-var">$errfile</span>, <span class="t-var">$errline</span>) {
-    <span class="t-var">$log</span> <span class="t-op">=</span> <span class="t-fn">date</span>(<span class="t-str">&#39;Y-m-d H:i:s&#39;</span>) <span class="t-op">.</span> <span class="t-str">&quot; - Error [$errno]: $errstr in $errfile on line $errline\n&quot;</span>;
-    <span class="t-fn">error_log</span>(<span class="t-var">$log</span>, <span class="t-num">3</span>, __DIR__ <span class="t-op">.</span> <span class="t-str">&#39;/errors.log&#39;</span>);
-    
-    <span class="t-kw">if</span> (<span class="t-var">$errno</span> <span class="t-op">===</span> <span class="t-const">E_USER_ERROR</span>) {
-        <span class="t-kw">echo</span> <span class="t-str">&quot;An error has occurred. Please try again later.&quot;</span>;
-        <span class="t-fn">exit</span>(<span class="t-num">1</span>);
-    }
-    
-    <span class="t-kw">return</span> <span class="t-lit">true</span>; <span class="t-com">// We handled the error</span>
-}
-
-<span class="t-fn">set_error_handler</span>(<span class="t-str">&quot;customErrorHandler&quot;</span>);
-
-<span class="t-com">// Custom exception handler</span>
-<span class="t-kw">function</span> <span class="t-fn">customExceptionHandler</span>(<span class="t-var">$exception</span>) {
-    <span class="t-fn">error_log</span>(<span class="t-var">$exception</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>());
-    <span class="t-kw">echo</span> <span class="t-str">&quot;An unexpected error occurred. Please contact the administrator.&quot;</span>;
-}
-
-<span class="t-fn">set_exception_handler</span>(<span class="t-str">&quot;customExceptionHandler&quot;</span>);
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 id="4-debugging-techniques"><span class="h-num">4</span>Debugging techniques<a class="anchor" href="#4-debugging-techniques" aria-label="Link to 4. Debugging techniques">#</a></h2>
-<h3 id="41-useful-debug-functions"><span class="h-num">4.1</span>Useful Debug Functions<a class="anchor" href="#41-useful-debug-functions" aria-label="Link to 4.1 Useful Debug Functions">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="19"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">19 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// Print variable</span>
-<span class="t-fn">var_dump</span>(<span class="t-var">$variable</span>);
-<span class="t-fn">print_r</span>(<span class="t-var">$array</span>);
-
-<span class="t-com">// Debug and stop</span>
-<span class="t-kw">function</span> <span class="t-fn">dd</span>(<span class="t-var">$var</span>) {
-    <span class="t-kw">echo</span> <span class="t-str">&quot;&lt;pre&gt;&quot;</span>;
-    <span class="t-fn">var_dump</span>(<span class="t-var">$var</span>);
-    <span class="t-kw">echo</span> <span class="t-str">&quot;&lt;/pre&gt;&quot;</span>;
-    <span class="t-fn">die</span>();
-}
-
-<span class="t-com">// Backtrace</span>
-<span class="t-fn">debug_print_backtrace</span>();
-
-<span class="t-com">// Error log</span>
-<span class="t-fn">error_log</span>(<span class="t-str">&quot;Debug: &quot;</span> <span class="t-op">.</span> <span class="t-fn">print_r</span>(<span class="t-var">$data</span>, <span class="t-lit">true</span>));
-<span class="t-meta">?&gt;</span></code></pre></figure><h3 id="42-xdebug-optional"><span class="h-num">4.2</span>Xdebug (optional)<a class="anchor" href="#42-xdebug-optional" aria-label="Link to 4.2 Xdebug (optional)">#</a></h3>
-<figure class="code-block is-code" data-language="ini" data-lines="4"><figcaption><span class="code-language">Config</span><span class="code-meta"><span class="code-lines">4 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-com">; php.ini</span>
-<span class="t-att">xdebug.mode</span><span class="t-op">=</span>debug
-<span class="t-att">xdebug.start_with_request</span><span class="t-op">=</span>yes
-<span class="t-att">xdebug.client_port</span><span class="t-op">=</span><span class="t-num">9003</span></code></pre></figure><p>With Xdebug and a modern IDE (VS Code, PHPStorm), you can set breakpoints, step through code, and inspect variables.</p>
-<h2 id="5-real-world-example-database-class-with-error-handling"><span class="h-num">5</span>Real-world example: Database class with error handling<a class="anchor" href="#5-real-world-example-database-class-with-error-handling" aria-label="Link to 5. Real-world example: Database class with error handling">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="38"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">38 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-kw">class</span> Database {
-    <span class="t-kw">private</span> <span class="t-const">PDO</span> <span class="t-var">$pdo</span>;
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>() {
-        <span class="t-kw">try</span> {
-            <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">PDO</span>(
-                <span class="t-str">&quot;mysql:host=localhost;dbname=test&quot;</span>,
-                <span class="t-str">&quot;root&quot;</span>,
-                <span class="t-str">&quot;&quot;</span>,
-                [<span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_ERRMODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ERRMODE_EXCEPTION</span>]
-            );
-        } <span class="t-kw">catch</span> (PDOException <span class="t-var">$e</span>) {
-            <span class="t-fn">error_log</span>(<span class="t-str">&quot;Database connection failed: &quot;</span> <span class="t-op">.</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>());
-            <span class="t-kw">throw</span> <span class="t-kw">new</span> <span class="t-fn">Exception</span>(<span class="t-str">&quot;Cannot connect to database&quot;</span>);
+function handleScreeningLookup(string $rawId, callable $finder): array {
+    try {
+        $id = parsePositiveId($rawId);
+        $row = $finder($id);
+        if ($row === null) {
+            return [&#x27;http&#x27; =&gt; 404, &#x27;userMessage&#x27; =&gt; &#x27;We could not find that screening. Browse upcoming screenings instead.&#x27;, &#x27;logged&#x27; =&gt; false];
         }
+        return [&#x27;http&#x27; =&gt; 200, &#x27;data&#x27; =&gt; $row, &#x27;logged&#x27; =&gt; false];
+    } catch (InvalidArgumentException $e) {
+        error_log(&#x27;[400] &#x27; . $e-&gt;getMessage());
+        return [&#x27;http&#x27; =&gt; 400, &#x27;userMessage&#x27; =&gt; &#x27;That link looks incomplete. Choose a screening from the schedule.&#x27;, &#x27;logged&#x27; =&gt; true];
+    } catch (Throwable $e) {
+        error_log(&#x27;[500] &#x27; . $e-&gt;getMessage() . &#x27; in &#x27; . $e-&gt;getFile() . &#x27;:&#x27; . $e-&gt;getLine());
+        return [&#x27;http&#x27; =&gt; 500, &#x27;userMessage&#x27; =&gt; &#x27;Something went wrong on our side. Please try again in a moment.&#x27;, &#x27;logged&#x27; =&gt; true];
     }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">query</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> <span class="t-kw">array</span> {
-        <span class="t-kw">try</span> {
-            <span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo<span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-            <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>(<span class="t-var">$params</span>);
-            <span class="t-kw">return</span> <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">FETCH_ASSOC</span>);
-        } <span class="t-kw">catch</span> (PDOException <span class="t-var">$e</span>) {
-            <span class="t-fn">error_log</span>(<span class="t-str">&quot;Query failed: &quot;</span> <span class="t-op">.</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>());
-            <span class="t-kw">throw</span> <span class="t-kw">new</span> <span class="t-fn">Exception</span>(<span class="t-str">&quot;Database query failed&quot;</span>);
-        }
-    }
-}
+}</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">rawId=&#x27;abc&#x27; -&gt; HTTP 400, user sees calm guidance, server log records &#x27;[400] Invalid ID parameter: abc&#x27;.
+rawId=&#x27;999&#x27; -&gt; HTTP 404, user sees clear navigation option.</pre></div></div></section><section id="user-impact-and-defense" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>Documenting Before/After User Impact (Reused in Final Defense!)<a class="anchor" href="#user-impact-and-defense" aria-label="Link to Documenting Before/After User Impact (Reused in Final Defense!)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> In your Final Defense, every team member must present <em>one real bug diagnosed and fixed</em>. Recording your HW09 bug today—exact broken input, server log excerpt, before/after UX impact, root cause, and passing regression test—gives you a ready-made defense slide backed by a real Git commit.</div></section>
 
-<span class="t-com">// Usage</span>
-<span class="t-kw">try</span> {
-    <span class="t-var">$db</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">Database</span>();
-    <span class="t-var">$users</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-str">&quot;SELECT * FROM users WHERE id = ?&quot;</span>, [<span class="t-num">1</span>]);
-} <span class="t-kw">catch</span> (Exception <span class="t-var">$e</span>) {
-    <span class="t-kw">echo</span> <span class="t-str">&quot;Error: &quot;</span> <span class="t-op">.</span> <span class="t-var">$e</span><span class="t-op">-&gt;</span><span class="t-fn">getMessage</span>();
-}
-<span class="t-meta">?&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-1-form-with-error-handling">Exercise 1: Form with Error Handling<a class="anchor" href="#exercise-1-form-with-error-handling" aria-label="Link to Exercise 1: Form with Error Handling">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Create a registration form</li>
-<li>Validate input using <code>try-catch</code></li>
-<li>Show friendly validation messages</li>
-</ul>
-<h2 id="exercise-2-custom-exceptions">Exercise 2: Custom Exceptions<a class="anchor" href="#exercise-2-custom-exceptions" aria-label="Link to Exercise 2: Custom Exceptions">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ul><li>Create <code>DatabaseException</code></li>
-<li>Create <code>ValidationException</code></li>
-<li>Use them inside controller/service code</li>
-</ul>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Understand different PHP error types</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Can use <code>try-catch</code> correctly</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Can create and use custom exceptions</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Can debug PHP applications effectively</span></li>
-</ul>
-<hr class="rule">
-<p><strong>Next: <a href="../ebook/10-php-with-mysql.html">Session 10 - PHP + MySQL →</a></strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="08-review-and-midterm.html"><span class="pager-label">Previous</span><span class="pager-title">Review and Midterm</span></a><a class="pager-link is-next" href="10-php-with-mysql.html"><span class="pager-label">Next</span><span class="pager-title">PHP with MySQL</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Exception Boundary: User UX vs Developer Log" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Exception Boundary: User UX vs Developer Log</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">Bad Input / Failure</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">?id=abc or DB down</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">try / catch</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Throwable boundary</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">error_log()</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Private server log</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">HTTP 400/404/500</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Accurate status</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">Calm UI</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Actionable recovery</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Log full details privately; show calm, helpful guidance publicly.</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why `display_errors = 1` is dangerous on a public server.</li><li>Explain the difference between HTTP 400, 404, and 500 error responses.</li><li>Explain why an empty catch block (`catch (Exception $e) {}`) is worse than letting an error log.</li></ul>
+    </section>
+
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#display-vs-log-and-exceptions"><p><strong>Q1. Why must `display_errors` be set to `0` in production while `log_errors` stays `1`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Protects security and UX while preserving diagnosability.">To stop leaking server file paths/SQL internals to users while still giving developers full logs</button><button type="button" data-quiz-opt data-correct="false" data-feedback="log_errors works independently and is designed to pair with display_errors=0.">Because PHP cannot log errors when display_errors is 0</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Exceptions still throw and get caught normally.">To disable all exceptions</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Keep display_errors=1 locally; turn it off in production.">To hide syntax errors during local development</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#display-vs-log-and-exceptions"><p><strong>Q2. What HTTP status code should your PHP controller return when a user requests `/booking.php?id=9999` and booking #9999 does not exist?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Returning 200 OK for missing resources misleads browsers, APIs, and tests.">200 OK with a blank white page</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Accurate HTTP semantics plus calm recovery UX.">404 Not Found with a clear message and link back to the list</button><button type="button" data-quiz-opt data-correct="false" data-feedback="500 is for unexpected server failures, not a missing record ID.">500 Internal Server Error</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Keep the user inside your app with a clear 404 page.">301 Permanent Redirect to Google</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#debugging-loop"><p><strong>Q3. What is the purpose of a regression test added right after fixing a bug?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Regression tests guard against reintroducing solved defects.">To prove the bug stays fixed when future edits or refactors happen</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Regression tests verify behavior, not storage size.">To make the database smaller</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Tests and logs serve complementary roles.">To replace server error logs</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Automated tests complement usability testing.">To skip manual QA</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#display-vs-log-and-exceptions"><p><strong>Q4. Why is an empty `catch (Throwable $e) {}` block an anti-pattern?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Always log the error and return a clear error state.">It silently swallows failures, leaving users and developers blind to corrupted state</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PHP allows them syntactically, which makes them a dangerous silent trap.">PHP refuses to run empty catch blocks</button><button type="button" data-quiz-opt data-correct="false" data-feedback="The danger is silent failure and impossible debugging.">It leaks passwords</button><button type="button" data-quiz-opt data-correct="false" data-feedback="The issue is reliability and observability.">It slows down loops</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#display-vs-log-and-exceptions"><p><strong>Q5. Which PHP 8 interface catches BOTH standard `Exception`s and internal `Error`s (like `TypeError`)?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Both Exception and Error implement Throwable in PHP 7/8.">Throwable</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PDOException only catches database PDO errors.">PDOException</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Warning is not the root catchable interface.">Warning</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Not a built-in PHP interface.">RuntimeOnly</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
+
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S09">Personal notes for S09</label>
+      <textarea id="notes-S09" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
+
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 8.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://www.php.net/manual/en/language.exceptions.php" target="_blank" rel="noopener noreferrer">PHP Manual — Exceptions &amp; Throwable</a> — PHP 8.2/8.3 (Verified 2026-12-16)</li><li><a href="https://www.php.net/manual/en/function.error-log.php" target="_blank" rel="noopener noreferrer">PHP Manual — Error Handling &amp; error_log()</a> — PHP 8.2/8.3 (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
+
+<div data-session-personalized="S09"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="08-review-and-midterm.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 08</span></a><a class="pager-link is-next" href="10-php-with-mysql.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 10</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

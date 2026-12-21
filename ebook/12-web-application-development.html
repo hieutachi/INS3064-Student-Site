@@ -4,389 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 12: Web Application Development — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Application structure and CRUD">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<meta name="source-file" content="English/part_3_integration_advanced/session_12_web_app_development.md">
-<meta name="source-sha256" content="9527b9aaa25150c2996b74332aa6c3a7de6a04a326c096ed4523dcd0bd660c78">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="reading-page">
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+</head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="../"><div class="topbar-inner">
 <a class="brand" href="../index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="../index.html">Dashboard</a><a data-nav="sessions" href="../sessions/index.html">Sessions</a><a data-nav="homework" href="../homework/index.html">Homework</a><a data-nav="ebook" href="../ebook/index.html">Ebook</a><a data-nav="slides" href="../slides/index.html">Slides</a><a data-nav="guides" href="../guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="../index.html">Dashboard</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
+<a data-nav="labs" href="../labs/index.html">Labs</a>
+<a data-nav="project" href="../project.html">My Project</a>
+<a data-nav="homework" href="../homework/index.html">Homework</a>
+<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="slides" href="../slides/index.html">Slides</a>
+<a data-nav="guides" href="../guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>Ebook</span></nav>
-<main id="main"><header class="page-head"><p class="eyebrow">Chapter 12 · Ebook</p><h1>Web Application Development</h1><p class="lead">Application structure and CRUD</p><div class="head-meta"><span class="chip">Part 3 · Integration and advanced</span><span class="chip">Structure</span><span class="chip">Routing</span><span class="chip">Mini project</span></div><div class="head-actions"><a class="button-link primary" href="../slides/12-web-application-development.html">Open the slide deck</a><a class="button-link" href="../sessions/session-12.html">Session hub</a></div></header><div class="reading-layout"><details class="toc" data-toc open><summary><span class="toc-title">On this page</span><span class="toc-count">15 sections</span></summary><ol><li class="depth-2"><a href="#session-information">📌 Session information</a></li><li class="depth-2"><a href="#learning-objectives">🎯 Learning objectives</a></li><li class="depth-1"><a href="#mini-project-product-management">Mini project: Product management</a></li><li class="depth-2"><a href="#1-project-structure">1. Project structure</a></li><li class="depth-2"><a href="#2-database">2. Database</a></li><li class="depth-2"><a href="#3-main-code">3. Main code</a></li><li class="depth-3"><a href="#31-config">3.1 Config</a></li><li class="depth-3"><a href="#32-database-class">3.2 Database Class</a></li><li class="depth-3"><a href="#33-header">3.3 Header</a></li><li class="depth-3"><a href="#34-footer">3.4 Footer</a></li><li class="depth-3"><a href="#35-products-list">3.5 Products List</a></li><li class="depth-3"><a href="#36-create-product">3.6 Create Product</a></li><li class="depth-1"><a href="#practice">Practice</a></li><li class="depth-2"><a href="#exercise-complete-the-mini-project">Exercise: Complete the Mini Project</a></li><li class="depth-1"><a href="#key-takeaways">✅ Key takeaways</a></li></ol></details><article class="doc" data-source="English/part_3_integration_advanced/session_12_web_app_development.md"><p>In this session, we will build a <strong>Mini Project</strong> – a complete Product Management web application that integrates everything we have learned.</p>
-<h2 id="session-information"><span class="h-icon" aria-hidden="true">📌</span>Session information<a class="anchor" href="#session-information" aria-label="Link to 📌 Session information">#</a></h2>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 12</span></nav>
+<main id="main">
+<header class="page-head">
+  <p class="eyebrow">Chapter 12 · Ebook · Ullman 5e Ch. 11</p>
+  <h1>Web Application Development</h1>
+  <p class="lead">Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.</p>
+</header>
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-12.html">Session Hub</a><a href="../ebook/12-web-application-development.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/12-web-application-development.html">Present (Slides)</a><a href="../labs/session-12.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-12/homework.html">Submit (HW12)</a></nav>
 
-<div class="brief" role="group" aria-label="Session at a glance"><div class="brief-item"><span class="brief-key">Duration</span><p class="brief-value">3 hours (Theory: 1.5 hours, Practice: 1.5 hours)</p></div><div class="brief-item"><span class="brief-key">Reference</span><p class="brief-value">Chapter 12 - PHP &amp; MySQL Web Development</p></div><div class="brief-item is-wide"><span class="brief-key">Objectives</span><ul><li>Build a complete web application</li><li>Integrate PHP, MySQL, and HTML</li><li>Implement CRUD functionality</li><li>Create a mini project</li></ul></div><div class="brief-item"><span class="brief-key">Learning outcomes</span><p class="brief-value">LO2, LO5</p></div></div>
-<h2 id="learning-objectives"><span class="h-icon" aria-hidden="true">🎯</span>Learning objectives<a class="anchor" href="#learning-objectives" aria-label="Link to 🎯 Learning objectives">#</a></h2>
-<p>After this session, you will be able to:</p>
-<ul><li>Build a <strong>complete web application</strong></li>
-<li><strong>Integrate</strong> PHP, MySQL, and HTML</li>
-<li>Implement <strong>CRUD functionality</strong></li>
-<li>Create a <strong>mini project</strong> with full features</li>
-<li>Apply all concepts learned in previous sessions</li>
-</ul>
-<h2 class="part-divider" id="mini-project-product-management"><span>Mini project: Product management</span></h2>
-<h2 id="1-project-structure"><span class="h-num">1</span>Project structure<a class="anchor" href="#1-project-structure" aria-label="Link to 1. Project structure">#</a></h2>
-<figure class="code-block is-plain" data-language="text" data-lines="17"><figcaption><span class="code-language">Notes</span><span class="code-meta"><span class="code-lines">17 lines</span></span></figcaption><pre tabindex="0"><code>product_management/
-├── config/
-│   └── database.php
-├── classes/
-│   └── Database.php
-├── includes/
-│   ├── header.php
-│   └── footer.php
-├── products/
-│   ├── index.php
-│   ├── create.php
-│   ├── edit.php
-│   └── delete.php
-├── assets/
-│   └── css/
-│       └── style.css
-└── index.php</code></pre></figure><h2 id="2-database"><span class="h-num">2</span>Database<a class="anchor" href="#2-database" aria-label="Link to 2. Database">#</a></h2>
-<figure class="code-block is-code is-tall" data-language="sql" data-lines="27"><figcaption><span class="code-language">SQL</span><span class="code-meta"><span class="code-lines">27 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-kw">CREATE</span> <span class="t-kw">DATABASE</span> product_management<span class="t-op">;</span>
-<span class="t-kw">USE</span> product_management<span class="t-op">;</span>
+<div class="ebook-toolbar" data-ebook-tools="S12">
+  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
+  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
+  <span data-font-label>100%</span>
+  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
+  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
+  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
+  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
+</div>
 
-<span class="t-kw">CREATE</span> <span class="t-kw">TABLE</span> categories (
-    id <span class="t-type">INT</span> <span class="t-kw">AUTO_INCREMENT</span> <span class="t-kw">PRIMARY</span> <span class="t-kw">KEY</span><span class="t-op">,</span>
-    name <span class="t-type">VARCHAR</span>(<span class="t-num">100</span>) <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    created_at <span class="t-type">TIMESTAMP</span> <span class="t-kw">DEFAULT</span> <span class="t-lit">CURRENT_TIMESTAMP</span>
-)<span class="t-op">;</span>
+<div class="reading-layout">
+  <details class="toc" data-toc open>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">6 sections</span></summary>
+    <ol><li class="depth-2"><a href="#complete-crud-and-constraints">Completing the Table × CRUD Matrix &amp; Handling FK Deletes Gracefully</a></li><li class="depth-2"><a href="#purposeful-accessible-multimedia">Purposeful Multimedia: Format, Compression, Copyright, Alt Text &amp; Zero Autoplay (LO3)</a></li><li class="depth-2"><a href="#honest-user-testing-round-1">Conducting Honest User Test Round 1 (LO2, LO5)</a></li>
+      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
+      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
+      <li class="depth-2"><a href="#references">Official References</a></li>
+    </ol>
+  </details>
+  <article class="doc">
+    <aside class="callout is-goal">
+      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
+      <div class="callout-body">
+        <div class="scenario-grid">
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>CineClub launches its beta catalog. One page loads a raw 8 MB PNG poster that stalls mobile 4G, an audio intro autoplays loudly when the page opens with no transcript, and clicking &#x27;Delete Genre&#x27; crashes with a raw MySQL 1451 foreign-key error instead of telling the admin that 4 films still use that genre.</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>Unoptimized media, intrusive autoplay without transcripts, missing Update/Delete flows, and unhandled FK delete errors broke both usability and reliability.</p></div>
+        </div>
+        <ul class="obj-chips"><li>Complete full C-R-U-D across all &gt;=3 owned tables per member with constraint-aware safe delete / archive handling.</li><li>Integrate purposeful visual and audio media with compressed formats, descriptive alt text, transcripts/captions, copyright attribution, and ZERO autoplay (LO3).</li><li>Design clear navigation, visual hierarchy, and responsive 360px mobile layouts (LO1).</li><li>Run and honestly document User Test Round 1 (tasks, observed friction, planned fixes — never fabricated data!) (LO2, LO5).</li></ul>
+      </div>
+    </aside>
 
-<span class="t-kw">CREATE</span> <span class="t-kw">TABLE</span> products (
-    id <span class="t-type">INT</span> <span class="t-kw">AUTO_INCREMENT</span> <span class="t-kw">PRIMARY</span> <span class="t-kw">KEY</span><span class="t-op">,</span>
-    name <span class="t-type">VARCHAR</span>(<span class="t-num">255</span>) <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    description <span class="t-type">TEXT</span><span class="t-op">,</span>
-    price <span class="t-type">DECIMAL</span>(<span class="t-num">10</span><span class="t-op">,</span><span class="t-num">2</span>) <span class="t-kw">NOT</span> <span class="t-kw">NULL</span><span class="t-op">,</span>
-    stock <span class="t-type">INT</span> <span class="t-kw">DEFAULT</span> <span class="t-num">0</span><span class="t-op">,</span>
-    category_id <span class="t-type">INT</span><span class="t-op">,</span>
-    image <span class="t-type">VARCHAR</span>(<span class="t-num">255</span>)<span class="t-op">,</span>
-    created_at <span class="t-type">TIMESTAMP</span> <span class="t-kw">DEFAULT</span> <span class="t-lit">CURRENT_TIMESTAMP</span><span class="t-op">,</span>
-    <span class="t-kw">FOREIGN</span> <span class="t-kw">KEY</span> (category_id) <span class="t-kw">REFERENCES</span> categories(id)
-)<span class="t-op">;</span>
+    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
+      
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Iterative Multimedia &amp; Usability Engineering Loop" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Iterative Multimedia &amp; Usability Engineering Loop</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Full CRUD</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">All owned tables</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Safe Media</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Alt + Transcript</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. Mobile 360px</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Responsive check</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Test Round 1</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Observe friction</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Fix -&gt; Round 2</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Measure gain (S15)</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Real observations beat guesses; never fabricate user research.</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>Multimedia Accessibility &amp; Safe CRUD Checklist (LO1–LO5)</strong><span class="chip">S12 Media &amp; CRUD</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Requirement</th><th>Anti-Pattern (Avoid)</th><th>INS3064 Standard (Required)</th></tr></thead><tbody><tr><td>Images</td><td>8 MB PNG, missing alt</td><td><span class="v-pill is-good">WebP/JPEG &lt;200 KB + descriptive alt + width/height</span></td></tr><tr><td>Audio / Video</td><td>&lt;audio autoplay&gt;, no text</td><td><span class="v-pill is-good">&lt;audio controls&gt; + transcript + ZERO autoplay</span></td></tr><tr><td>Delete Action</td><td>&lt;a href=&#x27;delete.php?id=5&#x27;&gt;</td><td><span class="v-pill is-good">&lt;form method=&#x27;POST&#x27;&gt; + confirm + catch FK 23000</span></td></tr><tr><td>User Testing</td><td>Fake &#x27;100% happy&#x27; notes</td><td><span class="v-pill is-good">Honest Round 1 friction log -&gt; fixed &amp; retested in S15</span></td></tr></tbody></table></div></div>
+    </section>
 
-<span class="t-com">-- Sample data</span>
-<span class="t-kw">INSERT</span> <span class="t-kw">INTO</span> categories (name) <span class="t-kw">VALUES</span> (<span class="t-str">&#39;Electronics&#39;</span>)<span class="t-op">,</span> (<span class="t-str">&#39;Clothing&#39;</span>)<span class="t-op">,</span> (<span class="t-str">&#39;Books&#39;</span>)<span class="t-op">;</span>
-<span class="t-kw">INSERT</span> <span class="t-kw">INTO</span> products (name<span class="t-op">,</span> price<span class="t-op">,</span> stock<span class="t-op">,</span> category_id) <span class="t-kw">VALUES</span>
-(<span class="t-str">&#39;Laptop&#39;</span><span class="t-op">,</span> <span class="t-num">999.99</span><span class="t-op">,</span> <span class="t-num">10</span><span class="t-op">,</span> <span class="t-num">1</span>)<span class="t-op">,</span>
-(<span class="t-str">&#39;T-Shirt&#39;</span><span class="t-op">,</span> <span class="t-num">19.99</span><span class="t-op">,</span> <span class="t-num">50</span><span class="t-op">,</span> <span class="t-num">2</span>)<span class="t-op">,</span>
-(<span class="t-str">&#39;PHP Book&#39;</span><span class="t-op">,</span> <span class="t-num">39.99</span><span class="t-op">,</span> <span class="t-num">20</span><span class="t-op">,</span> <span class="t-num">3</span>)<span class="t-op">;</span></code></pre></figure><h2 id="3-main-code"><span class="h-num">3</span>Main code<a class="anchor" href="#3-main-code" aria-label="Link to 3. Main code">#</a></h2>
-<h3 id="31-config"><span class="h-num">3.1</span>Config<a class="anchor" href="#31-config" aria-label="Link to 3.1 Config">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="9"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">9 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// config/database.php</span>
-<span class="t-kw">return</span> [
-    <span class="t-str">&#39;host&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;localhost&#39;</span>,
-    <span class="t-str">&#39;dbname&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;product_management&#39;</span>,
-    <span class="t-str">&#39;username&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;root&#39;</span>,
-    <span class="t-str">&#39;password&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>,
-    <span class="t-str">&#39;charset&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;utf8mb4&#39;</span>,
-];</code></pre></figure><h3 id="32-database-class"><span class="h-num">3.2</span>Database Class<a class="anchor" href="#32-database-class" aria-label="Link to 3.2 Database Class">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="41"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">41 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// classes/Database.php</span>
-<span class="t-kw">class</span> Database {
-    <span class="t-kw">private</span> <span class="t-kw">static</span> <span class="t-op">?</span>Database <span class="t-var">$instance</span> <span class="t-op">=</span> <span class="t-lit">null</span>;
-    <span class="t-kw">private</span> <span class="t-const">PDO</span> <span class="t-var">$pdo</span>;
-    
-    <span class="t-kw">private</span> <span class="t-kw">function</span> <span class="t-fn">__construct</span>() {
-        <span class="t-var">$config</span> <span class="t-op">=</span> <span class="t-kw">require</span> __DIR__ <span class="t-op">.</span> <span class="t-str">&#39;/../config/database.php&#39;</span>;
-        <span class="t-var">$dsn</span> <span class="t-op">=</span> <span class="t-str">&quot;mysql:host={$config[&#39;host&#39;]};dbname={$config[&#39;dbname&#39;]};charset={$config[&#39;charset&#39;]}&quot;</span>;
-        
-        <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">PDO</span>(<span class="t-var">$dsn</span>, <span class="t-var">$config</span>[<span class="t-str">&#39;username&#39;</span>], <span class="t-var">$config</span>[<span class="t-str">&#39;password&#39;</span>], [
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_ERRMODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ERRMODE_EXCEPTION</span>,
-            <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">ATTR_DEFAULT_FETCH_MODE</span> <span class="t-op">=&gt;</span> <span class="t-const">PDO</span><span class="t-op">::</span><span class="t-const">FETCH_ASSOC</span>,
-        ]);
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">static</span> <span class="t-kw">function</span> <span class="t-fn">getInstance</span>()<span class="t-op">:</span> Database {
-        <span class="t-kw">if</span> (self<span class="t-op">::</span><span class="t-var">$instance</span> <span class="t-op">===</span> <span class="t-lit">null</span>) {
-            self<span class="t-op">::</span><span class="t-var">$instance</span> <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-fn">self</span>();
-        }
-        <span class="t-kw">return</span> self<span class="t-op">::</span><span class="t-var">$instance</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">query</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> PDOStatement {
-        <span class="t-var">$stmt</span> <span class="t-op">=</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo<span class="t-op">-&gt;</span><span class="t-fn">prepare</span>(<span class="t-var">$sql</span>);
-        <span class="t-var">$stmt</span><span class="t-op">-&gt;</span><span class="t-fn">execute</span>(<span class="t-var">$params</span>);
-        <span class="t-kw">return</span> <span class="t-var">$stmt</span>;
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">fetchAll</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> <span class="t-kw">array</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-var">$params</span>)<span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>();
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">fetch</span>(<span class="t-type">string</span> <span class="t-var">$sql</span>, <span class="t-kw">array</span> <span class="t-var">$params</span> <span class="t-op">=</span> [])<span class="t-op">:</span> <span class="t-kw">array</span><span class="t-op">|</span><span class="t-lit">false</span> {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, <span class="t-var">$params</span>)<span class="t-op">-&gt;</span><span class="t-fn">fetch</span>();
-    }
-    
-    <span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">lastInsertId</span>()<span class="t-op">:</span> string {
-        <span class="t-kw">return</span> <span class="t-var">$this</span><span class="t-op">-&gt;</span>pdo<span class="t-op">-&gt;</span><span class="t-fn">lastInsertId</span>();
-    }
-}</code></pre></figure><h3 id="33-header"><span class="h-num">3.3</span>Header<a class="anchor" href="#33-header" aria-label="Link to 3.3 Header">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="26"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">26 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// includes/header.php</span>
-<span class="t-meta">?&gt;</span>
-<span class="t-op">&lt;!</span><span class="t-const">DOCTYPE</span> html<span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;html</span> lang<span class="t-op">=</span><span class="t-str">&quot;en&quot;</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;head</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;meta</span> charset<span class="t-op">=</span><span class="t-str">&quot;UTF-8&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;meta</span> name<span class="t-op">=</span><span class="t-str">&quot;viewport&quot;</span> content<span class="t-op">=</span><span class="t-str">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;title</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$pageTitle</span> <span class="t-op">??</span> <span class="t-str">&#39;Product Management&#39;</span> <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/title</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;link</span> href<span class="t-op">=</span><span class="t-str">&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css&quot;</span> rel<span class="t-op">=</span><span class="t-str">&quot;stylesheet&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;style</span><span class="t-tag">&gt;</span>
-        <span class="t-op">.</span>navbar { margin<span class="t-op">-</span>bottom<span class="t-op">:</span> 20px; }
-        <span class="t-op">.</span>card { margin<span class="t-op">-</span>bottom<span class="t-op">:</span> 20px; }
-    <span class="t-tag">&lt;/style</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/head</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;body</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;nav</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;navbar navbar-expand-lg navbar-dark bg-primary&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;container&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;a</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;navbar-brand&quot;</span> href<span class="t-op">=</span><span class="t-str">&quot;/product_management/&quot;</span><span class="t-tag">&gt;</span>🛒 Product Management<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;navbar-nav&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;a</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;nav-link&quot;</span> href<span class="t-op">=</span><span class="t-str">&quot;/product_management/products/&quot;</span><span class="t-tag">&gt;</span>Products<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;a</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;nav-link&quot;</span> href<span class="t-op">=</span><span class="t-str">&quot;/product_management/products/create.php&quot;</span><span class="t-tag">&gt;</span>Add Product<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/nav</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;container&quot;</span><span class="t-tag">&gt;</span></code></pre></figure><h3 id="34-footer"><span class="h-num">3.4</span>Footer<a class="anchor" href="#34-footer" aria-label="Link to 3.4 Footer">#</a></h3>
-<figure class="code-block is-code" data-language="php" data-lines="10"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">10 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// includes/footer.php</span>
-<span class="t-meta">?&gt;</span>
-    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;footer</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;text-center mt-5 py-3 bg-light&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span><span class="t-op">&amp;</span>copy; <span class="t-meta">&lt;?=</span> <span class="t-fn">date</span>(<span class="t-str">&#39;Y&#39;</span>) <span class="t-meta">?&gt;</span> Product Management <span class="t-op">-</span> <span class="t-const">INS3064</span><span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/footer</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;script</span> src<span class="t-op">=</span><span class="t-str">&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js&quot;</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/script</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/body</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/html</span><span class="t-tag">&gt;</span></code></pre></figure><h3 id="35-products-list"><span class="h-num">3.5</span>Products List<a class="anchor" href="#35-products-list" aria-label="Link to 3.5 Products List">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="109"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">109 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// products/index.php</span>
-<span class="t-kw">require_once</span> <span class="t-str">&#39;../classes/Database.php&#39;</span>;
+    <section id="complete-crud-and-constraints" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Completing the Table × CRUD Matrix &amp; Handling FK Deletes Gracefully<a class="anchor" href="#complete-crud-and-constraints" aria-label="Link to Completing the Table × CRUD Matrix &amp; Handling FK Deletes Gracefully">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Every member must verify all four operations—<strong>Create, Read (list + detail), Update (pre-filled form), and Delete/Archive</strong>—across each of their >=3 owned tables. When a delete hits a MySQL <code>SQLSTATE 23000</code> foreign-key restriction (<code>ON DELETE RESTRICT</code>), catch the exception and explain calmly why the record cannot be deleted (offering 'Archive / Deactivate' instead).</div><p>Always use <code>POST</code> (never a plain <code>&lt;a href="delete.php?id=5"&gt;</code> GET link!) plus an explicit confirmation step before deleting any record.</p></section><section id="purposeful-accessible-multimedia" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Purposeful Multimedia: Format, Compression, Copyright, Alt Text &amp; Zero Autoplay (LO3)<a class="anchor" href="#purposeful-accessible-multimedia" aria-label="Link to Purposeful Multimedia: Format, Compression, Copyright, Alt Text &amp; Zero Autoplay (LO3)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Every image or audio asset in your prototype must serve a clear user task—such as showing a study room layout (Topic 06), lab equipment photo (Topic 10), or a 20-second audio room orientation—while obeying five rules: (1) compressed web format (WebP/JPEG &lt;200 KB, MP3/OGG), (2) descriptive <code>alt</code> text (or <code>alt=""</code> if purely decorative), (3) visible <code>controls</code> + written transcript/captions for audio/video, (4) <strong>never autoplay</strong>, and (5) explicit copyright attribution in your media log.</div><p>Test your images with explicit <code>width</code>, <code>height</code>, and <code>loading="lazy"</code> attributes so mobile layouts never jump (zero Cumulative Layout Shift).</p><figure class="code-block is-code" data-language="html"><figcaption><span class="code-language">HTML5 · Accessible Room Photo + Optional Audio Guide (Zero Autoplay)</span><span class="code-meta"><span>HTML5 · WCAG 2.1 AA</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-html">&lt;figure class=&quot;media-card&quot;&gt;
+  &lt;img src=&quot;assets/room-a.webp&quot; alt=&quot;Study Room A with 6-seat table, whiteboard, and HDMI display&quot;
+       width=&quot;640&quot; height=&quot;360&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;Study Room A (6 seats · HDMI + Whiteboard) — Photo: Team T05 (CC-BY 4.0)&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;div class=&quot;audio-guide&quot;&gt;
+  &lt;p id=&quot;audio-label&quot;&gt;&lt;strong&gt;Optional 20s Audio Orientation (Study Room A):&lt;/strong&gt;&lt;/p&gt;
+  &lt;audio controls preload=&quot;none&quot; aria-labelledby=&quot;audio-label&quot;&gt;
+    &lt;source src=&quot;assets/room-a-guide.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+    Your browser does not support HTML5 audio.
+  &lt;/audio&gt;
+  &lt;details&gt;&lt;summary&gt;Read full transcript&lt;/summary&gt;
+    &lt;p&gt;Study Room A is on Floor 2, left of the elevator. Check in at the kiosk within 10 minutes of your slot.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre></figure></section><section id="honest-user-testing-round-1" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>Conducting Honest User Test Round 1 (LO2, LO5)<a class="anchor" href="#honest-user-testing-round-1" aria-label="Link to Conducting Honest User Test Round 1 (LO2, LO5)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> INS3064 requires <strong>two real rounds of prototype user testing</strong> (Round 1 in Session 12, Round 2 in Session 15) using realistic synthetic demo data. Give 1–2 classmates 3 concrete tasks (without coaching them!), watch where they hesitate or misclick, record the exact friction, make targeted UX fixes, and retest in Round 2. <strong>Never fabricate or invent user-test results!</strong></div><p>Record four columns in <code>docs/usability-testing.md</code>: <em>Task -> Observed Behavior &amp; Friction -> Planned Fix -> Retest Result (filled in S15)</em>.</p></section>
 
-<span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
+    <section id="concept-map" data-tier="core">
+      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Iterative Multimedia &amp; Usability Engineering Loop" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Iterative Multimedia &amp; Usability Engineering Loop</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. Full CRUD</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">All owned tables</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Safe Media</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Alt + Transcript</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. Mobile 360px</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Responsive check</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Test Round 1</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Observe friction</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Fix -&gt; Round 2</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Measure gain (S15)</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Real observations beat guesses; never fabricate user research.</text></svg></div>
+      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
+      <ul><li>Explain why Delete actions must use POST + confirmation rather than a GET link.</li><li>List the 5 accessibility and performance rules for images and audio in INS3064.</li><li>Explain what you must record in User Test Round 1 so Round 2 in S15 proves real improvement.</li></ul>
+    </section>
 
-<span class="t-com">// Search</span>
-<span class="t-var">$search</span> <span class="t-op">=</span> <span class="t-var">$_GET</span>[<span class="t-str">&#39;search&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>;
-<span class="t-var">$category</span> <span class="t-op">=</span> <span class="t-var">$_GET</span>[<span class="t-str">&#39;category&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>;
+    <section id="self-check-quiz" data-tier="core">
+      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
+      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#purposeful-accessible-multimedia"><p><strong>Q1. Why is `&lt;audio src=&#x27;intro.mp3&#x27; autoplay&gt;` an accessibility and UX violation?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! User-initiated playback + transcript satisfies LO3 &amp; WCAG.">Autoplay startles users, interferes with screen readers, and wastes bandwidth—always use `controls` without `autoplay` plus a transcript</button><button type="button" data-quiz-opt data-correct="false" data-feedback="MP3 is widely supported; the violation is autoplaying audio without user consent or transcript.">HTML5 does not support MP3</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Autoplay is a UX/accessibility defect, not a SQL issue.">Autoplay breaks SQL queries</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Purposeful audio with controls and transcripts is welcome when it helps users.">Audio cannot be used in web apps</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#complete-crud-and-constraints"><p><strong>Q2. What should happen when an admin clicks Delete on a room that still has historical bookings (`ON DELETE RESTRICT`)?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Protects referential integrity and guides the admin clearly.">Catch SQLSTATE 23000 and explain calmly that historical bookings exist, offering an Archive/Deactivate option</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never expose raw SQL exceptions to end users.">Show the raw MySQL Error 1451 stack trace</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Removing FKs corrupts database integrity.">Drop the foreign key constraint</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Always inform the user why the action was blocked.">Silently do nothing</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#complete-crud-and-constraints"><p><strong>Q3. Why should every Delete action use a `&lt;form method=&#x27;POST&#x27;&gt;` instead of `&lt;a href=&#x27;delete.php?id=5&#x27;&gt;`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! State-changing mutations must always be POST.">GET links can be triggered accidentally by prefetchers, crawlers, or shared URLs and cannot carry CSRF POST tokens safely</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Links can pass IDs, which is precisely why destructive GET links are dangerous.">Links cannot pass integer IDs</button><button type="button" data-quiz-opt data-correct="false" data-feedback="GET is fine for reading detail pages, never for deleting.">PHP forbids $_GET[&#x27;id&#x27;]</button><button type="button" data-quiz-opt data-correct="false" data-feedback="POST enforces proper HTTP semantics.">POST automatically creates backups</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#honest-user-testing-round-1"><p><strong>Q4. In User Test Round 1 (S12), what is the single most important rule regarding test evidence?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Authentic friction + a concrete fix in Round 2 earns full credit.">Observe real tasks honestly, log actual friction, and never fabricate or fake user-testing data</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Every first prototype has real friction; honest findings show real engineering maturity.">Report 100% satisfaction with zero issues</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Coaching hides real usability problems.">Tell the tester exactly which button to click at every step</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Always test responsive mobile layout (360px) too.">Skip mobile testing</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#purposeful-accessible-multimedia"><p><strong>Q5. Why add `width`, `height`, and descriptive `alt` to `&lt;img&gt;` tags?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Improves both Core Web Vitals and accessibility.">Prevents layout shift while loading and gives screen-reader users meaningful descriptions</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Compress images to WebP/JPEG before adding them to your project.">Converts PNG to WebP automatically</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Prepared statements prevent SQLi.">Prevents SQL injection</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Use CSS `max-width: 100%; height: auto;` with width/height attributes.">Makes the image full-screen</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+    </section>
 
-<span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;SELECT p.*, c.name as category_name 
-        FROM products p 
-        LEFT JOIN categories c ON p.category_id = c.id 
-        WHERE 1=1&quot;</span>;
-<span class="t-var">$params</span> <span class="t-op">=</span> [];
+    <section class="chapter-notes-box" data-tier="core">
+      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
+      <label class="visually-hidden" for="notes-S12">Personal notes for S12</label>
+      <textarea id="notes-S12" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
+    </section>
 
-<span class="t-kw">if</span> (<span class="t-var">$search</span>) {
-    <span class="t-var">$sql</span> <span class="t-op">.=</span> <span class="t-str">&quot; AND p.name LIKE ?&quot;</span>;
-    <span class="t-var">$params</span>[] <span class="t-op">=</span> <span class="t-str">&quot;%$search%&quot;</span>;
-}
+    <section id="references" data-tier="core">
+      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
+      <ul>
+        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 11.</li>
+        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
+        <li><a href="https://www.w3.org/WAI/tutorials/images/" target="_blank" rel="noopener noreferrer">W3C WAI — Images Tutorial (Alt Text Decision Tree)</a> — WCAG 2.1 (Verified 2026-12-16)</li><li><a href="https://www.w3.org/WAI/media/av/" target="_blank" rel="noopener noreferrer">W3C WAI — Making Audio and Video Media Accessible</a> — WCAG 2.1 (Verified 2026-12-16)</li>
+      </ul>
+    </section>
+  </article>
+</div>
 
-<span class="t-kw">if</span> (<span class="t-var">$category</span>) {
-    <span class="t-var">$sql</span> <span class="t-op">.=</span> <span class="t-str">&quot; AND p.category_id = ?&quot;</span>;
-    <span class="t-var">$params</span>[] <span class="t-op">=</span> <span class="t-var">$category</span>;
-}
-
-<span class="t-var">$sql</span> <span class="t-op">.=</span> <span class="t-str">&quot; ORDER BY p.created_at DESC&quot;</span>;
-<span class="t-var">$products</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-var">$sql</span>, <span class="t-var">$params</span>);
-<span class="t-var">$categories</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-str">&quot;SELECT * FROM categories&quot;</span>);
-
-<span class="t-var">$pageTitle</span> <span class="t-op">=</span> <span class="t-str">&quot;Products&quot;</span>;
-<span class="t-kw">include</span> <span class="t-str">&#39;../includes/header.php&#39;</span>;
-<span class="t-meta">?&gt;</span>
-
-<span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>📦 Products<span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
-
-<span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$_GET</span>[<span class="t-str">&#39;success&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;alert alert-success&quot;</span><span class="t-tag">&gt;</span>Operation successful<span class="t-op">!&lt;/</span>div<span class="t-tag">&gt;</span>
-<span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-
-<span class="t-op">&lt;!--</span> Search Form <span class="t-op">--&gt;</span>
-<span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card-body&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;form</span> method<span class="t-op">=</span><span class="t-str">&quot;GET&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;row g-3&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-4&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;text&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;search&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control&quot;</span> 
-                       placeholder<span class="t-op">=</span><span class="t-str">&quot;Search...&quot;</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($search) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-3&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;select</span> name<span class="t-op">=</span><span class="t-str">&quot;category&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-select&quot;</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;option</span> value<span class="t-op">=</span><span class="t-str">&quot;&quot;</span><span class="t-tag">&gt;</span>All Categories<span class="t-tag">&lt;/option</span><span class="t-tag">&gt;</span>
-                    <span class="t-meta">&lt;?php</span> <span class="t-kw">foreach</span> (<span class="t-var">$categories</span> <span class="t-kw">as</span> <span class="t-var">$cat</span>)<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                        <span class="t-tag">&lt;option</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= (int)$cat[&#39;id&#39;] ?&gt;&quot;</span> <span class="t-meta">&lt;?=</span> <span class="t-var">$category</span> <span class="t-op">==</span> <span class="t-var">$cat</span>[<span class="t-str">&#39;id&#39;</span>] <span class="t-op">?</span> <span class="t-str">&#39;selected&#39;</span> <span class="t-op">:</span> <span class="t-str">&#39;&#39;</span> <span class="t-meta">?&gt;</span><span class="t-tag">&gt;</span>
-                            <span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$cat</span>[<span class="t-str">&#39;name&#39;</span>], <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>) <span class="t-meta">?&gt;</span>
-                        <span class="t-tag">&lt;/option</span><span class="t-tag">&gt;</span>
-                    <span class="t-meta">&lt;?php</span> <span class="t-kw">endforeach</span>; <span class="t-meta">?&gt;</span>
-                <span class="t-tag">&lt;/select</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-2&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;button</span> type<span class="t-op">=</span><span class="t-str">&quot;submit&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-primary&quot;</span><span class="t-tag">&gt;</span>Search<span class="t-tag">&lt;/button</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;index.php&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-secondary&quot;</span><span class="t-tag">&gt;</span>Reset<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-
-<span class="t-op">&lt;!--</span> Products Table <span class="t-op">--&gt;</span>
-<span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card-header d-flex justify-content-between&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;span</span><span class="t-tag">&gt;</span><span class="t-fn">Products</span> (<span class="t-meta">&lt;?=</span> <span class="t-fn">count</span>(<span class="t-var">$products</span>) <span class="t-meta">?&gt;</span>)<span class="t-tag">&lt;/span</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;create.php&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-success btn-sm&quot;</span><span class="t-tag">&gt;</span><span class="t-op">+</span> Add Product<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card-body&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;table</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;table table-striped&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;thead</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;tr</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>ID<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Name<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Category<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Price<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Stock<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;th</span><span class="t-tag">&gt;</span>Actions<span class="t-tag">&lt;/th</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;/tr</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/thead</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;tbody</span><span class="t-tag">&gt;</span>
-                <span class="t-meta">&lt;?php</span> <span class="t-kw">foreach</span> (<span class="t-var">$products</span> <span class="t-kw">as</span> <span class="t-var">$product</span>)<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                <span class="t-tag">&lt;tr</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$product</span>[<span class="t-str">&#39;id&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$product</span>[<span class="t-str">&#39;name&#39;</span>]) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$product</span>[<span class="t-str">&#39;category_name&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;N/A&#39;</span>) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span>$<span class="t-meta">&lt;?=</span> <span class="t-fn">number_format</span>(<span class="t-var">$product</span>[<span class="t-str">&#39;price&#39;</span>], <span class="t-num">2</span>) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;span</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;badge &lt;?= $product[&#39;stock&#39;] &gt; 0 ? &#39;bg-success&#39; : &#39;bg-danger&#39; ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-                            <span class="t-meta">&lt;?=</span> <span class="t-var">$product</span>[<span class="t-str">&#39;stock&#39;</span>] <span class="t-meta">?&gt;</span>
-                        <span class="t-tag">&lt;/span</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;td</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;edit.php?id=&lt;?= $product[&#39;id&#39;] ?&gt;&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-sm btn-warning&quot;</span><span class="t-tag">&gt;</span>Edit<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;delete.php?id=&lt;?= $product[&#39;id&#39;] ?&gt;&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-sm btn-danger&quot;</span>
-                           onclick<span class="t-op">=</span><span class="t-str">&quot;return confirm(&#39;Delete this product?&#39;)&quot;</span><span class="t-tag">&gt;</span>Delete<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;/td</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;/tr</span><span class="t-tag">&gt;</span>
-                <span class="t-meta">&lt;?php</span> <span class="t-kw">endforeach</span>; <span class="t-meta">?&gt;</span>
-            <span class="t-tag">&lt;/tbody</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/table</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-
-<span class="t-meta">&lt;?php</span> <span class="t-kw">include</span> <span class="t-str">&#39;../includes/footer.php&#39;</span>; <span class="t-meta">?&gt;</span></code></pre></figure><h3 id="36-create-product"><span class="h-num">3.6</span>Create Product<a class="anchor" href="#36-create-product" aria-label="Link to 3.6 Create Product">#</a></h3>
-<figure class="code-block is-code is-tall" data-language="php" data-lines="96"><figcaption><span class="code-language">PHP</span><span class="code-meta"><span class="code-lines">96 lines</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code><span class="t-meta">&lt;?php</span>
-<span class="t-com">// products/create.php</span>
-<span class="t-kw">require_once</span> <span class="t-str">&#39;../classes/Database.php&#39;</span>;
-
-<span class="t-var">$db</span> <span class="t-op">=</span> Database<span class="t-op">::</span><span class="t-fn">getInstance</span>();
-<span class="t-var">$categories</span> <span class="t-op">=</span> <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">fetchAll</span>(<span class="t-str">&quot;SELECT * FROM categories&quot;</span>);
-
-<span class="t-var">$errors</span> <span class="t-op">=</span> [];
-<span class="t-var">$data</span> <span class="t-op">=</span> [<span class="t-str">&#39;name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>, <span class="t-str">&#39;description&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>, <span class="t-str">&#39;price&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>, <span class="t-str">&#39;stock&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>, <span class="t-str">&#39;category_id&#39;</span> <span class="t-op">=&gt;</span> <span class="t-str">&#39;&#39;</span>];
-
-<span class="t-kw">if</span> (<span class="t-var">$_SERVER</span>[<span class="t-str">&#39;REQUEST_METHOD&#39;</span>] <span class="t-op">===</span> <span class="t-str">&#39;POST&#39;</span>) {
-    <span class="t-var">$data</span> <span class="t-op">=</span> [
-        <span class="t-str">&#39;name&#39;</span> <span class="t-op">=&gt;</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>),
-        <span class="t-str">&#39;description&#39;</span> <span class="t-op">=&gt;</span> <span class="t-fn">trim</span>(<span class="t-var">$_POST</span>[<span class="t-str">&#39;description&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>),
-        <span class="t-str">&#39;price&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;price&#39;</span>] <span class="t-op">??</span> <span class="t-str">&#39;&#39;</span>,
-        <span class="t-str">&#39;stock&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;stock&#39;</span>] <span class="t-op">??</span> <span class="t-num">0</span>,
-        <span class="t-str">&#39;category_id&#39;</span> <span class="t-op">=&gt;</span> <span class="t-var">$_POST</span>[<span class="t-str">&#39;category_id&#39;</span>] <span class="t-op">??</span> <span class="t-lit">null</span>,
-    ];
-    
-    <span class="t-com">// Validation</span>
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;name&#39;</span>])) <span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Name is required&quot;</span>;
-    <span class="t-kw">if</span> (<span class="t-op">!</span><span class="t-fn">is_numeric</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;price&#39;</span>]) <span class="t-op">||</span> <span class="t-var">$data</span>[<span class="t-str">&#39;price&#39;</span>] <span class="t-op">&lt;=</span> <span class="t-num">0</span>) <span class="t-var">$errors</span>[<span class="t-str">&#39;price&#39;</span>] <span class="t-op">=</span> <span class="t-str">&quot;Valid price required&quot;</span>;
-    
-    <span class="t-kw">if</span> (<span class="t-kw">empty</span>(<span class="t-var">$errors</span>)) {
-        <span class="t-var">$sql</span> <span class="t-op">=</span> <span class="t-str">&quot;INSERT INTO products (name, description, price, stock, category_id) VALUES (?, ?, ?, ?, ?)&quot;</span>;
-        <span class="t-var">$db</span><span class="t-op">-&gt;</span><span class="t-fn">query</span>(<span class="t-var">$sql</span>, [
-            <span class="t-var">$data</span>[<span class="t-str">&#39;name&#39;</span>],
-            <span class="t-var">$data</span>[<span class="t-str">&#39;description&#39;</span>],
-            <span class="t-var">$data</span>[<span class="t-str">&#39;price&#39;</span>],
-            <span class="t-var">$data</span>[<span class="t-str">&#39;stock&#39;</span>],
-            <span class="t-var">$data</span>[<span class="t-str">&#39;category_id&#39;</span>] <span class="t-op">?:</span> <span class="t-lit">null</span>,
-        ]);
-        
-        <span class="t-fn">header</span>(<span class="t-str">&#39;Location: index.php?success=1&#39;</span>);
-        exit;
-    }
-}
-
-<span class="t-var">$pageTitle</span> <span class="t-op">=</span> <span class="t-str">&quot;Add Product&quot;</span>;
-<span class="t-kw">include</span> <span class="t-str">&#39;../includes/header.php&#39;</span>;
-<span class="t-meta">?&gt;</span>
-
-<span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>➕ Add Product<span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
-
-<span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card&quot;</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;card-body&quot;</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;form</span> method<span class="t-op">=</span><span class="t-str">&quot;POST&quot;</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;mb-3&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;label</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-label&quot;</span><span class="t-tag">&gt;</span>Name <span class="t-op">*&lt;/</span>label<span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;text&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;name&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control &lt;?= isset($errors[&#39;name&#39;]) ? &#39;is-invalid&#39; : &#39;&#39; ?&gt;&quot;</span>
-                       value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($data[&#39;name&#39;]) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                    <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;invalid-feedback&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$errors</span>[<span class="t-str">&#39;name&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;mb-3&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;label</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-label&quot;</span><span class="t-tag">&gt;</span>Description<span class="t-tag">&lt;/label</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;textarea</span> name<span class="t-op">=</span><span class="t-str">&quot;description&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control&quot;</span> rows<span class="t-op">=</span><span class="t-str">&quot;3&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$data</span>[<span class="t-str">&#39;description&#39;</span>]) <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/textarea</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            
-            <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;row&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-4 mb-3&quot;</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;label</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-label&quot;</span><span class="t-tag">&gt;</span>Price <span class="t-op">*&lt;/</span>label<span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;number&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;price&quot;</span> step<span class="t-op">=</span><span class="t-str">&quot;0.01&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control &lt;?= isset($errors[&#39;price&#39;]) ? &#39;is-invalid&#39; : &#39;&#39; ?&gt;&quot;</span>
-                           value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($data[&#39;price&#39;]) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-                    <span class="t-meta">&lt;?php</span> <span class="t-kw">if</span> (<span class="t-kw">isset</span>(<span class="t-var">$errors</span>[<span class="t-str">&#39;price&#39;</span>]))<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                        <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;invalid-feedback&quot;</span><span class="t-tag">&gt;</span><span class="t-meta">&lt;?=</span> <span class="t-var">$errors</span>[<span class="t-str">&#39;price&#39;</span>] <span class="t-meta">?&gt;</span><span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                    <span class="t-meta">&lt;?php</span> <span class="t-kw">endif</span>; <span class="t-meta">?&gt;</span>
-                <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                
-                <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-4 mb-3&quot;</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;label</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-label&quot;</span><span class="t-tag">&gt;</span>Stock<span class="t-tag">&lt;/label</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;input</span> type<span class="t-op">=</span><span class="t-str">&quot;number&quot;</span> name<span class="t-op">=</span><span class="t-str">&quot;stock&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-control&quot;</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= htmlspecialchars($data[&#39;stock&#39;]) ?&gt;&quot;</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-                
-                <span class="t-tag">&lt;div</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;col-md-4 mb-3&quot;</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;label</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-label&quot;</span><span class="t-tag">&gt;</span>Category<span class="t-tag">&lt;/label</span><span class="t-tag">&gt;</span>
-                    <span class="t-tag">&lt;select</span> name<span class="t-op">=</span><span class="t-str">&quot;category_id&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;form-select&quot;</span><span class="t-tag">&gt;</span>
-                        <span class="t-tag">&lt;option</span> value<span class="t-op">=</span><span class="t-str">&quot;&quot;</span><span class="t-tag">&gt;</span><span class="t-op">--</span> Select <span class="t-op">--&lt;/</span>option<span class="t-tag">&gt;</span>
-                        <span class="t-meta">&lt;?php</span> <span class="t-kw">foreach</span> (<span class="t-var">$categories</span> <span class="t-kw">as</span> <span class="t-var">$cat</span>)<span class="t-op">:</span> <span class="t-meta">?&gt;</span>
-                            <span class="t-tag">&lt;option</span> value<span class="t-op">=</span><span class="t-str">&quot;&lt;?= (int)$cat[&#39;id&#39;] ?&gt;&quot;</span> <span class="t-meta">&lt;?=</span> <span class="t-var">$data</span>[<span class="t-str">&#39;category_id&#39;</span>] <span class="t-op">==</span> <span class="t-var">$cat</span>[<span class="t-str">&#39;id&#39;</span>] <span class="t-op">?</span> <span class="t-str">&#39;selected&#39;</span> <span class="t-op">:</span> <span class="t-str">&#39;&#39;</span> <span class="t-meta">?&gt;</span><span class="t-tag">&gt;</span>
-                                <span class="t-meta">&lt;?=</span> <span class="t-fn">htmlspecialchars</span>(<span class="t-var">$cat</span>[<span class="t-str">&#39;name&#39;</span>], <span class="t-const">ENT_QUOTES</span>, <span class="t-str">&#39;UTF-8&#39;</span>) <span class="t-meta">?&gt;</span>
-                            <span class="t-tag">&lt;/option</span><span class="t-tag">&gt;</span>
-                        <span class="t-meta">&lt;?php</span> <span class="t-kw">endforeach</span>; <span class="t-meta">?&gt;</span>
-                    <span class="t-tag">&lt;/select</span><span class="t-tag">&gt;</span>
-                <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-            
-            <span class="t-tag">&lt;button</span> type<span class="t-op">=</span><span class="t-str">&quot;submit&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-primary&quot;</span><span class="t-tag">&gt;</span>Save<span class="t-tag">&lt;/button</span><span class="t-tag">&gt;</span>
-            <span class="t-tag">&lt;a</span> href<span class="t-op">=</span><span class="t-str">&quot;index.php&quot;</span> <span class="t-kw">class</span><span class="t-op">=</span><span class="t-str">&quot;btn btn-secondary&quot;</span><span class="t-tag">&gt;</span>Cancel<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>
-        <span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span>
-    <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-<span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
-
-<span class="t-meta">&lt;?php</span> <span class="t-kw">include</span> <span class="t-str">&#39;../includes/footer.php&#39;</span>; <span class="t-meta">?&gt;</span></code></pre></figure><h2 class="part-divider" id="practice"><span>Practice</span></h2>
-<h2 id="exercise-complete-the-mini-project">Exercise: Complete the Mini Project<a class="anchor" href="#exercise-complete-the-mini-project" aria-label="Link to Exercise: Complete the Mini Project">#</a></h2>
-<p class="note-line is-note"><span class="note-icon" aria-hidden="true">📝</span><span class="note-copy"><strong>Requirements:</strong></span></p>
-<ol><li>Implement <code>edit</code> and <code>delete</code> features</li>
-<li>Add pagination for products list</li>
-<li>Add product image upload</li>
-<li>Add a simple dashboard with statistics (total products, total stock, etc.)</li>
-</ol>
-<h2 id="key-takeaways"><span class="h-icon" aria-hidden="true">✅</span>Key takeaways<a class="anchor" href="#key-takeaways" aria-label="Link to ✅ Key takeaways">#</a></h2>
-<ul class="task-list"><li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Build a complete CRUD web application</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Integrate PHP + MySQL + HTML/CSS</span></li>
-<li class="task-item"><span class="task-box" aria-hidden="true"></span><span class="task-copy"><span class="visually-hidden">To do: </span>Organize code into a real project structure</span></li>
-</ul>
-<hr class="rule">
-<p><strong>Next: <a href="../ebook/13-cookies-and-sessions.html">Session 13 - Cookies &amp; Sessions →</a></strong></p>
-</article></div><nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="11-programming-techniques.html"><span class="pager-label">Previous</span><span class="pager-title">Programming Techniques</span></a><a class="pager-link is-next" href="13-cookies-and-sessions.html"><span class="pager-label">Next</span><span class="pager-title">Cookies and Sessions</span></a></nav></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+<div data-session-personalized="S12"></div>
+<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="11-programming-techniques.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 11</span></a><a class="pager-link is-next" href="13-cookies-and-sessions.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 13</span></a></nav>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/project-app.js" defer></script>
 </body></html>

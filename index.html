@@ -4,225 +4,430 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Learning Portal — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="A practical INS3064 path from your first PHP page to a secure, database-backed web application — read, practise, and keep moving.">
-<meta name="generator" content="INS3064 static-site builder">
+<meta name="description" content="INS3064 interactive learning portal for Multimedia Design and Web Development at VNU-IS.">
+<meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
-<noscript><style>.app-view[hidden]:not(.reader-view){display:block!important;margin-top:3rem}.reader-view{display:none}</style></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site.css">
+
+<link rel="stylesheet" href="./assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-</head>
-<body class="home-page">
+
+</head><body class="home-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
-<header class="topbar"><div class="topbar-inner">
+<header class="topbar" data-root-prefix="./"><div class="topbar-inner">
 <a class="brand" href="./index.html" aria-label="INS3064 home"><span class="brand-mark" aria-hidden="true">PHP</span><span class="brand-copy"><strong>INS3064</strong><span>Web Development</span></span></a>
-<nav class="primary-nav" aria-label="Learning resources"><a data-nav="home" href="./index.html">Dashboard</a><a data-nav="sessions" href="./sessions/index.html">Sessions</a><a data-nav="homework" href="./homework/index.html">Homework</a><a data-nav="ebook" href="./ebook/index.html">Ebook</a><a data-nav="slides" href="./slides/index.html">Slides</a><a data-nav="guides" href="./guides/index.html">Guides</a></nav>
-
+<nav class="primary-nav" aria-label="Learning resources">
+<a data-nav="home" href="./index.html" aria-current="page">Dashboard</a>
+<a data-nav="sessions" href="./sessions/index.html">Sessions</a>
+<a data-nav="labs" href="./labs/index.html">Labs</a>
+<a data-nav="project" href="./project.html">My Project</a>
+<a data-nav="homework" href="./homework/index.html">Homework</a>
+<a data-nav="ebook" href="./ebook/index.html">Ebook</a>
+<a data-nav="slides" href="./slides/index.html">Slides</a>
+<a data-nav="guides" href="./guides/index.html">Guides</a>
+</nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
 </div></header>
+<main id="main">
+<div class="app-shell" data-material-pages="ebook/index.html slides/index.html sessions/index.html guides/index.html homework/index.html labs/index.html onboarding.html project.html guides/start-here.html guides/course-overview.html guides/installation.html guides/php-mysql-cheat-sheet.html guides/student-guide.html guides/instructor-guide.html sessions/session-01.html ebook/01-introduction-to-php.html slides/01-introduction-to-php.html labs/session-01.html homework/session-01/homework.html sessions/session-02.html ebook/02-programming-with-php.html slides/02-programming-with-php.html labs/session-02.html homework/session-02/homework.html sessions/session-03.html ebook/03-dynamic-websites-and-forms.html slides/03-dynamic-websites-and-forms.html labs/session-03.html homework/session-03/homework.html sessions/session-04.html ebook/04-introduction-to-mysql.html slides/04-introduction-to-mysql.html labs/session-04.html homework/session-04/homework.html sessions/session-05.html ebook/05-introduction-to-sql.html slides/05-introduction-to-sql.html labs/session-05.html homework/session-05/homework.html sessions/session-06.html ebook/06-database-design.html slides/06-database-design.html labs/session-06.html homework/session-06/homework.html sessions/session-07.html ebook/07-advanced-sql.html slides/07-advanced-sql.html labs/session-07.html homework/session-07/homework.html sessions/session-08.html ebook/08-review-and-midterm.html slides/08-review-and-midterm.html labs/session-08.html sessions/session-09.html ebook/09-error-handling-and-debugging.html slides/09-error-handling-and-debugging.html labs/session-09.html homework/session-09/homework.html sessions/session-10.html ebook/10-php-with-mysql.html slides/10-php-with-mysql.html labs/session-10.html homework/session-10/homework.html sessions/session-11.html ebook/11-programming-techniques.html slides/11-programming-techniques.html labs/session-11.html homework/session-11/homework.html sessions/session-12.html ebook/12-web-application-development.html slides/12-web-application-development.html labs/session-12.html homework/session-12/homework.html sessions/session-13.html ebook/13-cookies-and-sessions.html slides/13-cookies-and-sessions.html labs/session-13.html homework/session-13/homework.html sessions/session-14.html ebook/14-security-methods.html slides/14-security-methods.html labs/session-14.html homework/session-14/homework.html sessions/session-15.html ebook/15-jquery-and-ajax.html slides/15-jquery-and-ajax.html labs/session-15.html homework/session-15/homework.html">
+  <aside class="app-sidebar">
+    <div class="app-side-head"><span class="status-dot">INS3064 · VNU-IS</span><p>Read · Present · Try · Apply · Submit</p></div>
+    <nav class="app-nav" aria-label="Learning sections">
+      <a class="app-nav-link is-active" href="#dashboard" data-spa-nav="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Next Action</a>
+      <a class="app-nav-link" href="#course" data-spa-nav="course"><span class="nav-icon" aria-hidden="true">◇</span>15 Sessions<span class="nav-count">15</span></a>
+      <a class="app-nav-link" href="#library" data-spa-nav="library"><span class="nav-icon" aria-hidden="true">▤</span>Ebook Library<span class="nav-count">15</span></a>
+      <a class="app-nav-link" href="#homework" data-spa-nav="homework"><span class="nav-icon" aria-hidden="true">✓</span>Homework<span class="nav-count">14</span></a>
+      <a class="app-nav-link" href="#resources" data-spa-nav="resources"><span class="nav-icon" aria-hidden="true">⊞</span>Slide Decks<span class="nav-count">15</span></a>
+      <a class="app-nav-link" href="#guides" data-spa-nav="guides"><span class="nav-icon" aria-hidden="true">⌘</span>Guides &amp; Kit</a>
+    </nav>
+    <div class="app-side-card">
+      <p class="eyebrow">Your Final Project</p>
+      <p>15 official topics · ≥3 tables/member · 225 personalized tasks.</p>
+      <a href="project.html">Open My Project Hub →</a><br>
+      <a href="onboarding.html">Choose Topic / Team →</a>
+    </div>
+  </aside>
+  <div class="app-content">
+    <section class="app-view is-active" data-spa-view="dashboard" id="dashboard" aria-labelledby="dashboard-title">
+      <h1 id="dashboard-title" class="visually-hidden">INS3064 Student Learning Portal</h1>
+      <div data-priority-action>
+        <div class="priority-card">
+          <div class="priority-top"><span class="status-dot">Next Priority Action</span><span class="chip">Open Access · No Login Needed</span></div>
+          <h2>Start Session 01 · Trace PHP Server Lifecycle &amp; Pick Your Project Topic</h2>
+          <p class="priority-reason">Jump straight into any of the 15 sessions, run real SQL/PHP/HTML labs in your browser, or personalize the portal to your Final Exam topic.</p>
+          <div class="hero-actions">
+            <a class="button-link primary" data-resume-link href="sessions/session-01.html">Start Session 01 →</a>
+            <a class="button-link" href="labs/session-07.html">Try Flagship S07 SQL Lab</a>
+            <a class="button-link" href="project.html">View My Project Evidence</a>
+            <a class="button-link" href="onboarding.html">Choose Topic (15 Official)</a>
+          </div>
+          <p class="resume-caption" data-resume-caption>Your progress, notes, and lab drafts stay saved locally on this device.</p>
+        </div>
+      </div>
 
-<main id="main"><header class="page-head"><p class="eyebrow">INS3064 · Student learning portal</p><h1>Learn the patterns. Build the app.</h1><p class="lead">A practical INS3064 path from your first PHP page to a secure, database-backed web application — read, practise, and keep moving.</p></header><div class="app-shell" data-material-pages="ebook/index.html slides/index.html sessions/index.html guides/index.html homework/index.html ebook/01-introduction-to-php.html slides/01-introduction-to-php.html sessions/session-01.html ebook/02-programming-with-php.html slides/02-programming-with-php.html sessions/session-02.html ebook/03-dynamic-websites-and-forms.html slides/03-dynamic-websites-and-forms.html sessions/session-03.html ebook/04-introduction-to-mysql.html slides/04-introduction-to-mysql.html sessions/session-04.html ebook/05-introduction-to-sql.html slides/05-introduction-to-sql.html sessions/session-05.html ebook/06-database-design.html slides/06-database-design.html sessions/session-06.html ebook/07-advanced-sql.html slides/07-advanced-sql.html sessions/session-07.html ebook/08-review-and-midterm.html slides/08-review-and-midterm.html sessions/session-08.html ebook/09-error-handling-and-debugging.html slides/09-error-handling-and-debugging.html sessions/session-09.html ebook/10-php-with-mysql.html slides/10-php-with-mysql.html sessions/session-10.html ebook/11-programming-techniques.html slides/11-programming-techniques.html sessions/session-11.html ebook/12-web-application-development.html slides/12-web-application-development.html sessions/session-12.html ebook/13-cookies-and-sessions.html slides/13-cookies-and-sessions.html sessions/session-13.html ebook/14-security-methods.html slides/14-security-methods.html sessions/session-14.html ebook/15-jquery-and-ajax.html slides/15-jquery-and-ajax.html sessions/session-15.html guides/start-here.html guides/course-overview.html guides/installation.html guides/php-mysql-cheat-sheet.html guides/student-guide.html guides/instructor-guide.html homework/session-01/homework.html homework/session-02/homework.html homework/session-03/homework.html homework/session-04/homework.html homework/session-05/homework.html homework/session-06/homework.html homework/session-07/homework.html homework/session-09/homework.html homework/session-10/homework.html homework/session-11/homework.html homework/session-12/homework.html homework/session-13/homework.html homework/session-14/homework.html homework/session-15/homework.html">
-    <aside class="app-sidebar">
-      <div class="app-side-head"><span class="status-dot">INS3064</span><p>A little progress, every day.</p></div>
-      <nav class="app-nav" aria-label="Learning sections"><a class="app-nav-link is-active" href="#dashboard" data-spa-nav="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a><a class="app-nav-link" href="#course" data-spa-nav="course"><span class="nav-icon" aria-hidden="true">◇</span>Course map<span class="nav-count">15</span></a><a class="app-nav-link" href="#library" data-spa-nav="library"><span class="nav-icon" aria-hidden="true">▤</span>Library</a><a class="app-nav-link" href="#homework" data-spa-nav="homework"><span class="nav-icon" aria-hidden="true">✓</span>Homework<span class="nav-count">14</span></a><a class="app-nav-link" href="#guides" data-spa-nav="guides"><span class="nav-icon" aria-hidden="true">⌘</span>Guides</a><a class="app-nav-link" href="#resources" data-spa-nav="resources"><span class="nav-icon" aria-hidden="true">⊞</span>Resources</a></nav>
-      <div class="app-side-card"><p class="eyebrow">A friendly reminder</p><p>You don’t have to get it right the first time. Read, try, debug, repeat.</p><a href="guides/installation.html">Set up your workspace →</a></div>
-    </aside>
-    <div class="app-content">
-<section class="app-view is-active" data-spa-view="dashboard" id="dashboard" aria-labelledby="dashboard-title">
-  <div class="app-view-head"><div><p class="eyebrow">Your learning space</p><h2 id="dashboard-title" tabindex="-1">Small steps. Real progress.</h2></div><p>PHP, MySQL, and a little curiosity. Everything you need to prepare, practise, and build with confidence.</p></div>
-  <section class="next-step-panel" aria-labelledby="next-step-title"><div class="next-step-copy"><span class="status-dot">Your next small win</span><p class="eyebrow">Learn a little. Build something.</p><h2 id="next-step-title" data-next-step-title>Start with the server, not the stress.</h2><p data-next-step-copy>Read one example, run it locally, then change one thing. The course gets easier when every session leaves you with something working.</p><div class="hero-actions"><a class="button-link primary" data-resume-link href="sessions/session-01.html">Start Session 01 →</a><a class="button-link" href="guides/start-here.html">New here? Start here</a></div><p class="resume-caption" data-resume-caption>Your place is saved automatically on this device.</p></div><div class="next-step-map" aria-label="The four-step learning rhythm"><div><span>01 / PREPARE</span><strong>Read & explore</strong><small>Understand the idea</small></div><div><span>02 / LEARN</span><strong>Follow & ask</strong><small>One concept at a time</small></div><div><span>03 / PRACTISE</span><strong>Code & experiment</strong><small>Make it work locally</small></div><div><span>04 / REFLECT</span><strong>Check & submit</strong><small>See how far you’ve come</small></div></div></section>
-  <section class="learning-progress" aria-label="Course progress">
-<div class="progress-heading"><div><p class="eyebrow">Your learning progress</p><h2 data-completion-label>0 of 15 sessions completed</h2></div><strong data-completion-percent>0%</strong></div>
-<div class="course-progress" data-completion-bar role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Completed sessions"><span style="width:0%"></span></div>
-<div class="progress-meta"><span>Mark a session complete when you feel ready. Saved on this device.</span><a href="#course">Explore the course map →</a></div>
+      <section class="learning-progress" aria-label="Course progress">
+        <div class="progress-heading"><div><p class="eyebrow">Course Progress (180h · 27L / 18P / 135h Self-Study)</p><h2 data-completion-label>0 of 15 sessions completed</h2></div><strong data-completion-percent>0%</strong></div>
+        <div class="course-progress" data-completion-bar role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Completed sessions"><span style="width:0%"></span></div>
+        <div class="progress-meta"><span>Note: Portal clicks never count toward official 80% class attendance.</span><a href="#course">Explore all 15 sessions →</a></div>
+      </section>
+
+      <div class="app-grid app-grid--2">
+        <div class="app-panel">
+          <h3>Quick Launch</h3>
+          <div class="app-resource-grid">
+            <a class="app-resource app-resource--primary" href="labs/index.html"><span class="app-resource-badge">Try</span><strong>15 Interactive Labs</strong><span>Real SQLite WASM, PHP WASM, Sandboxed HTML/JS &amp; Local Kit.</span><b>Open →</b></a>
+            <a class="app-resource app-resource--action" href="project.html"><span class="app-resource-badge">Apply</span><strong>My Project Hub</strong><span>3-table validator, 15×15 matrix, defense prep &amp; grade estimator.</span><b>Open →</b></a>
+            <a class="app-resource" href="downloads/ins3064-local-kit.zip" download><span class="app-resource-badge">Local</span><strong>PHP + MySQL Starter Kit</strong><span>Docker Compose + XAMPP + schema/seed/reset + PHP tests.</span><b>Download →</b></a>
+            <a class="app-resource" href="guides/course-overview.html"><span class="app-resource-badge">Syllabus</span><strong>Official LO1–LO8 &amp; Grading</strong><span>10% Regular · 30% Midterm · 60% Final · ≥80% Attendance.</span><b>Read →</b></a>
+          </div>
+        </div>
+        <div class="app-panel">
+          <h3>Four Questions Every Session Answers</h3>
+          <ol>
+            <li><strong>What am I building today, and why does my user need it?</strong></li>
+            <li><strong>Which example can I run, change, and debug right now?</strong></li>
+            <li><strong>What part of my own Final Project must I deliver &amp; how is it assessed?</strong></li>
+            <li><strong>What evidence can I reuse directly in my Final English Defense?</strong></li>
+          </ol>
+          <a class="study-tip" href="guides/php-mysql-cheat-sheet.html"><span>&lt;/&gt;</span><span><strong>PHP &amp; MySQL Quick Reference</strong><small>Preserved syntax cheat sheet &amp; common error codes.</small></span><b>→</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-view" data-spa-view="course" id="course" hidden aria-labelledby="course-title">
+      <div class="app-view-head"><div><p class="eyebrow">15-Week Official Syllabus Plan</p><h2 id="course-title">All 15 Sessions (Read · Present · Try · Apply · Submit)</h2></div><p>S02, S08, S12 are 1L/2P; all others 2L/1P; 9h self-study/week (S07 week &amp; 9h inferred from syllabus totals).</p></div>
+      <section class="part-block" id="part-1" data-part-block="1">
+  <div class="part-head"><div><p class="eyebrow">Part 1 · PHP Foundation</p><h2>Build a responsive form that validates input and renders safe server-side output.</h2></div></div>
+  <ul class="session-grid"><li class="session-card" data-session-card data-session-item="1" data-session-title="Introduction to PHP" data-part="1">
+  <div class="card-top"><span class="session-number">Session 01</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="1">Not started</span>
+  <a class="card-link" href="sessions/session-01.html"><h3>Introduction to PHP</h3></a>
+  <p>Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 1</span><span>LO4 · LO5</span></div>
+  <div class="card-links"><a href="sessions/session-01.html">Hub →</a><a href="ebook/01-introduction-to-php.html">Read</a><a href="slides/01-introduction-to-php.html">Slides</a><a href="labs/session-01.html">Lab</a><a href="homework/session-01/homework.html">HW01</a></div>
+</li><li class="session-card" data-session-card data-session-item="2" data-session-title="Programming with PHP" data-part="1">
+  <div class="card-top"><span class="session-number">Session 02</span><span class="card-part">1L/2P · 9h</span></div>
+  <span class="session-state" data-session-state="2">Not started</span>
+  <a class="card-link" href="sessions/session-02.html"><h3>Programming with PHP</h3></a>
+  <p>Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 2</span><span>LO3 · LO4 · LO5</span></div>
+  <div class="card-links"><a href="sessions/session-02.html">Hub →</a><a href="ebook/02-programming-with-php.html">Read</a><a href="slides/02-programming-with-php.html">Slides</a><a href="labs/session-02.html">Lab</a><a href="homework/session-02/homework.html">HW02</a></div>
+</li><li class="session-card" data-session-card data-session-item="3" data-session-title="Creating Dynamic Web Sites" data-part="1">
+  <div class="card-top"><span class="session-number">Session 03</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="3">Not started</span>
+  <a class="card-link" href="sessions/session-03.html"><h3>Creating Dynamic Web Sites</h3></a>
+  <p>Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 3</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-03.html">Hub →</a><a href="ebook/03-dynamic-websites-and-forms.html">Read</a><a href="slides/03-dynamic-websites-and-forms.html">Slides</a><a href="labs/session-03.html">Lab</a><a href="homework/session-03/homework.html">HW03</a></div>
+</li></ul>
+</section><section class="part-block" id="part-2" data-part-block="2">
+  <div class="part-head"><div><p class="eyebrow">Part 2 · MySQL &amp; Relational Design</p><h2>Design a 3NF schema and explain multi-table reports including zero-activity entities.</h2></div></div>
+  <ul class="session-grid"><li class="session-card" data-session-card data-session-item="4" data-session-title="Introduction to MySQL" data-part="2">
+  <div class="card-top"><span class="session-number">Session 04</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="4">Not started</span>
+  <a class="card-link" href="sessions/session-04.html"><h3>Introduction to MySQL</h3></a>
+  <p>Create UTF-8 relational databases, select precise column data types, define primary/unique keys, store multimedia metadata, and write reproducible seed scripts.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 4</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-04.html">Hub →</a><a href="ebook/04-introduction-to-mysql.html">Read</a><a href="slides/04-introduction-to-mysql.html">Slides</a><a href="labs/session-04.html">Lab</a><a href="homework/session-04/homework.html">HW04</a></div>
+</li><li class="session-card" data-session-card data-session-item="5" data-session-title="Introduction to SQL" data-part="2">
+  <div class="card-top"><span class="session-number">Session 05</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="5">Not started</span>
+  <a class="card-link" href="sessions/session-05.html"><h3>Introduction to SQL</h3></a>
+  <p>Query, filter, sort, paginate, and safely mutate relational data with SELECT, INSERT, UPDATE, and DELETE—verifying expected vs actual rows before and after every change.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 5</span><span>LO4 · LO5</span></div>
+  <div class="card-links"><a href="sessions/session-05.html">Hub →</a><a href="ebook/05-introduction-to-sql.html">Read</a><a href="slides/05-introduction-to-sql.html">Slides</a><a href="labs/session-05.html">Lab</a><a href="homework/session-05/homework.html">HW05</a></div>
+</li><li class="session-card" data-session-card data-session-item="6" data-session-title="Database Design" data-part="2">
+  <div class="card-top"><span class="session-number">Session 06</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="6">Not started</span>
+  <a class="card-link" href="sessions/session-06.html"><h3>Database Design</h3></a>
+  <p>Eliminate insertion, update, and deletion anomalies by normalizing schemas from 1NF to 3NF, drawing clean ERDs, enforcing foreign keys, and dividing &gt;=3 tables per team member.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 6</span><span>LO4 · LO5</span></div>
+  <div class="card-links"><a href="sessions/session-06.html">Hub →</a><a href="ebook/06-database-design.html">Read</a><a href="slides/06-database-design.html">Slides</a><a href="labs/session-06.html">Lab</a><a href="homework/session-06/homework.html">HW06</a></div>
+</li><li class="session-card" data-session-card data-session-item="7" data-session-title="Advanced SQL and MySQL" data-part="2">
+  <div class="card-top"><span class="session-number">Session 07</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="7">Not started</span>
+  <a class="card-link" href="sessions/session-07.html"><h3>Advanced SQL and MySQL</h3></a>
+  <p>Combine normalized tables with JOINs, preserve zero-activity entities, aggregate with GROUP BY/HAVING, and protect multi-step writes with transactions.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 7</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-07.html">Hub →</a><a href="ebook/07-advanced-sql.html">Read</a><a href="slides/07-advanced-sql.html">Slides</a><a href="labs/session-07.html">Lab</a><a href="homework/session-07/homework.html">HW07</a></div>
+</li></ul>
+</section><section class="part-block" id="part-3" data-part-block="3">
+  <div class="part-head"><div><p class="eyebrow">Part 3 · Full-Stack PHP + MySQL</p><h2>Debug, refactor into MVC/DAO, and deliver complete multi-table CRUD with accessible media.</h2></div></div>
+  <ul class="session-grid"><li class="session-card" data-session-card data-session-item="8" data-session-title="Review &amp; Midterm" data-part="3">
+  <div class="card-top"><span class="session-number">Session 08</span><span class="card-part">1L/2P · 9h</span></div>
+  <span class="session-state" data-session-state="8">Not started</span>
+  <a class="card-link" href="sessions/session-08.html"><h3>Review &amp; Midterm</h3></a>
+  <p>Consolidate Sessions 01–07 through independent written/practical drills, diagnose personal error patterns, and capture your Midterm prototype &amp; database snapshot.</p>
+  <div class="session-card-meta"><span>Ullman Review</span><span>LO1–LO8 (via Midterm Assessment)</span></div>
+  <div class="card-links"><a href="sessions/session-08.html">Hub →</a><a href="ebook/08-review-and-midterm.html">Read</a><a href="slides/08-review-and-midterm.html">Slides</a><a href="labs/session-08.html">Lab</a><a href="sessions/session-08.html#midterm-practice">Midterm</a></div>
+</li><li class="session-card" data-session-card data-session-item="9" data-session-title="Error Handling and Debugging" data-part="3">
+  <div class="card-top"><span class="session-number">Session 09</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="9">Not started</span>
+  <a class="card-link" href="sessions/session-09.html"><h3>Error Handling and Debugging</h3></a>
+  <p>Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 8</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-09.html">Hub →</a><a href="ebook/09-error-handling-and-debugging.html">Read</a><a href="slides/09-error-handling-and-debugging.html">Slides</a><a href="labs/session-09.html">Lab</a><a href="homework/session-09/homework.html">HW09</a></div>
+</li><li class="session-card" data-session-card data-session-item="10" data-session-title="Using PHP with MySQL" data-part="3">
+  <div class="card-top"><span class="session-number">Session 10</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="10">Not started</span>
+  <a class="card-link" href="sessions/session-10.html"><h3>Using PHP with MySQL</h3></a>
+  <p>Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 9</span><span>LO1 · LO2 · LO4</span></div>
+  <div class="card-links"><a href="sessions/session-10.html">Hub →</a><a href="ebook/10-php-with-mysql.html">Read</a><a href="slides/10-php-with-mysql.html">Slides</a><a href="labs/session-10.html">Lab</a><a href="homework/session-10/homework.html">HW10</a></div>
+</li><li class="session-card" data-session-card data-session-item="11" data-session-title="Common Programming Techniques" data-part="3">
+  <div class="card-top"><span class="session-number">Session 11</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="11">Not started</span>
+  <a class="card-link" href="sessions/session-11.html"><h3>Common Programming Techniques</h3></a>
+  <p>Refactor procedural PHP scripts into clean configuration, Repository/DAO data-access layers, and MVC separation while keeping all existing tests green.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 10</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-11.html">Hub →</a><a href="ebook/11-programming-techniques.html">Read</a><a href="slides/11-programming-techniques.html">Slides</a><a href="labs/session-11.html">Lab</a><a href="homework/session-11/homework.html">HW11</a></div>
+</li><li class="session-card" data-session-card data-session-item="12" data-session-title="Web Application Development" data-part="3">
+  <div class="card-top"><span class="session-number">Session 12</span><span class="card-part">1L/2P · 9h</span></div>
+  <span class="session-state" data-session-state="12">Not started</span>
+  <a class="card-link" href="sessions/session-12.html"><h3>Web Application Development</h3></a>
+  <p>Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 11</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-12.html">Hub →</a><a href="ebook/12-web-application-development.html">Read</a><a href="slides/12-web-application-development.html">Slides</a><a href="labs/session-12.html">Lab</a><a href="homework/session-12/homework.html">HW12</a></div>
+</li></ul>
+</section><section class="part-block" id="part-4" data-part-block="4">
+  <div class="part-head"><div><p class="eyebrow">Part 4 · Auth, Security &amp; AJAX</p><h2>Enforce server-side RBAC, defend against OWASP Top 10 risks, and add progressive AJAX UX.</h2></div></div>
+  <ul class="session-grid"><li class="session-card" data-session-card data-session-item="13" data-session-title="Cookies and Sessions" data-part="4">
+  <div class="card-top"><span class="session-number">Session 13</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="13">Not started</span>
+  <a class="card-link" href="sessions/session-13.html"><h3>Cookies and Sessions</h3></a>
+  <p>Implement secure login/logout, hardened session lifecycles, password hashing, and strict server-side Role-Based Access Control (RBAC) for at least two user roles.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 12</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-13.html">Hub →</a><a href="ebook/13-cookies-and-sessions.html">Read</a><a href="slides/13-cookies-and-sessions.html">Slides</a><a href="labs/session-13.html">Lab</a><a href="homework/session-13/homework.html">HW13</a></div>
+</li><li class="session-card" data-session-card data-session-item="14" data-session-title="Security Methods" data-part="4">
+  <div class="card-top"><span class="session-number">Session 14</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="14">Not started</span>
+  <a class="card-link" href="sessions/session-14.html"><h3>Security Methods</h3></a>
+  <p>Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 13</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-14.html">Hub →</a><a href="ebook/14-security-methods.html">Read</a><a href="slides/14-security-methods.html">Slides</a><a href="labs/session-14.html">Lab</a><a href="homework/session-14/homework.html">HW14</a></div>
+</li><li class="session-card" data-session-card data-session-item="15" data-session-title="Introducing jQuery" data-part="4">
+  <div class="card-top"><span class="session-number">Session 15</span><span class="card-part">2L/1P · 9h</span></div>
+  <span class="session-state" data-session-state="15">Not started</span>
+  <a class="card-link" href="sessions/session-15.html"><h3>Introducing jQuery</h3></a>
+  <p>Enhance a key interaction with jQuery DOM events and AJAX (compared with modern `fetch()`), handle loading/empty/error states cleanly, complete User Test Round 2, and package your Final Release for defense.</p>
+  <div class="session-card-meta"><span>Ullman Ch. 14</span><span>LO1 · LO2 · LO3</span></div>
+  <div class="card-links"><a href="sessions/session-15.html">Hub →</a><a href="ebook/15-jquery-and-ajax.html">Read</a><a href="slides/15-jquery-and-ajax.html">Slides</a><a href="labs/session-15.html">Lab</a><a href="homework/session-15/homework.html">HW15</a></div>
+</li></ul>
 </section>
-  <div class="app-panel"><div class="app-panel-head"><div><p class="eyebrow">A simple study routine</p><h3>Understand it. Try it. Build it.</h3></div><span class="badge">At your own pace</span></div><div class="app-grid app-grid--3"><div class="app-stage"><span>01</span><strong>Before class</strong><p>Read the chapter and install XAMPP so the examples run locally.</p></div><div class="app-stage"><span>02</span><strong>In class</strong><p>Follow the deck and ask questions while the code is projected.</p></div><div class="app-stage"><span>03</span><strong>After class</strong><p>Rebuild the exercises in <code>htdocs</code> and keep a working copy.</p></div></div></div>
-   <div class="app-grid app-grid--2"><div class="app-panel"><div class="app-panel-head"><div><p class="eyebrow">Resources</p><h3>Quick access</h3></div></div><div class="app-resource-grid"><a class="app-resource app-resource--primary" href="#course"><span class="app-resource-badge">Course map</span><strong>Sessions</strong><span>Follow the 15-week course map from PHP foundations to secure AJAX.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource app-resource--action" href="#homework"><span class="app-resource-badge">Practice</span><strong>Homework</strong><span>Open the weekly brief, build locally, push your work to GitHub, and add the repository and video links to the class Google Sheet.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource" href="#library"><span class="app-resource-badge">Read</span><strong>Ebook</strong><span>Read the complete chapters with examples, exercises, and a minimum path.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource" href="slides/index.html"><span class="app-resource-badge">Review</span><strong>Slides</strong><span>Review focused lecture decks one idea at a time.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource" href="#guides"><span class="app-resource-badge">Setup</span><strong>Guides</strong><span>Set up XAMPP and keep the essential references nearby.</span><b>Open <span aria-hidden="true">→</span></b></a></div></div><div class="app-panel"><div class="app-panel-head"><div><p class="eyebrow">The journey ahead</p><h3>From your first echo to a web app</h3></div></div><div class="app-stat-grid"><div class="app-stat"><strong>15</strong><span>sessions</span></div><div class="app-stat"><strong>14</strong><span>homework sheets</span></div><div class="app-stat"><strong>4</strong><span>learning parts</span></div></div><p class="app-note">Stuck? Each chapter includes worked examples, exercises, and a minimum path to help you get moving again.</p><a class="study-tip" href="guides/php-mysql-cheat-sheet.html"><span aria-hidden="true">&lt;/&gt;</span><span><strong>Keep the cheat sheet nearby</strong><small>A quick reminder, not another thing to memorise.</small></span><b aria-hidden="true">→</b></a></div></div>
-</section>
-<section class="app-view" data-spa-view="course" id="course" hidden aria-labelledby="course-title">
-  <div class="app-view-head"><div><p class="eyebrow">Course map</p><h2 id="course-title">Follow the four-part learning path.</h2></div><p>Each part builds on the previous one. Open a session hub when you want the chapter, slides, practice, and homework for that week.</p></div>
-  <section class="course-roadmap" aria-labelledby="roadmap-title"><p class="eyebrow">Four stages. One connected skill set.</p><h2 id="roadmap-title">See what you are building toward.</h2><ol><li><a href="#part-1" data-roadmap-part="1"><span class="eyebrow">Stage 1 · Sessions 1–3</span><h3>PHP foundation</h3><p>Build a form that validates input and displays safe output.</p><span class="roadmap-progress" data-part-progress="1">Open stage →</span></a></li><li><a href="#part-2" data-roadmap-part="2"><span class="eyebrow">Stage 2 · Sessions 4–7</span><h3>MySQL and databases</h3><p>Design a related schema and explain a multi-table report.</p><span class="roadmap-progress" data-part-progress="2">Open stage →</span></a></li><li><a href="#part-3" data-roadmap-part="3"><span class="eyebrow">Stage 3 · Sessions 8–12</span><h3>Integration and advanced</h3><p>Build a database-backed CRUD flow with reusable PHP code.</p><span class="roadmap-progress" data-part-progress="3">Open stage →</span></a></li><li><a href="#part-4" data-roadmap-part="4"><span class="eyebrow">Stage 4 · Sessions 13–15</span><h3>Security and jQuery</h3><p>Protect user state and add live search without a full reload.</p><span class="roadmap-progress" data-part-progress="4">Open stage →</span></a></li></ol></section><section class="part-block" id="part-1" data-part-block="1">
-<div class="part-head"><div><p class="eyebrow">Part 1 · Sessions 1–3</p><h2>PHP foundation</h2></div><p>Syntax, output, variables, control flow, and your first dynamic pages.</p></div>
-<ul class="session-grid"><li class="session-card" data-session-card data-part="1">
-<div class="card-top"><span class="session-number">Session 01</span><span class="card-part">Part 1</span></div>
-<span class="session-state" data-session-state="1">Not started</span>
-<a class="card-link" href="sessions/session-01.html"><h3>Introduction to PHP</h3></a>
-<p>PHP foundations</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO1</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> info.php plus a page that prints server-side data</p>
-<div class="card-tags"><span class="chip">PHP tags</span><span class="chip">echo</span><span class="chip">XAMPP</span></div>
-<div class="card-links"><a href="sessions/session-01.html">Study plan →</a><a href="ebook/01-introduction-to-php.html">Chapter</a><a href="slides/01-introduction-to-php.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="1">
-<div class="card-top"><span class="session-number">Session 02</span><span class="card-part">Part 1</span></div>
-<span class="session-state" data-session-state="2">Not started</span>
-<a class="card-link" href="sessions/session-02.html"><h3>Programming with PHP</h3></a>
-<p>Variables, types, control flow</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO1</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> A function that loops over an array</p>
-<div class="card-tags"><span class="chip">Variables</span><span class="chip">Loops</span><span class="chip">Functions</span></div>
-<div class="card-links"><a href="sessions/session-02.html">Study plan →</a><a href="ebook/02-programming-with-php.html">Chapter</a><a href="slides/02-programming-with-php.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="1">
-<div class="card-top"><span class="session-number">Session 03</span><span class="card-part">Part 1</span></div>
-<span class="session-state" data-session-state="3">Not started</span>
-<a class="card-link" href="sessions/session-03.html"><h3>Dynamic Websites and Forms</h3></a>
-<p>Forms and validation</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO1 · CLO2</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> A form that validates input and echoes it safely</p>
-<div class="card-tags"><span class="chip">Forms</span><span class="chip">GET/POST</span><span class="chip">Validation</span></div>
-<div class="card-links"><a href="sessions/session-03.html">Study plan →</a><a href="ebook/03-dynamic-websites-and-forms.html">Chapter</a><a href="slides/03-dynamic-websites-and-forms.html">Slides</a></div>
-</li></ul></section>
-<section class="part-block" id="part-2" data-part-block="2">
-<div class="part-head"><div><p class="eyebrow">Part 2 · Sessions 4–7</p><h2>MySQL and databases</h2></div><p>Design tables, write SQL, and query data with confidence.</p></div>
-<ul class="session-grid"><li class="session-card" data-session-card data-part="2">
-<div class="card-top"><span class="session-number">Session 04</span><span class="card-part">Part 2</span></div>
-<span class="session-state" data-session-state="4">Not started</span>
-<a class="card-link" href="sessions/session-04.html"><h3>Introduction to MySQL</h3></a>
-<p>Databases and phpMyAdmin</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO3</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> A club_hub database with its first three tables</p>
-<div class="card-tags"><span class="chip">MySQL</span><span class="chip">phpMyAdmin</span><span class="chip">Tables</span></div>
-<div class="card-links"><a href="sessions/session-04.html">Study plan →</a><a href="ebook/04-introduction-to-mysql.html">Chapter</a><a href="slides/04-introduction-to-mysql.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="2">
-<div class="card-top"><span class="session-number">Session 05</span><span class="card-part">Part 2</span></div>
-<span class="session-state" data-session-state="5">Not started</span>
-<a class="card-link" href="sessions/session-05.html"><h3>Introduction to SQL</h3></a>
-<p>SQL and CRUD</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO4</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> Seed data and eight working queries saved to .sql</p>
-<div class="card-tags"><span class="chip">SELECT</span><span class="chip">CRUD</span><span class="chip">Functions</span></div>
-<div class="card-links"><a href="sessions/session-05.html">Study plan →</a><a href="ebook/05-introduction-to-sql.html">Chapter</a><a href="slides/05-introduction-to-sql.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="2">
-<div class="card-top"><span class="session-number">Session 06</span><span class="card-part">Part 2</span></div>
-<span class="session-state" data-session-state="6">Not started</span>
-<a class="card-link" href="sessions/session-06.html"><h3>Database Design</h3></a>
-<p>Normalisation and relationships</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO3</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> An ERD and sql/schema.sql that recreates the database</p>
-<div class="card-tags"><span class="chip">Normalisation</span><span class="chip">Keys</span><span class="chip">Relationships</span></div>
-<div class="card-links"><a href="sessions/session-06.html">Study plan →</a><a href="ebook/06-database-design.html">Chapter</a><a href="slides/06-database-design.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="2">
-<div class="card-top"><span class="session-number">Session 07</span><span class="card-part">Part 2</span></div>
-<span class="session-state" data-session-state="7">Not started</span>
-<a class="card-link" href="sessions/session-07.html"><h3>Advanced SQL</h3></a>
-<p>Joins, subqueries, aggregation</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO4</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> A join-based report query and an aggregate query</p>
-<div class="card-tags"><span class="chip">JOIN</span><span class="chip">Subquery</span><span class="chip">GROUP BY</span></div>
-<div class="card-links"><a href="sessions/session-07.html">Study plan →</a><a href="ebook/07-advanced-sql.html">Chapter</a><a href="slides/07-advanced-sql.html">Slides</a></div>
-</li></ul></section>
-<section class="part-block" id="part-3" data-part-block="3">
-<div class="part-head"><div><p class="eyebrow">Part 3 · Sessions 8–12</p><h2>Integration and advanced</h2></div><p>Connect PHP to MySQL, handle errors, and structure a real application.</p></div>
-<ul class="session-grid"><li class="session-card" data-session-card data-part="3">
-<div class="card-top"><span class="session-number">Session 08</span><span class="card-part">Part 3</span></div>
-<span class="session-state" data-session-state="8">Not started</span>
-<a class="card-link" href="sessions/session-08.html"><h3>Review and Midterm</h3></a>
-<p>PHP and SQL review</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO1–CLO4</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> Midterm practical exam (90 minutes)</p>
-<div class="card-tags"><span class="chip">Review</span><span class="chip">Practice</span><span class="chip">Checklists</span></div>
-<div class="card-links"><a href="sessions/session-08.html">Study plan →</a><a href="ebook/08-review-and-midterm.html">Chapter</a><a href="slides/08-review-and-midterm.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="3">
-<div class="card-top"><span class="session-number">Session 09</span><span class="card-part">Part 3</span></div>
-<span class="session-state" data-session-state="9">Not started</span>
-<a class="card-link" href="sessions/session-09.html"><h3>Error Handling and Debugging</h3></a>
-<p>Exceptions, logs, debugging</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO6</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> A try/catch page and a written error log</p>
-<div class="card-tags"><span class="chip">try/catch</span><span class="chip">Logs</span><span class="chip">Debugging</span></div>
-<div class="card-links"><a href="sessions/session-09.html">Study plan →</a><a href="ebook/09-error-handling-and-debugging.html">Chapter</a><a href="slides/09-error-handling-and-debugging.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="3">
-<div class="card-top"><span class="session-number">Session 10</span><span class="card-part">Part 3</span></div>
-<span class="session-state" data-session-state="10">Not started</span>
-<a class="card-link" href="sessions/session-10.html"><h3>PHP with MySQL</h3></a>
-<p>PDO and database integration</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO2 · CLO5</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> events.php listing live rows from MySQL</p>
-<div class="card-tags"><span class="chip">PDO</span><span class="chip">Prepared</span><span class="chip">CRUD</span></div>
-<div class="card-links"><a href="sessions/session-10.html">Study plan →</a><a href="ebook/10-php-with-mysql.html">Chapter</a><a href="slides/10-php-with-mysql.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="3">
-<div class="card-top"><span class="session-number">Session 11</span><span class="card-part">Part 3</span></div>
-<span class="session-state" data-session-state="11">Not started</span>
-<a class="card-link" href="sessions/session-11.html"><h3>Programming Techniques</h3></a>
-<p>OOP and MVC</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO5</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> Shared includes/header.php and includes/footer.php</p>
-<div class="card-tags"><span class="chip">OOP</span><span class="chip">MVC</span><span class="chip">Includes</span></div>
-<div class="card-links"><a href="sessions/session-11.html">Study plan →</a><a href="ebook/11-programming-techniques.html">Chapter</a><a href="slides/11-programming-techniques.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="3">
-<div class="card-top"><span class="session-number">Session 12</span><span class="card-part">Part 3</span></div>
-<span class="session-state" data-session-state="12">Not started</span>
-<a class="card-link" href="sessions/session-12.html"><h3>Web Application Development</h3></a>
-<p>Application structure and CRUD</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO2 · CLO5</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> Working create, edit, and delete pages for events</p>
-<div class="card-tags"><span class="chip">Structure</span><span class="chip">Routing</span><span class="chip">Mini project</span></div>
-<div class="card-links"><a href="sessions/session-12.html">Study plan →</a><a href="ebook/12-web-application-development.html">Chapter</a><a href="slides/12-web-application-development.html">Slides</a></div>
-</li></ul></section>
-<section class="part-block" id="part-4" data-part-block="4">
-<div class="part-head"><div><p class="eyebrow">Part 4 · Sessions 13–15</p><h2>Security and jQuery</h2></div><p>Sessions, authentication, defensive coding, and interactive front ends.</p></div>
-<ul class="session-grid"><li class="session-card" data-session-card data-part="4">
-<div class="card-top"><span class="session-number">Session 13</span><span class="card-part">Part 4</span></div>
-<span class="session-state" data-session-state="13">Not started</span>
-<a class="card-link" href="sessions/session-13.html"><h3>Cookies and Sessions</h3></a>
-<p>State and authentication</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO7</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> Register, login, logout, and a protected page</p>
-<div class="card-tags"><span class="chip">Cookies</span><span class="chip">Sessions</span><span class="chip">Login</span></div>
-<div class="card-links"><a href="sessions/session-13.html">Study plan →</a><a href="ebook/13-cookies-and-sessions.html">Chapter</a><a href="slides/13-cookies-and-sessions.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="4">
-<div class="card-top"><span class="session-number">Session 14</span><span class="card-part">Part 4</span></div>
-<span class="session-state" data-session-state="14">Not started</span>
-<a class="card-link" href="sessions/session-14.html"><h3>Security Methods</h3></a>
-<p>SQL injection, XSS, CSRF</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO6</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> A secured form flow with hashed passwords and CSRF protection</p>
-<div class="card-tags"><span class="chip">SQL injection</span><span class="chip">XSS</span><span class="chip">CSRF</span></div>
-<div class="card-links"><a href="sessions/session-14.html">Study plan →</a><a href="ebook/14-security-methods.html">Chapter</a><a href="slides/14-security-methods.html">Slides</a></div>
-</li>
-<li class="session-card" data-session-card data-part="4">
-<div class="card-top"><span class="session-number">Session 15</span><span class="card-part">Part 4</span></div>
-<span class="session-state" data-session-state="15">Not started</span>
-<a class="card-link" href="sessions/session-15.html"><h3>jQuery and AJAX</h3></a>
-<p>DOM, events, AJAX</p>
-<div class="session-card-meta"><span>3 hours</span><span>CLO8</span></div>
-<p class="session-deliverable"><strong>By the end:</strong> Live search on events.php with no page reload</p>
-<div class="card-tags"><span class="chip">jQuery</span><span class="chip">Events</span><span class="chip">AJAX</span></div>
-<div class="card-links"><a href="sessions/session-15.html">Study plan →</a><a href="ebook/15-jquery-and-ajax.html">Chapter</a><a href="slides/15-jquery-and-ajax.html">Slides</a></div>
-</li></ul></section>
-</section>
-<section class="app-view" data-spa-view="library" id="library" hidden aria-labelledby="library-title">
-  <div class="app-view-head"><div><p class="eyebrow">Library</p><h2 id="library-title">A chapter for every next step.</h2></div><p>Clear explanations, real examples, and exercises to make each concept click. Start at the beginning or find what you need.</p></div>
-  <div data-filter-scope><label class="library-search" for="chapter-search"><span>Find a chapter</span><input id="chapter-search" type="search" placeholder="Try PHP, forms, JOIN, or security…" data-filter=".app-list-item" autocomplete="off"><kbd aria-hidden="true">/</kbd></label><div class="library-filters" data-library-filters hidden><label>Learning stage<select data-filter-part><option value="">All four stages</option><option value="1">1. PHP foundation</option><option value="2">2. MySQL and databases</option><option value="3">3. Integration and advanced</option><option value="4">4. Security and jQuery</option></select></label><label>Learning status<select data-filter-learning><option value="">All sessions</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select></label><button type="button" class="button-link" data-filter-reset>Clear filters</button></div><p class="search-status" data-filter-status role="status"></p><div class="app-list"><a class="app-list-item" data-session-item="1" data-part="1" data-session-title="Introduction to PHP" data-search-text="PHP tags echo XAMPP" href="ebook/01-introduction-to-php.html"><span class="app-list-number">01</span><span><strong>Introduction to PHP</strong><small>PHP foundations</small></span><span class="session-state" data-session-state="1">Not started</span></a><a class="app-list-item" data-session-item="2" data-part="1" data-session-title="Programming with PHP" data-search-text="Variables Loops Functions" href="ebook/02-programming-with-php.html"><span class="app-list-number">02</span><span><strong>Programming with PHP</strong><small>Variables, types, control flow</small></span><span class="session-state" data-session-state="2">Not started</span></a><a class="app-list-item" data-session-item="3" data-part="1" data-session-title="Dynamic Websites and Forms" data-search-text="Forms GET/POST Validation" href="ebook/03-dynamic-websites-and-forms.html"><span class="app-list-number">03</span><span><strong>Dynamic Websites and Forms</strong><small>Forms and validation</small></span><span class="session-state" data-session-state="3">Not started</span></a><a class="app-list-item" data-session-item="4" data-part="2" data-session-title="Introduction to MySQL" data-search-text="MySQL phpMyAdmin Tables" href="ebook/04-introduction-to-mysql.html"><span class="app-list-number">04</span><span><strong>Introduction to MySQL</strong><small>Databases and phpMyAdmin</small></span><span class="session-state" data-session-state="4">Not started</span></a><a class="app-list-item" data-session-item="5" data-part="2" data-session-title="Introduction to SQL" data-search-text="SELECT CRUD Functions" href="ebook/05-introduction-to-sql.html"><span class="app-list-number">05</span><span><strong>Introduction to SQL</strong><small>SQL and CRUD</small></span><span class="session-state" data-session-state="5">Not started</span></a><a class="app-list-item" data-session-item="6" data-part="2" data-session-title="Database Design" data-search-text="Normalisation Keys Relationships" href="ebook/06-database-design.html"><span class="app-list-number">06</span><span><strong>Database Design</strong><small>Normalisation and relationships</small></span><span class="session-state" data-session-state="6">Not started</span></a><a class="app-list-item" data-session-item="7" data-part="2" data-session-title="Advanced SQL" data-search-text="JOIN Subquery GROUP BY" href="ebook/07-advanced-sql.html"><span class="app-list-number">07</span><span><strong>Advanced SQL</strong><small>Joins, subqueries, aggregation</small></span><span class="session-state" data-session-state="7">Not started</span></a><a class="app-list-item" data-session-item="8" data-part="3" data-session-title="Review and Midterm" data-search-text="Review Practice Checklists" href="ebook/08-review-and-midterm.html"><span class="app-list-number">08</span><span><strong>Review and Midterm</strong><small>PHP and SQL review</small></span><span class="session-state" data-session-state="8">Not started</span></a><a class="app-list-item" data-session-item="9" data-part="3" data-session-title="Error Handling and Debugging" data-search-text="try/catch Logs Debugging" href="ebook/09-error-handling-and-debugging.html"><span class="app-list-number">09</span><span><strong>Error Handling and Debugging</strong><small>Exceptions, logs, debugging</small></span><span class="session-state" data-session-state="9">Not started</span></a><a class="app-list-item" data-session-item="10" data-part="3" data-session-title="PHP with MySQL" data-search-text="PDO Prepared CRUD" href="ebook/10-php-with-mysql.html"><span class="app-list-number">10</span><span><strong>PHP with MySQL</strong><small>PDO and database integration</small></span><span class="session-state" data-session-state="10">Not started</span></a><a class="app-list-item" data-session-item="11" data-part="3" data-session-title="Programming Techniques" data-search-text="OOP MVC Includes" href="ebook/11-programming-techniques.html"><span class="app-list-number">11</span><span><strong>Programming Techniques</strong><small>OOP and MVC</small></span><span class="session-state" data-session-state="11">Not started</span></a><a class="app-list-item" data-session-item="12" data-part="3" data-session-title="Web Application Development" data-search-text="Structure Routing Mini project" href="ebook/12-web-application-development.html"><span class="app-list-number">12</span><span><strong>Web Application Development</strong><small>Application structure and CRUD</small></span><span class="session-state" data-session-state="12">Not started</span></a><a class="app-list-item" data-session-item="13" data-part="4" data-session-title="Cookies and Sessions" data-search-text="Cookies Sessions Login" href="ebook/13-cookies-and-sessions.html"><span class="app-list-number">13</span><span><strong>Cookies and Sessions</strong><small>State and authentication</small></span><span class="session-state" data-session-state="13">Not started</span></a><a class="app-list-item" data-session-item="14" data-part="4" data-session-title="Security Methods" data-search-text="SQL injection XSS CSRF" href="ebook/14-security-methods.html"><span class="app-list-number">14</span><span><strong>Security Methods</strong><small>SQL injection, XSS, CSRF</small></span><span class="session-state" data-session-state="14">Not started</span></a><a class="app-list-item" data-session-item="15" data-part="4" data-session-title="jQuery and AJAX" data-search-text="jQuery Events AJAX" href="ebook/15-jquery-and-ajax.html"><span class="app-list-number">15</span><span><strong>jQuery and AJAX</strong><small>DOM, events, AJAX</small></span><span class="session-state" data-session-state="15">Not started</span></a></div><div class="search-empty" data-filter-empty hidden><strong>No chapters found.</strong><p>Try a shorter keyword, or clear the stage and status filters.</p></div></div>
-</section>
-<section class="app-view" data-spa-view="homework" id="homework" hidden aria-labelledby="homework-title">
-  <div class="app-view-head"><div><p class="eyebrow">Homework</p><h2 id="homework-title">Build, record, submit.</h2></div><p>Fourteen sheets are linked here. Session 08 is midterm week, so it intentionally has no graded homework.</p></div>
-  <div class="app-panel homework-guidance"><h3>Your submission in three steps</h3><ol><li><strong>Read &amp; build.</strong> The sheet's requirements and rubric are the contract. Weekly course milestones are separate practice checkpoints.</li><li><strong>Test &amp; explain.</strong> Check every requirement, then follow the sheet's Video Checklist in a 1–2 minute screen-and-voice demo.</li><li><strong>Submit both links.</strong> Push the source files to the correctly named GitHub repository, put the viewable video URL in its README.md, and enter the repository and video links in the class Google Sheet. The exact naming, Sheet URL, deadline, and access settings come from Telegram.</li></ol><a href="homework/index.html">Open the full submission guide →</a></div>
-  <div class="app-list"><a class="app-list-item homework-list-item" href="homework/session-01/homework.html"><span class="app-list-number">01</span><span><strong>Introduction to PHP</strong><small>Portfolio page — personal info rendered with PHP variables and a dynamic timestamp.</small><span class="homework-meta">Due Sunday 23:59 · week 2 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-02/homework.html"><span class="app-list-number">02</span><span><strong>Programming with PHP</strong><small>Grade calculator — arrays, functions, loops, and an HTML results table.</small><span class="homework-meta">Due Sunday 23:59 · week 3 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-03/homework.html"><span class="app-list-number">03</span><span><strong>Dynamic Websites and Forms</strong><small>Registration &amp; survey forms — multi-page flow with validation and sessions.</small><span class="homework-meta">Due Sunday 23:59 · week 4 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-04/homework.html"><span class="app-list-number">04</span><span><strong>Introduction to MySQL</strong><small>University database — design 6 tables in SQL and seed them with data.</small><span class="homework-meta">Due Sunday 23:59 · week 5 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-05/homework.html"><span class="app-list-number">05</span><span><strong>Introduction to SQL</strong><small>University queries — 10 commented SQL queries against your Homework 4 database.</small><span class="homework-meta">Due Sunday 23:59 · week 6 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-06/homework.html"><span class="app-list-number">06</span><span><strong>Database Design</strong><small>Bookstore database — ERD, 3NF design, full schema and sample data.</small><span class="homework-meta">Due Sunday 23:59 · week 7 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-07/homework.html"><span class="app-list-number">07</span><span><strong>Advanced SQL</strong><small>Bookstore queries — 10 advanced SQL queries: JOINs, aggregates, subqueries.</small><span class="homework-meta">Due Sunday 23:59 · week 8 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-09/homework.html"><span class="app-list-number">09</span><span><strong>Error Handling and Debugging</strong><small>Robust calculator — custom exceptions, try/catch, error log, history.</small><span class="homework-meta">Due Sunday 23:59 · week 10 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-10/homework.html"><span class="app-list-number">10</span><span><strong>PHP with MySQL</strong><small>Contact manager — full CRUD with PDO, prepared statements, and search.</small><span class="homework-meta">Due Sunday 23:59 · week 11 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-11/homework.html"><span class="app-list-number">11</span><span><strong>Programming Techniques</strong><small>Contact manager MVC — refactor Homework 10 into OOP with a Router.</small><span class="homework-meta">Due Sunday 23:59 · week 12 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-12/homework.html"><span class="app-list-number">12</span><span><strong>Web Application Development</strong><small>Product management system — categories, products, uploads, pagination.</small><span class="homework-meta">Due Sunday 23:59 · week 13 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-13/homework.html"><span class="app-list-number">13</span><span><strong>Cookies and Sessions</strong><small>Authentication — register, login, sessions, remember-me, guarded routes.</small><span class="homework-meta">Due Sunday 23:59 · week 14 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-14/homework.html"><span class="app-list-number">14</span><span><strong>Security Methods</strong><small>Security audit — CSRF, XSS, SQL injection fixes plus a security checklist.</small><span class="homework-meta">Due Sunday 23:59 · week 15 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a><a class="app-list-item homework-list-item" href="homework/session-15/homework.html"><span class="app-list-number">15</span><span><strong>jQuery and AJAX</strong><small>AJAX product app — JSON endpoints, live search with debounce, jQuery UI.</small><span class="homework-meta">Due Sunday 23:59 · week 16 · GitHub repository + video links</span></span><b aria-hidden="true">→</b></a></div>
-</section>
-<section class="app-view" data-spa-view="guides" id="guides" hidden aria-labelledby="guides-title">
-  <div class="app-view-head"><div><p class="eyebrow">Guides</p><h2 id="guides-title">Get set up before the first lesson.</h2></div><p>Start with the portal guide, then install XAMPP and keep the cheat sheet within reach.</p></div>
-  <div class="app-list"><a class="app-list-item" href="guides/start-here.html"><span class="app-list-icon">S</span><span><strong>Start Here</strong><small>How to use this portal, and what to do before Session 1.</small></span><b aria-hidden="true">→</b></a><a class="app-list-item" href="guides/course-overview.html"><span class="app-list-icon">O</span><span><strong>Course Overview</strong><small>Outcomes, structure, and the learning path.</small></span><b aria-hidden="true">→</b></a><a class="app-list-item" href="guides/installation.html"><span class="app-list-icon">S</span><span><strong>Installation Guide</strong><small>Set up XAMPP, PHP, MySQL, and VS Code.</small></span><b aria-hidden="true">→</b></a><a class="app-list-item" href="guides/php-mysql-cheat-sheet.html"><span class="app-list-icon">R</span><span><strong>PHP &amp; MySQL Cheat Sheet</strong><small>Quick syntax reference for practical work.</small></span><b aria-hidden="true">→</b></a><a class="app-list-item" href="guides/student-guide.html"><span class="app-list-icon">S</span><span><strong>Student Guide</strong><small>Your complete learning roadmap: weekly plan, study tips, exam prep, and project milestones.</small></span><b aria-hidden="true">→</b></a></div>
-</section>
-<section class="app-view" data-spa-view="resources" id="resources" hidden aria-labelledby="resources-title">
-  <div class="app-view-head"><div><p class="eyebrow">Resources</p><h2 id="resources-title">Everything in one place.</h2></div><p>Jump into a lesson, review the slides, or grab a reference. Your learning workspace stays right here.</p></div>
-  <div class="app-panel"><div class="app-resource-grid app-resource-grid--wide"><a class="app-resource app-resource--primary" href="#course"><span class="app-resource-badge">Course map</span><strong>Sessions</strong><span>Follow the 15-week course map from PHP foundations to secure AJAX.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource app-resource--action" href="#homework"><span class="app-resource-badge">Practice</span><strong>Homework</strong><span>Open the weekly brief, build locally, push your work to GitHub, and add the repository and video links to the class Google Sheet.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource" href="#library"><span class="app-resource-badge">Read</span><strong>Ebook</strong><span>Read the complete chapters with examples, exercises, and a minimum path.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource" href="slides/index.html"><span class="app-resource-badge">Review</span><strong>Slides</strong><span>Review focused lecture decks one idea at a time.</span><b>Open <span aria-hidden="true">→</span></b></a><a class="app-resource" href="#guides"><span class="app-resource-badge">Setup</span><strong>Guides</strong><span>Set up XAMPP and keep the essential references nearby.</span><b>Open <span aria-hidden="true">→</span></b></a></div></div>
-</section>
-<section class="app-view reader-view" data-spa-view="reader" id="reader" hidden aria-labelledby="reader-title">
-  <div class="reader-toolbar"><div class="reader-heading"><a href="#library" class="reader-back">← Library</a><h2 id="reader-title" tabindex="-1">Learning material</h2></div><div class="reader-actions"><button type="button" class="button-link" data-complete-session hidden aria-pressed="false">Mark complete</button><button type="button" class="button-link" data-focus-toggle aria-pressed="false">Focus mode</button><a class="button-link" data-reader-original href="ebook/index.html" target="_blank" rel="noopener">Open page ↗</a></div></div>
-  <p class="reader-status" data-reader-status role="status">Loading your learning material…</p>
-  <iframe class="reader-frame" data-reader-frame title="Learning material" hidden></iframe>
-  <noscript><p>Open the chapters from the library to read without JavaScript.</p></noscript>
-</section></div>
-  </div></main>
-<footer class="footer"><div><strong>INS3064</strong><p>International School, Vietnam National University, Hanoi</p></div><p>Student learning materials. Assessment files, solutions, rubrics, and lecturer-only resources are not published here.</p></footer>
+    </section>
+
+    <section class="app-view" data-spa-view="library" id="library" hidden aria-labelledby="library-title" data-filter-scope>
+      <div class="app-view-head"><div><p class="eyebrow">Ebook Library</p><h2 id="library-title">15 Complete Chapters (CineClub Running Example)</h2></div><p>5-minute quick path, full deep dive, SVG concept diagrams, 5-question quizzes, bookmarks, notes, and offline HTML export.</p></div>
+      <div class="filter-bar"><input id="chapter-search" type="search" data-filter="[data-chapter-card]" placeholder="Search chapters (JOIN, PDO, 3NF, CSRF, jQuery…)"></div>
+      <ul class="session-grid"><li class="session-card" data-chapter-card data-part="1" data-search-text="Introduction to PHP Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.">
+  <div class="card-top"><span class="session-number">Chapter 01</span><span class="card-part">Ullman Ch. 1</span></div>
+  <a class="card-link" href="ebook/01-introduction-to-php.html"><h3>Introduction to PHP</h3></a>
+  <p>Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.</p>
+  <div class="card-links"><a href="ebook/01-introduction-to-php.html">Read Chapter →</a><a href="labs/session-01.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="1" data-search-text="Programming with PHP Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.">
+  <div class="card-top"><span class="session-number">Chapter 02</span><span class="card-part">Ullman Ch. 2</span></div>
+  <a class="card-link" href="ebook/02-programming-with-php.html"><h3>Programming with PHP</h3></a>
+  <p>Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.</p>
+  <div class="card-links"><a href="ebook/02-programming-with-php.html">Read Chapter →</a><a href="labs/session-02.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="1" data-search-text="Creating Dynamic Web Sites Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.">
+  <div class="card-top"><span class="session-number">Chapter 03</span><span class="card-part">Ullman Ch. 3</span></div>
+  <a class="card-link" href="ebook/03-dynamic-websites-and-forms.html"><h3>Creating Dynamic Web Sites</h3></a>
+  <p>Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.</p>
+  <div class="card-links"><a href="ebook/03-dynamic-websites-and-forms.html">Read Chapter →</a><a href="labs/session-03.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="2" data-search-text="Introduction to MySQL Create UTF-8 relational databases, select precise column data types, define primary/unique keys, store multimedia metadata, and write reproducible seed scripts.">
+  <div class="card-top"><span class="session-number">Chapter 04</span><span class="card-part">Ullman Ch. 4</span></div>
+  <a class="card-link" href="ebook/04-introduction-to-mysql.html"><h3>Introduction to MySQL</h3></a>
+  <p>Create UTF-8 relational databases, select precise column data types, define primary/unique keys, store multimedia metadata, and write reproducible seed scripts.</p>
+  <div class="card-links"><a href="ebook/04-introduction-to-mysql.html">Read Chapter →</a><a href="labs/session-04.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="2" data-search-text="Introduction to SQL Query, filter, sort, paginate, and safely mutate relational data with SELECT, INSERT, UPDATE, and DELETE—verifying expected vs actual rows before and after every change.">
+  <div class="card-top"><span class="session-number">Chapter 05</span><span class="card-part">Ullman Ch. 5</span></div>
+  <a class="card-link" href="ebook/05-introduction-to-sql.html"><h3>Introduction to SQL</h3></a>
+  <p>Query, filter, sort, paginate, and safely mutate relational data with SELECT, INSERT, UPDATE, and DELETE—verifying expected vs actual rows before and after every change.</p>
+  <div class="card-links"><a href="ebook/05-introduction-to-sql.html">Read Chapter →</a><a href="labs/session-05.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="2" data-search-text="Database Design Eliminate insertion, update, and deletion anomalies by normalizing schemas from 1NF to 3NF, drawing clean ERDs, enforcing foreign keys, and dividing &gt;=3 tables per team member.">
+  <div class="card-top"><span class="session-number">Chapter 06</span><span class="card-part">Ullman Ch. 6</span></div>
+  <a class="card-link" href="ebook/06-database-design.html"><h3>Database Design</h3></a>
+  <p>Eliminate insertion, update, and deletion anomalies by normalizing schemas from 1NF to 3NF, drawing clean ERDs, enforcing foreign keys, and dividing &gt;=3 tables per team member.</p>
+  <div class="card-links"><a href="ebook/06-database-design.html">Read Chapter →</a><a href="labs/session-06.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="2" data-search-text="Advanced SQL and MySQL Combine normalized tables with JOINs, preserve zero-activity entities, aggregate with GROUP BY/HAVING, and protect multi-step writes with transactions.">
+  <div class="card-top"><span class="session-number">Chapter 07</span><span class="card-part">Ullman Ch. 7</span></div>
+  <a class="card-link" href="ebook/07-advanced-sql.html"><h3>Advanced SQL and MySQL</h3></a>
+  <p>Combine normalized tables with JOINs, preserve zero-activity entities, aggregate with GROUP BY/HAVING, and protect multi-step writes with transactions.</p>
+  <div class="card-links"><a href="ebook/07-advanced-sql.html">Read Chapter →</a><a href="labs/session-07.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="3" data-search-text="Review &amp; Midterm Consolidate Sessions 01–07 through independent written/practical drills, diagnose personal error patterns, and capture your Midterm prototype &amp; database snapshot.">
+  <div class="card-top"><span class="session-number">Chapter 08</span><span class="card-part">Ullman Review</span></div>
+  <a class="card-link" href="ebook/08-review-and-midterm.html"><h3>Review &amp; Midterm</h3></a>
+  <p>Consolidate Sessions 01–07 through independent written/practical drills, diagnose personal error patterns, and capture your Midterm prototype &amp; database snapshot.</p>
+  <div class="card-links"><a href="ebook/08-review-and-midterm.html">Read Chapter →</a><a href="labs/session-08.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="3" data-search-text="Error Handling and Debugging Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.">
+  <div class="card-top"><span class="session-number">Chapter 09</span><span class="card-part">Ullman Ch. 8</span></div>
+  <a class="card-link" href="ebook/09-error-handling-and-debugging.html"><h3>Error Handling and Debugging</h3></a>
+  <p>Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.</p>
+  <div class="card-links"><a href="ebook/09-error-handling-and-debugging.html">Read Chapter →</a><a href="labs/session-09.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="3" data-search-text="Using PHP with MySQL Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.">
+  <div class="card-top"><span class="session-number">Chapter 10</span><span class="card-part">Ullman Ch. 9</span></div>
+  <a class="card-link" href="ebook/10-php-with-mysql.html"><h3>Using PHP with MySQL</h3></a>
+  <p>Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.</p>
+  <div class="card-links"><a href="ebook/10-php-with-mysql.html">Read Chapter →</a><a href="labs/session-10.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="3" data-search-text="Common Programming Techniques Refactor procedural PHP scripts into clean configuration, Repository/DAO data-access layers, and MVC separation while keeping all existing tests green.">
+  <div class="card-top"><span class="session-number">Chapter 11</span><span class="card-part">Ullman Ch. 10</span></div>
+  <a class="card-link" href="ebook/11-programming-techniques.html"><h3>Common Programming Techniques</h3></a>
+  <p>Refactor procedural PHP scripts into clean configuration, Repository/DAO data-access layers, and MVC separation while keeping all existing tests green.</p>
+  <div class="card-links"><a href="ebook/11-programming-techniques.html">Read Chapter →</a><a href="labs/session-11.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="3" data-search-text="Web Application Development Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.">
+  <div class="card-top"><span class="session-number">Chapter 12</span><span class="card-part">Ullman Ch. 11</span></div>
+  <a class="card-link" href="ebook/12-web-application-development.html"><h3>Web Application Development</h3></a>
+  <p>Integrate complete CRUD across all owned tables, assemble purposeful accessible multimedia (images, audio, captions, zero autoplay), and conduct User Test Round 1 on desktop &amp; mobile.</p>
+  <div class="card-links"><a href="ebook/12-web-application-development.html">Read Chapter →</a><a href="labs/session-12.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="4" data-search-text="Cookies and Sessions Implement secure login/logout, hardened session lifecycles, password hashing, and strict server-side Role-Based Access Control (RBAC) for at least two user roles.">
+  <div class="card-top"><span class="session-number">Chapter 13</span><span class="card-part">Ullman Ch. 12</span></div>
+  <a class="card-link" href="ebook/13-cookies-and-sessions.html"><h3>Cookies and Sessions</h3></a>
+  <p>Implement secure login/logout, hardened session lifecycles, password hashing, and strict server-side Role-Based Access Control (RBAC) for at least two user roles.</p>
+  <div class="card-links"><a href="ebook/13-cookies-and-sessions.html">Read Chapter →</a><a href="labs/session-13.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="4" data-search-text="Security Methods Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.">
+  <div class="card-top"><span class="session-number">Chapter 14</span><span class="card-part">Ullman Ch. 13</span></div>
+  <a class="card-link" href="ebook/14-security-methods.html"><h3>Security Methods</h3></a>
+  <p>Conduct a defensive OWASP security review on your web application: dual validation, context-aware output encoding, CSRF synchronizer tokens, secure headers, and re-verification.</p>
+  <div class="card-links"><a href="ebook/14-security-methods.html">Read Chapter →</a><a href="labs/session-14.html">Try Lab</a></div></li><li class="session-card" data-chapter-card data-part="4" data-search-text="Introducing jQuery Enhance a key interaction with jQuery DOM events and AJAX (compared with modern `fetch()`), handle loading/empty/error states cleanly, complete User Test Round 2, and package your Final Release for defense.">
+  <div class="card-top"><span class="session-number">Chapter 15</span><span class="card-part">Ullman Ch. 14</span></div>
+  <a class="card-link" href="ebook/15-jquery-and-ajax.html"><h3>Introducing jQuery</h3></a>
+  <p>Enhance a key interaction with jQuery DOM events and AJAX (compared with modern `fetch()`), handle loading/empty/error states cleanly, complete User Test Round 2, and package your Final Release for defense.</p>
+  <div class="card-links"><a href="ebook/15-jquery-and-ajax.html">Read Chapter →</a><a href="labs/session-15.html">Try Lab</a></div></li></ul>
+    </section>
+
+    <section class="app-view" data-spa-view="homework" id="homework" hidden aria-labelledby="hw-title">
+      <div class="app-view-head"><div><p class="eyebrow">14 Graded Homework Sheets (HW01–HW07, HW09–HW15)</p><h2 id="hw-title">Git SHA + Tag + OBS/YouTube Submission Workflow</h2></div><p>Deadlines default to "To be announced" (Asia/Ho_Chi_Minh). Proposed 10-point individual rubric.</p></div>
+      <ul class="session-grid"><li class="session-card"><div class="card-top"><span class="session-number">HW01</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-01/homework.html"><h3>Server Lifecycle, First PHP Status Page &amp; Project Charter</h3></a>
+  <p>Serve a semantic, escaped PHP status page for your chosen Final Exam topic on localhost, author your README project charter (actors + 3 core rules + table split), and submit via Git SHA + tag + OBS demo.</p>
+  <div class="card-links"><a href="homework/session-01/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW02</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-02/homework.html"><h3>Pure PHP Domain-Rule Function, Boundary Tests &amp; Visual Feedback</h3></a>
+  <p>Implement one core backend decision rule from your Final Exam topic as a pure PHP function, test valid/boundary/invalid inputs, and render accessible visual status feedback.</p>
+  <div class="card-links"><a href="homework/session-02/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW03</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-03/homework.html"><h3>User Flow, Responsive Form Prototype, Dual Validation &amp; Escaping</h3></a>
+  <p>Design a user flow and responsive HTML5 + PHP form for your Final Project&#x27;s core workflow with sticky inputs, clear inline errors, server-side validation, and XSS escaping.</p>
+  <div class="card-links"><a href="homework/session-03/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW04</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-04/homework.html"><h3>Database Schema, Media Metadata Table, Data Dictionary &amp; Seed Script</h3></a>
+  <p>Author clean DDL (`sql/schema.sql`), a data dictionary covering your owned tables + media metadata fields, and realistic synthetic seed data (`sql/seed.sql`).</p>
+  <div class="card-links"><a href="homework/session-04/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW05</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-05/homework.html"><h3>Verified SQL CRUD &amp; Filtering Query Suite</h3></a>
+  <p>Write and verify 8 SQL queries (SELECT filters, sorting, pagination, INSERT, safe UPDATE, safe DELETE) on your Final Project tables with before/after row-count evidence.</p>
+  <div class="card-links"><a href="homework/session-05/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW06</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-06/homework.html"><h3>3NF Normalization, ERD, Foreign Keys &amp; Team Ownership Matrix</h3></a>
+  <p>Deliver your Final Project&#x27;s normalized 3NF ERD, complete foreign-key `sql/schema.sql` (&gt;=3 linked tables per member), safe-delete rationale, and synthetic seed data.</p>
+  <div class="card-links"><a href="homework/session-06/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW07</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-07/homework.html"><h3>Multi-Table Reporting, Empty-Entity Preservation &amp; Transaction Integrity</h3></a>
+  <p>Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.</p>
+  <div class="card-links"><a href="homework/session-07/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW09</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-09/homework.html"><h3>Reproducible Bug Diagnosis, Server Logging, User-Safe Error UI &amp; Regression Test</h3></a>
+  <p>Reproduce a real defect in your project, log technical details server-side, show a calm actionable error UI to users, fix the root cause, and add a regression test.</p>
+  <div class="card-links"><a href="homework/session-09/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW10</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-10/homework.html"><h3>End-to-End PDO Prepared Statement Flow, Empty State &amp; Transaction</h3></a>
+  <p>Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.</p>
+  <div class="card-links"><a href="homework/session-10/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW11</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-11/homework.html"><h3>Modular MVC &amp; Repository/DAO Refactor with Zero Regressions</h3></a>
+  <p>Refactor your S10 PHP+MySQL module into clean config, Repository/DAO, Controller, and View layers while proving all HW10 tests still pass.</p>
+  <div class="card-links"><a href="homework/session-11/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW12</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-12/homework.html"><h3>Full Owned-Table CRUD, Accessible Multimedia &amp; User Test Round 1</h3></a>
+  <p>Deliver complete C-R-U-D across your &gt;=3 owned tables, purposeful accessible media (alt/transcript/license, no autoplay), mobile 360px verification, and honest User Test Round 1 notes.</p>
+  <div class="card-links"><a href="homework/session-12/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW13</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-13/homework.html"><h3>Session Authentication, Password Hashing &amp; Server-Side RBAC (&gt;=2 Roles)</h3></a>
+  <p>Implement login/logout with `password_verify()` and `session_regenerate_id(true)`, and enforce server-side role &amp; ownership checks across &gt;=2 roles (proving forged URLs/POSTs return HTTP 403).</p>
+  <div class="card-links"><a href="homework/session-13/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW14</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-14/homework.html"><h3>Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification</h3></a>
+  <p>Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p>
+  <div class="card-links"><a href="homework/session-14/homework.html">Open Brief &amp; Git Manifest →</a></div></li><li class="session-card"><div class="card-top"><span class="session-number">HW15</span><span class="card-part">Proposed /10</span></div>
+  <a class="card-link" href="homework/session-15/homework.html"><h3>jQuery AJAX Interaction, Round 2 UX Retest &amp; Final Release Readiness</h3></a>
+  <p>Upgrade one high-value interaction with a PHP JSON endpoint + jQuery AJAX (with loading/empty/error states and safe `.text()` rendering), complete User Test Round 2, and verify clean-machine setup.</p>
+  <div class="card-links"><a href="homework/session-15/homework.html">Open Brief &amp; Git Manifest →</a></div></li></ul>
+    </section>
+
+    <section class="app-view" data-spa-view="resources" id="resources" hidden aria-labelledby="slides-title">
+      <div class="app-view-head"><div><p class="eyebrow">15 Interactive 16:9 Slide Decks</p><h2 id="slides-title">Teach on Projector or Self-Study with Notes</h2></div><p>Press S for Study Notes, P for Presenter, F for Fullscreen, or Print/PDF. Jump straight to the matching lab and return to your exact slide.</p></div>
+      <ul class="session-grid"><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 01</span><span class="card-part">22 slides</span></div>
+  <a class="card-link" href="slides/01-introduction-to-php.html"><h3>Introduction to PHP</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/01-introduction-to-php.html">Present / Study →</a><a href="labs/session-01.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 02</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/02-programming-with-php.html"><h3>Programming with PHP</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/02-programming-with-php.html">Present / Study →</a><a href="labs/session-02.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 03</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/03-dynamic-websites-and-forms.html"><h3>Creating Dynamic Web Sites</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/03-dynamic-websites-and-forms.html">Present / Study →</a><a href="labs/session-03.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 04</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/04-introduction-to-mysql.html"><h3>Introduction to MySQL</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/04-introduction-to-mysql.html">Present / Study →</a><a href="labs/session-04.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 05</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/05-introduction-to-sql.html"><h3>Introduction to SQL</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/05-introduction-to-sql.html">Present / Study →</a><a href="labs/session-05.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 06</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/06-database-design.html"><h3>Database Design</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/06-database-design.html">Present / Study →</a><a href="labs/session-06.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 07</span><span class="card-part">22 slides</span></div>
+  <a class="card-link" href="slides/07-advanced-sql.html"><h3>Advanced SQL and MySQL</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/07-advanced-sql.html">Present / Study →</a><a href="labs/session-07.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 08</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/08-review-and-midterm.html"><h3>Review &amp; Midterm</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/08-review-and-midterm.html">Present / Study →</a><a href="labs/session-08.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 09</span><span class="card-part">21 slides</span></div>
+  <a class="card-link" href="slides/09-error-handling-and-debugging.html"><h3>Error Handling and Debugging</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/09-error-handling-and-debugging.html">Present / Study →</a><a href="labs/session-09.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 10</span><span class="card-part">20 slides</span></div>
+  <a class="card-link" href="slides/10-php-with-mysql.html"><h3>Using PHP with MySQL</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/10-php-with-mysql.html">Present / Study →</a><a href="labs/session-10.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 11</span><span class="card-part">20 slides</span></div>
+  <a class="card-link" href="slides/11-programming-techniques.html"><h3>Common Programming Techniques</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/11-programming-techniques.html">Present / Study →</a><a href="labs/session-11.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 12</span><span class="card-part">20 slides</span></div>
+  <a class="card-link" href="slides/12-web-application-development.html"><h3>Web Application Development</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/12-web-application-development.html">Present / Study →</a><a href="labs/session-12.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 13</span><span class="card-part">20 slides</span></div>
+  <a class="card-link" href="slides/13-cookies-and-sessions.html"><h3>Cookies and Sessions</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/13-cookies-and-sessions.html">Present / Study →</a><a href="labs/session-13.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 14</span><span class="card-part">18 slides</span></div>
+  <a class="card-link" href="slides/14-security-methods.html"><h3>Security Methods</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/14-security-methods.html">Present / Study →</a><a href="labs/session-14.html">Lab</a></div></li><li class="session-card">
+  <div class="card-top"><span class="session-number">Deck 15</span><span class="card-part">20 slides</span></div>
+  <a class="card-link" href="slides/15-jquery-and-ajax.html"><h3>Introducing jQuery</h3></a>
+  <p>16:9 Presenter, Study Notes, Print PDF &amp; direct Lab round-trip.</p>
+  <div class="card-links"><a href="slides/15-jquery-and-ajax.html">Present / Study →</a><a href="labs/session-15.html">Lab</a></div></li></ul>
+    </section>
+
+    <section class="app-view" data-spa-view="guides" id="guides" hidden aria-labelledby="guides-title">
+      <div class="app-view-head"><div><p class="eyebrow">Setup &amp; Reference Guides</p><h2 id="guides-title">Guides &amp; Local PHP+MySQL Starter Kit</h2></div></div>
+      <ul class="session-grid">
+        <li class="session-card"><h3><a href="guides/start-here.html">Start Here</a></h3><p>How to use the portal, labs, Git submission workflow, and Final Project hub.</p></li>
+        <li class="session-card"><h3><a href="guides/course-overview.html">Course Overview &amp; Syllabus</a></h3><p>Official LO1–LO8 → PLO mapping, 180h schedule, and 10/30/60 assessment rules.</p></li>
+        <li class="session-card"><h3><a href="guides/installation.html">Installation (XAMPP &amp; Docker)</a></h3><p>Set up local PHP 8.2 + MySQL/MariaDB and run the Starter Kit.</p></li>
+        <li class="session-card"><h3><a href="guides/php-mysql-cheat-sheet.html">PHP &amp; MySQL Cheat Sheet</a></h3><p>Preserved quick syntax reference for forms, PDO, SQL, and sessions.</p></li>
+        <li class="session-card"><h3><a href="guides/student-guide.html">Student Guide (Git, OBS &amp; YouTube)</a></h3><p>Two-commit manifest flow, tag naming, OBS settings, and privacy rules.</p></li>
+        <li class="session-card"><h3><a href="guides/instructor-guide.html">Instructor Guide (Public Overview)</a></h3><p>Teaching rhythm, projector-only lecture checks, and pointer to private local grading tools.</p></li>
+      </ul>
+    </section>
+
+    <section class="app-view reader-view" data-spa-view="reader" id="reader" hidden aria-labelledby="reader-title">
+      <div class="reader-bar">
+        <strong id="reader-title" data-reader-title>Learning material</strong>
+        <div class="reader-actions">
+          <button type="button" class="button-link" data-complete-session aria-pressed="false" hidden>Mark session complete</button>
+          <button type="button" class="button-link" data-focus-toggle aria-pressed="false">Focus mode</button>
+          <a class="button-link" data-reader-original href="sessions/index.html">Open standalone page ↗</a>
+        </div>
+      </div>
+      <p class="reader-status" data-reader-status hidden>Loading…</p>
+      <iframe class="reader-frame" data-reader-frame title="Learning material" hidden></iframe>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="footer">
+<div><strong>INS3064 · Multimedia Design and Web Development</strong>
+<p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
+<p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
+</footer>
 <script src="./assets/site.js" defer></script>
+<script src="./assets/project-app.js" defer></script>
 </body></html>

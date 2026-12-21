@@ -1,0 +1,24 @@
+{
+  "id": "lab-s12",
+  "sessionId": "S12",
+  "runtime": "web",
+  "filename": "s12_accessible_media_ux.html",
+  "title": "Fix Multimedia Accessibility (Alt, No Autoplay, Transcript) & Safe POST Delete",
+  "prompt": "Fix the starter multimedia card so: (1) `<img>` has a non-empty descriptive `alt` attribute, (2) `<audio>` removes `autoplay`, includes `controls`, and has a visible transcript element, and (3) the destructive Delete control is a `<form method='POST'>` instead of a `<a href='delete.php?id=1'>` GET link.",
+  "dialectNote": "Runs in an isolated `<iframe sandbox='allow-scripts'>` checking real DOM accessibility & HTTP form semantics.",
+  "predictQuestion": "List the 3 accessibility/safety violations visible in the starter HTML below before clicking Run.",
+  "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><style>\nbody{font-family:system-ui,sans-serif;padding:12px;margin:0}\n.card{border:1px solid #cbd5e1;border-radius:10px;padding:12px}\n</style></head><body>\n<div class=\"card\">\n  <h2>Study Room A</h2>\n  <!-- BUG 1: missing alt attribute -->\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%23dbeafe'/%3E%3Ctext x='16' y='45' fill='%231e3a8a'%3ERoom A%3C/text%3E%3C/svg%3E\" width=\"160\" height=\"80\">\n  <!-- BUG 2: autoplay without controls and no transcript! -->\n  <audio autoplay></audio>\n  <!-- BUG 3: destructive Delete uses GET link! -->\n  <p><a href=\"delete.php?id=1\" id=\"del-action\">Delete Room</a></p>\n</div>\n</body></html>",
+  "webTestScript": "\nvar tests = [];\nvar img = document.querySelector('img');\nvar altOk = !!(img && img.getAttribute('alt') && img.getAttribute('alt').trim().length >= 5);\ntests.push({id:'T1', name:'Image has descriptive alt text (>=5 chars)', passed: altOk, expected:'Descriptive alt attribute', actual: img ? ('alt=\"' + (img.getAttribute('alt')||'') + '\"') : 'No img', diff: altOk ? '' : 'Add a descriptive alt=\"...\" to <img>.'});\nvar aud = document.querySelector('audio');\nvar audOk = !!(aud && !aud.hasAttribute('autoplay') && aud.hasAttribute('controls'));\ntests.push({id:'T2', name:'Audio has controls and NO autoplay', passed: audOk, expected:'<audio controls> without autoplay', actual: aud ? ('autoplay=' + aud.hasAttribute('autoplay') + ', controls=' + aud.hasAttribute('controls')) : 'No audio', diff: audOk ? '' : 'Remove autoplay and add controls to <audio>.'});\nvar hasTranscript = document.body.textContent.toLowerCase().indexOf('transcript') !== -1;\ntests.push({id:'T3', name:'Audio includes a written transcript section', passed: hasTranscript, expected:'Visible transcript text or <details> transcript', actual: hasTranscript ? 'Transcript found' : 'Missing transcript', diff: hasTranscript ? '' : 'Add a <details><summary>Transcript</summary>...</details> block.'});\nvar postForm = document.querySelector('form[method=\"POST\"], form[method=\"post\"]');\nvar getDel = document.querySelector('a[href*=\"delete.php\"]');\nvar delOk = !!postForm && !getDel;\ntests.push({id:'T4', name:'Delete action uses <form method=\"POST\"> instead of GET link', passed: delOk, expected:'POST form and no GET delete link', actual: delOk ? 'Safe POST form' : 'Still using GET link or missing POST form', diff: delOk ? '' : 'Replace <a href=\"delete.php?id=1\"> with <form method=\"POST\" action=\"delete.php\">...<button type=\"submit\">Delete Room</button></form>.'});\nwindow.parent.postMessage({type:'ins3064-web-test', tests: tests}, '*');\n",
+  "hints": [
+    "Add `alt=\"Study Room A layout with whiteboard and 6 seats\"` to `<img>`.",
+    "Change `<audio autoplay></audio>` to `<audio controls></audio>` and add `<details><summary>Transcript</summary><p>Study Room A is on Floor 2.</p></details>`.",
+    "Replace `<a href=\"delete.php?id=1\">Delete Room</a>` with `<form method=\"POST\" action=\"delete.php\"><input type=\"hidden\" name=\"id\" value=\"1\"><button type=\"submit\">Delete Room</button></form>`."
+  ],
+  "explainHtml": "<p>Descriptive <code>alt</code>, user-controlled <code>&lt;audio controls&gt;</code> with a written transcript (zero autoplay), and a <code>POST</code> delete form satisfy WCAG accessibility, LO3 multimedia standards, and HTTP safety.</p>",
+  "remediation": {
+    "message": "Review accessible multimedia rules in Chapter 12.",
+    "href": "../ebook/12-web-application-development.html#purposeful-accessible-multimedia",
+    "linkText": "Read Accessible Multimedia Rules"
+  },
+  "tests": []
+}
