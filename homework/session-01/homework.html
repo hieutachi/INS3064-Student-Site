@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW01: Server Lifecycle, First PHP Status Page &amp; Project Charter — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Serve a semantic, escaped PHP status page for your chosen Final Exam topic on localhost, author your README project charter (actors + 3 core rules + table split), and submit via Git SHA + tag + OBS demo.">
+<title>HW01: Trang PHP đầu tiên của đề tài chạy trên localhost (HW01) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Một trang PHP của đề tài nhóm bạn chạy qua http://localhost, dùng ≥3 biến + 1 hằng số với echo, kèm bằng chứng View Source. Quick Commit: chưa quay OBS, mốc OBS đầu tiên là HW03.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,9 +34,9 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW01</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW01 · Module 01 · Intensive Week 1 (Meetings 1–3 · 12 periods)</p>
-  <h1>HW01: Server Lifecycle, First PHP Status Page &amp; Project Charter</h1>
-  <p class="lead">Serve a semantic, escaped PHP status page for your chosen Final Exam topic on localhost, author your README project charter (actors + 3 core rules + table split), and submit via Git SHA + tag + OBS demo.</p>
+  <p class="eyebrow">HW01 · Module 01 · Intensive Week 1 (Meetings 1–3 · 4 periods each)</p>
+  <h1>HW01: Trang PHP đầu tiên của đề tài chạy trên localhost (HW01)</h1>
+  <p class="lead">Một trang PHP của đề tài nhóm bạn chạy qua http://localhost, dùng ≥3 biến + 1 hằng số với echo, kèm bằng chứng View Source. Quick Commit: chưa quay OBS, mốc OBS đầu tiên là HW03.</p>
   <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW03)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-01.html">Session Hub</a><a href="../../ebook/01-introduction-to-php.html">Read (Ebook)</a><a href="../../slides/01-introduction-to-php.html">Present (Slides)</a><a href="../../labs/session-01.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-01/homework.html" class="is-current" aria-current="page">Submit (HW01)</a></nav>
@@ -44,45 +44,45 @@
 <div data-session-personalized="S01"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW01):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW02 · Domain-Rule PHP Function &amp; Boundary Tests</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW01):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW02 · Form nhỏ + bảng danh sách động (Ullman Ch.2)</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
-  <p>Before writing forms or SQL, every team member must run PHP cleanly through localhost, build Day-1 escaping habits, and establish a shared Git project charter for their chosen Final Exam topic.</p>
-  <ul><li>Serve a semantic HTML5 + PHP 8.2+ status page via `http://localhost/...` with `Asia/Ho_Chi_Minh` dynamic timestamp.</li><li>Centralize HTML escaping via `e()` inside a pure PHP helper file (`src/helpers.php`, no closing `?&gt;`).</li><li>Initialize your team&#x27;s Git repository with `.gitignore` and a complete `README.md` project charter (actors, 3 core rules, &gt;=3 tables/member).</li><li>Execute your first verified Two-Commit Git SHA + Tag (`hw01-teamXX-x-v1`) + 3–5 min English OBS walkthrough.</li></ul>
+  <p>Buổi 1 chỉ cần hai thứ: PHP chạy được qua http://localhost và bạn đọc hiểu trang mình vừa viết. Charter Git, escaping, database sẽ làm từ Buổi 3 — đừng nhảy trước chương.</p>
+  <ul><li>Phục vụ được `index.php` của đề tài qua `http://localhost/&lt;nhom&gt;/` (không phải `file://`).</li><li>Dùng đúng cú pháp Ch.1: `&lt;?php ?&gt;`, `echo`, biến `$`, nối chuỗi bằng `.`, một hằng số `define()`.</li><li>Chứng minh bằng ảnh/ghi chú rằng View Source không còn `&lt;?php`.</li><li>Ghi lại 3 lệnh/lỗi bạn đã gặp trong `tests/HW01.md` để buổi sau chữa chung.</li></ul>
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Choose one of the 15 official Final Exam topics in `onboarding.html` (or get written instructor approval for a custom topic) and copy your actors, 3 rules, and assigned 3 tables into your `README.md` and `public/index.php`.</p>
-  <p><strong>Behind from the previous meeting?</strong> Stuck on XAMPP port 80? Open your project folder in terminal and run `php -S localhost:8000 -t public`, then visit `http://localhost:8000/`.</p>
+  <p>Chọn một trong 15 đề tài ở trang `onboarding.html` (hoặc đề tài tự đề xuất được giảng viên duyệt) rồi ghi tên đề tài, tên nhóm, và danh sách sơ bộ các mục sẽ hiển thị — chưa cần bảng, chưa cần SQL.</p>
+  <p><strong>Behind from the previous meeting?</strong> XAMPP báo port 80 bận? Mở terminal trong thư mục dự án và chạy `php -S localhost:8000 -t public`, rồi vào `http://localhost:8000/`. Vẫn dùng được cho HW01.</p>
 
   <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
   <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>Deliver `public/index.php` served over `http://localhost/...` displaying your Topic ID, project title, actors, your &gt;=3 planned tables, and live `date(&#x27;d M Y, H:i&#x27;)` in `Asia/Ho_Chi_Minh`.</li><li>Put a reusable `e(string $s): string` helper in `src/helpers.php` (strict_types, NO closing `?&gt;`) and include it with `require_once __DIR__ . &#x27;/../src/helpers.php&#x27;;`.</li><li>Store all dynamic values in PHP variables, use string interpolation or concatenation in &gt;=2 places, and escape 100% of rendered strings.</li><li>Use semantic HTML5 (`&lt;header&gt;`, `&lt;main&gt;`, `&lt;section&gt;`, `&lt;footer&gt;`) with custom readable CSS (no Bootstrap/Tailwind needed) and clean `.gitignore` + `README.md`.</li></ul>
+  <ul><li>`index.php` chạy qua `http://localhost/...`, hiển thị mã đề tài, tên nhóm, danh sách ≥3 mục dự kiến, và một timestamp qua `date(&#x27;d M Y, H:i&#x27;)`.</li><li>Khai báo ≥3 biến (một chuỗi, một số nguyên, một boolean) + ≥1 hằng số bằng `define()`, tất cả được in ra bằng `echo`.</li><li>Dùng cả hai cách xuất: nối chuỗi với `.` và nội suy biến trong nháy kép — ghi chú 1 câu vì sao nháy đơn không nội suy.</li><li>`tests/HW01.md` ghi URL đã mở, lệnh đã chạy, và kết quả kiểm tra View Source (Ctrl+U).</li></ul>
   <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Render a clean responsive card grid tested at both `360px` mobile width and `1280px` desktop.</li><li>Add a PHP CLI smoke test (`php tests/check_hw01.php`) verifying `e(&#x27;&lt;script&gt;&amp;&quot;&#x27;)` escapes all 4 dangerous characters.</li></ul>
+  <ul><li>Thêm `phpinfo()` vào một file tạm, chụp ảnh PHP version + Server API, rồi xoá file đó trước khi nộp.</li><li>Trình bày gọn bằng HTML (`&lt;header&gt;`, `&lt;main&gt;`, CSS tự viết) và thử thu hẹp cửa sổ ở 360px.</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Team shares one Git repository and one `README.md` charter; each member owns their individual `public/member-&lt;X&gt;.php` (or personal profile/table section) and submits their own `submissions/HW01/member-&lt;X&gt;.json` tag.</p>
-  <ul><li><code>public/index.php</code></li><li><code>src/helpers.php</code></li><li><code>README.md</code></li><li><code>.gitignore</code></li><li><code>tests/HW01.md</code></li><li><code>submissions/HW01/member-&lt;X&gt;.json</code></li></ul>
+  <p>Mỗi thành viên nộp một bản `index.php` của riêng mình (hoặc một phần riêng của trang chung) kèm `tests/HW01.md` đứng tên. Buổi 1 chưa cần repo Git chung — chưa học Git.</p>
+  <ul><li><code>index.php</code></li><li><code>tests/HW01.md</code></li></ul>
 
   <h2>5. Verification Tests (Given / When / Then)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Local PHP server is running (`http://localhost/...`)</td><td>Loading `index.php` and opening Browser View Source (`Ctrl+U`)</td><td>Zero `&lt;?php` tags appear in HTML source and all dynamic variables render cleanly</td></tr><tr><td><code>GWT-2</code></td><td>A test value containing `&amp;`, `&lt;script&gt;`, and `&quot;`</td><td>Passed through `e()` and rendered</td><td>Appears harmlessly as `&amp;amp;`, `&amp;lt;script&amp;gt;`, and `&amp;quot;`</td></tr><tr><td><code>GWT-3</code></td><td>`date_default_timezone_set(&#x27;Asia/Ho_Chi_Minh&#x27;)` is active</td><td>Reloading the page</td><td>Displayed timestamp matches current Vietnam local clock</td></tr></tbody>
+    <tbody><tr><td><code>GWT-1</code></td><td>Apache (XAMPP) hoặc `php -S` đang chạy</td><td>mở `http://localhost/&lt;nhom&gt;/` rồi bấm Ctrl+U</td><td>View Source chỉ có HTML, không còn `&lt;?php` và không có cảnh báo PHP</td></tr><tr><td><code>GWT-2</code></td><td>một biến `$so_ghe = 14;`</td><td>in ra bằng `&quot;Còn $so_ghe chỗ&quot;` và bằng `&#x27;&lt;p&gt;$so_ghe&lt;/p&gt;&#x27;`</td><td>cách đầu ra `14`, cách sau ra nguyên văn `$so_ghe` — bạn giải thích được khác biệt này</td></tr><tr><td><code>GWT-3</code></td><td>hằng số khai báo bằng `define(&#x27;TEN_HE_THONG&#x27;, ...)`</td><td>dùng `TEN_HE_THONG` (không có `$`) trong `echo`</td><td>in đúng giá trị và không sinh Warning</td></tr></tbody>
   </table></div>
 
   <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Double-clicking `index.php` via `file://` instead of `http://localhost/...`.</li><li>Using single quotes around `$variable` and wondering why the variable name prints literally.</li><li>Forgetting `.gitignore` and accidentally committing `.mp4` videos or OS junk.</li><li>Forgetting `git push origin hw01-teamXX-x-v1` (pushing only the branch without pushing the tag!).</li></ul>
-  <p><strong>Definition of Done:</strong> Page renders cleanly on localhost with zero PHP warnings, View Source contains pure escaped HTML5, README defines actors &amp; 3 core rules, OBS video (3–5 min English) shows localhost + View Source + code + `git rev-parse HEAD`, and tag `hw01-teamXX-x-v1` is verified on remote.</p>
+  <ul><li>Double-click `index.php` để xem bằng `file://` rồi kết luận &#x27;code PHP không chạy&#x27;.</li><li>Đặt biến ngoài thư mục gốc web của Apache (`htdocs`) nên URL không tìm thấy file.</li><li>Viết `&#x27;$so_ghe&#x27;` trong nháy đơn rồi ngạc nhiên vì tên biến hiện ra thay vì con số.</li><li>Thiếu dấu `;` ở dòng trước — PHP báo lỗi ở dòng kế tiếp nên dễ sửa nhầm chỗ.</li></ul>
+  <p><strong>Definition of Done:</strong> Trang chạy sạch trên localhost (không Warning, không Notice), View Source không lộ `&lt;?php`, có ≥3 biến + 1 hằng số, và `tests/HW01.md` đủ URL + lệnh + kết quả kiểm tra. Chưa yêu cầu tag Git và chưa quay OBS —demo của bạn gộp vào mốc HW03.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
   <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 1 Milestone (<strong>HW03</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Page loads on localhost but misses `e()` escaping, `Asia/Ho_Chi_Minh` timezone, or complete README charter.</td><td>Semantic PHP 8.2+ page via localhost, `src/helpers.php` (`e()`, no `?&gt;`), Hanoi timestamp, and complete topic charter.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean indentation, `strict_types`, meaningful variable names, readable custom CSS, and thoughtful actor/task breakdown.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW01.md records View Source check, escaping check (`&amp;` / `&lt;script&gt;`), timezone check, and exact local run command.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid 40-char sourceCommit SHA, clean `.gitignore`, second-commit manifest, and pushed tag `hw01-teamXX-x-v1`.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo shows localhost URL, View Source (`Ctrl+U`), code explanation, personal &gt;=3 tables, and known limits.</td></tr></tbody>
+    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Trang mở được nhưng thiếu biến/hằng số, hoặc vẫn phải mở bằng `file://`, hoặc còn Warning trên màn hình.</td><td>Chạy stable qua `http://localhost/...` với ≥3 biến đúng kiểu, 1 hằng số `define()`, timestamp `date()` hiển thị đúng.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Tên biến rõ nghĩa, tách phần HTML và phần PHP gọn gàng, comment 1 câu cho hằng số, không có code copy chưa hiểu.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW01.md nêu URL đã dùng, lệnh đã chạy, kết quả View Source và 1 lỗi bạn đã tự sửa (input → expected → actual).</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Nộp đúng hạn kèm tên + MSSV; chưa bắt buộc commit SHA/tag ở Buổi 1 (Git làm ở Buổi 3).</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Không quay video riêng cho HW01. Điểm demo của tuần này được đánh giá ở mốc HW03 (2–3 phút, phủ S01–S03).</td></tr></tbody>
   </table></div>
 
   <h2>8. No Separate OBS Video Required for HW01</h2>
-  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW01 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW01.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 1 Milestone video (HW03)</strong>!</p>
+  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW01 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW01.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 1 Milestone video (HW03)</strong>!</p>
 
   <div data-hw-manifest="HW01" data-hw-session="S01" data-hw-obs-required="false"></div>
 </article>

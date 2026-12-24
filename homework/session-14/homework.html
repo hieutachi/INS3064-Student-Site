@@ -34,7 +34,7 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW14</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW14 · Module 14 · Intensive Week 4 (Meetings 10–12 · 9 periods)</p>
+  <p class="eyebrow">HW14 · Module 14 · Intensive Week 5 (Meetings 13–15 · 4 periods each)</p>
   <h1>HW14: Defensive OWASP Security Audit, CSRF Tokens &amp; Retest Verification</h1>
   <p class="lead">Audit your Final Project against the 6-point defensive checklist (SQLi, XSS, CSRF, Auth/RBAC, Dual Validation, Headers), patch every finding, and document before/after retests.</p>
   <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW15)</span></div>
@@ -75,14 +75,14 @@
   <p><strong>Definition of Done:</strong> All POST forms CSRF-protected, headers verified, `docs/security-audit.md` complete, OBS demo proves CSRF 403 block + headers, tag `hw14-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 4 Milestone (<strong>HW15</strong>) so you only record 4 concise videos across the entire course.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 5 Milestone (<strong>HW15</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Adds CSRF to 1 form but misses Delete forms, headers, or retest documentation.</td><td>CSPRNG CSRF + hash_equals() on all POST routes, security headers active, and 4+ defensive retests verified.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clear before/after audit reasoning and clean helper integration.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>docs/security-audit.md + tests/HW14.md record exact payloads, expected 403/escaped outcomes, and retest proof.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw14-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo tampers with CSRF token live -&gt; shows 403, inspects headers, and explains audit findings.</td></tr></tbody>
   </table></div>
 
   <h2>8. No Separate OBS Video Required for HW14</h2>
-  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW14 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW14.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 4 Milestone video (HW15)</strong>!</p>
+  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW14 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW14.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 5 Milestone video (HW15)</strong>!</p>
 
   <div data-hw-manifest="HW14" data-hw-session="S14" data-hw-obs-required="false"></div>
 </article>

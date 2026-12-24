@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW02: Pure PHP Domain-Rule Function, Boundary Tests &amp; Visual Feedback — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Implement one core backend decision rule from your Final Exam topic as a pure PHP function, test valid/boundary/invalid inputs, and render accessible visual status feedback.">
+<title>HW02: Danh sách động + hàm quy tắc cho đề tài (HW02) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Một trang `danh_sach.php` của đề tài: dữ liệu chứa trong mảng của mảng, hiển thị bằng `foreach`, và một hàm trả về quyết định (đạt/không đạt ngưỡng) cho cột trạng thái. Quick Commit — chưa cần tag Git, chưa cần OBS.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,9 +34,9 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW02</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW02 · Module 02 · Intensive Week 1 (Meetings 1–3 · 12 periods)</p>
-  <h1>HW02: Pure PHP Domain-Rule Function, Boundary Tests &amp; Visual Feedback</h1>
-  <p class="lead">Implement one core backend decision rule from your Final Exam topic as a pure PHP function, test valid/boundary/invalid inputs, and render accessible visual status feedback.</p>
+  <p class="eyebrow">HW02 · Module 02 · Intensive Week 1 (Meetings 1–3 · 4 periods each)</p>
+  <h1>HW02: Danh sách động + hàm quy tắc cho đề tài (HW02)</h1>
+  <p class="lead">Một trang `danh_sach.php` của đề tài: dữ liệu chứa trong mảng của mảng, hiển thị bằng `foreach`, và một hàm trả về quyết định (đạt/không đạt ngưỡng) cho cột trạng thái. Quick Commit — chưa cần tag Git, chưa cần OBS.</p>
   <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW03)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-02.html">Session Hub</a><a href="../../ebook/02-programming-with-php.html">Read (Ebook)</a><a href="../../slides/02-programming-with-php.html">Present (Slides)</a><a href="../../labs/session-02.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-02/homework.html" class="is-current" aria-current="page">Submit (HW02)</a></nav>
@@ -44,45 +44,45 @@
 <div data-session-personalized="S02"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW02):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW03 · Responsive User Flow, Form Validation &amp; XSS Escaping</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW02):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW03 · Mốc OBS đầu tiên (2–3 phút) — form động, GET/POST, escaping (Ullman Ch.3)</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
-  <p>Before storing anything in MySQL, prove that your Final Project&#x27;s signature business rule works accurately in pure PHP across normal, boundary, and edge-case inputs.</p>
-  <ul><li>Write a pure PHP domain-rule function specific to your chosen topic.</li><li>Verify at least 4 boundary test cases (empty, below-limit, exact-limit, edge/invalid).</li><li>Render decisions in an accessible HTML/CSS summary table using icons, labels, and contrast.</li></ul>
+  <p>Trước khi có form và trước khi có database, mọi nhóm phải chứng minh mình dựng được một danh sách động bằng đúng kiến thức Ch.2: mảng của mảng → if/=== quyết định → một hàm quy tắc → foreach hiển thị. Chưa escaping, chưa Git tag, chưa quay OBS.</p>
+  <ul><li>Dựng mảng ≥3 bản ghi của đề tài (mỗi bản ghi ≥3 khoá) và thêm bản ghi bằng `$danh_sach[] = [...]`.</li><li>Viết một hàm nhận dữ liệu vào và trả về quyết định theo quy tắc của đề tài, dùng `&gt;=`/`&lt;` ở ngưỡng và `===` khi so sánh.</li><li>In danh sách ra bảng HTML bằng `foreach`, có `count()` và cột trạng thái hiển thị bằng chữ + ký hiệu.</li><li>Kiểm tra ít nhất 3 ca: danh sách rỗng, dưới ngưỡng, đúng ngưỡng &amp; vượt ngưỡng.</li></ul>
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Create an associative array fixture representing realistic domain records for your topic (e.g., weekly bookings for Topic 06, ticket subjects for Topic 13, GPA records for Topic 15).</p>
-  <p><strong>Behind from the previous meeting?</strong> If HW01 is not finished, create `src/rules.php` and `public/rules_demo.php` directly in your repo and run with `php -S localhost:8000`.</p>
+  <p>Lấy mảng mẫu 4 bản ghi trong Lab Buổi 2 (`$dang_ky`) rồi thay bằng dữ liệu mẫu của đề tài bạn: 3–5 bản ghi, mỗi bản ghi 3 khoá. Chưa cần file .sql, chưa cần MySQL, và chưa cần form — form là việc của Buổi 3.</p>
+  <p><strong>Behind from the previous meeting?</strong> Chưa xong HW01? Chỉ cần một file `danh_sach.php` nằm trong `htdocs/&lt;nhom&gt;/` và mở được qua `http://localhost/&lt;nhom&gt;/danh_sach.php` là làm được HW02.</p>
 
   <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
   <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>Use `declare(strict_types=1);`, typed parameters/return types, and strict `===`/`!==` comparisons.</li><li>Implement 1 core rule function returning a structured array (`allowed`/`route`/`eligible` + human-readable `reason`).</li><li>Run &gt;=4 boundary test cases in `public/rules_demo.php` displaying input, expected decision, actual decision, and accessible status badge.</li></ul>
+  <ul><li>`danh_sach.php`: toàn bộ dữ liệu nằm trong mảng của mảng — không gõ tay từng dòng `&lt;tr&gt;`.</li><li>Một hàm (ví dụ `quyet_dinh($danh_sach, $gioi_han)`) trả về cả quyết định lẫn lý do; trang chỉ gọi hàm rồi in kết quả.</li><li>Cột trạng thái dùng chữ và ký hiệu (✓ Còn chỗ / ✕ Hết chỗ), không chỉ đổi màu — đây là yêu cầu LO3 của học phần.</li><li>Dùng `.=` khi gom chuỗi trong vòng lặp và `count()` để in tổng số bản ghi.</li><li>`tests/HW02.md` liệt kê 3 ca: dữ liệu đưa vào → kết quả mong đợi → kết quả thực tế → bạn sửa chỗ nào.</li></ul>
   <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Add a CLI test script `tests/test_rules.php` that exits with code 0 when all assertions pass and non-zero on failure.</li></ul>
+  <ul><li>Dùng `sort()`/`rsort()` sắp xếp một trường trước khi in (bản ghi thì `asort()`/`uasort()` — tự chọn, chưa bắt buộc).</li><li>Chèn 1 khối `while` có biến đếm đảm bảo kết thúc (in tối đa N dòng đầu) và giải thích vì sao không lặp vô hạn.</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Each member implements and tests a distinct rule relevant to their owned tables (e.g., Member A: user/eligibility rule; Member B: core booking/ticket rule; Member C: penalty/scoring/escalation rule).</p>
-  <ul><li><code>src/rules.php</code></li><li><code>public/rules_demo.php</code></li><li><code>tests/HW02.md</code></li><li><code>submissions/HW02/member-&lt;X&gt;.json</code></li></ul>
+  <p>Mỗi thành viên phụ trách một quy tắc khác nhau của nhóm (ngưỡng đặt, lọc bản ghi đang hiệu lực, huỷ/từ chối) và tự nộp `tests/HW02.md` đứng tên mình.</p>
+  <ul><li><code>danh_sach.php</code></li><li><code>tests/HW02.md</code></li></ul>
 
   <h2>5. Verification Tests (Given / When / Then)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Boundary input at exact policy limit</td><td>Calling your rule function</td><td>Returns rejected/flagged decision with clear actionable reason</td></tr><tr><td><code>GWT-2</code></td><td>Input with cancelled/inactive records</td><td>Evaluating quota or routing</td><td>Inactive records do not falsely block valid users</td></tr><tr><td><code>GWT-3</code></td><td>Decision rendered in browser</td><td>Viewing in grayscale or screen reader</td><td>Status remains unambiguous via icon + text label (not color alone)</td></tr></tbody>
+    <tbody><tr><td><code>GWT-1</code></td><td>Mảng chưa có bản ghi nào (danh sách rỗng)</td><td>trang gọi hàm quy tắc rồi render</td><td>trang hiện trạng thái hợp lệ (0 / tổng), không Warning, không Notice, không trang trắng</td></tr><tr><td><code>GWT-2</code></td><td>Danh sách có 4 bản ghi, trong đó 1 bản ghi `cancelled`</td><td>chạy `foreach` + `.=`</td><td>bảng hiển thị đủ 4 dòng và `count()` in ra 4, còn hàm chỉ tính 3 bản ghi đang xác nhận</td></tr><tr><td><code>GWT-3</code></td><td>Giá trị chạm đúng ngưỡng quy định của đề tài</td><td>điều kiện `if` trong hàm chạy</td><td>quyết định Allow/Reject đúng ở cả hai phía của ngưỡng (bằng chứng: 2 ca ghi trong tests/HW02.md)</td></tr></tbody>
   </table></div>
 
   <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Using &gt; instead of &gt;= on quota boundaries.</li><li>Using loose == or empty(&#x27;0&#x27;).</li><li>Printing HTML directly inside the rule function instead of returning data.</li></ul>
-  <p><strong>Definition of Done:</strong> Pure PHP rule function passes all &gt;=4 boundary cases, UI renders accessible badges, OBS video demos both pass &amp; boundary-reject cases, tag `hw02-teamXX-x-v1` pushed.</p>
+  <ul><li>Dùng `=` thay `.=` trong vòng lặp nên chỉ còn dòng cuối.</li><li>Gõ sai tên key (`ten_nhom` thay `ten`) — trang vẫn chạy nhưng dữ liệu rỗng.</li><li>So sánh `&gt;` thay `&gt;=` ở ngưỡng nên bản ghi thứ 3 vẫn được duyệt.</li><li>Quên `return` trong hàm nên nơi gọi nhận `null` và cột trạng thái in ra chỗ trống.</li></ul>
+  <p><strong>Definition of Done:</strong> Danh sách động chạy qua http://localhost không Warning; hàm cho quyết định đúng ở cả hai phía ngưỡng; đủ 3 ca kiểm tra có input/expected/actual trong `tests/HW02.md`; code nằm trong một file `.php` dễ đọc. Chưa quay OBS — demo của bạn gộp vào mốc HW03.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
   <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 1 Milestone (<strong>HW03</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Rule handles happy path but fails boundary or cancelled-record edge case.</td><td>Pure typed PHP function passes all 4+ boundary cases and renders accessible visual feedback.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean separation of logic from presentation, strict_types, clear rationale for boundary choices.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW02.md documents all 4+ test inputs, expected vs actual outputs, and repro steps.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw02-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo shows pass case, boundary rejection case, code walkthrough, and limits.</td></tr></tbody>
+    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Danh sách in được nhưng thiếu hàm quy tắc, hoặc chỉ hiện 1 dòng vì dùng `=` thay `.=`.</td><td>Luồng mảng → if/=== → hàm → foreach chạy đúng ở cả 3 ca, không còn Warning trên màn hình.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Tên biến rõ nghĩa, tách hàm quyết định khỏi phần hiển thị, có chú giải 1 câu cho ngưỡng và cho `.=`.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW02.md ghi input, expected, actual cho ≥3 ca kèm bước lặp lại.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Nộp đúng hạn, file dễ đọc; chưa bắt buộc commit SHA/tag ở Buổi 2.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Không quay video riêng cho HW02; điểm demo được đánh giá ở mốc HW03 (2–3 phút, phủ S01–S03).</td></tr></tbody>
   </table></div>
 
   <h2>8. No Separate OBS Video Required for HW02</h2>
-  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW02 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW02.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 1 Milestone video (HW03)</strong>!</p>
+  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW02 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW02.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 1 Milestone video (HW03)</strong>!</p>
 
   <div data-hw-manifest="HW02" data-hw-session="S02" data-hw-obs-required="false"></div>
 </article>

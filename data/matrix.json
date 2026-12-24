@@ -1,16 +1,16 @@
 {
   "01": {
     "S01": {
-      "goal": "Initialize the Git repository for Capstone Supervisor Portal, define actors (Student, Lecturer (Supervisor), Department Admin), and serve your first PHP status page.",
+      "goal": "Run Capstone Supervisor Portal on a local PHP server, define actors (Student, Lecturer (Supervisor), Department Admin), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 01 (Capstone Supervisor Portal).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 01 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Capstone Supervisor Portal with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Capstone Supervisor Portal with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Given a supervisor with 8 assigned students, reject the 9th assignment and return the next matching supervisor with remaining capacity.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `topics` with server-side PHP validation and escaped sticky inputs.",
@@ -93,16 +93,16 @@
   },
   "02": {
     "S01": {
-      "goal": "Initialize the Git repository for PBL Sprint Tracker, define actors (Student Member, Team Lead, Course Lecturer), and serve your first PHP status page.",
+      "goal": "Run PBL Sprint Tracker on a local PHP server, define actors (Student Member, Team Lead, Course Lecturer), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 02 (PBL Sprint Tracker).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 02 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for PBL Sprint Tracker with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for PBL Sprint Tracker with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Sum story points in a sprint array; return an over-capacity warning when total points exceed the team's 25-point sprint cap.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `sprints` with server-side PHP validation and escaped sticky inputs.",
@@ -185,16 +185,16 @@
   },
   "03": {
     "S01": {
-      "goal": "Initialize the Git repository for Attendance & Engagement, define actors (Student, Lecturer, Academic Advisor), and serve your first PHP status page.",
+      "goal": "Run Attendance & Engagement on a local PHP server, define actors (Student, Lecturer, Academic Advisor), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 03 (Attendance & Engagement).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 03 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Attendance & Engagement with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Attendance & Engagement with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Compute attendance percentage and engagement points from session arrays; flag students below 80% attendance as Final-Exam Ineligible.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `attendance_records` with server-side PHP validation and escaped sticky inputs.",
@@ -277,16 +277,16 @@
   },
   "04": {
     "S01": {
-      "goal": "Initialize the Git repository for Dormitory Booking, define actors (Student, Dormitory Manager, Finance Officer), and serve your first PHP status page.",
+      "goal": "Run Dormitory Booking on a local PHP server, define actors (Student, Dormitory Manager, Finance Officer), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 04 (Dormitory Booking).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 04 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Dormitory Booking with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Dormitory Booking with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Sort applicants by policy priority tier and reject room assignment if occupied beds already equal room capacity.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `rooms` with server-side PHP validation and escaped sticky inputs.",
@@ -369,16 +369,16 @@
   },
   "05": {
     "S01": {
-      "goal": "Initialize the Git repository for Club & Event Platform, define actors (Student, Club Board, Student Affairs Office (SAO)), and serve your first PHP status page.",
+      "goal": "Run Club & Event Platform on a local PHP server, define actors (Student, Club Board, Student Affairs Office (SAO)), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 05 (Club & Event Platform).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 05 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Club & Event Platform with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Club & Event Platform with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Reject a registration when `registered_count >= capacity` and reject a second check-in scan for the same registration token.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `events` with server-side PHP validation and escaped sticky inputs.",
@@ -461,16 +461,16 @@
   },
   "06": {
     "S01": {
-      "goal": "Initialize the Git repository for Campus Services Booking, define actors (Student, Lab Supervisor / Staff, Campus Facilities Admin), and serve your first PHP status page.",
+      "goal": "Run Campus Services Booking on a local PHP server, define actors (Student, Lab Supervisor / Staff, Campus Facilities Admin), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 06 (Campus Services Booking).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 06 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Campus Services Booking with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Campus Services Booking with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: A student who already booked 2 peak-hour slots this week must have their 3rd peak-hour booking rejected by the policy function.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `time_slots` with server-side PHP validation and escaped sticky inputs.",
@@ -553,16 +553,16 @@
   },
   "07": {
     "S01": {
-      "goal": "Initialize the Git repository for Teaching Load Planner, define actors (Academic Scheduler, Lecturer, Dean / Department Head), and serve your first PHP status page.",
+      "goal": "Run Teaching Load Planner on a local PHP server, define actors (Academic Scheduler, Lecturer, Dean / Department Head), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 07 (Teaching Load Planner).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 07 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Teaching Load Planner with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Teaching Load Planner with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Check a proposed `(lecturer_id, room_id, day, slot)` against existing schedule arrays and return the exact collision type.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `semesters` with server-side PHP validation and escaped sticky inputs.",
@@ -645,16 +645,16 @@
   },
   "08": {
     "S01": {
-      "goal": "Initialize the Git repository for CLO\u2013PLO Rubric System, define actors (Course Lecturer, Program Coordinator, QA Accreditation Officer), and serve your first PHP status page.",
+      "goal": "Run CLO\u2013PLO Rubric System on a local PHP server, define actors (Course Lecturer, Program Coordinator, QA Accreditation Officer), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 08 (CLO\u2013PLO Rubric System).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 08 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for CLO\u2013PLO Rubric System with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for CLO\u2013PLO Rubric System with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Validate that rubric criterion weights sum to 100% and compute weighted CLO attainment percentage from sample student scores.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `clos` with server-side PHP validation and escaped sticky inputs.",
@@ -737,16 +737,16 @@
   },
   "09": {
     "S01": {
-      "goal": "Initialize the Git repository for Internship & Evaluation, define actors (Student Intern, Company Mentor, Faculty Supervisor), and serve your first PHP status page.",
+      "goal": "Run Internship & Evaluation on a local PHP server, define actors (Student Intern, Company Mentor, Faculty Supervisor), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 09 (Internship & Evaluation).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 09 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Internship & Evaluation with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Internship & Evaluation with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Merge company (60%) and lecturer (40%) scores, returning 'Pending' if either evaluation is missing rather than treating missing as 0.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `internship_registrations` with server-side PHP validation and escaped sticky inputs.",
@@ -829,16 +829,16 @@
   },
   "10": {
     "S01": {
-      "goal": "Initialize the Git repository for Lab Equipment Manager, define actors (Student Borrower, Lab Technician, Lab Manager), and serve your first PHP status page.",
+      "goal": "Run Lab Equipment Manager on a local PHP server, define actors (Student Borrower, Lab Technician, Lab Manager), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 10 (Lab Equipment Manager).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 10 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Lab Equipment Manager with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Lab Equipment Manager with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Compute damage compensation from asset value \u00d7 severity rate (minor 15%, major 50%, total loss 100%) and block checkout if status != 'available'.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `equipment` with server-side PHP validation and escaped sticky inputs.",
@@ -921,16 +921,16 @@
   },
   "11": {
     "S01": {
-      "goal": "Initialize the Git repository for Software License Tracker, define actors (Student / Faculty, IT License Admin, Finance / Procurement), and serve your first PHP status page.",
+      "goal": "Run Software License Tracker on a local PHP server, define actors (Student / Faculty, IT License Admin, Finance / Procurement), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 11 (Software License Tracker).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 11 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Software License Tracker with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Software License Tracker with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Reject seat issuance when `active_allocations >= pool.seat_limit` or user role fails `allocation_rules`.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `license_allocations` with server-side PHP validation and escaped sticky inputs.",
@@ -1013,16 +1013,16 @@
   },
   "12": {
     "S01": {
-      "goal": "Initialize the Git repository for Hybrid Room & AV Booking, define actors (Lecturer / Staff, AV Technician, Room Admin), and serve your first PHP status page.",
+      "goal": "Run Hybrid Room & AV Booking on a local PHP server, define actors (Lecturer / Staff, AV Technician, Room Admin), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 12 (Hybrid Room & AV Booking).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 12 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Hybrid Room & AV Booking with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Hybrid Room & AV Booking with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Reject a multi-resource booking if the room is free but one requested microphone is marked 'broken'.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `room_bookings` with server-side PHP validation and escaped sticky inputs.",
@@ -1105,16 +1105,16 @@
   },
   "13": {
     "S01": {
-      "goal": "Initialize the Git repository for Campus Helpdesk, define actors (Requester (Student/Lecturer), Department Staff (IT/AV/Facilities), Helpdesk Manager), and serve your first PHP status page.",
+      "goal": "Run Campus Helpdesk on a local PHP server, define actors (Requester (Student/Lecturer), Department Staff (IT/AV/Facilities), Helpdesk Manager), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 13 (Campus Helpdesk).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 13 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Campus Helpdesk with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Campus Helpdesk with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Route 'Projector has no signal' to the AV unit via the keyword map; route unknown descriptions into the Triage queue.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `tickets` with server-side PHP validation and escaped sticky inputs.",
@@ -1197,16 +1197,16 @@
   },
   "14": {
     "S01": {
-      "goal": "Initialize the Git repository for Document Request Portal, define actors (Student, Office Approver (SAO/Academic/Board), Registrar Admin), and serve your first PHP status page.",
+      "goal": "Run Document Request Portal on a local PHP server, define actors (Student, Office Approver (SAO/Academic/Board), Registrar Admin), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 14 (Document Request Portal).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 14 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Document Request Portal with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Document Request Portal with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Advance a workflow only when Step N is approved; reject an attempt by Step 2 (Academic Office) to approve before Step 1 (SAO) completes.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `document_requests` with server-side PHP validation and escaped sticky inputs.",
@@ -1289,16 +1289,16 @@
   },
   "15": {
     "S01": {
-      "goal": "Initialize the Git repository for Scholarship & Grant Portal, define actors (Student Applicant, Review Committee Member, Scholarship Admin), and serve your first PHP status page.",
+      "goal": "Run Scholarship & Grant Portal on a local PHP server, define actors (Student Applicant, Review Committee Member, Scholarship Admin), and serve your first PHP page.",
       "input": "Actors list + 3 core rules for Topic 15 (Scholarship & Grant Portal).",
       "output": "Working `index.php` showing project charter, team split, and server timestamp via localhost.",
-      "evidence": "Initial commit SHA + `README.md` with Topic 15 problem statement and user task table."
+      "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a pure PHP domain-rule function for Scholarship & Grant Portal with boundary inputs and visual pass/fail feedback.",
+      "goal": "Implement a PHP domain-rule function for Scholarship & Grant Portal with boundary inputs and visual pass/fail feedback.",
       "input": "Boundary dataset testing: Evaluate an applicant against `(GPA >= 3.2, f_count == 0, activities >= 2)` and return exact failing reasons on boundary values like GPA 3.19.",
-      "output": "Deterministic PHP decision result + color-coded accessible badge (not color-only).",
-      "evidence": "PHP function file + boundary test table (valid, boundary, invalid) committed with SHA."
+      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
+      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
     },
     "S03": {
       "goal": "Design the primary user flow and responsive HTML5 form for `applications` with server-side PHP validation and escaped sticky inputs.",

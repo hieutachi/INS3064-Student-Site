@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab 2: Fix the Peak-Hour Booking Policy &amp; Boundary Condition — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.">
+<title>Lab 2: Sửa 4 lỗi: đếm suất chiếu, ngưỡng giới hạn, tên key, và .= thay vì = — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Buổi 2: chứa nhiều bản ghi trong mảng, quyết định bằng if/else và toán tử so sánh, lặp lại bằng foreach/for/while, và gom một quy tắc vào hàm (Ullman Ch.2).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/vendor/codemirror/codemirror.min.css"><link rel="stylesheet" href="../assets/vendor/codemirror/dracula.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-<script src="../assets/vendor/codemirror/codemirror.min.js" defer></script><script src="../assets/vendor/codemirror/sql.min.js" defer></script><script src="../assets/vendor/codemirror/xml.min.js" defer></script><script src="../assets/vendor/codemirror/javascript.min.js" defer></script><script src="../assets/vendor/codemirror/css.min.js" defer></script><script src="../assets/vendor/codemirror/htmlmixed.min.js" defer></script><script src="../assets/vendor/codemirror/clike.min.js" defer></script><script src="../assets/vendor/codemirror/php.min.js" defer></script><script src="../assets/lab-engine.js" defer></script>
+<script src="../assets/vendor/codemirror/codemirror.min.js" defer></script><script src="../assets/vendor/codemirror/sql.min.js" defer></script><script src="../assets/vendor/codemirror/xml.min.js" defer></script><script src="../assets/vendor/codemirror/javascript.min.js" defer></script><script src="../assets/vendor/codemirror/css.min.js" defer></script><script src="../assets/vendor/codemirror/htmlmixed.min.js" defer></script><script src="../assets/vendor/codemirror/clike.min.js" defer></script><script src="../assets/vendor/codemirror/php.min.js" defer></script><script src="../assets/lab-engine.js?v=20261224" defer></script>
 </head><body class="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
@@ -35,8 +35,8 @@
 <main id="main">
 <header class="page-head">
   <p class="eyebrow">Interactive Playground · Session 02 · Powered by CodeMirror</p>
-  <h1>Fix the Peak-Hour Booking Policy &amp; Boundary Condition</h1>
-  <p class="lead">Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.</p>
+  <h1>Sửa 4 lỗi: đếm suất chiếu, ngưỡng giới hạn, tên key, và .= thay vì =</h1>
+  <p class="lead">Buổi 2: chứa nhiều bản ghi trong mảng, quyết định bằng if/else và toán tử so sánh, lặp lại bằng foreach/for/while, và gom một quy tắc vào hàm (Ullman Ch.2).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-02.html">Session Hub</a><a href="../ebook/02-programming-with-php.html">Read (Ebook)</a><a href="../slides/02-programming-with-php.html">Present (Slides)</a><a href="../labs/session-02.html" class="is-current" aria-current="page">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-02/homework.html">Submit (HW02)</a></nav>
 <div data-lab-src="../data/labs/s02.json" data-asset-base="../assets" data-data-base="../data">

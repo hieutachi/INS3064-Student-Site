@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 1: Introduction to PHP — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.">
+<meta name="description" content="Buổi 1: hiểu PHP chạy ở đâu, dựng môi trường localhost, và viết trang PHP đầu tiên bằng echo, biến, chuỗi, số, hằng số (Ullman Ch.1).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,14 +34,14 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S01</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">Module 01 of 15 · Intensive Week 1 (Meetings 1–3 · 12 periods) · Ullman 5e Ch. 1</p>
+  <p class="eyebrow">Module 01 of 15 · Intensive Week 1 (Meetings 1–3 · 4 periods each) · Ullman 5e Ch. 1</p>
   <h1>Introduction to PHP</h1>
-  <p class="lead">Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.</p>
+  <p class="lead">Buổi 1: hiểu PHP chạy ở đâu, dựng môi trường localhost, và viết trang PHP đầu tiên bằng echo, biến, chuỗi, số, hằng số (Ullman Ch.1).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-01.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/01-introduction-to-php.html">Read (Ebook)</a><a href="../slides/01-introduction-to-php.html">Present (Slides)</a><a href="../labs/session-01.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-01/homework.html">Submit (HW01)</a></nav>
 <div class="foundation-pill" style="margin-bottom:1rem"><span>🌱 Chưa học HTML/CSS/JS? / New to HTML/CSS/JS?</span> <a href="../foundations/html-for-php.html">New to HTML tags (`&lt;h1&gt;`, `&lt;p&gt;`, `&lt;header&gt;`)? Open 10-min HTML5 Basics →</a></div>
 <div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (45 periods total)</span>
+  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
   <span class="chip">Syllabus: 2L/1P</span>
   <span class="chip">⚡ Quick Commit (OBS in HW03)</span>
   <span class="chip">LO4</span><span class="chip">LO5</span>
@@ -51,30 +51,30 @@
   <div class="session-detail-lead">
     <p class="eyebrow">Four Questions Answered</p>
     <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Static HTML cannot show live room availability, remaining seats, or logged-in user roles. Mastering the exact boundary between server-side PHP and browser-rendered HTML prevents leaked code, broken paths, XSS bugs, and messy Git repos from Week 1.</p>
+    <p>Mở file .php bằng double-click (file://) thì trình duyệt in nguyên mã &lt;?php — lỗi phổ biến nhất tuần đầu. Phân biệt được server chạy PHP, trình duyệt chỉ nhận HTML, giúp bạn sửa đúng nguyên nhân thay vì copy code, và là nền cho mọi buổi sau.</p>
   </div>
   <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 12 periods) · Official syllabus module: 2L/1P (part of 45 periods)</dd></div>
+    <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO4, LO5 (Supplemental: LO2, LO6, LO7, LO8)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Fix PHP Variable Interpolation, Escaping &amp; Sold-Out Edge Case (<a href="../labs/session-01.html">Open Lab</a>)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Sửa 4 lỗi trên trang CineClub — echo, biến, chuỗi, hằng số (Ch.1) (<a href="../labs/session-01.html">Open Lab</a>)</dd></div>
     <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Trace an HTTP request from browser to Apache/PHP and prove why View Source contains zero &lt;?php tags.</li><li>Run PHP cleanly through XAMPP, `php -S localhost:8000`, or Docker Compose and resolve port/path errors.</li><li>Write clean PHP 8.2+ templates with `declare(strict_types=1)`, variables, quotes, `date()` in `Asia/Ho_Chi_Minh`, and `htmlspecialchars()` escaping.</li><li>Initialize your Final Project Git repository with actors, 3 core rules, `.gitignore`, and a verified two-commit HW01 submission tag.</li></ul>
+    <ul><li>Trace đường đi một request: browser → Apache → PHP → HTML, và chứng minh View Source (Ctrl+U) không còn &lt;?php.</li><li>Chạy được dự án qua XAMPP (htdocs ↔ http://localhost) hoặc `php -S localhost:8000 -t public`, sửa được lỗi sai đường dẫn và port 80 bận.</li><li>Viết script đúng phạm vi Ch.1: thẻ `&lt;?php ?&gt;`, `echo`/`print`, biến `$`, chuỗi &amp; nối bằng `.`, số học + `.=` , hằng số `define()`, comment.</li><li>Đọc được 5 lỗi nhập môn (thiếu `;`, sai nháy, sai tên biến, file://, thiếu thư mục) và biết lỗi cú pháp thường báo ở dòng kế tiếp.</li><li>Nháp được đề tài + nhóm để chốt ở Buổi 3 (charter và Git nộp từ Buổi 3).</li></ul>
   </div>
 </section>
 
 <div data-session-personalized="S01"></div>
 
 <section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (Fits 3 Meetings/Week × 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (45 periods total in ~4 weeks), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
+  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
+  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Install XAMPP (or Docker Desktop), confirm `php -v` prints PHP 8.1+, and scan the visual lifecycle diagram in Chapter 01 (5-Min Quick Read).</p><a class="button-link primary" href="../ebook/01-introduction-to-php.html">Open Chapter 01 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (projector-only paper predictions on HTTP lifecycle, `file://` vs `localhost`, single vs double quotes, and line-11 parse errors) + 1h Practice running your first PHP page and fixing the S01 Lab.</p><a class="button-link" href="../slides/01-introduction-to-php.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S01 PHP Lab in CodeMirror, pick your official Final Exam topic in Onboarding, initialize your team repo, and submit HW01.</p><a class="button-link primary" href="../labs/session-01.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</span><h3>⚡ Quick Commit Check (HW01) · No OBS Video Needed</h3><p>Serve a semantic, escaped PHP status page for your chosen Final Exam topic on localhost, author your README project charter (actors + 3 core rules + table split), and submit via Git SHA + tag + OBS demo.</p><a class="button-link primary" href="../homework/session-01/homework.html">Open Task & Git Manifest</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Cài XAMPP (hoặc chắc chắn `php -v` in ra phiên bản PHP 8.x), thử mở một file .php bằng double-click và ghi lại điều bạn thấy. Đọc nhanh mục &#x27;Your First PHP Page&#x27; của Ch.1.</p><a class="button-link primary" href="../ebook/01-introduction-to-php.html">Open Chapter 01 (Quick Read)</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2 tiết lý thuyết (HTTP lifecycle, file:// vs localhost, echo/biến/kiểu/chuỗi/số/hằng) + 1 tiết thực hành (Lab Buổi 1: trang giới thiệu đề tài) + 1 tiết đệm (chữa lỗi, ghi nháp đề tài &amp; nhóm, chốt HW01).</p><a class="button-link" href="../slides/01-introduction-to-php.html">Open 16:9 Reveal.js Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Hoàn tất Lab Buổi 1, chạy lại index.php của nhóm qua http://localhost, kiểm tra View Source sạch mã nguồn, ghi kết quả vào tests/HW01.md và nộp HW01.</p><a class="button-link primary" href="../labs/session-01.html">Launch CodeMirror Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</span><h3>⚡ Quick Commit Check (HW01) · No OBS Video Needed</h3><p>Một trang PHP của đề tài nhóm bạn chạy qua http://localhost, dùng ≥3 biến + 1 hằng số với echo, kèm bằng chứng View Source. Quick Commit: chưa quay OBS, mốc OBS đầu tiên là HW03.</p><a class="button-link primary" href="../homework/session-01/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 
@@ -83,8 +83,8 @@
   <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
   <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
   <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="01-1"><span>I can trace browser → Apache/PHP → HTML response and explain why View Source never shows &lt;?php tags.</span></label>
-    <label><input type="checkbox" data-study-check="01-2"><span>I can run PHP through localhost, escape dynamic strings with htmlspecialchars(), and commit a clean 40-char Git SHA.</span></label>
+    <label><input type="checkbox" data-study-check="01-1"><span>Giải thích được vì sao mở bằng file:// thì mã PHP hiện nguyên văn còn http://localhost thì ra trang HTML.</span></label>
+    <label><input type="checkbox" data-study-check="01-2"><span>Viết được script có biến, nối chuỗi bằng `.`, một hằng số `define()`, và sửa được lỗi do thiếu dấu `;`.</span></label>
   </div>
   <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
 </section>

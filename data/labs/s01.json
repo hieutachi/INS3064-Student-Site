@@ -2,41 +2,47 @@
   "id": "lab-s01",
   "sessionId": "S01",
   "runtime": "php",
-  "filename": "s01_server_render.php",
-  "title": "Fix PHP Variable Interpolation, Escaping & Sold-Out Edge Case",
-  "prompt": "Fix `renderBanner(string $club, string $film, int $seats): string` so it: (1) interpolates `$seats` properly instead of printing literal `$seats`, (2) escapes BOTH `$club` and `$film` with `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` so `&` and `<script>` are neutralized, and (3) returns `<h1>Club</h1><p>Film (N seats left)</p>` cleanly.",
-  "dialectNote": "Runs real **PHP 8.3 WebAssembly** (`@php-wasm/web`) inside an isolated Web Worker with CodeMirror syntax highlighting! If offline or blocked by a proxy, click **Download file** and run `php s01_server_render.php` locally.",
-  "predictQuestion": "With the buggy starter using single quotes and raw concatenation, what prints instead of `14`, and what happens to `Sound & Fury` and `<script>alert(1)</script>`?",
-  "starterCode": "<?php\ndeclare(strict_types=1);\n\nfunction renderBanner(string $club, string $film, int $seats): string {\n    // BUG 1: Single quotes prevent $seats interpolation!\n    // BUG 2: $club and $film are NOT escaped with htmlspecialchars()!\n    return '<h1>' . $club . '</h1><p>' . $film . ' ($seats seats left)</p>';\n}\n\necho renderBanner('CineClub', 'Sound & Fury', 14);\n",
+  "filename": "s01_cineclub_basics.php",
+  "title": "S\u1eeda 4 l\u1ed7i tr\u00ean trang CineClub \u2014 echo, bi\u1ebfn, chu\u1ed7i, h\u1eb1ng s\u1ed1 (Ch.1)",
+  "prompt": "S\u1eeda 4 d\u00f2ng c\u00f3 ch\u00fa th\u00edch `BUG` \u0111\u1ec3 b\u1ed1n bi\u1ebfn `$dong_1`, `$dong_2`, `$dong_3`, v\u00e0 h\u1eb1ng `DAI_BAN` cho ra \u0111\u00fang n\u1ed9i dung mong \u0111\u1ee3i. Bu\u1ed5i 1 **ch\u01b0a** h\u1ecdc h\u00e0m, **ch\u01b0a** h\u1ecdc escaping \u2014 ch\u1ec9 d\u00f9ng `echo`, bi\u1ebfn `$`, chu\u1ed7i, ph\u00e9p n\u1ed1i `.` v\u00e0 `define()`.",
+  "dialectNote": "Ch\u1ea1y b\u1eb1ng **PHP 8.3 WebAssembly** trong Web Worker ri\u00eang, c\u00f3 CodeMirror t\u00f4 c\u00fa ph\u00e1p! L\u1ea7n \u0111\u1ea7u b\u1ea5m **Run & Test** ph\u1ea3i t\u1ea3i runtime (~18MB) n\u00ean ch\u1eadm h\u01a1n nh\u1eefng l\u1ea7n sau. N\u1ebfu m\u1ea1ng b\u1ecb ch\u1eb7n, b\u1ea5m **Download file** r\u1ed3i ch\u1ea1y `php s01_cineclub_basics.php` tr\u00ean m\u00e1y b\u1ea1n.",
+  "predictQuestion": "BUG 2 thi\u1ebfu d\u1ea5u `.` \u2014 khi \u0111\u00f3 PHP b\u00e1o l\u1ed7i \u1edf d\u00f2ng n\u00e0y hay \u1edf d\u00f2ng cu\u1ed1i file, v\u00e0 `$dong_1`, `$dong_3` c\u00f2n ch\u1ea1y \u0111\u01b0\u1ee3c kh\u00f4ng?",
+  "starterCode": "<?php\n// BU\u1ed4I 1 \u00b7 S\u1eeda 4 d\u00f2ng c\u00f3 ch\u1eef BUG. Kh\u00f4ng c\u1ea7n vi\u1ebft th\u00eam h\u00e0m.\n// \u0110\u1ea7u b\u00e0i: $ten_club l\u00e0 t\u00ean c\u00e2u l\u1ea1c b\u1ed9, $so_ghe l\u00e0 s\u1ed1 gh\u1ebf c\u00f2n l\u1ea1i.\n\n$ten_club = 'CineClub VNU-IS';\n$so_ghe = 14;\n\n// BUG 1: nh\u00e1y \u0111\u01a1n n\u00ean $so_ghe hi\u1ec7n nguy\u00ean v\u0103n, kh\u00f4ng ra s\u1ed1 14\n$dong_1 = '<p>C\u00f2n $so_ghe ch\u1ed7 tr\u1ed1ng.</p>';\n\n// BUG 2: thi\u1ebfu d\u1ea5u . \u0111\u1ec3 n\u1ed1i chu\u1ed7i (d\u00f2ng n\u00e0y l\u00e0m s\u1eadp c\u1ea3 file)\n$dong_2 = '<h1>' $ten_club . '</h1>';\n\n// BUG 3: PHP ph\u00e2n bi\u1ec7t hoa/th\u01b0\u1eddng \u2014 bi\u1ebfn \u1edf tr\u00ean l\u00e0 $ten_club\n$dong_3 = '<p>Chu\u1ed7i chi\u1ebfu tu\u1ea7n n\u00e0y: ' . $Ten_Club . '</p>';\n\n// BUG 4: gi\u00e1 tr\u1ecb kh\u00f4ng \u0111\u1ed5i th\u00ec n\u00ean khai b\u00e1o h\u1eb1ng s\u1ed1, kh\u00f4ng d\u00f9ng bi\u1ebfn\n$dai_bien = 'T\u1ea1 Ch\u00ed Hi\u1ebfu';\n\necho $dong_1 . $dong_2 . $dong_3 . '<p>Gi\u1ea3ng vi\u00ean: ' . $dai_bien . '</p>';\n",
   "hints": [
-    "Single-quoted strings never expand `$seats`. Switch to double quotes `\"({$seats} seats left)\"` or join `$seats` using the dot operator `.`.",
-    "Wrap both `$club` and `$film` in `htmlspecialchars($val, ENT_QUOTES, 'UTF-8')` so `&` becomes `&amp;` and `<script>` becomes `&lt;script&gt;`.",
-    "Example clean body: `$c = htmlspecialchars($club, ENT_QUOTES, 'UTF-8'); $f = htmlspecialchars($film, ENT_QUOTES, 'UTF-8'); return \"<h1>{$c}</h1><p>{$f} ({$seats} seats left)</p>\";`"
+    "Chu\u1ed7i nh\u00e1y k\u00e9p `\"...\"` m\u1edbi n\u1ed9i suy bi\u1ebfn. S\u1eeda BUG 1 th\u00e0nh `\"<p>C\u00f2n $so_ghe ch\u1ed7 tr\u1ed1ng.</p>\"`, ho\u1eb7c n\u1ed1i b\u1eb1ng d\u1ea5u ch\u1ea5m: `'<p>C\u00f2n ' . $so_ghe . ' ch\u1ed7 tr\u1ed1ng.</p>'`.",
+    "BUG 2: gi\u1eefa `'<h1>'` v\u00e0 `$ten_club` b\u1eaft bu\u1ed9c ph\u1ea3i c\u00f3 to\u00e1n t\u1eed n\u1ed1i \u2014 vi\u1ebft `'<h1>' . $ten_club . '</h1>'`. M\u1ed9t d\u00f2ng thi\u1ebfu d\u1ea5u `.` khi\u1ebfn PHP b\u00e1o l\u1ed7i v\u00e0 **c\u1ea3 file kh\u00f4ng ch\u1ea1y**.",
+    "BUG 3: \u0111\u1ed5i `$Ten_Club` th\u00e0nh `$ten_club` cho kh\u1edbp t\u00ean \u0111\u00e3 khai b\u00e1o. BUG 4: thay d\u00f2ng g\u00e1n bi\u1ebfn b\u1eb1ng `define('DAI_BAN', 'T\u1ea1 Ch\u00ed Hi\u1ebfu');` r\u1ed3i d\u00f9ng h\u1eb1ng `DAI_BAN` (kh\u00f4ng c\u00f3 `$`)."
   ],
-  "explainHtml": "<p><strong>1. Interpolation:</strong> Single quotes print literal <code>$seats</code>; double quotes <code>\"({$seats} seats left)\"</code> expand the integer value <code>14</code>.</p><p><strong>2. Output Escaping:</strong> <code>htmlspecialchars(..., ENT_QUOTES, 'UTF-8')</code> converts <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, and quotes into harmless HTML entities, preventing broken markup and XSS.</p>",
+  "explainHtml": "<p><strong>1. Nh\u00e1y \u0111\u01a1n vs nh\u00e1y k\u00e9p:</strong> <code>'$so_ghe'</code> in ra \u0111\u00fang <em>$so_ghe</em>; <code>\"$so_ghe\"</code> in ra <code>14</code>. \u0110\u00e2y l\u00e0 kh\u00e1c bi\u1ec7t C.1 c\u1ee7a Ullman nh\u1ea5n m\u1ea1nh (m\u1ee5c Single vs Double Quotation Marks).</p><p><strong>2. N\u1ed1i chu\u1ed7i:</strong> PHP d\u00f9ng d\u1ea5u ch\u1ea5m <code>.</code>, kh\u00f4ng d\u00f9ng d\u1ea5u c\u1ed9ng. Qu\u00ean d\u1ea5u ch\u1ea5m l\u00e0 l\u1ed7i c\u00fa ph\u00e1p \u2014 PHP ch\u1ec9 ph\u00e1t hi\u1ec7n \u0111\u01b0\u1ee3c khi \u0111\u1ecdc t\u1edbi d\u00f2ng k\u1ebf ti\u1ebfp n\u00ean d\u00f2ng b\u00e1o l\u1ed7i th\u01b0\u1eddng l\u1ec7ch m\u1ed9t d\u00f2ng.</p><p><strong>3. T\u00ean bi\u1ebfn:</strong> <code>$ten_club</code> v\u00e0 <code>$Ten_Club</code> l\u00e0 hai bi\u1ebfn kh\u00e1c nhau; bi\u1ebfn ch\u01b0a t\u1ed3n t\u1ea1i ch\u1ec9 sinh Warning v\u00e0 r\u1ed7ng ch\u1ee9 kh\u00f4ng d\u1eebng script.</p><p><strong>4. H\u1eb1ng s\u1ed1:</strong> <code>define('DAI_BAN', ...)</code> \u2014 d\u00f9ng t\u00ean kh\u00f4ng c\u00f3 <code>$</code>, kh\u00f4ng \u0111\u1ed5i \u0111\u01b0\u1ee3c trong su\u1ed1t script.</p>",
   "remediation": {
-    "message": "Review single vs double quotes and htmlspecialchars() in Chapter 01 Section 3.",
+    "message": "Xem l\u1ea1i m\u1ee5c 3 c\u1ee7a ch\u01b0\u01a1ng: bi\u1ebfn, nh\u00e1y \u0111\u01a1n/k\u00e9p v\u00e0 n\u1ed9i suy chu\u1ed7i.",
     "href": "../ebook/01-introduction-to-php.html#syntax-variables-escaping",
-    "linkText": "Read Section 3: Variables & Safe Output"
+    "linkText": "M\u1ee5c 3: Bi\u1ebfn, chu\u1ed7i & n\u1ed9i suy"
   },
   "tests": [
     {
       "id": "T1",
-      "name": "Escapes ampersand (& -> &amp;) and interpolates 14 seats",
-      "harnessPhp": "<?php echo renderBanner('CineClub', 'Sound & Fury', 14);",
-      "expectedOutput": "<h1>CineClub</h1><p>Sound &amp; Fury (14 seats left)</p>"
+      "name": "$dong_1 n\u1ed9i suy \u0111\u01b0\u1ee3c s\u1ed1 gh\u1ebf (14, kh\u00f4ng ph\u1ea3i '$so_ghe')",
+      "harnessPhp": "<?php echo $dong_1;",
+      "expectedOutput": "<p>C\u00f2n 14 ch\u1ed7 tr\u1ed1ng.</p>"
     },
     {
       "id": "T2",
-      "name": "Neutralizes XSS <script> tag inside film title",
-      "harnessPhp": "<?php echo renderBanner('CineClub', '<script>alert(1)</script>', 0);",
-      "expectedOutput": "<h1>CineClub</h1><p>&lt;script&gt;alert(1)&lt;/script&gt; (0 seats left)</p>"
+      "name": "$dong_2 n\u1ed1i chu\u1ed7i \u0111\u00fang v\u00e0 file h\u1ebft l\u1ed7i c\u00fa ph\u00e1p",
+      "harnessPhp": "<?php echo $dong_2;",
+      "expectedOutput": "<h1>CineClub VNU-IS</h1>"
     },
     {
       "id": "T3",
-      "name": "Escapes quotes & special chars inside club name too",
-      "harnessPhp": "<?php echo renderBanner('VNU-IS \"Film\" & Media', 'Quiet Campus', 5);",
-      "expectedOutput": "<h1>VNU-IS &quot;Film&quot; &amp; Media</h1><p>Quiet Campus (5 seats left)</p>"
+      "name": "$dong_3 d\u00f9ng \u0111\u00fang t\u00ean bi\u1ebfn \u0111\u00e3 khai b\u00e1o",
+      "harnessPhp": "<?php echo $dong_3;",
+      "expectedOutput": "<p>Chu\u1ed7i chi\u1ebfu tu\u1ea7n n\u00e0y: CineClub VNU-IS</p>"
+    },
+    {
+      "id": "T4",
+      "name": "H\u1eb1ng s\u1ed1 DAI_BAN t\u1ed3n t\u1ea1i v\u00e0 \u0111\u00fang gi\u00e1 tr\u1ecb",
+      "harnessPhp": "<?php echo defined('DAI_BAN') ? DAI_BAN : '(ch\u01b0a khai b\u00e1o h\u1eb1ng s\u1ed1)';",
+      "expectedOutput": "T\u1ea1 Ch\u00ed Hi\u1ebfu"
     }
   ]
 }

@@ -34,14 +34,14 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S07</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">Module 07 of 15 · Intensive Week 2 (Meetings 4–6 · 12 periods) · Ullman 5e Ch. 7</p>
+  <p class="eyebrow">Module 07 of 15 · Intensive Week 3 (Meetings 7–9 · 4 periods each) · Ullman 5e Ch. 7</p>
   <h1>Advanced SQL and MySQL</h1>
   <p class="lead">Combine normalized tables with JOINs, preserve zero-activity entities, aggregate with GROUP BY/HAVING, and protect multi-step writes with transactions.</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-07.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/07-advanced-sql.html">Read (Ebook)</a><a href="../slides/07-advanced-sql.html">Present (Slides)</a><a href="../labs/session-07.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-07/homework.html">Submit (HW07)</a></nav>
 
 <div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (45 periods total)</span>
+  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
   <span class="chip">Syllabus: 2L/1P</span>
   <span class="chip">🏆 OBS Milestone (HW07)</span>
   <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
@@ -54,10 +54,10 @@
     <p>Normalized 3NF databases split facts across multiple tables. Without accurate OUTER JOINs, GROUP BY/HAVING filters, and ACID transactions, management dashboards silently hide unused rooms, overcount revenue, or leave half-written records when a failure occurs. *(Week 07 &amp; 9h self-study inferred from official syllabus totals)*</p>
   </div>
   <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 2 (Meetings 4–6 · 12 periods) · Official syllabus module: 2L/1P (part of 45 periods)</dd></div>
+    <div><dt>Intensive Block Pacing</dt><dd>Week 3 (Meetings 7–9 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
     <div><dt>Interactive Lab</dt><dd>Fix the Disappearing Empty Room Report (LEFT JOIN + ON vs WHERE) (<a href="../labs/session-07.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>Week 2 Graded Milestone · ~2–2.5h + 2–3 min OBS</dd></div>
+    <div><dt>Deliverable Load</dt><dd>Week 3 Graded Milestone · ~2–2.5h + 2–3 min OBS</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
@@ -68,13 +68,13 @@
 <div data-session-personalized="S07"></div>
 
 <section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (Fits 3 Meetings/Week × 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (45 periods total in ~4 weeks), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
+  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
+  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
     <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Read Core sections of Chapter 07 (5-min quick path or full read) and predict on paper what COUNT(*) returns for an empty room after a LEFT JOIN.</p><a class="button-link primary" href="../ebook/07-advanced-sql.html">Open Chapter 07 (Quick Read)</a></li>
     <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (projector-only paper predictions on JOIN row expansion, NULL counting, and WHERE-vs-ON traps) + 1h Practice running live SQLite WASM experiments.</p><a class="button-link" href="../slides/07-advanced-sql.html">Open 16:9 Reveal.js Deck</a></li>
     <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S07 SQLite WASM lab (both all-bookings and confirmed-only queries) and adapt the zero-activity report to your chosen Final Project topic.</p><a class="button-link primary" href="../labs/session-07.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Week 2 Graded Milestone · ~2–2.5h + 2–3 min OBS</span><h3>🏆 Weekly Milestone 2 (HW07) · 2–3 min OBS Demo</h3><p>Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.</p><a class="button-link primary" href="../homework/session-07/homework.html">Open Task & Git Manifest</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Week 3 Graded Milestone · ~2–2.5h + 2–3 min OBS</span><h3>🏆 Weekly Milestone 3 (HW07) · 2–3 min OBS Demo</h3><p>Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.</p><a class="button-link primary" href="../homework/session-07/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 

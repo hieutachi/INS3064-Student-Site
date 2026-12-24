@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 2: Programming with PHP — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.">
+<meta name="description" content="Buổi 2: chứa nhiều bản ghi trong mảng, quyết định bằng if/else và toán tử so sánh, lặp lại bằng foreach/for/while, và gom một quy tắc vào hàm (Ullman Ch.2).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,14 +34,14 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S02</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">Module 02 of 15 · Intensive Week 1 (Meetings 1–3 · 12 periods) · Ullman 5e Ch. 2</p>
+  <p class="eyebrow">Module 02 of 15 · Intensive Week 1 (Meetings 1–3 · 4 periods each) · Ullman 5e Ch. 2</p>
   <h1>Programming with PHP</h1>
-  <p class="lead">Write deterministic PHP domain-rule functions using strict types, associative arrays, control flow, loops, and accessible visual feedback.</p>
+  <p class="lead">Buổi 2: chứa nhiều bản ghi trong mảng, quyết định bằng if/else và toán tử so sánh, lặp lại bằng foreach/for/while, và gom một quy tắc vào hàm (Ullman Ch.2).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-02.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/02-programming-with-php.html">Read (Ebook)</a><a href="../slides/02-programming-with-php.html">Present (Slides)</a><a href="../labs/session-02.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-02/homework.html">Submit (HW02)</a></nav>
 <div class="foundation-pill" style="margin-bottom:1rem"><span>🌱 Chưa học HTML/CSS/JS? / New to HTML/CSS/JS?</span> <a href="../foundations/bridge-php.html">See how PHP variables &amp; badges render into HTML/CSS →</a></div>
 <div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (45 periods total)</span>
+  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
   <span class="chip">Syllabus: 1L/2P</span>
   <span class="chip">⚡ Quick Commit (OBS in HW03)</span>
   <span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
@@ -51,30 +51,30 @@
   <div class="session-detail-lead">
     <p class="eyebrow">Four Questions Answered</p>
     <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Every Final Exam topic hinges on backend business rules—booking limits, keyword routing, quota caps, or GPA eligibility. Loose comparisons (`==`) and untested boundary conditions cause silent policy bypasses.</p>
+    <p>Hai lỗi phổ biến nhất sau Buổi 1 đều thuộc Ch.2: bảng chỉ hiện 1 dòng dù có 4 bản ghi vì dùng `=` thay cho `.=`, và quy định của đề tài bị qua mặt vì chọn `&gt;` thay `&gt;=` ở ngưỡng. Thêm vào đó là `echo $danh_sach` in ra chữ &#x27;Array&#x27; — dấu hiệu bạn đang đưa nguyên mảng ra màn hình.</p>
   </div>
   <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 12 periods) · Official syllabus module: 1L/2P (part of 45 periods)</dd></div>
+    <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 4 periods each) · Official syllabus module: 1L/2P within this 4-period meeting</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Fix the Peak-Hour Booking Policy &amp; Boundary Condition (<a href="../labs/session-02.html">Open Lab</a>)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Sửa 4 lỗi: đếm suất chiếu, ngưỡng giới hạn, tên key, và .= thay vì = (<a href="../labs/session-02.html">Open Lab</a>)</dd></div>
     <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Use strict comparison (`===`, `!==`) and PHP 8 type declarations to eliminate silent type-juggling bugs.</li><li>Model structured domain records with associative and multidimensional arrays and iterate cleanly with foreach.</li><li>Write a pure, testable PHP function enforcing one core business rule of your Final Project with boundary cases.</li><li>Render rule decisions with accessible visual feedback (status icon + text label + high-contrast badge, never color alone).</li></ul>
+    <ul><li>Dùng đúng toán tử so sánh (`==` vs `===`, `&gt;`, `&gt;=`, `&lt;=`) và logic (`&amp;&amp;`, `||`, `!`) — giải thích được vì sao `==` hay gây lỗi ngưỡng.</li><li>Làm việc với mảng số mũ, mảng kết hợp và mảng của mảng: thêm bằng `[] =`, lấy `$x[0][&#x27;ten&#x27;]`, đếm bằng `count()`, sắp xếp bằng hàm có sẵn.</li><li>Chọn `foreach` khi duyệt danh sách, `for` khi biết trước số lần, `while` khi chưa biết điểm dừng — và dựng bảng HTML động từ mảng.</li><li>Khai báo và gọi một hàm có tham số + `return` để encapsulate đúng một quy tắc miền, rồi đưa quyết định đó vào cột trạng thái có chữ và ký hiệu.</li><li>Liệt kê được 4 lỗi của Ch.2 (tràn chỉ mục, lặp vô hạn, so sánh sai kiểu, sai tên key) kèm cách chữa.</li></ul>
   </div>
 </section>
 
 <div data-session-personalized="S02"></div>
 
 <section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (Fits 3 Meetings/Week × 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (45 periods total in ~4 weeks), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
+  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
+  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Read Chapter 02 Core sections and trace on paper what `0 == &#x27;confirmed&#x27;` evaluates to in PHP 7 vs PHP 8.</p><a class="button-link primary" href="../ebook/02-programming-with-php.html">Open Chapter 02 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>1h Lecture (strict types, arrays, pure functions, accessible status UI) + 2h Practice writing and boundary-testing domain rules.</p><a class="button-link" href="../slides/02-programming-with-php.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S02 PHP Lab (peak-hour quota rule) and implement your chosen topic&#x27;s S02 domain-rule function.</p><a class="button-link primary" href="../labs/session-02.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</span><h3>⚡ Quick Commit Check (HW02) · No OBS Video Needed</h3><p>Implement one core backend decision rule from your Final Exam topic as a pure PHP function, test valid/boundary/invalid inputs, and render accessible visual status feedback.</p><a class="button-link primary" href="../homework/session-02/homework.html">Open Task & Git Manifest</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Chạy lại `index.php` của Buổi 1 và thử `echo` một mảng xem PHP nói gì. Đọc mục &#x27;Arrays&#x27; và &#x27;Conditionals and Loops&#x27; của Ch.2 (5-Min Quick Read trong Ebook).</p><a class="button-link primary" href="../ebook/02-programming-with-php.html">Open Chapter 02 (Quick Read)</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>1 tiết lý thuyết (mảng, if/else, toán tử, hàm) + 2 tiết thực hành (Lab Buổi 2 + dựng danh sách động cho đề tài) + 1 tiết đệm (chữa lỗi, chốt phạm vi danh sách của nhóm).</p><a class="button-link" href="../slides/02-programming-with-php.html">Open 16:9 Reveal.js Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Hoàn tất Lab Buổi 2, tách danh sách + 1 quy tắc nhỏ của đề tài thành mảng và một hàm quyết định, rồi nộp HW02 (Quick Commit, chưa quay OBS).</p><a class="button-link primary" href="../labs/session-02.html">Launch CodeMirror Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW03</span><h3>⚡ Quick Commit Check (HW02) · No OBS Video Needed</h3><p>Một trang `danh_sach.php` của đề tài: dữ liệu chứa trong mảng của mảng, hiển thị bằng `foreach`, và một hàm trả về quyết định (đạt/không đạt ngưỡng) cho cột trạng thái. Quick Commit — chưa cần tag Git, chưa cần OBS.</p><a class="button-link primary" href="../homework/session-02/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 
@@ -83,8 +83,8 @@
   <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
   <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
   <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="02-1"><span>I can explain why === is safer than == when checking IDs, statuses, and zero values in PHP.</span></label>
-    <label><input type="checkbox" data-study-check="02-2"><span>I can write a pure PHP function that takes an array of records and returns a structured pass/fail decision with a reason.</span></label>
+    <label><input type="checkbox" data-study-check="02-1"><span>Giải thích được vì sao `foreach` tránh được lỗi tràn chỉ mục mà `for ($i = 0; $i &lt;= count($a); $i++)` mắc phải.</span></label>
+    <label><input type="checkbox" data-study-check="02-2"><span>Viết được mảng của mảng và `foreach` in ra bảng HTML, đếm số dòng bằng `count()`.</span></label>
   </div>
   <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
 </section>

@@ -2,41 +2,48 @@
   "id": "lab-s02",
   "sessionId": "S02",
   "runtime": "php",
-  "filename": "s02_domain_policy.php",
-  "title": "Fix the Peak-Hour Booking Policy & Boundary Condition",
-  "prompt": "Fix `canBookPeakSlot(array $bookings, int $limit = 2): bool` so it counts ONLY bookings with `is_peak === true` AND `status === 'confirmed'`, and returns `false` once `$count >= $limit` (rejecting a 3rd peak booking).",
-  "dialectNote": "Runs in an isolated PHP WebAssembly Web Worker. If offline, download and run `php s02_domain_policy.php` locally.",
-  "predictQuestion": "With the buggy starter below, what does `canBookPeakSlot()` return when a student already has 2 confirmed peak bookings? What about 1 confirmed + 2 cancelled?",
-  "starterCode": "<?php\ndeclare(strict_types=1);\n\nfunction canBookPeakSlot(array $bookings, int $limit = 2): bool {\n    $peakCount = 0;\n    foreach ($bookings as $b) {\n        // BUG 1: Ignores status (counts cancelled bookings too!)\n        if (($b['is_peak'] ?? false) === true) {\n            $peakCount++;\n        }\n    }\n    // BUG 2: Off-by-one (> allows a 3rd booking when count is 2!)\n    return $peakCount <= $limit;\n}\n\n$sample = [\n    ['is_peak' => true, 'status' => 'confirmed'],\n    ['is_peak' => true, 'status' => 'confirmed'],\n];\necho canBookPeakSlot($sample) ? 'ALLOW' : 'REJECT';\n",
+  "filename": "s02_dang_suat_chieu.php",
+  "title": "S\u1eeda 4 l\u1ed7i: \u0111\u1ebfm su\u1ea5t chi\u1ebfu, ng\u01b0\u1ee1ng gi\u1edbi h\u1ea1n, t\u00ean key, v\u00e0 .= thay v\u00ec =",
+  "prompt": "D\u1eef li\u1ec7u `$dang_ky` \u0111\u00e3 cho s\u1eb5n. S\u1eeda **4 d\u00f2ng c\u00f3 ch\u1eef BUG** \u0111\u1ec3 `$so_suat_gio_cao_diem`, `$du_phep_dat_them`, `$ten_nhom_dau`, `$danh_sach` cho ra k\u1ebft qu\u1ea3 \u0111\u00fang. Ch\u1ec9 d\u00f9ng `if`, `foreach`, m\u1ea3ng k\u1ebft h\u1ee3p v\u00e0 n\u1ed1i chu\u1ed7i \u2014 **ch\u01b0a** \u0111\u1ee5ng database. Xong 4 test th\u00ec th\u00eam h\u00e0m `con_cho($da_dat, $gioi_han)` cho ph\u1ea7n m\u1edf r\u1ed9ng.",
+  "dialectNote": "Ch\u1ea1y b\u1eb1ng **PHP 8.3 WebAssembly** trong Web Worker ri\u00eang, c\u00f3 CodeMirror t\u00f4 c\u00fa ph\u00e1p. L\u1ea7n \u0111\u1ea7u b\u1ea5m **Run & Test** ph\u1ea3i t\u1ea3i runtime (~18MB) n\u00ean ch\u1eadm h\u01a1n nh\u1eefng l\u1ea7n sau. N\u1ebfu m\u1ea1ng b\u1ecb ch\u1eb7n, b\u1ea5m **Download file** r\u1ed3i ch\u1ea1y `php s02_dang_suat_chieu.php` tr\u00ean m\u00e1y b\u1ea1n.",
+  "predictQuestion": "B\u1ea3n g\u1ed1c \u0111\u1ebfm c\u1ea3 b\u1ea3n ghi `cancelled`. Khi \u0111\u00f3 `$so_suat_gio_cao_diem` b\u1eb1ng bao nhi\u00eau, v\u00e0 v\u00ec sao k\u1ebft lu\u1eadn `REJECT` l\u1ea1i ho\u00e1 th\u00e0nh `DU`?",
+  "starterCode": "<?php\n// BU\u1ed4I 2 \u00b7 S\u1eeda 4 d\u00f2ng c\u00f3 ch\u1eef BUG. Quy \u0111\u1ecbnh: m\u1ed7i nh\u00f3m t\u1ed1i \u0111a 2 SU\u1ea4T GI\u1edc CAO \u0110I\u1ec2M \u0111ang x\u00e1c nh\u1eadn.\n$dang_ky = [\n    ['ten' => 'Nh\u00f3m A', 'gio' => '19:00', 'cao_diem' => true,  'trang_thai' => 'confirmed'],\n    ['ten' => 'Nh\u00f3m B', 'gio' => '20:30', 'cao_diem' => true,  'trang_thai' => 'cancelled'],\n    ['ten' => 'Nh\u00f3m C', 'gio' => '19:00', 'cao_diem' => true,  'trang_thai' => 'confirmed'],\n    ['ten' => 'Nh\u00f3m D', 'gio' => '09:00', 'cao_diem' => false, 'trang_thai' => 'confirmed'],\n];\n$GIOI_HAN = 2;\n\n// BUG 1: \u0111\u1ebfm c\u1ea3 su\u1ea5t \u0111\u00e3 hu\u1ef7 \u2014 c\u1ea7n ki\u1ec3m tra th\u00eam trang_thai\n$so_suat_gio_cao_diem = 0;\nforeach ($dang_ky as $dk) {\n    if ($dk['cao_diem'] === true) {\n        $so_suat_gio_cao_diem++;\n    }\n}\n\n// BUG 2: \u0111\u00e3 \u0111\u1ee7 2 su\u1ea5t th\u00ec KH\u00d4NG c\u00f2n ch\u1ed7 tr\u1ed1ng (d\u00f9ng so s\u00e1nh sai)\n$du_phep_dat_them = ($so_suat_gio_cao_diem > $GIOI_HAN);\n\n// BUG 3: sai c\u1ea3 index l\u1eabn t\u00ean key -> ra chu\u1ed7i r\u1ed7ng\n$ten_nhom_dau = $dang_ky[1]['ten_nhom'];\n\n// BUG 4: d\u00f9ng \"=\" thay v\u00ec \".=\" n\u00ean m\u1ed7i v\u00f2ng l\u1eb7p ghi \u0111\u00e8 d\u00f2ng tr\u01b0\u1edbc\n$danh_sach = '';\nforeach ($dang_ky as $dk) {\n    if ($dk['trang_thai'] === 'confirmed') {\n        $danh_sach = '<li>' . $dk['ten'] . ' (' . $dk['gio'] . ')</li>';\n    }\n}\n\necho $danh_sach;\n",
   "hints": [
-    "Check BOTH `($b['is_peak'] ?? false) === true` AND `($b['status'] ?? '') === 'confirmed'` inside the loop.",
-    "When `$peakCount` is already `2` and `$limit` is `2`, the student must NOT be allowed to add another peak booking.",
-    "Return `$peakCount < $limit` (which is true for 0 or 1, and false for 2 or more)."
+    "BUG 1: \u0111i\u1ec1u ki\u1ec7n ph\u1ea3i l\u00e0 `if ($dk['cao_diem'] === true && $dk['trang_thai'] === 'confirmed')`. Nh\u00f3m B \u0111\u00e3 hu\u1ef7 th\u00ec kh\u00f4ng chi\u1ebfm ch\u1ed7 n\u1eefa.",
+    "BUG 2: c\u00f2n ch\u1ed7 tr\u1ed1ng khi s\u1ed1 su\u1ea5t \u0110ANG X\u00c1C NH\u1eacN nh\u1ecf h\u01a1n gi\u1edbi h\u1ea1n \u2014 vi\u1ebft `$so_suat_gio_cao_diem < $GIOI_HAN` (\u0111\u00e3 2 su\u1ea5t th\u00ec ra `false`).",
+    "BUG 3: ph\u1ea7n t\u1eed \u0111\u1ea7u ti\u00ean l\u00e0 `$dang_ky[0]` v\u00e0 t\u00ean key l\u00e0 `ten`: `$dang_ky[0]['ten']`.",
+    "BUG 4: n\u1ed1i th\u00eam v\u00e0o chu\u1ed7i c\u0169 b\u1eb1ng `.=` \u2014 `$danh_sach .= '<li>' . ... ;`"
   ],
-  "explainHtml": "<p>Only confirmed peak bookings consume the weekly cap. Returning <code>$peakCount &lt; $limit</code> allows bookings #1 (count 0) and #2 (count 1), and rejects booking #3 (count 2).</p>",
+  "explainHtml": "<p><strong>1. L\u1ecdc \u0111\u00fang tr\u1ea1ng th\u00e1i:</strong> b\u1ea3n ghi <code>cancelled</code> ph\u1ea3i b\u1ecb lo\u1ea1i kh\u1ecfi ph\u00e9p \u0111\u1ebfm, n\u1ebfu kh\u00f4ng ch\u00ednh s\u00e1ch gi\u1edbi h\u1ea1n su\u1ea5t chi\u1ebfu ph\u1ea1t nh\u1ea7m ng\u01b0\u1eddi \u0111\u00e3 hu\u1ef7.</p><p><strong>2. Ng\u01b0\u1ee1ng bi\u00ean:</strong> v\u1edbi <code>$GIOI_HAN = 2</code>, \u0111i\u1ec1u ki\u1ec7n <code>&lt;</code> cho ph\u00e9p su\u1ea5t 1 v\u00e0 2, ch\u1eb7n su\u1ea5t 3. D\u00f9ng <code>&gt;</code> hay <code>&lt;=</code> l\u00e0 l\u1ed7i off-by-one kinh \u0111i\u1ec3n.</p><p><strong>3. M\u1ea3ng k\u1ebft h\u1ee3p:</strong> sai t\u00ean key ch\u1ec9 sinh Warning r\u1ed3i tr\u1ea3 v\u1ec1 <code>null</code> \u2014 trang v\u1eabn ch\u1ea1y nh\u01b0ng d\u1eef li\u1ec7u r\u1ed7ng, kh\u00f3 ph\u00e1t hi\u1ec7n h\u01a1n l\u1ed7i c\u00fa ph\u00e1p.</p><p><strong>4. <code>.=</code> vs <code>=</code>:</strong> g\u00e1n b\u1eb1ng <code>=</code> trong v\u00f2ng l\u1eb7p khi\u1ebfn bi\u1ebfn ch\u1ec9 gi\u1eef d\u00f2ng cu\u1ed1i \u2014 d\u1ea5u hi\u1ec7u \u0111i\u1ec3n h\u00ecnh c\u1ee7a \"danh s\u00e1ch c\u00f3 4 b\u1ea3n ghi m\u00e0 b\u1ea3ng ch\u1ec9 hi\u1ec7n 1 d\u00f2ng\".</p>",
   "remediation": {
-    "message": "Review strict checks and boundary testing in Chapter 02.",
+    "message": "Xem l\u1ea1i m\u1ee5c 2 c\u1ee7a ch\u01b0\u01a1ng: m\u1ea3ng s\u1ed1 m\u0169, m\u1ea3ng k\u1ebft h\u1ee3p v\u00e0 foreach.",
     "href": "../ebook/02-programming-with-php.html#arrays-and-foreach",
-    "linkText": "Read Arrays & Pure Rule Functions"
+    "linkText": "M\u1ee5c 2: M\u1ea3ng & foreach"
   },
   "tests": [
     {
       "id": "T1",
-      "name": "2 confirmed peak bookings -> REJECT 3rd request",
-      "harnessPhp": "<?php echo canBookPeakSlot([['is_peak'=>true,'status'=>'confirmed'],['is_peak'=>true,'status'=>'confirmed']]) ? 'ALLOW' : 'REJECT';",
-      "expectedOutput": "REJECT"
+      "name": "Ch\u1ec9 \u0111\u1ebfm su\u1ea5t gi\u1edd cao \u0111i\u1ec3m \u0110ANG X\u00c1C NH\u1eacN (= 2)",
+      "harnessPhp": "<?php echo $so_suat_gio_cao_diem;",
+      "expectedOutput": "2"
     },
     {
       "id": "T2",
-      "name": "1 confirmed + 2 cancelled peak bookings -> ALLOW",
-      "harnessPhp": "<?php echo canBookPeakSlot([['is_peak'=>true,'status'=>'confirmed'],['is_peak'=>true,'status'=>'cancelled'],['is_peak'=>true,'status'=>'cancelled']]) ? 'ALLOW' : 'REJECT';",
-      "expectedOutput": "ALLOW"
+      "name": "\u0110\u00e3 \u0111\u1ee7 2 su\u1ea5t -> kh\u00f4ng c\u00f2n ch\u1ed7 tr\u1ed1ng (REJECT)",
+      "harnessPhp": "<?php echo $du_phep_dat_them ? 'DU' : 'REJECT';",
+      "expectedOutput": "REJECT"
     },
     {
       "id": "T3",
-      "name": "2 confirmed OFF-peak bookings -> ALLOW peak booking",
-      "harnessPhp": "<?php echo canBookPeakSlot([['is_peak'=>false,'status'=>'confirmed'],['is_peak'=>false,'status'=>'confirmed']]) ? 'ALLOW' : 'REJECT';",
-      "expectedOutput": "ALLOW"
+      "name": "L\u1ea5y \u0111\u00fang t\u00ean c\u1ee7a b\u1ea3n ghi \u0111\u1ea7u ti\u00ean",
+      "harnessPhp": "<?php echo $ten_nhom_dau;",
+      "expectedOutput": "Nh\u00f3m A"
+    },
+    {
+      "id": "T4",
+      "name": "foreach + .= gi\u1eef \u0111\u01b0\u1ee3c c\u1ea3 3 d\u00f2ng \u0111\u00e3 x\u00e1c nh\u1eadn",
+      "harnessPhp": "<?php echo $danh_sach;",
+      "expectedOutput": "<li>Nh\u00f3m A (19:00)</li><li>Nh\u00f3m C (19:00)</li><li>Nh\u00f3m D (09:00)</li>"
     }
   ]
 }

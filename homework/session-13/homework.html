@@ -34,7 +34,7 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW13</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW13 · Module 13 · Intensive Week 4 (Meetings 10–12 · 9 periods)</p>
+  <p class="eyebrow">HW13 · Module 13 · Intensive Week 5 (Meetings 13–15 · 4 periods each)</p>
   <h1>HW13: Session Authentication, Password Hashing &amp; Server-Side RBAC (&gt;=2 Roles)</h1>
   <p class="lead">Implement login/logout with `password_verify()` and `session_regenerate_id(true)`, and enforce server-side role &amp; ownership checks across &gt;=2 roles (proving forged URLs/POSTs return HTTP 403).</p>
   <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW15)</span></div>
@@ -75,14 +75,14 @@
   <p><strong>Definition of Done:</strong> Login/logout + &gt;=2 roles enforced server-side, forged URL/POST returns 403, OBS demo proves 403 block live, tag `hw13-teamXX-x-v1` pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 4 Milestone (<strong>HW15</strong>) so you only record 4 concise videos across the entire course.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 5 Milestone (<strong>HW15</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Login works but misses session_regenerate_id, ownership checks, or returns 200 on direct URL access.</td><td>password_verify(), hardened session lifecycle, and server-side RBAC + ownership guards returning 401/403 across &gt;=2 roles.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean auth middleware, generic login errors, clear Role × Action policy.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW13.md proves authorized, unauthenticated (401), and unauthorized forged-ID (403) cases.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw13-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo logs in as 2 roles, attempts a direct unauthorized URL/POST, shows 403 block, and explains auth code.</td></tr></tbody>
   </table></div>
 
   <h2>8. No Separate OBS Video Required for HW13</h2>
-  <p>Because this course runs on an intensive <strong>3 meetings/week × 4 periods (45 periods total)</strong> schedule, <strong>HW13 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW13.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 4 Milestone video (HW15)</strong>!</p>
+  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW13 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW13.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 5 Milestone video (HW15)</strong>!</p>
 
   <div data-hw-manifest="HW13" data-hw-session="S13" data-hw-obs-required="false"></div>
 </article>

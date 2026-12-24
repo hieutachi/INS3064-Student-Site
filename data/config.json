@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Ho_Chi_Minh",
-  "schedule_format": "Intensive 4-Week Block: 3 meetings/week \u00d7 4 periods/meeting (45 periods total)",
+  "schedule_format": "Intensive 5-Week Block: 1 meeting = 1 session \u00b7 4 periods \u00d7 45\u2032 per meeting \u00b7 3 meetings/week = 15 meetings (60 timetabled periods vs 45 official class hours 27L + 18P, i.e. 1 period of lab buffer per meeting)",
   "deadlines_status": "To be announced",
   "deadlines": {
     "HW01": "To be announced",

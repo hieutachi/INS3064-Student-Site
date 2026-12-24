@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab 1: Fix PHP Variable Interpolation, Escaping &amp; Sold-Out Edge Case — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.">
+<title>Lab 1: Sửa 4 lỗi trên trang CineClub — echo, biến, chuỗi, hằng số (Ch.1) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Buổi 1: hiểu PHP chạy ở đâu, dựng môi trường localhost, và viết trang PHP đầu tiên bằng echo, biến, chuỗi, số, hằng số (Ullman Ch.1).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/vendor/codemirror/codemirror.min.css"><link rel="stylesheet" href="../assets/vendor/codemirror/dracula.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-<script src="../assets/vendor/codemirror/codemirror.min.js" defer></script><script src="../assets/vendor/codemirror/sql.min.js" defer></script><script src="../assets/vendor/codemirror/xml.min.js" defer></script><script src="../assets/vendor/codemirror/javascript.min.js" defer></script><script src="../assets/vendor/codemirror/css.min.js" defer></script><script src="../assets/vendor/codemirror/htmlmixed.min.js" defer></script><script src="../assets/vendor/codemirror/clike.min.js" defer></script><script src="../assets/vendor/codemirror/php.min.js" defer></script><script src="../assets/lab-engine.js" defer></script>
+<script src="../assets/vendor/codemirror/codemirror.min.js" defer></script><script src="../assets/vendor/codemirror/sql.min.js" defer></script><script src="../assets/vendor/codemirror/xml.min.js" defer></script><script src="../assets/vendor/codemirror/javascript.min.js" defer></script><script src="../assets/vendor/codemirror/css.min.js" defer></script><script src="../assets/vendor/codemirror/htmlmixed.min.js" defer></script><script src="../assets/vendor/codemirror/clike.min.js" defer></script><script src="../assets/vendor/codemirror/php.min.js" defer></script><script src="../assets/lab-engine.js?v=20261224" defer></script>
 </head><body class="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
@@ -35,8 +35,8 @@
 <main id="main">
 <header class="page-head">
   <p class="eyebrow">Interactive Playground · Session 01 · Powered by CodeMirror</p>
-  <h1>Fix PHP Variable Interpolation, Escaping &amp; Sold-Out Edge Case</h1>
-  <p class="lead">Trace the Browser → Web Server → PHP → HTML lifecycle, master core PHP 8.2+ syntax &amp; safe escaping, debug localhost setup, and initialize your Final Project Git repository.</p>
+  <h1>Sửa 4 lỗi trên trang CineClub — echo, biến, chuỗi, hằng số (Ch.1)</h1>
+  <p class="lead">Buổi 1: hiểu PHP chạy ở đâu, dựng môi trường localhost, và viết trang PHP đầu tiên bằng echo, biến, chuỗi, số, hằng số (Ullman Ch.1).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-01.html">Session Hub</a><a href="../ebook/01-introduction-to-php.html">Read (Ebook)</a><a href="../slides/01-introduction-to-php.html">Present (Slides)</a><a href="../labs/session-01.html" class="is-current" aria-current="page">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-01/homework.html">Submit (HW01)</a></nav>
 <div data-lab-src="../data/labs/s01.json" data-asset-base="../assets" data-data-base="../data">

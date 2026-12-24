@@ -34,17 +34,17 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW07</span></nav>
 <main id="main">
 <header class="page-head">
-  <p class="eyebrow">HW07 · Module 07 · Intensive Week 2 (Meetings 4–6 · 12 periods)</p>
+  <p class="eyebrow">HW07 · Module 07 · Intensive Week 3 (Meetings 7–9 · 4 periods each)</p>
   <h1>HW07: Multi-Table Reporting, Empty-Entity Preservation &amp; Transaction Integrity</h1>
   <p class="lead">Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.</p>
-  <div class="head-meta"><span class="chip">🏆 Week 2 Graded Milestone · OBS Video Required (2–3 min)</span></div>
+  <div class="head-meta"><span class="chip">🏆 Week 3 Graded Milestone · OBS Video Required (2–3 min)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-07.html">Session Hub</a><a href="../../ebook/07-advanced-sql.html">Read (Ebook)</a><a href="../../slides/07-advanced-sql.html">Present (Slides)</a><a href="../../labs/session-07.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-07/homework.html" class="is-current" aria-current="page">Submit (HW07)</a></nav>
 
 <div data-session-personalized="S07"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW07):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 2)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> S08 Midterm Review &amp; Prototype/DB Snapshot</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW07):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 3)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> S08 Midterm Review &amp; Prototype/DB Snapshot</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
   <p>Your Final Project database is now normalized to 3NF (S06). Real users need management reports that span multiple tables without silently dropping unused entities or double-counting rows, plus transactional protection for multi-step writes.</p>
@@ -75,7 +75,7 @@
   <p><strong>Definition of Done:</strong> All queries import and run cleanly on a fresh MySQL/MariaDB database, tests/HW07.md documents expected vs actual rows, OBS video (3–5 min) demonstrates both the empty-parent test and transaction rollback, and tag `hw07-teamXX-x-v1` is pushed.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 2 Milestone (<strong>HW07</strong>) so you only record 4 concise videos across the entire course.</p>
+  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 3 Milestone (<strong>HW07</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
     <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Queries run on happy path, but empty parent disappears, COUNT(*) miscounts, or transaction rollback is untested.</td><td>All 3 reports (incl. zero-activity LEFT JOIN, GROUP BY/HAVING, fan-out-safe CTE/subquery) and transaction test pass on MySQL 8.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean SQL formatting, ONLY_FULL_GROUP_BY compliant, clear explanation of ON vs WHERE and ACID choices in README.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW07.md includes input seed state, expected vs actual tables, and exact mysql CLI repro commands.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest submissions/HW07/member-X.json, and pushed tag hw07-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo runs queries live, proves empty parent = 0, shows transaction rollback, explains own SQL &amp; limits.</td></tr></tbody>
@@ -83,7 +83,7 @@
 
   <h2>8. Concise OBS / YouTube Walkthrough (2–3 Minutes · Week Milestone Only)</h2>
   <ol>
-    <li><strong>Keep it short &amp; focused (2–3 min, English, no face required):</strong> One combined demo covering your Week 2 work—no need to record separate videos for every session!</li>
+    <li><strong>Keep it short &amp; focused (2–3 min, English, no face required):</strong> One combined demo covering your Week 3 work—no need to record separate videos for every session!</li>
     <li>Follow 4 crisp chapters: <strong>00:00 Goal</strong> → <strong>00:25 Live Working Demo</strong> → <strong>01:20 Edge Case / Error Handled</strong> → <strong>02:00 Your Owned Code &amp; Known Limits</strong>.</li>
     <li>Upload as <strong>Unlisted</strong> on YouTube and test playback in an incognito window. Never commit raw `.mp4` files to Git.</li>
   </ol>
