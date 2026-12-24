@@ -428,11 +428,11 @@
         runBtn.disabled = true;
         stopBtn.hidden = false;
         statusEl.textContent = "Running PHP in isolated WebAssembly worker…";
-        activeWorker = new Worker(assetBase + "/php-worker.js", { type: "module" });
+        activeWorker = new Worker(assetBase + "/php-worker.js?v=20261224", { type: "module" });
         timeoutId = setTimeout(function () {
           cleanupWorker();
-          outputEl.innerHTML = predBanner + '<div class="notice"><p><strong>Timeout (20s):</strong> PHP 8.3 WebAssembly boot/run timed out. For offline use, click <strong>Download file</strong> and run <code>php ' + esc(lab.filename || "lab.php") + "</code> locally.</p></div>";
-        }, 20000);
+          outputEl.innerHTML = predBanner + '<div class="notice"><p><strong>Timeout (60s):</strong> PHP 8.3 WebAssembly boot/run timed out — the first run downloads the runtime, so a slow connection can exceed this. For offline use, click <strong>Download file</strong> and run <code>php ' + esc(lab.filename || "lab.php") + "</code> locally.</p></div>";
+        }, 60000);
         activeWorker.onmessage = function (ev) {
           var res = ev.data || {};
           var ms = Math.round(performance.now() - started);
