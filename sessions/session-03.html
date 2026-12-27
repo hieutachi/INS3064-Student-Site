@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 3: Creating Dynamic Web Sites — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.">
+<meta name="description" content="Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 
-<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
 
 </head><body class="">
@@ -36,10 +36,11 @@
 <header class="page-head">
   <p class="eyebrow">Module 03 of 15 · Intensive Week 1 (Meetings 1–3 · 4 periods each) · Ullman 5e Ch. 3</p>
   <h1>Creating Dynamic Web Sites</h1>
-  <p class="lead">Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.</p>
+  <p class="lead">Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../labs/session-03.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-03/homework.html">Submit (HW03)</a></nav>
-<div class="foundation-pill" style="margin-bottom:1rem"><span>🌱 Chưa học HTML/CSS/JS? / New to HTML/CSS/JS?</span> <a href="../foundations/html-for-php.html#html-forms">New to HTML `&lt;form&gt;`, `&lt;label&gt;`, or CSS layout? Open Web Basics →</a></div>
+<div class="foundation-pill" style="margin-bottom:1rem"><span>🌱 Chưa học HTML/CSS/JS? / New to HTML/CSS/JS?</span> <a href="../foundations/html-for-php.html#html-forms">Chưa quen thẻ form, label, name hay CSS 360px? Mở Web Basics (10 phút) →</a></div>
+<div class="foundation-pill" style="margin-bottom:1rem"><span>📦 Bộ ví dụ chạy ngay (XAMPP / php -S):</span> <a href="../downloads/ins3064-s03-examples.zip" download>Tải ins3064-s03-examples.zip (13 file mẫu cineclub_s03 chạy ngay: S01 → S02 → GET/POST/PRG + README/HW03) ↓</a></div>
 <div class="head-meta">
   <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
   <span class="chip">Syllabus: 2L/1P</span>
@@ -51,17 +52,17 @@
   <div class="session-detail-lead">
     <p class="eyebrow">Four Questions Answered</p>
     <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Forms are where real users interact with your web app. Poor labels, wiped-out inputs after an error, or missing validation frustrate users—and echoing unescaped form data opens immediate XSS attacks.</p>
+    <p>Form là cửa ngõ dữ liệu thật đầu tiên từ người dùng vào ứng dụng (kết nối thẳng vào mảng &amp; hàm S02). Chưa học HTML/CSS/JS tiên quyết cũng không sao: buổi này đóng gói đủ bộ &lt;form&gt;, &lt;label for&gt;, name ↔ $_POST, sticky form, thoát XSS và khởi tạo Git để chốt trọn vẹn Tuần 1 (HW03).</p>
   </div>
   <dl class="session-detail-list">
     <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
     <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Fix Accessible Form Labels, Range Validation &amp; XSS-Safe Rendering (<a href="../labs/session-03.html">Open Lab</a>)</dd></div>
+    <div><dt>Interactive Lab</dt><dd>Sửa 3 lỗi form: &lt;label for&gt;, chặn seats ngoài 1–4 &amp; diệt XSS bằng textContent (<a href="../labs/session-03.html">Open Lab</a>)</dd></div>
     <div><dt>Deliverable Load</dt><dd>Week 1 Graded Milestone · ~2–2.5h + 2–3 min OBS</dd></div>
   </dl>
   <div class="session-objectives">
     <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Choose HTTP GET for safe, bookmarkable reads/searches and POST for state-changing submissions.</li><li>Design a responsive form with explicit &lt;label for&gt;, aria-describedby error messages, and sticky values.</li><li>Validate all inputs on the server in PHP (never trusting HTML5 required/min attributes alone).</li><li>Escape every reflected user value with htmlspecialchars() to block reflected XSS.</li></ul>
+    <ul><li>Chọn đúng HTTP GET (tìm/lọc, bookmark được) và POST (đặt/tạo/sửa/xoá) kèm header(&#x27;Location: ...&#x27;, true, 303); exit; (PRG).</li><li>Dựng form responsive 360px có &lt;label for&gt;, name khớp $_POST[...], aria-invalid, aria-describedby, role=&quot;alert&quot; và giữ giá trị hợp lệ (sticky, trừ password).</li><li>Validate 100% trên server PHP bằng trim(), mb_strlen(), filter_var() với === false (tránh bẫy &#x27;0&#x27;) và nối trực tiếp hàm quy tắc S02.</li><li>Chống Reflected XSS bằng e() (htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)) trên cả trang danh sách S02, sticky input lẫn trang xác nhận da_dat.php.</li><li>Khởi tạo repo Git chung + .gitignore + README.md project charter và nộp Mốc OBS đầu tiên (HW03: 1 video 2–3 phút phủ S01–S03) qua quy trình 2 commit + tag.</li></ul>
   </div>
 </section>
 
@@ -71,10 +72,10 @@
   <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
   <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
   <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Sketch a 3-step user flow on paper for your Final Project&#x27;s primary form and read Chapter 03 Core sections.</p><a class="button-link primary" href="../ebook/03-dynamic-websites-and-forms.html">Open Chapter 03 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (GET vs POST, Post-Redirect-Get, accessible error UX, XSS demo) + 1h Practice fixing a broken form in the sandboxed web lab.</p><a class="button-link" href="../slides/03-dynamic-websites-and-forms.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S03 Sandboxed Form UX Lab and build the responsive prototype form for your chosen Final Project topic.</p><a class="button-link primary" href="../labs/session-03.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Week 1 Graded Milestone · ~2–2.5h + 2–3 min OBS</span><h3>🏆 Weekly Milestone 1 (HW03) · 2–3 min OBS Demo</h3><p>Design a user flow and responsive HTML5 + PHP form for your Final Project&#x27;s core workflow with sticky inputs, clear inline errors, server-side validation, and XSS escaping.</p><a class="button-link primary" href="../homework/session-03/homework.html">Open Task & Git Manifest</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Chưa học HTML/CSS/JS? Đọc nhanh 10 phút trang Web Basics (foundations/html-for-php.html#html-forms). Chạy lại danh_sach.php của S02 và tải sẵn bộ ví dụ downloads/ins3064-s03-examples.zip.</p><a class="button-link primary" href="../ebook/03-dynamic-websites-and-forms.html">Open Chapter 03 (Quick Read)</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2 tiết lý thuyết (HTML form ↔ PHP, GET vs POST, validation &amp; bẫy &#x27;0&#x27;, XSS e(), PRG) + 1 tiết thực hành (Lab S03 + chạy bộ ví dụ cineclub_s03) + 1 tiết đệm (init Git + README charter + quay thử/lên kịch bản OBS HW03).</p><a class="button-link" href="../slides/03-dynamic-websites-and-forms.html">Open 16:9 Reveal.js Deck</a></li>
+    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Hoàn tất Lab S03, thay mảng/form bằng đề tài của nhóm, chạy đủ 7 ca trong tests/HW03.md, quay 1 video OBS 2–3 phút (S01 → S02 → S03) và push 2 commit + tag hw03-teamXX-x-v1.</p><a class="button-link primary" href="../labs/session-03.html">Launch CodeMirror Lab</a></li>
+    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Week 1 Graded Milestone · ~2–2.5h + 2–3 min OBS</span><h3>🏆 Weekly Milestone 1 (HW03) · 2–3 min OBS Demo</h3><p>Chốt Tuần 1 (S01–S03): repo Git chung + README charter + storyboard 4 khung + form POST sticky/escaped gọi lại hàm quy tắc S02 + 1 video OBS 2–3 phút (Unlisted) + tag hw03-teamXX-x-v1.</p><a class="button-link primary" href="../homework/session-03/homework.html">Open Task & Git Manifest</a></li>
   </ol>
 </section>
 
@@ -83,8 +84,8 @@
   <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
   <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
   <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="03-1"><span>I can explain why HTML5 client validation is for UX convenience while PHP server validation is mandatory for integrity.</span></label>
-    <label><input type="checkbox" data-study-check="03-2"><span>I can make a form sticky on validation error without introducing a reflected XSS vulnerability.</span></label>
+    <label><input type="checkbox" data-study-check="03-1"><span>Giải thích được vì sao HTML5 required/max chỉ để tiện cho người dùng, còn PHP server validation và htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;) là bắt buộc.</span></label>
+    <label><input type="checkbox" data-study-check="03-2"><span>Tự chạy được luồng POST → validate → sticky (hoặc 303 PRG) và giải thích quy trình Git 2 commit + tag hw03-teamXX-x-v1.</span></label>
   </div>
   <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
 </section>

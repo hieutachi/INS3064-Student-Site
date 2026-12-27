@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW03: User Flow, Responsive Form Prototype, Dual Validation &amp; Escaping — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Design a user flow and responsive HTML5 + PHP form for your Final Project&#x27;s core workflow with sticky inputs, clear inline errors, server-side validation, and XSS escaping.">
+<title>HW03: Mốc OBS Tuần 1 (HW03): Form động, Validation, XSS, PRG &amp; Git Charter — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Chốt Tuần 1 (S01–S03): repo Git chung + README charter + storyboard 4 khung + form POST sticky/escaped gọi lại hàm quy tắc S02 + 1 video OBS 2–3 phút (Unlisted) + tag hw03-teamXX-x-v1.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 
-<link rel="stylesheet" href="../../assets/upgrade.css?v=20261221">
+<link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
 
 </head><body class="reading-page">
@@ -35,8 +35,8 @@
 <main id="main">
 <header class="page-head">
   <p class="eyebrow">HW03 · Module 03 · Intensive Week 1 (Meetings 1–3 · 4 periods each)</p>
-  <h1>HW03: User Flow, Responsive Form Prototype, Dual Validation &amp; Escaping</h1>
-  <p class="lead">Design a user flow and responsive HTML5 + PHP form for your Final Project&#x27;s core workflow with sticky inputs, clear inline errors, server-side validation, and XSS escaping.</p>
+  <h1>HW03: Mốc OBS Tuần 1 (HW03): Form động, Validation, XSS, PRG &amp; Git Charter</h1>
+  <p class="lead">Chốt Tuần 1 (S01–S03): repo Git chung + README charter + storyboard 4 khung + form POST sticky/escaped gọi lại hàm quy tắc S02 + 1 video OBS 2–3 phút (Unlisted) + tag hw03-teamXX-x-v1.</p>
   <div class="head-meta"><span class="chip">🏆 Week 1 Graded Milestone · OBS Video Required (2–3 min)</span></div>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-03.html">Session Hub</a><a href="../../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../../labs/session-03.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-03/homework.html" class="is-current" aria-current="page">Submit (HW03)</a></nav>
@@ -44,41 +44,41 @@
 <div data-session-personalized="S03"></div>
 
 <article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW03):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 1)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW04 · MySQL Schema, Media Metadata &amp; Seed Script</p></blockquote>
+  <blockquote class="quote"><p><strong>Intensive Load (HW03):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 1)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW04 · MySQL Schema, Media Metadata &amp; Seed Script (Tuần 2 · Không quay OBS)</p></blockquote>
 
   <h2>1. Context &amp; Objectives</h2>
-  <p>Your Final Project needs a clear user flow and responsive form prototype before connecting to MySQL so users can submit valid data and recover cleanly from mistakes.</p>
-  <ul><li>Draw a 4-state user flow storyboard for your topic&#x27;s primary workflow.</li><li>Build a responsive HTML5 + PHP sticky form with dual validation (JS + PHP).</li><li>Prove XSS payloads are escaped safely on output.</li></ul>
+  <p>HW03 là Mốc OBS đầu tiên (Tuần 1) gom cả 3 buổi S01–S03. Mục tiêu: repo Git chung chạy được với README charter, form POST sticky + escape XSS + PRG gọi lại hàm quy tắc S02, và 1 video OBS 2–3 phút Unlisted.</p>
+  <ul><li>Khởi tạo repo Git chung của nhóm kèm .gitignore và README.md project charter (chốt đề tài từ 15 đề tài chính thức, actors, 3 quy tắc, bảng dự kiến).</li><li>Vẽ storyboard 4 khung trong docs/user-flow.md và dựng form POST responsive 360px có &lt;label for&gt;, aria-describedby, sticky (trừ password) và PRG 303.</li><li>Validate phía PHP (trim, filter_var với === false, nối hàm S02) và thoát XSS bằng htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</li><li>Nộp theo quy trình 2 commit + tag hw03-teamXX-x-v1 kèm 1 video OBS 2–3 phút phủ S01 → S02 → S03.</li></ul>
 
   <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Reuse your S02 domain-rule function inside the form&#x27;s POST handler.</p>
-  <p><strong>Behind from the previous meeting?</strong> Start from a single `public/create_item.php` file implementing GET display + POST validation.</p>
+  <p>Tải bộ mẫu chạy ngay downloads/ins3064-s03-examples.zip (gồm sẵn src/helpers.php, views/, assets/style.css, tim_kiem.php, dat_suat.php, da_dat.php, .gitignore, README.md, docs/user-flow.md, tests/HW03.md) rồi đổi sang đề tài nhóm bạn!</p>
+  <p><strong>Behind from the previous meeting?</strong> Lỡ chưa kịp làm S01/S02? Giải nén thẳng ins3064-s03-examples.zip vào htdocs/&lt;nhom&gt;/, sửa dữ liệu trong du_lieu_mau() và quy tắc trong quyet_dinh_suat() theo đề tài của nhóm là bắt kịp ngay cả Tuần 1!</p>
 
   <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
   <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>Include a 4-frame user flow / wireframe (PNG/SVG/Markdown) in `docs/user-flow.md`.</li><li>Build a responsive POST form with `&lt;label for&gt;`, `aria-describedby` errors, and sticky escaped values.</li><li>Validate all fields server-side in PHP (using `filter_var` and your S02 rule) and escape all reflected output with `htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)`.</li></ul>
+  <ul><li>Repo Git có .gitignore (chặn .env, config.local.php, *.mp4) + README.md charter (mã đề tài, thành viên, actors, 3 quy tắc, ≥3 bảng dự kiến/thành viên).</li><li>docs/user-flow.md: storyboard 4 khung (Browse → Form → Error Recovery → Confirmation).</li><li>dat_suat.php (hoặc tên theo đề tài): form POST có &lt;label for&gt;, aria-invalid, aria-describedby, role=&quot;alert&quot;, giữ giá trị sticky (không password), validate server (=== false), gọi lại hàm S02 và redirect PRG 303 sang trang xác nhận.</li><li>Mọi output từ $_GET, $_POST và mảng dữ liệu đều đi qua e() (htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)).</li><li>tests/HW03.md: ghi đủ 7 ca (happy path, sticky, DevTools bypass, quy tắc S02, bẫy &#x27;0&#x27;, XSS &lt;img src=x onerror=alert(1)&gt;, mobile 360px).</li><li>1 video OBS 2–3 phút (Unlisted) phủ trọn Tuần 1: 00:00 Mục tiêu → 00:25 Demo sống S01/S02/S03 → 01:20 DevTools bypass + XSS + 360px → 02:00 Code sở hữu &amp; SHA.</li></ul>
   <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Implement Post-Redirect-Get (PRG) confirmation state.</li><li>Test keyboard-only Tab navigation and 360px mobile layout.</li></ul>
+  <ul><li>Thêm trang tim_kiem.php dùng GET để lọc danh sách và bookmark URL.</li><li>Kiểm tra điều hướng hoàn toàn bằng bàn phím (Tab / Shift+Tab / Enter) và quay nhanh vào OBS.</li></ul>
 
   <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Each member designs and validates the main Create/Submit form for one of their owned tables.</p>
-  <ul><li><code>docs/user-flow.md</code></li><li><code>public/form.php</code></li><li><code>tests/HW03.md</code></li><li><code>submissions/HW03/member-&lt;X&gt;.json</code></li></ul>
+  <p>Cả nhóm dùng chung 1 repo Git + README charter; mỗi thành viên tự dựng và đứng tên 1 form nhập liệu chính cho một trong các bảng mình phụ trách + file submissions/HW03/member-&lt;X&gt;.json riêng.</p>
+  <ul><li><code>.gitignore</code></li><li><code>README.md</code></li><li><code>docs/user-flow.md</code></li><li><code>src/helpers.php</code></li><li><code>dat_suat.php (hoặc form.php của đề tài)</code></li><li><code>da_dat.php</code></li><li><code>tests/HW03.md</code></li><li><code>submissions/HW03/member-&lt;X&gt;.json</code></li></ul>
 
   <h2>5. Verification Tests (Given / When / Then)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>User submits form with 1 invalid field and 2 valid fields</td><td>POST handler responds</td><td>Valid fields stay sticky and invalid field shows a specific inline error</td></tr><tr><td><code>GWT-2</code></td><td>User submits `&lt;script&gt;alert(1)&lt;/script&gt;` in text input</td><td>Form re-renders or confirms</td><td>Script tags appear as harmless literal text, never executed</td></tr><tr><td><code>GWT-3</code></td><td>Viewport resized to 360px mobile width</td><td>Inspecting form</td><td>Zero horizontal overflow and all labels/buttons remain readable</td></tr></tbody>
+    <tbody><tr><td><code>GWT-1</code></td><td>Điền 1 ô sai + 2 ô đúng trên form POST</td><td>Server phản hồi</td><td>2 ô đúng giữ nguyên sticky, ô sai hiện lỗi cụ thể bên dưới với aria-describedby</td></tr><tr><td><code>GWT-2</code></td><td>Xoá required/max bằng DevTools và gửi seats=99 hoặc seats=0</td><td>PHP validate server-side</td><td>Bị chặn nhờ filter_var(..., FILTER_VALIDATE_INT) === false và hiện lỗi 1–4</td></tr><tr><td><code>GWT-3</code></td><td>Nhập &lt;img src=x onerror=alert(1)&gt; vào ô text hoặc URL trang da_dat.php</td><td>Trang render lại / xác nhận</td><td>0 popup JS; hiển thị nguyên chuỗi văn bản đã escape bằng e()</td></tr><tr><td><code>GWT-4</code></td><td>Bấm Submit hợp lệ rồi bấm F5 ở trang xác nhận</td><td>PRG 303 hoạt động đúng</td><td>Không hiện hộp thoại gửi lại POST</td></tr><tr><td><code>GWT-5</code></td><td>Màn hình 360×800px trên DevTools</td><td>Cuộn và thao tác form</td><td>Không cuộn ngang, label rõ và nút bấm cao tối thiểu 44px</td></tr></tbody>
   </table></div>
 
   <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Relying only on HTML5 required/min without PHP server checks.</li><li>Forgetting ENT_QUOTES in htmlspecialchars().</li><li>Using placeholder instead of &lt;label&gt;.</li></ul>
-  <p><strong>Definition of Done:</strong> User flow + responsive sticky PHP form pass valid, invalid, and XSS tests at 360px &amp; desktop; OBS demo shows DevTools bypass caught by PHP; tag `hw03-teamXX-x-v1` pushed.</p>
+  <ul><li>Chỉ đặt required/max=&quot;4&quot; ở HTML mà quên validate lại bằng PHP.</li><li>Quên ENT_QUOTES trong htmlspecialchars() hoặc quên escape trên trang da_dat.php.</li><li>Đặt echo hoặc thẻ HTML trước header(&#x27;Location: ...&#x27;) gây lỗi headers already sent.</li><li>Dùng !filter_var($val, FILTER_VALIDATE_INT) làm số &#x27;0&#x27; bị xử lý nhầm.</li><li>Commit thẳng file .mp4 vào Git hoặc để video YouTube ở chế độ Private khiến giảng viên không mở được.</li></ul>
+  <p><strong>Definition of Done:</strong> Repo Git sạch (không .env, không .mp4) + README charter + form POST sticky/escaped/PRG đạt 5 GWT trên localhost (desktop &amp; 360px) + 7 ca trong tests/HW03.md + 1 OBS 2–3 phút Unlisted mở được ở tab ẩn danh + tag hw03-teamXX-x-v1 đã push.</p>
 
   <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
   <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 1 Milestone (<strong>HW03</strong>) so you only record 4 concise videos across the entire course.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Form submits on happy path but loses sticky values, misses PHP server check, or lacks accessible labels.</td><td>Responsive sticky form with dual validation, XSS escaping, and 4-frame user flow works on desktop &amp; 360px.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean semantic HTML, thoughtful UX copy, clear explanation of GET vs POST and escaping.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW03.md documents valid, invalid/bypass, XSS payload, and mobile 360px checks.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw03-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo shows valid submit, DevTools bypass caught by PHP, XSS neutralized, and mobile view.</td></tr></tbody>
+    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Form chạy happy path nhưng mất sticky, thiếu validate PHP, thiếu escape XSS hoặc chưa có PRG.</td><td>Form POST sticky/escaped/PRG nối đúng hàm S02, hoạt động chuẩn ở desktop &amp; 360px, kèm README charter và storyboard.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Tách gọn helpers.php/views/, HTML semantic có label + aria, giải thích rõ GET/POST, === false và ENT_QUOTES.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW03.md ghi đủ 7 ca (valid, sticky, DevTools bypass, S02 rule, &#x27;0&#x27;, XSS, 360px) với expected vs actual.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Repo có .gitignore sạch, đủ 40 ký tự sourceCommit SHA, Commit 2 manifest và tag hw03-teamXX-x-v1 đã push.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>1 video OBS 2–3 phút Unlisted (phủ S01→S02→S03), demo trực tiếp DevTools bypass + XSS + 360px, không chỉ đọc code.</td></tr></tbody>
   </table></div>
 
   <h2>8. Concise OBS / YouTube Walkthrough (2–3 Minutes · Week Milestone Only)</h2>

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 3: Creating Dynamic Web Sites — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.">
+<meta name="description" content="Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
-<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js" defer></script>
+<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js?v=20261228b" defer></script>
 </head><body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
@@ -36,7 +36,7 @@
 <header class="page-head">
   <p class="eyebrow">Chapter 03 · Ebook · Ullman 5e Ch. 3</p>
   <h1>Creating Dynamic Web Sites</h1>
-  <p class="lead">Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.</p>
+  <p class="lead">Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html">Session Hub</a><a href="../ebook/03-dynamic-websites-and-forms.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../labs/session-03.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-03/homework.html">Submit (HW03)</a></nav>
 
@@ -52,8 +52,8 @@
 
 <div class="reading-layout">
   <details class="toc" data-toc open>
-    <summary><span class="toc-title">On this page</span><span class="toc-count">7 sections</span></summary>
-    <ol><li class="depth-2"><a href="#get-vs-post">GET vs POST: Match the HTTP Method to the User&#x27;s Intent</a></li><li class="depth-2"><a href="#accessible-sticky-forms">Accessible Form UX: Labels, Sticky Values, and Helpful Errors (LO1, LO2)</a></li><li class="depth-2"><a href="#dual-validation-and-xss">Why Client Validation Alone Fails &amp; How Escaping Stops XSS</a></li><li class="depth-2"><a href="#storyboard-and-responsive">Storyboarding User Flows &amp; Responsive Mobile Layout (LO1, LO3)</a></li>
+    <summary><span class="toc-title">On this page</span><span class="toc-count">9 sections</span></summary>
+    <ol><li class="depth-2"><a href="#roadmap-and-pack">1. Hướng dẫn đọc học Buổi 3 &amp; Bộ ví dụ tải về chạy ngay (Tiến độ Tuần 1)</a></li><li class="depth-2"><a href="#get-vs-post">2. GET vs POST &amp; Mô hình PRG (Post-Redirect-Get)</a></li><li class="depth-2"><a href="#accessible-sticky-forms">3. HTML Form cho người mới + Sticky Input &amp; Truy cập dễ (LO1, LO2)</a></li><li class="depth-2"><a href="#dual-validation-and-xss">4. Validation Server, Bẫy &#x27;0&#x27;, Hàm S02 &amp; Chống XSS bằng e() (LO4, LO5)</a></li><li class="depth-2"><a href="#debugging-and-layout">5. Sổ tay sửa lỗi Buổi 3 &amp; Bố cục Mobile 360px (LO1, LO3)</a></li><li class="depth-2"><a href="#git-and-obs-milestone">6. Git 2 Commit + README Charter + Kịch bản OBS Mốc 1 (HW03)</a></li>
       <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
       <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
       <li class="depth-2"><a href="#references">Official References</a></li>
@@ -64,67 +64,377 @@
       <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
       <div class="callout-body">
         <div class="scenario-grid">
-          <div class="scenario-box"><strong>📌 Scenario</strong><p>A CineClub member fills out an 8-field screening reservation form on mobile, forgets to pick a time slot, and clicks Submit. The page reloads with a generic red &#x27;Invalid input!&#x27; at the top—and erases all 7 fields they already typed. Worse, typing `&lt;b&gt;test&lt;/b&gt;` in the name field renders bold HTML inside the page.</p></div>
-          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>The form omitted `&lt;label for&gt;` associations, did not preserve valid values on error (non-sticky), relied only on client-side `required`, and echoed `$_POST[&#x27;name&#x27;]` directly without `htmlspecialchars()`.</p></div>
+          <div class="scenario-box"><strong>📌 Scenario</strong><p>Một thành viên CineClub điền form đặt suất 8 ô trên điện thoại 360px, quên chọn khung giờ rồi bấm Gửi. Trang tải lại với dòng chữ đỏ chung chung &#x27;Dữ liệu sai!&#x27; và xoá sạch 7 ô vừa gõ. Tệ hơn, gõ &lt;b&gt;test&lt;/b&gt; hoặc &lt;img src=x onerror=alert(1)&gt; vào ô Họ tên làm trình duyệt thực thi HTML/JS ngay giữa trang!</p></div>
+          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>Form thiếu &lt;label for&gt;, không đổ lại giá trị hợp lệ (non-sticky), tin tưởng duy nhất required/max=&quot;4&quot; ở phía trình duyệt, so sánh !filter_var(...) làm số &#x27;0&#x27; báo lỗi sai, và echo $_POST[&#x27;name&#x27;] trực tiếp không qua htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</p></div>
         </div>
-        <ul class="obj-chips"><li>Choose HTTP GET for safe, bookmarkable reads/searches and POST for state-changing submissions.</li><li>Design a responsive form with explicit &lt;label for&gt;, aria-describedby error messages, and sticky values.</li><li>Validate all inputs on the server in PHP (never trusting HTML5 required/min attributes alone).</li><li>Escape every reflected user value with htmlspecialchars() to block reflected XSS.</li></ul>
+        <ul class="obj-chips"><li>Chọn đúng HTTP GET (tìm/lọc, bookmark được) và POST (đặt/tạo/sửa/xoá) kèm header(&#x27;Location: ...&#x27;, true, 303); exit; (PRG).</li><li>Dựng form responsive 360px có &lt;label for&gt;, name khớp $_POST[...], aria-invalid, aria-describedby, role=&quot;alert&quot; và giữ giá trị hợp lệ (sticky, trừ password).</li><li>Validate 100% trên server PHP bằng trim(), mb_strlen(), filter_var() với === false (tránh bẫy &#x27;0&#x27;) và nối trực tiếp hàm quy tắc S02.</li><li>Chống Reflected XSS bằng e() (htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)) trên cả trang danh sách S02, sticky input lẫn trang xác nhận da_dat.php.</li><li>Khởi tạo repo Git chung + .gitignore + README.md project charter và nộp Mốc OBS đầu tiên (HW03: 1 video 2–3 phút phủ S01–S03) qua quy trình 2 commit + tag.</li></ul>
       </div>
     </aside>
 
     <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
-      
-      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Safe Form Submission &amp; Post-Redirect-Get (PRG)" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Safe Form Submission &amp; Post-Redirect-Get (PRG)</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. GET Form</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Accessible labels</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Client Hint</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Fast UX feedback</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. POST to PHP</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Server validation</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Errors?</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Sticky + escaped</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Valid -&gt; PRG</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">303 Redirect -&gt; GET</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Validate on both sides; escape every reflected value with htmlspecialchars().</text></svg></div>
-      <div class="visual-demo-card"><div class="visual-demo-head"><strong>HTTP Method &amp; Form Safety Matrix (GET vs POST + Escaping)</strong><span class="chip">S03 Form Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Action</th><th>HTTP Method</th><th>Why?</th><th>After Success</th><th>XSS Defense</th></tr></thead><tbody><tr><td>Search / Filter films</td><td><span class="v-pill is-info">GET</span></td><td>Bookmarkable URL, safe read</td><td>Render filtered list</td><td>htmlspecialchars()</td></tr><tr><td>Reserve / Create record</td><td><span class="v-pill is-good">POST</span></td><td>Mutates server state</td><td>PRG 303 Redirect</td><td>Validate + escape sticky</td></tr><tr><td>Delete / Cancel item</td><td><span class="v-pill is-good">POST</span></td><td>Prevents accidental GET link</td><td>PRG + confirm</td><td>CSRF (S14) + RBAC (S13)</td></tr></tbody></table></div></div>
+      <div class="mermaid-wrap"><div class="mermaid">sequenceDiagram
+    autonumber
+    participant B as Trinh duyet (360px / Desktop)
+    participant P as PHP Server (dat_suat.php)
+    participant C as Trang xac nhan (da_dat.php)
+    B-&gt;&gt;P: GET /dat_suat.php
+    P--&gt;&gt;B: Tra HTML form rong (co label for va name)
+    B-&gt;&gt;P: POST /dat_suat.php (du lieu trong body)
+    Note over P: trim() + filter_var() + goi ham S02
+    alt Co loi validation
+        P--&gt;&gt;B: HTTP 200 tra lai form sticky da escape e() + role=alert
+    else Hop le
+        P--&gt;&gt;B: HTTP 303 Redirect sang da_dat.php?name=...&amp;seats=...
+        B-&gt;&gt;C: GET /da_dat.php?...
+        C--&gt;&gt;B: Trang xac nhan an toan (bam F5 khong gui lai POST)
+    end</div></div>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. GET Form</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">label for + name</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Client hint</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">required / max (UX)</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. POST PHP</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">trim + filter_var</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Lỗi / S02?</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Sticky + e() + alert</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Hợp lệ -&gt; PRG</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">303 -&gt; da_dat.php</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Kiểm tra ở server bằng === false; thoát XSS ở mọi nơi bằng htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</text></svg></div>
+      <div class="visual-demo-card"><div class="visual-demo-head"><strong>Ma trận chọn GET / POST, PRG &amp; chống XSS (Buổi 3 · Ullman Ch.3)</strong><span class="chip">S03 Form Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Hành động</th><th>HTTP Method</th><th>Lý do chọn</th><th>Sau khi hợp lệ</th><th>An toàn &amp; XSS</th></tr></thead><tbody><tr><td>Tìm kiếm / lọc phim</td><td><span class="v-pill is-info">GET</span></td><td>Đọc an toàn, URL bookmark &amp; share được</td><td>In lại danh sách lọc</td><td>htmlspecialchars() qua e()</td></tr><tr><td>Đặt suất / tạo bản ghi</td><td><span class="v-pill is-good">POST</span></td><td>Thay đổi dữ liệu server, không lộ URL</td><td>PRG 303 → da_dat.php</td><td>Validate PHP + sticky e()</td></tr><tr><td>Huỷ / xoá bản ghi</td><td><span class="v-pill is-good">POST</span></td><td>Tránh link GET tự kích hoạt khi prefetch</td><td>PRG 303 + xác nhận</td><td>CSRF (S14) + RBAC (S13)</td></tr></tbody></table></div></div>
     </section>
 
-    <section id="get-vs-post" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>GET vs POST: Match the HTTP Method to the User&#x27;s Intent<a class="anchor" href="#get-vs-post" aria-label="Link to GET vs POST: Match the HTTP Method to the User&#x27;s Intent">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Use <code>GET</code> for safe, idempotent reads (search, filters, pagination) where parameters belong in a bookmarkable URL. Use <code>POST</code> for any action that creates, updates, deletes, or submits private data.</div><p>Because <code>GET</code> parameters appear in the query string (<code>?genre=drama&amp;page=2</code>), users can bookmark, share, and refresh search results freely. Conversely, never use <code>GET</code> for logins, bookings, or deletions: query strings leak into browser history and server logs, and web crawlers or browser prefetchers can accidentally trigger <code>GET</code> links.</p><p>After a successful <code>POST</code>, apply the <strong>Post-Redirect-Get (PRG)</strong> pattern: process the submission, then respond with <code>header('Location: success.php'); exit;</code>. That way, pressing Refresh in the browser reloads the confirmation page instead of submitting a duplicate booking.</p><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">PHP · cineclub/public/reserve.php</span><span class="code-meta"><span>PHP 8.2+</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
-declare(strict_types=1);
-function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, &#x27;UTF-8&#x27;); }
+    <section id="roadmap-and-pack" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>1. Hướng dẫn đọc học Buổi 3 &amp; Bộ ví dụ tải về chạy ngay (Tiến độ Tuần 1)<a class="anchor" href="#roadmap-and-pack" aria-label="Link to 1. Hướng dẫn đọc học Buổi 3 &amp; Bộ ví dụ tải về chạy ngay (Tiến độ Tuần 1)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Buổi 3 khép lại toàn bộ <strong>Tuần 1 (S01–S03)</strong> và nhận lại đúng 4 phần đã cố ý dời từ hai buổi trước: <strong>(1) <code>htmlspecialchars()</code> / <code>e()</code></strong> từ S01, <strong>(2) HTML <code>&lt;form&gt;</code> + <code>$_GET</code>/<code>$_POST</code></strong> nối vào hàm S02, <strong>(3) Git init + <code>.gitignore</code> + <code>README.md</code> charter</strong>, và <strong>(4) Mốc video OBS đầu tiên (HW03, 2–3 phút phủ S01–S03)</strong>.</div><p><strong>Thứ tự đọc nhanh (20 phút trước lớp):</strong> (a) Nếu chưa học HTML/CSS/JS, mở <a href="../foundations/html-for-php.html#html-forms">Web Basics: HTML Forms</a> (10′) → (b) Đọc các hộp xanh <code>core</code> của chương này (5′ bằng nút <em>5-Min Quick Read</em>) → (c) Tải bộ ví dụ chạy ngay <a href="../downloads/ins3064-s03-examples.zip" download>ins3064-s03-examples.zip</a>, giải nén vào <code>htdocs/cineclub_s03/</code> và mở <code>http://localhost/cineclub_s03/</code> (hoặc <code>php -S localhost:8000</code>).</p><p><strong>Chuyển tiếp sang Buổi 4 (MySQL):</strong> Hôm nay dữ liệu vẫn nằm tạm trong hàm <code>du_lieu_mau()</code> giống S02. Sang Tuần 2 (Buổi 4), bạn chỉ cần thay mảng mẫu đó bằng bảng MySQL (<code>utf8mb4</code>, <code>InnoDB</code>, <code>schema.sql</code>) mà vẫn giữ nguyên cấu trúc form + validation!</p><figure class="code-block is-code" data-language="bash"><figcaption><span class="code-language">Cấu trúc bộ ví dụ ins3064-s03-examples.zip &amp; lệnh chạy 10 giây</span><span class="code-meta"><span>XAMPP htdocs hoặc PHP 8.x CLI</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-bash">cineclub_s03/
+├── index.php          # S01: localhost + timestamp Asia/Ho_Chi_Minh
+├── danh_sach.php      # S02 nang cap: require_once + escape e() an toan
+├── tim_kiem.php       # S03 (GET): tim kiem phim, URL bookmark duoc
+├── dat_suat.php       # S03 (POST): sticky + validate + rule S02 + PRG
+├── da_dat.php         # S03 (PRG): dich GET, bam F5 khong gui lai POST
+├── src/helpers.php    # e(), dem_cao_diem(), quyet_dinh_suat(), du_lieu_mau()
+├── views/header.php   # Layout HTML5 dung chung (link assets/style.css)
+├── views/footer.php
+├── assets/style.css   # CSS responsive 360px, nut &gt;=44px, WCAG contrast
+├── docs/user-flow.md  # Mau storyboard 4 khung
+├── tests/HW03.md      # Mau test log 7 ca (valid, sticky, bypass, &#x27;0&#x27;, XSS, 360px)
+├── README.md          # Mau Project Charter de tai nhom
+└── .gitignore         # Bo qua config.local.php, .env, *.mp4
+
+# Chay ngay khong can Apache (neu port 80 ban):
+cd cineclub_s03
+php -S localhost:8000
+# Mo trinh duyet: http://localhost:8000/index.php</code></pre></figure><ul class="visual-notes"><li><strong>Ghi chú <code>mbstring</code>:</strong> nếu PHP báo <code>Call to undefined function mb_strlen()</code>, mở file <code>php.ini</code> và bỏ dấu <code>;</code> trước dòng <code>extension=mbstring</code>, sau đó khởi động lại Apache/terminal.</li></ul></section><section id="get-vs-post" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>2. GET vs POST &amp; Mô hình PRG (Post-Redirect-Get)<a class="anchor" href="#get-vs-post" aria-label="Link to 2. GET vs POST &amp; Mô hình PRG (Post-Redirect-Get)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Dùng <code>GET</code> cho thao tác đọc an toàn có thể chia sẻ/bookmark URL (<code>tim_kiem.php?q=Hanoi</code>). Dùng <code>POST</code> cho mọi thao tác thay đổi dữ liệu (đặt suất, tạo mới, sửa, xoá) và trả <strong>303 Redirect</strong> sang trang GET sau khi thành công (PRG).</div><p>Tại sao không dùng <code>GET</code> để đặt chỗ hoặc xoá? Vì tham số nằm lộ liễu trên thanh địa chỉ, lưu vào lịch sử trình duyệt và server log, thậm chí các trình duyệt prefetch có thể tự kích hoạt đường dẫn. Ngược lại, nếu thành công sau <code>POST</code> mà bạn cứ <code>echo</code> trang xác nhận luôn, người dùng bấm <strong>F5 (Refresh)</strong> sẽ gửi lại request POST lần thứ 2 và tạo bản ghi trùng lặp!</p><div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    A["Buoc 1: HTML Form (label + name)"] --> B["Buoc 2: Client check (UX nhanh)"]
+    B --> C["Buoc 3: POST len PHP Server"]
+    C --> D{"Buoc 4: Validate + Rule S02"}
+    D -->|Sai| E["Sticky form + e() + role=alert"]
+    D -->|Dung| F["PRG 303 Redirect -> GET da_dat.php"]
+    E --> A
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#e0e7ff,stroke:#4f46e5,color:#1e1b4b
+    style E fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style F fill:#dcfce7,stroke:#16a34a,color:#14532d</div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 1 · tim_kiem.php (HTTP GET an toàn, bookmark được)</span><span class="code-meta"><span>PHP 8.x · http://localhost:8000/tim_kiem.php?q=Hanoi</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+// tim_kiem.php — Vi du GET: tham so nam tren URL (?q=...), bookmark &amp; share duoc!
+require_once __DIR__ . &#x27;/src/helpers.php&#x27;;
+
+$q = trim((string) ($_GET[&#x27;q&#x27;] ?? &#x27;&#x27;));
+$danh_sach = du_lieu_mau();
+$ket_qua = [];
+
+foreach ($danh_sach as $dk) {
+    if ($q === &#x27;&#x27; || stripos($dk[&#x27;ten&#x27;], $q) !== false || stripos($dk[&#x27;gio&#x27;], $q) !== false) {
+        $ket_qua[] = $dk;
+    }
+}
+
+$pageTitle = &#x27;Tim kiem phim (HTTP GET)&#x27;;
+require_once __DIR__ . &#x27;/views/header.php&#x27;;
+?&gt;
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h1&gt;Tim kiem suat chieu (GET)&lt;/h1&gt;
+  &lt;p class=&quot;muted&quot;&gt;Dung &lt;code&gt;method=&quot;GET&quot;&lt;/code&gt; cho hanh dong doc/loc: URL se hien &lt;code&gt;?q=...&lt;/code&gt; de ban copy hoac F5 thoai mai.&lt;/p&gt;
+  &lt;form method=&quot;GET&quot; action=&quot;tim_kiem.php&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;q&quot;&gt;Tu khoa ten phim hoac gio chieu&lt;/label&gt;
+      &lt;input id=&quot;q&quot; name=&quot;q&quot; type=&quot;search&quot; value=&quot;&lt;?php echo e($q); ?&gt;&quot; placeholder=&quot;Vi du: Hanoi hoac 19:00&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;button class=&quot;btn btn-primary&quot; type=&quot;submit&quot;&gt;Tim kiem&lt;/button&gt;
+      &lt;a class=&quot;btn btn-secondary&quot; href=&quot;tim_kiem.php&quot;&gt;Xoa loc&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;Ket qua (&lt;?php echo count($ket_qua); ?&gt;)&lt;?php if ($q !== &#x27;&#x27;): ?&gt; cho &quot;&lt;?php echo e($q); ?&gt;&quot;&lt;?php endif; ?&gt;&lt;/h2&gt;
+  &lt;?php if ($ket_qua === []): ?&gt;
+    &lt;p class=&quot;alert alert-err&quot; role=&quot;status&quot;&gt;Khong tim thay suat nao phu hop voi &quot;&lt;?php echo e($q); ?&gt;&quot;. Thu xoa loc hoac nhap tu khoa ngan hon.&lt;/p&gt;
+  &lt;?php else: ?&gt;
+    &lt;ul&gt;
+      &lt;?php foreach ($ket_qua as $dk): ?&gt;
+        &lt;li&gt;&lt;strong&gt;&lt;?php echo e($dk[&#x27;ten&#x27;]); ?&gt;&lt;/strong&gt; — &lt;?php echo e($dk[&#x27;gio&#x27;]); ?&gt; (&lt;?php echo $dk[&#x27;trang_thai&#x27;] === &#x27;confirmed&#x27; ? &#x27;&amp;#10003; Con giu&#x27; : &#x27;&amp;#10005; Da huy&#x27;; ?&gt;)&lt;/li&gt;
+      &lt;?php endforeach; ?&gt;
+    &lt;/ul&gt;
+  &lt;?php endif; ?&gt;
+&lt;/section&gt;
+&lt;?php require_once __DIR__ . &#x27;/views/footer.php&#x27;; ?&gt;
+</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">GET /tim_kiem.php?q=Hanoi -&gt; HTTP 200 OK
+Hien thi: Ket qua (1) cho &quot;Hanoi&quot;: Monsoon Over Hanoi — 19:00 (✓ Con giu)
+GET /tim_kiem.php?q=&lt;script&gt;alert(1)&lt;/script&gt; -&gt; Hien nguyen chuoi da escape, 0 popup JS.</pre></div></div></section><section id="accessible-sticky-forms" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>3. HTML Form cho người mới + Sticky Input &amp; Truy cập dễ (LO1, LO2)<a class="anchor" href="#accessible-sticky-forms" aria-label="Link to 3. HTML Form cho người mới + Sticky Input &amp; Truy cập dễ (LO1, LO2)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Trong HTML form, <code>id</code> nối với <code>&lt;label for="..."&gt;</code> (bắt buộc để chạm trúng trên mobile và cho trình đọc màn hình), còn <code>name="..."</code> chính là tên khoá PHP nhận trong <code>$_POST['...']</code>. Mọi ô phải giữ lại dữ liệu đã gõ khi báo lỗi (sticky) — <strong>riêng ô password tuyệt đối KHÔNG làm sticky</strong>!</div><p><code>placeholder</code> không thay thế được <code>&lt;label&gt;</code> vì chữ gợi ý biến mất ngay khi gõ. Đính kèm <code>aria-invalid="true"</code> lên ô bị sai và <code>aria-describedby="err-name"</code> trỏ tới dòng lỗi có <code>role="alert"</code>. Với <code>&lt;textarea&gt;</code>, đặt giá trị sticky ở giữa cặp thẻ <code>&lt;textarea&gt;&lt;?= e($old['note']) ?&gt;&lt;/textarea&gt;</code> (không dùng thuộc tính <code>value</code>).</p><div class="visual-demo-card"><div class="visual-demo-head"><strong>Cầu nối HTML5 → PHP (dành cho sinh viên chưa học INS2053)</strong><span class="chip">HTML ↔ PHP Map</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Thẻ / Thuộc tính HTML</th><th>Vai trò với người dùng</th><th>PHP nhận được gì?</th><th>Lưu ý dễ sai</th></tr></thead><tbody><tr><td>&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;</td><td>Chạm chữ để focus ô nhập, screen reader đọc đúng tên</td><td>Không gửi lên server</td><td><span class="v-pill is-bad">for phải khớp chính xác id</span></td></tr><tr><td>&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;&gt;</td><td>Hiện bàn phím email trên mobile 360px</td><td>$_POST[&#x27;email&#x27;] (luôn là string!)</td><td><span class="v-pill is-bad">Quên name -&gt; PHP không nhận</span></td></tr><tr><td>&lt;select name=&quot;slot&quot;&gt;...&lt;/select&gt;</td><td>Tránh gõ sai khung giờ chiếu</td><td>$_POST[&#x27;slot&#x27;] = value của option</td><td>Vẫn kiểm tra allow-list ở PHP</td></tr><tr><td>&lt;textarea name=&quot;note&quot;&gt;...&lt;/textarea&gt;</td><td>Nhập nhiều dòng ghi chú</td><td>$_POST[&#x27;note&#x27;]</td><td>Sticky đặt giữa thẻ, KHÔNG dùng value=</td></tr><tr><td>&lt;input type=&quot;password&quot; name=&quot;pw&quot;&gt;</td><td>Ẩn ký tự mật khẩu</td><td>$_POST[&#x27;pw&#x27;]</td><td><span class="v-pill is-bad">TUYỆT ĐỐI không làm sticky!</span></td></tr></tbody></table></div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 2 · dat_suat.php (POST + Sticky + Validation + Rule S02 + PRG)</span><span class="code-meta"><span>PHP 8.x · http://localhost:8000/dat_suat.php</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+// dat_suat.php — Vi du POST hoan chinh: sticky + validate server + S02 rule + e() + PRG
+// QUAN TRONG: Moi xu ly POST va header(&#x27;Location: ...&#x27;) phai nam TRUOC moi HTML/echo!
+require_once __DIR__ . &#x27;/src/helpers.php&#x27;;
+
+$SLOTS = [
+    &#x27;09:00&#x27; =&gt; [&#x27;label&#x27; =&gt; &#x27;09:00 · Sang (gio thuong)&#x27;, &#x27;cao_diem&#x27; =&gt; false],
+    &#x27;14:00&#x27; =&gt; [&#x27;label&#x27; =&gt; &#x27;14:00 · Chieu (gio thuong)&#x27;, &#x27;cao_diem&#x27; =&gt; false],
+    &#x27;19:00&#x27; =&gt; [&#x27;label&#x27; =&gt; &#x27;19:00 · Toi (gio cao diem)&#x27;, &#x27;cao_diem&#x27; =&gt; true],
+];
+$GIOI_HAN = 2;
+$danh_sach = du_lieu_mau();
 
 $errors = [];
-$old = [&#x27;name&#x27; =&gt; &#x27;&#x27;, &#x27;email&#x27; =&gt; &#x27;&#x27;, &#x27;seats&#x27; =&gt; &#x27;1&#x27;];
+$old = [
+    &#x27;name&#x27;  =&gt; &#x27;&#x27;,
+    &#x27;email&#x27; =&gt; &#x27;&#x27;,
+    &#x27;slot&#x27;  =&gt; &#x27;09:00&#x27;,
+    &#x27;seats&#x27; =&gt; &#x27;1&#x27;,
+    &#x27;note&#x27;  =&gt; &#x27;&#x27;,
+];
 
 if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
-    $old[&#x27;name&#x27;]  = trim((string)($_POST[&#x27;name&#x27;] ?? &#x27;&#x27;));
-    $old[&#x27;email&#x27;] = trim((string)($_POST[&#x27;email&#x27;] ?? &#x27;&#x27;));
-    $old[&#x27;seats&#x27;] = trim((string)($_POST[&#x27;seats&#x27;] ?? &#x27;1&#x27;));
+    $old[&#x27;name&#x27;]  = trim((string) ($_POST[&#x27;name&#x27;]  ?? &#x27;&#x27;));
+    $old[&#x27;email&#x27;] = trim((string) ($_POST[&#x27;email&#x27;] ?? &#x27;&#x27;));
+    $old[&#x27;slot&#x27;]  = trim((string) ($_POST[&#x27;slot&#x27;]  ?? &#x27;&#x27;));
+    $old[&#x27;seats&#x27;] = trim((string) ($_POST[&#x27;seats&#x27;] ?? &#x27;&#x27;));
+    $old[&#x27;note&#x27;]  = trim((string) ($_POST[&#x27;note&#x27;]  ?? &#x27;&#x27;));
 
-    if (mb_strlen($old[&#x27;name&#x27;]) &lt; 2) {
-        $errors[&#x27;name&#x27;] = &#x27;Enter your full name (at least 2 characters).&#x27;;
+    // 1. Validate ten (khong dung empty() cho chuoi co the la &#x27;0&#x27;)
+    if (mb_strlen($old[&#x27;name&#x27;], &#x27;UTF-8&#x27;) &lt; 2) {
+        $errors[&#x27;name&#x27;] = &#x27;Nhap ho ten toi thieu 2 ky tu.&#x27;;
     }
+
+    // 2. Validate email bang filter_var
     if (!filter_var($old[&#x27;email&#x27;], FILTER_VALIDATE_EMAIL)) {
-        $errors[&#x27;email&#x27;] = &#x27;Enter a valid email address, such as student@vnu.edu.vn.&#x27;;
+        $errors[&#x27;email&#x27;] = &#x27;Nhap dung dinh dang email (vi du: sv@vnu.edu.vn).&#x27;;
     }
-    $seatsInt = filter_var($old[&#x27;seats&#x27;], FILTER_VALIDATE_INT, [&#x27;options&#x27; =&gt; [&#x27;min_range&#x27; =&gt; 1, &#x27;max_range&#x27; =&gt; 4]]);
+
+    // 3. Validate allow-list cho khung gio (khong tin gia tri tu select!)
+    if (!array_key_exists($old[&#x27;slot&#x27;], $SLOTS)) {
+        $errors[&#x27;slot&#x27;] = &#x27;Vui long chon khung gio hop le trong danh sach.&#x27;;
+    }
+
+    // 4. Validate so nguyen 1..4 bang === false (tranh bay &#x27;0&#x27; == false!)
+    $seatsInt = filter_var(
+        $old[&#x27;seats&#x27;],
+        FILTER_VALIDATE_INT,
+        [&#x27;options&#x27; =&gt; [&#x27;min_range&#x27; =&gt; 1, &#x27;max_range&#x27; =&gt; 4]]
+    );
     if ($seatsInt === false) {
-        $errors[&#x27;seats&#x27;] = &#x27;Choose between 1 and 4 seats.&#x27;;
+        $errors[&#x27;seats&#x27;] = &#x27;So ghe phai la so nguyen tu 1 den 4.&#x27;;
     }
+
+    // 5. Goi lai ham quy tac tu Buoi 2 neu khung gio hop le
+    if (!isset($errors[&#x27;slot&#x27;])) {
+        $ket_qua_rule = quyet_dinh_suat($danh_sach, $GIOI_HAN, $SLOTS[$old[&#x27;slot&#x27;]][&#x27;cao_diem&#x27;]);
+        if (!$ket_qua_rule[&#x27;allowed&#x27;]) {
+            $errors[&#x27;slot&#x27;] = $ket_qua_rule[&#x27;reason&#x27;] . &#x27; Hay chon 09:00 hoac 14:00.&#x27;;
+        }
+    }
+
+    // 6. Neu tat ca hop le -&gt; PRG (Post-Redirect-Get, ma 303)
     if ($errors === []) {
-        // In S10 we insert into MySQL, then redirect (PRG)!
-        $confirmed = true;
+        $params = http_build_query([
+            &#x27;name&#x27;  =&gt; $old[&#x27;name&#x27;],
+            &#x27;slot&#x27;  =&gt; $old[&#x27;slot&#x27;],
+            &#x27;seats&#x27; =&gt; $seatsInt,
+            &#x27;note&#x27;  =&gt; $old[&#x27;note&#x27;],
+        ]);
+        header(&#x27;Location: da_dat.php?&#x27; . $params, true, 303);
+        exit;
     }
-}</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">POST with name=&#x27;&#x27; and seats=&#x27;9&#x27; -&gt; preserves email, shows field-specific errors next to name and seats, never loses user&#x27;s typed values.</pre></div></div></section><section id="accessible-sticky-forms" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Accessible Form UX: Labels, Sticky Values, and Helpful Errors (LO1, LO2)<a class="anchor" href="#accessible-sticky-forms" aria-label="Link to Accessible Form UX: Labels, Sticky Values, and Helpful Errors (LO1, LO2)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Every input needs a visible <code>&lt;label for="id"&gt;</code>, a clear error message linked via <code>aria-describedby</code>, and its previous valid value echoed back safely (sticky form) so users only fix what went wrong.</div><p>Placeholder text is NOT a substitute for a label: it vanishes the moment the user starts typing and has low contrast. Explicit <code>&lt;label for="email"&gt;</code> expands the clickable/tappable target on 360px mobile screens and announces the field name to screen readers.</p><p>Design error messages to be constructive and specific: instead of <em>'Invalid input'</em>, write <em>'Choose between 1 and 4 seats.'</em> Place the message directly below the offending input and mark the input with <code>aria-invalid="true"</code>.</p><figure class="code-block is-code" data-language="html"><figcaption><span class="code-language">HTML+PHP · Sticky Accessible Input Pattern</span><span class="code-meta"><span>HTML5 + PHP 8.2</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-html">&lt;div class=&quot;field&quot;&gt;
-  &lt;label for=&quot;member-name&quot;&gt;Full name&lt;/label&gt;
-  &lt;input id=&quot;member-name&quot; name=&quot;name&quot; type=&quot;text&quot; required
-         value=&quot;&lt;?= e($old[&#x27;name&#x27;]) ?&gt;&quot;
-         aria-invalid=&quot;&lt;?= isset($errors[&#x27;name&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27; ?&gt;&quot;
-         aria-describedby=&quot;err-name&quot;&gt;
-  &lt;?php if (isset($errors[&#x27;name&#x27;])): ?&gt;
-    &lt;p id=&quot;err-name&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?= e($errors[&#x27;name&#x27;]) ?&gt;&lt;/p&gt;
+}
+
+$pageTitle = &#x27;Dat suat chieu (HTTP POST + PRG)&#x27;;
+require_once __DIR__ . &#x27;/views/header.php&#x27;;
+?&gt;
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h1&gt;Dat suat chieu (POST · Sticky · Escape · PRG)&lt;/h1&gt;
+  &lt;p class=&quot;muted&quot;&gt;Thu chon &lt;strong&gt;19:00 (gio cao diem)&lt;/strong&gt; hoac sua &lt;code&gt;max=&quot;4&quot;&lt;/code&gt; trong DevTools thanh &lt;code&gt;99&lt;/code&gt;, hoac nhap &lt;code&gt;&amp;lt;img src=x onerror=alert(1)&amp;gt;&lt;/code&gt; vao o Ho ten de kiem tra PHP server!&lt;/p&gt;
+
+  &lt;?php if ($errors !== []): ?&gt;
+    &lt;div class=&quot;alert alert-err&quot; role=&quot;alert&quot;&gt;
+      &amp;#10005; Co &lt;?php echo count($errors); ?&gt; loi can sua. Cac o hop le van duoc giu nguyen!
+    &lt;/div&gt;
   &lt;?php endif; ?&gt;
-&lt;/div&gt;</code></pre></figure></section><section id="dual-validation-and-xss" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>Why Client Validation Alone Fails &amp; How Escaping Stops XSS<a class="anchor" href="#dual-validation-and-xss" aria-label="Link to Why Client Validation Alone Fails &amp; How Escaping Stops XSS">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Anyone can bypass HTML5 <code>required</code>, <code>max="4"</code>, or JavaScript checks in 3 seconds using Browser DevTools or <code>curl</code>. Client validation improves speed and UX; PHP server validation enforces truth and security.</div><p>Likewise, whenever you echo user-submitted data back into a sticky input (<code>value="..."</code>) or confirmation banner, you MUST encode it with <code>htmlspecialchars($val, ENT_QUOTES, 'UTF-8')</code>. Without <code>ENT_QUOTES</code>, an attacker can break out of an attribute using <code>" onfocus="alert(1)</code> and execute arbitrary JavaScript in another user's browser.</p></section><section id="storyboard-and-responsive" data-tier="extension" class="ebook-section-card"><h2><span class="tag-extension">extension</span>Storyboarding User Flows &amp; Responsive Mobile Layout (LO1, LO3)<a class="anchor" href="#storyboard-and-responsive" aria-label="Link to Storyboarding User Flows &amp; Responsive Mobile Layout (LO1, LO3)">#</a></h2><div class="key-takeaway"><strong>Core conclusion:</strong> Before coding your Final Project UI, draw a 4-frame storyboard: (1) Entry/Browse, (2) Action/Form, (3) Validation Error Recovery, and (4) Confirmation State. Verify that every frame works cleanly at <strong>360px mobile width</strong> without horizontal scrolling.</div><p>Use a single-column vertical form layout on mobile with generous tap targets (at least 44×44px buttons) and clear visual hierarchy (primary CTA vs secondary Cancel). If your page includes illustrative media (like a room photo or film poster), specify <code>alt</code> text, keep images compressed (&lt;200 KB WebP/JPEG), and never autoplay audio or video.</p></section>
+
+  &lt;form method=&quot;POST&quot; action=&quot;dat_suat.php&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;member-name&quot;&gt;Ho va ten&lt;/label&gt;
+      &lt;input id=&quot;member-name&quot; name=&quot;name&quot; type=&quot;text&quot; required
+             value=&quot;&lt;?php echo e($old[&#x27;name&#x27;]); ?&gt;&quot;
+             aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;name&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
+             aria-describedby=&quot;err-name&quot;&gt;
+      &lt;?php if (isset($errors[&#x27;name&#x27;])): ?&gt;
+        &lt;p id=&quot;err-name&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;name&#x27;]); ?&gt;&lt;/p&gt;
+      &lt;?php endif; ?&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;member-email&quot;&gt;Email sinh vien&lt;/label&gt;
+      &lt;input id=&quot;member-email&quot; name=&quot;email&quot; type=&quot;email&quot; required
+             value=&quot;&lt;?php echo e($old[&#x27;email&#x27;]); ?&gt;&quot;
+             aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;email&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
+             aria-describedby=&quot;err-email&quot;&gt;
+      &lt;?php if (isset($errors[&#x27;email&#x27;])): ?&gt;
+        &lt;p id=&quot;err-email&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;email&#x27;]); ?&gt;&lt;/p&gt;
+      &lt;?php endif; ?&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;slot&quot;&gt;Khung gio chieu&lt;/label&gt;
+      &lt;select id=&quot;slot&quot; name=&quot;slot&quot;
+              aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;slot&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
+              aria-describedby=&quot;err-slot&quot;&gt;
+        &lt;?php foreach ($SLOTS as $key =&gt; $info): ?&gt;
+          &lt;option value=&quot;&lt;?php echo e($key); ?&gt;&quot; &lt;?php echo $old[&#x27;slot&#x27;] === $key ? &#x27;selected&#x27; : &#x27;&#x27;; ?&gt;&gt;
+            &lt;?php echo e($info[&#x27;label&#x27;]); ?&gt;
+          &lt;/option&gt;
+        &lt;?php endforeach; ?&gt;
+      &lt;/select&gt;
+      &lt;?php if (isset($errors[&#x27;slot&#x27;])): ?&gt;
+        &lt;p id=&quot;err-slot&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;slot&#x27;]); ?&gt;&lt;/p&gt;
+      &lt;?php endif; ?&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;seats&quot;&gt;So ghe (1–4)&lt;/label&gt;
+      &lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;4&quot; required
+             value=&quot;&lt;?php echo e($old[&#x27;seats&#x27;]); ?&gt;&quot;
+             aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;seats&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
+             aria-describedby=&quot;err-seats&quot;&gt;
+      &lt;?php if (isset($errors[&#x27;seats&#x27;])): ?&gt;
+        &lt;p id=&quot;err-seats&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;seats&#x27;]); ?&gt;&lt;/p&gt;
+      &lt;?php endif; ?&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;note&quot;&gt;Ghi chu (khong bat buoc)&lt;/label&gt;
+      &lt;textarea id=&quot;note&quot; name=&quot;note&quot; placeholder=&quot;Vi du: can ghe gan loi di&quot;&gt;&lt;?php echo e($old[&#x27;note&#x27;]); ?&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Luu y: neu co o input type=&quot;password&quot;, TUYET DOI KHONG do lai gia tri tu $_POST --&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;button class=&quot;btn btn-primary&quot; type=&quot;submit&quot;&gt;Xac nhan dat suat&lt;/button&gt;
+      &lt;a class=&quot;btn btn-secondary&quot; href=&quot;danh_sach.php&quot;&gt;Huy &amp;amp; xem danh sach&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+&lt;?php require_once __DIR__ . &#x27;/views/footer.php&#x27;; ?&gt;
+</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">POST (name=&#x27;A&#x27;, email=&#x27;sv@vnu.edu.vn&#x27;, slot=&#x27;19:00&#x27;, seats=&#x27;9&#x27;):
+-&gt; Tra HTTP 200, giu nguyen email/slot/seats, bao loi inline duoi o Ho ten, Khung gio (da dat 2/2 suat S02!) va So ghe (1–4).
+POST (name=&#x27;An Nguyen&#x27;, email=&#x27;sv@vnu.edu.vn&#x27;, slot=&#x27;09:00&#x27;, seats=&#x27;2&#x27;):
+-&gt; HTTP 303 Location: da_dat.php?name=An+Nguyen&amp;slot=09%3A00&amp;seats=2</pre></div></div></section><section id="dual-validation-and-xss" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>4. Validation Server, Bẫy &#x27;0&#x27;, Hàm S02 &amp; Chống XSS bằng e() (LO4, LO5)<a class="anchor" href="#dual-validation-and-xss" aria-label="Link to 4. Validation Server, Bẫy &#x27;0&#x27;, Hàm S02 &amp; Chống XSS bằng e() (LO4, LO5)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Mọi người chỉ mất 2 giây mở DevTools để xoá <code>required</code> hoặc đổi <code>max="4"</code> thành <code>max="99"</code>. Kiểm tra phía client chỉ cải thiện trải nghiệm; PHP phía server mới bảo vệ dữ liệu thật — và hàm <code>e()</code> (<code>htmlspecialchars($v, ENT_QUOTES, 'UTF-8')</code>) là khiên bắt buộc mỗi khi in chuỗi ra HTML.</div><p><strong>Vì sao phải có <code>ENT_QUOTES</code>?</strong> Vì nếu thiếu nó, kẻ xấu nhập <code>" onfocus="alert(1)</code> vào ô <code>value="..."</code> là thoát ngay khỏi cặp dấu nháy của thuộc tính HTML. Ngoài ra, đừng quên trang <code>da_dat.php</code> vẫn phải bọc <code>e()</code> vì bất kỳ ai cũng có thể sửa tay query string trên thanh địa chỉ!</p><div class="visual-demo-card"><div class="visual-demo-head"><strong>4 bẫy validation hay gặp nhất trong PHP 8 (so sánh === là bắt buộc!)</strong><span class="chip">S03 Bug Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Cách viết lỗi (BUG)</th><th>Đầu vào gây lỗi</th><th>Kết quả sai</th><th>Cách viết đúng (SAFE)</th></tr></thead><tbody><tr><td>Chỉ dùng HTML5 required / max=&quot;4&quot;</td><td>Sửa HTML bằng DevTools (seats=99)</td><td><span class="v-pill is-bad">Lọt thẳng vào server</span></td><td><span class="v-pill is-good">Kiểm tra lại bằng PHP trên server</span></td></tr><tr><td>if (!filter_var($n, FILTER_VALIDATE_INT))</td><td>$n = &#x27;0&#x27; (trả về số 0)</td><td><span class="v-pill is-bad">0 bị coi là false -&gt; báo lỗi oan</span></td><td><span class="v-pill is-good">if ($n === false) { ... }</span></td></tr><tr><td>if (empty($_POST[&#x27;note_count&#x27;]))</td><td>Người dùng nhập số 0</td><td><span class="v-pill is-bad">empty(&#x27;0&#x27;) trả về true!</span></td><td><span class="v-pill is-good">trim() rồi so === &#x27;&#x27; hoặc filter_var</span></td></tr><tr><td>echo $_POST[&#x27;name&#x27;];</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td><span class="v-pill is-bad">Chạy JS độc (Reflected XSS)</span></td><td><span class="v-pill is-good">echo e($_POST[&#x27;name&#x27;]); (ENT_QUOTES)</span></td></tr></tbody></table></div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 3 · da_dat.php (Dich GET an toan cua PRG)</span><span class="code-meta"><span>PHP 8.x · http://localhost:8000/da_dat.php</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+// da_dat.php — Dich GET cua PRG (Post-Redirect-Get)
+// Luu y bao mat: van PHAI escape moi tham so GET bang e() vi nguoi dung co the sua URL!
+// O S10/S13, chung ta se luu vao MySQL va chi truyen ?id=... hoac $_SESSION flash.
+require_once __DIR__ . &#x27;/src/helpers.php&#x27;;
+
+$name  = trim((string) ($_GET[&#x27;name&#x27;]  ?? &#x27;&#x27;));
+$slot  = trim((string) ($_GET[&#x27;slot&#x27;]  ?? &#x27;&#x27;));
+$seats = filter_var($_GET[&#x27;seats&#x27;] ?? &#x27;&#x27;, FILTER_VALIDATE_INT);
+$note  = trim((string) ($_GET[&#x27;note&#x27;]  ?? &#x27;&#x27;));
+
+$valid = ($name !== &#x27;&#x27; &amp;&amp; $slot !== &#x27;&#x27; &amp;&amp; $seats !== false &amp;&amp; $seats &gt;= 1 &amp;&amp; $seats &lt;= 4);
+$pageTitle = $valid ? &#x27;Dat suat thanh cong (PRG)&#x27; : &#x27;Chua co du lieu xac nhan&#x27;;
+require_once __DIR__ . &#x27;/views/header.php&#x27;;
+?&gt;
+&lt;section class=&quot;card&quot;&gt;
+  &lt;?php if ($valid): ?&gt;
+    &lt;div class=&quot;alert alert-ok&quot; role=&quot;status&quot;&gt;&amp;#10003; Da ghi nhan yeu cau (che do thu nghiem Buoi 3, chua luu MySQL).&lt;/div&gt;
+    &lt;h1&gt;Xin chao, &lt;?php echo e($name); ?&gt;!&lt;/h1&gt;
+    &lt;p&gt;Khung gio: &lt;strong&gt;&lt;?php echo e($slot); ?&gt;&lt;/strong&gt; · So ghe: &lt;strong&gt;&lt;?php echo $seats; ?&gt;&lt;/strong&gt;&lt;/p&gt;
+    &lt;?php if ($note !== &#x27;&#x27;): ?&gt;
+      &lt;p&gt;Ghi chu: &lt;?php echo e($note); ?&gt;&lt;/p&gt;
+    &lt;?php endif; ?&gt;
+    &lt;p class=&quot;muted&quot;&gt;Thu bam &lt;strong&gt;F5 (Refresh)&lt;/strong&gt;: trinh duyet chi tai lai trang GET nay, KHONG hien canh bao &quot;Confirm Form Resubmission&quot;!&lt;/p&gt;
+  &lt;?php else: ?&gt;
+    &lt;div class=&quot;alert alert-err&quot; role=&quot;alert&quot;&gt;&amp;#10005; Thieu thong tin dat suat hop le. Hay gui lai tu form.&lt;/div&gt;
+  &lt;?php endif; ?&gt;
+  &lt;div class=&quot;actions&quot;&gt;
+    &lt;a class=&quot;btn btn-primary&quot; href=&quot;dat_suat.php&quot;&gt;Quay lai form&lt;/a&gt;
+    &lt;a class=&quot;btn btn-secondary&quot; href=&quot;danh_sach.php&quot;&gt;Xem danh sach&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;?php require_once __DIR__ . &#x27;/views/footer.php&#x27;; ?&gt;
+</code></pre></figure><ul class="visual-notes"><li><strong>Cầu nối S02 → S03:</strong> Trong <code>src/helpers.php</code>, hàm <code>quyet_dinh_suat()</code> giữ nguyên logic đếm <code>cao_diem === true &amp;&amp; trang_thai === 'confirmed'</code> và so ngưỡng <code>&gt;=</code> từ S02. Sang S10 bạn chỉ đổi nguồn mảng thành query PDO MySQL!</li></ul></section><section id="debugging-and-layout" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>5. Sổ tay sửa lỗi Buổi 3 &amp; Bố cục Mobile 360px (LO1, LO3)<a class="anchor" href="#debugging-and-layout" aria-label="Link to 5. Sổ tay sửa lỗi Buổi 3 &amp; Bố cục Mobile 360px (LO1, LO3)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Tách layout chung vào <code>views/header.php</code> + <code>views/footer.php</code> qua <code>require_once __DIR__ . '/...'</code> để tránh lỗi đường dẫn tương đối, dùng CSS 1 cột dọc trên điện thoại 360px (không cuộn ngang, nút tối thiểu 44px), và xử lý mọi khối POST + <code>header()</code> trước dòng HTML đầu tiên.</div><div class="visual-demo-card"><div class="visual-demo-head"><strong>Sổ tay sửa lỗi Buổi 3: 5 triệu chứng thật &amp; cách xử lý ngay</strong><span class="chip">S03 Debug Playbook</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Bạn thấy gì?</th><th>Nguyên nhân gốc</th><th>Sửa dứt điểm</th></tr></thead><tbody><tr><td>$_POST rỗng dù đã bấm Submit</td><td>Thiếu method=&quot;POST&quot; hoặc thiếu name=&quot;...&quot; trên input</td><td><span class="v-pill is-good">Thêm method=&quot;POST&quot; vào form và name vào mọi ô nhập</span></td></tr><tr><td>header() báo &#x27;headers already sent&#x27;</td><td>Có echo, HTML hoặc khoảng trắng trước header(&#x27;Location: ...&#x27;)</td><td><span class="v-pill is-good">Xử lý POST + header() + exit; TRƯỚC &lt;!DOCTYPE html&gt;</span></td></tr><tr><td>Bấm F5 sau khi đặt chỗ bị gửi lại 2 lần</td><td>Chưa dùng mô hình PRG (Post-Redirect-Get)</td><td><span class="v-pill is-good">Thành công thì 303 Redirect sang da_dat.php rồi exit;</span></td></tr><tr><td>Nhập tên có dấu &quot; làm vỡ ô input</td><td>In $old[&#x27;name&#x27;] thiếu ENT_QUOTES trong htmlspecialchars()</td><td><span class="v-pill is-good">Luôn dùng e() với ENT_QUOTES và &#x27;UTF-8&#x27;</span></td></tr><tr><td>Cả 5 ô mất sạch dữ liệu khi sai 1 ô</td><td>Chưa đổ lại value=&quot;&lt;?= e($old[&#x27;...&#x27;]) ?&gt;&quot;</td><td><span class="v-pill is-good">Giữ mảng $old và escape lại từng ô (trừ password)</span></td></tr></tbody></table></div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 4 · src/helpers.php (e() + tai su dung rule S02)</span><span class="code-meta"><span>PHP 8.x · File PHP thuan (khong dong ?&gt; cuoi file)</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
+// src/helpers.php — Ham dung chung cho Buoi 3 (chua dung database)
+
+function e($value) {
+    return htmlspecialchars((string) ($value ?? &#x27;&#x27;), ENT_QUOTES, &#x27;UTF-8&#x27;);
+}
+
+// Tai su dung truc tiep ham quy tac tu Buoi 2 (danh_sach.php)
+function dem_cao_diem($danh_sach) {
+    $dem = 0;
+    foreach ($danh_sach as $dk) {
+        $la_cao_diem = ($dk[&#x27;cao_diem&#x27;] ?? false) === true;
+        $con_giu     = ($dk[&#x27;trang_thai&#x27;] ?? &#x27;&#x27;) === &#x27;confirmed&#x27;;
+        if ($la_cao_diem &amp;&amp; $con_giu) {
+            $dem++;
+        }
+    }
+    return $dem;
+}
+
+function quyet_dinh_suat($danh_sach, $gioi_han, $la_cao_diem_moi) {
+    $da_dat = dem_cao_diem($danh_sach);
+    if ($la_cao_diem_moi &amp;&amp; $da_dat &gt;= $gioi_han) {
+        return [
+            &#x27;allowed&#x27; =&gt; false,
+            &#x27;count&#x27;   =&gt; $da_dat,
+            &#x27;reason&#x27;  =&gt; &quot;Da dat tran $da_dat/$gioi_han suat gio cao diem dang xac nhan.&quot;,
+        ];
+    }
+    return [
+        &#x27;allowed&#x27; =&gt; true,
+        &#x27;count&#x27;   =&gt; $da_dat,
+        &#x27;reason&#x27;  =&gt; &quot;Du dieu kien ($da_dat/$gioi_han suat gio cao diem).&quot;,
+    ];
+}
+
+// Du lieu mau (giong S02; sang S04 se thay bang bang MySQL!)
+function du_lieu_mau() {
+    return [
+        [&#x27;ten&#x27; =&gt; &#x27;Monsoon Over Hanoi&#x27;, &#x27;gio&#x27; =&gt; &#x27;19:00&#x27;, &#x27;cao_diem&#x27; =&gt; true,  &#x27;trang_thai&#x27; =&gt; &#x27;confirmed&#x27;],
+        [&#x27;ten&#x27; =&gt; &#x27;Sound &amp; Fury&#x27;,       &#x27;gio&#x27; =&gt; &#x27;20:30&#x27;, &#x27;cao_diem&#x27; =&gt; true,  &#x27;trang_thai&#x27; =&gt; &#x27;cancelled&#x27;],
+        [&#x27;ten&#x27; =&gt; &#x27;Quiet Campus&#x27;,       &#x27;gio&#x27; =&gt; &#x27;19:00&#x27;, &#x27;cao_diem&#x27; =&gt; true,  &#x27;trang_thai&#x27; =&gt; &#x27;confirmed&#x27;],
+        [&#x27;ten&#x27; =&gt; &#x27;Green Hill&#x27;,         &#x27;gio&#x27; =&gt; &#x27;09:00&#x27;, &#x27;cao_diem&#x27; =&gt; false, &#x27;trang_thai&#x27; =&gt; &#x27;confirmed&#x27;],
+    ];
+}
+</code></pre></figure></section><section id="git-and-obs-milestone" data-tier="extension" class="ebook-section-card"><h2><span class="tag-extension">extension</span>6. Git 2 Commit + README Charter + Kịch bản OBS Mốc 1 (HW03)<a class="anchor" href="#git-and-obs-milestone" aria-label="Link to 6. Git 2 Commit + README Charter + Kịch bản OBS Mốc 1 (HW03)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Đây là buổi đầu tiên cả lớp dùng Git đúng chuẩn nộp bài học phần. Vì <code>submissions/HW03/member-X.json</code> phải chứa SHA của commit code, ta luôn làm theo <strong>quy trình 2 commit</strong>: Commit 1 chứa toàn bộ code &amp; README → copy SHA → quay 1 video OBS 2–3 phút phủ S01–S03 → Commit 2 chứa JSON manifest → gắn tag <code>hw03-teamXX-x-v1</code> → push.</div><p>Không quay 3 video lẻ cho S01, S02, S03! Cả Tuần 1 chỉ quay <strong>1 video OBS duy nhất dài 2–3 phút</strong> (YouTube Unlisted, không cần bật webcam, nhớ mở tab ẩn danh kiểm tra lại link). Tuyệt đối không commit file <code>.mp4</code> hay mật khẩu <code>.env</code> vào Git.</p><div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    A["Commit 1: Code S01-S03 + README + .gitignore"] --> B["Copy 40-char SHA (git rev-parse HEAD)"]
+    B --> C["Quay 1 video OBS 2-3 phut (S01 -> S02 -> S03)"]
+    C --> D["Upload YouTube Unlisted + test an danh"]
+    D --> E["Commit 2: member-X.json + Git tag hw03-...-v1"]
+    E --> F["Push branch + tag + verify ls-remote"]
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#fef3c7,stroke:#d97706,color:#78350f
+    style E fill:#dcfce7,stroke:#16a34a,color:#14532d</div></div><figure class="code-block is-code" data-language="bash"><figcaption><span class="code-language">Lệnh Git chuẩn cho HW03 (Two-Commit + Tag)</span><span class="code-meta"><span>Terminal · chay tai thu muc repo nhom</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-bash">git init
+# Commit 1: code S01-S03 + README charter + .gitignore + docs + tests
+git add .gitignore README.md docs/user-flow.md tests/HW03.md src/ views/ assets/ *.php
+git commit -m &quot;HW03: Week 1 dynamic form, S02 rule, escaping, PRG&quot;
+git rev-parse HEAD   # &lt;-- copy 40 ky tu SHA dan vao form tren trang HW03!
+
+# Quay OBS 2-3 phut (S01 -&gt; S02 -&gt; S03) -&gt; upload YouTube Unlisted
+# Tai file JSON manifest ve dat tai: submissions/HW03/member-a.json
+
+# Commit 2: manifest + tag
+git add submissions/HW03/member-a.json
+git commit -m &quot;HW03: add member-a submission manifest&quot;
+git tag hw03-team05-a-v1
+git push -u origin main
+git push origin hw03-team05-a-v1
+git ls-remote --tags origin hw03-team05-a-v1</code></pre></figure></section>
 
     <section id="concept-map" data-tier="core">
       <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
-      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Safe Form Submission &amp; Post-Redirect-Get (PRG)" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Safe Form Submission &amp; Post-Redirect-Get (PRG)</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. GET Form</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Accessible labels</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Client Hint</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Fast UX feedback</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. POST to PHP</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Server validation</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Errors?</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Sticky + escaped</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Valid -&gt; PRG</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">303 Redirect -&gt; GET</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Validate on both sides; escape every reflected value with htmlspecialchars().</text></svg></div>
+      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. GET Form</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">label for + name</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Client hint</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">required / max (UX)</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. POST PHP</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">trim + filter_var</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Lỗi / S02?</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Sticky + e() + alert</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Hợp lệ -&gt; PRG</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">303 -&gt; da_dat.php</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Kiểm tra ở server bằng === false; thoát XSS ở mọi nơi bằng htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</text></svg></div>
       <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
-      <ul><li>Explain why DELETE or booking actions must use POST instead of GET.</li><li>Explain how ENT_QUOTES in htmlspecialchars() protects sticky input attributes.</li><li>Explain why Post-Redirect-Get (PRG) prevents duplicate submissions on browser refresh.</li></ul>
+      <ul><li>Giải thích khác nhau giữa id (dùng với &lt;label for&gt;) và name (tạo khoá $_POST[&#x27;...&#x27;]).</li><li>Giải thích vì sao if (!filter_var(&#x27;0&#x27;, FILTER_VALIDATE_INT)) là bug và sửa bằng === false.</li><li>Giải thích vì sao PRG (303 Redirect) chặn gửi trùng khi người dùng bấm F5.</li><li>Giải thích vì sao ENT_QUOTES bắt buộc khi đổ sticky value=&quot;&lt;?= e(...) ?&gt;&quot;.</li></ul>
     </section>
 
     <section id="self-check-quiz" data-tier="core">
       <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
       <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
-      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#get-vs-post"><p><strong>Q1. Why should a room-booking submission use HTTP POST instead of GET?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Only HTTPS encrypts traffic; POST vs GET is about HTTP semantics and URL exposure.">POST is encrypted automatically without HTTPS</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! State-changing actions belong in POST so links/prefetchers/history cannot re-trigger them.">Booking changes server state; GET is reserved for safe, repeatable reads</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PHP reads both $_GET and $_POST; GET is ideal for search and filter forms.">PHP cannot read $_GET in forms</button><button type="button" data-quiz-opt data-correct="false" data-feedback="GET is the default HTML form method for search/filter queries.">HTML5 forbids GET forms</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#dual-validation-and-xss"><p><strong>Q2. A developer adds `required` and `max=&#x27;4&#x27;` in HTML5. Is server-side PHP validation still necessary?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Users can edit HTML in DevTools or send raw POST requests with curl/Postman.">No, modern browsers always enforce HTML5 attributes</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Never trust client-submitted data.">Yes, client validation is only UX convenience; PHP must enforce every rule on the server</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Every business rule, numeric range, email, and ID must be validated server-side.">Only for passwords</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Server-side validation is mandatory across all clients.">Only on mobile devices</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#accessible-sticky-forms"><p><strong>Q3. What is the main purpose of a &#x27;sticky&#x27; form?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="That is CSS position: sticky, not a sticky form.">Pinning the form to the top of the screen while scrolling</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Always escape sticky values with htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).">Preserving the user&#x27;s safely escaped inputs after a validation error so they don&#x27;t retype everything</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Never store passwords in localStorage or make password inputs sticky.">Saving passwords in localStorage</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Sticky forms improve error recovery during submission.">Preventing form submission</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#dual-validation-and-xss"><p><strong>Q4. Why does `value=&quot;&lt;?= htmlspecialchars($name, ENT_QUOTES, &#x27;UTF-8&#x27;) ?&gt;&quot;` include `ENT_QUOTES`?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Encoding quotes prevents attribute-injection XSS.">To convert both double and single quotes into HTML entities so attackers cannot break out of attributes</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Use trim() for whitespace; ENT_QUOTES encodes quotes.">To trim whitespace around the string</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Use filter_var($email, FILTER_VALIDATE_EMAIL) for emails.">To validate email format</button><button type="button" data-quiz-opt data-correct="false" data-feedback="&#x27;UTF-8&#x27; sets the character encoding; ENT_QUOTES encodes quote characters.">To enable UTF-8 emojis only</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#get-vs-post"><p><strong>Q5. How does Post-Redirect-Get (PRG) improve form UX after a successful booking?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Correct! Refreshing reloads the GET confirmation page safely.">It stops the browser from re-submitting the POST request if the user hits Refresh</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PRG redirects to a normal GET URL.">It hides the URL bar</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PRG happens only AFTER server validation succeeds.">It bypasses server validation</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PRG preserves the session normally.">It automatically logs the user out</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
+      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#accessible-sticky-forms"><p><strong>Q1. Trong HTML form gửi lên PHP bằng POST, thuộc tính nào quyết định tên khoá trong $_POST[...]?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="id dùng để nối với &lt;label for=&#x27;...&#x27;&gt; và CSS/JS, KHÔNG tạo khoá trong $_POST.">id</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! &lt;input name=&#x27;email&#x27;&gt; sẽ gửi dữ liệu vào $_POST[&#x27;email&#x27;].">name</button><button type="button" data-quiz-opt data-correct="false" data-feedback="placeholder chỉ là chữ gợi ý mờ, sẽ biến mất khi gõ và không gửi lên server.">placeholder</button><button type="button" data-quiz-opt data-correct="false" data-feedback="class chỉ dùng để định dạng CSS.">class</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#get-vs-post"><p><strong>Q2. Thao tác nào bắt buộc dùng HTTP POST (không dùng GET)?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Tìm kiếm là thao tác đọc an toàn, nên dùng GET để bookmark URL.">Tìm kiếm danh sách phim theo từ khoá</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Lọc dữ liệu chỉ đọc, rất hợp với GET.">Lọc bảng theo khung giờ sáng/chiều</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Mọi thao tác thay đổi dữ liệu trên server đều phải dùng POST.">Gửi yêu cầu đặt suất chiếu hoặc huỷ suất chiếu</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Phân trang là thao tác đọc, dùng GET để chia sẻ link.">Chuyển trang phân trang ?page=2</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#dual-validation-and-xss"><p><strong>Q3. Tại sao if (!filter_var($raw, FILTER_VALIDATE_INT)) sai khi người dùng nhập &#x27;0&#x27;?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="filter_var chấp nhận &#x27;0&#x27; và trả về integer 0.">filter_var không chấp nhận số 0</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Khi validate thất bại filter_var trả về false, còn &#x27;0&#x27; hợp lệ trả về 0.">Số integer 0 bị coi là falsy nên !0 là true; phải so sánh nghiêm ngặt === false</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Số 0 hoàn toàn hợp lệ, lỗi nằm ở so sánh lỏng.">Số 0 luôn gây Fatal Error trong PHP 8</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Cả GET lẫn POST đều truyền chuỗi &#x27;0&#x27; giống nhau.">Cần đổi sang GET mới đọc được số 0</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#dual-validation-and-xss"><p><strong>Q4. Vì sao phải truyền ENT_QUOTES vào htmlspecialchars($val, ENT_QUOTES, &#x27;UTF-8&#x27;) khi làm sticky form?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Không có ENT_QUOTES, chuỗi chứa dấu nháy có thể chèn thuộc tính onfocus/onerror (XSS).">Để mã hoá cả dấu nháy kép và nháy đơn, chặn kẻ xấu thoát khỏi thuộc tính HTML</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Muốn cắt khoảng trắng dùng trim().">Để tự động xoá khoảng trắng hai đầu chuỗi</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Muốn kiểm tra email dùng filter_var($email, FILTER_VALIDATE_EMAIL).">Để kiểm tra email hợp lệ</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Màu sắc do CSS đảm nhận.">Để làm nút gửi chuyển màu xanh</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#get-vs-post"><p><strong>Q5. Mô hình PRG (Post-Redirect-Get) sau khi POST hợp lệ giải quyết vấn đề gì?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Sau 303 Redirect, bấm F5 chỉ tải lại trang GET xác nhận an toàn.">Chặn trình duyệt gửi lại form trùng lặp khi người dùng bấm F5 (Refresh)</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PRG chỉ chạy SAU khi validation server thành công.">Thay thế luôn bước kiểm tra validation ở PHP</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Mã hoá đường truyền cần chứng chỉ TLS/HTTPS.">Tự động mã hoá HTTP thành HTTPS</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Tuyệt đối không bao giờ đặt mật khẩu lên URL hay làm sticky.">Lưu mật khẩu người dùng vào query string</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
     </section>
 
     <section class="chapter-notes-box" data-tier="core">
@@ -138,7 +448,7 @@ if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
       <ul>
         <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 3.</li>
         <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
-        <li><a href="https://www.php.net/manual/en/function.filter-var.php" target="_blank" rel="noopener noreferrer">PHP Manual — filter_var() &amp; Validate Filters</a> — PHP 8.2/8.3 (Verified 2026-12-16)</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener noreferrer">MDN Web Docs — Client-side Form Validation</a> — Living Standard (Verified 2026-12-16)</li><li><a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener noreferrer">W3C WAI — Forms Tutorial (Labels &amp; Errors)</a> — WCAG 2.1 (Verified 2026-12-16)</li>
+        <li><a href="https://www.php.net/manual/en/function.filter-var.php" target="_blank" rel="noopener noreferrer">PHP Manual — filter_var() &amp; Validate Filters</a> — PHP 8.3 (Verified 2026-12-28)</li><li><a href="https://www.php.net/manual/en/function.htmlspecialchars.php" target="_blank" rel="noopener noreferrer">PHP Manual — htmlspecialchars() (ENT_QUOTES)</a> — PHP 8.3 (Verified 2026-12-28)</li><li><a href="https://www.php.net/manual/en/function.header.php" target="_blank" rel="noopener noreferrer">PHP Manual — header() &amp; HTTP 303 Redirect</a> — PHP 8.3 (Verified 2026-12-28)</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener noreferrer">MDN Web Docs — Client-side Form Validation</a> — Living Standard (Verified 2026-12-28)</li><li><a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener noreferrer">W3C WAI — Forms Tutorial (Labels &amp; Errors)</a> — WCAG 2.1 (Verified 2026-12-28)</li>
       </ul>
     </section>
   </article>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab 3: Fix Accessible Form Labels, Range Validation &amp; XSS-Safe Rendering — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.">
+<title>Lab 3: Sửa 3 lỗi form: &lt;label for&gt;, chặn seats ngoài 1–4 &amp; diệt XSS bằng textContent — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/vendor/codemirror/codemirror.min.css"><link rel="stylesheet" href="../assets/vendor/codemirror/dracula.min.css">
-<link rel="stylesheet" href="../assets/upgrade.css?v=20261221">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
 <script src="../assets/vendor/codemirror/codemirror.min.js" defer></script><script src="../assets/vendor/codemirror/sql.min.js" defer></script><script src="../assets/vendor/codemirror/xml.min.js" defer></script><script src="../assets/vendor/codemirror/javascript.min.js" defer></script><script src="../assets/vendor/codemirror/css.min.js" defer></script><script src="../assets/vendor/codemirror/htmlmixed.min.js" defer></script><script src="../assets/vendor/codemirror/clike.min.js" defer></script><script src="../assets/vendor/codemirror/php.min.js" defer></script><script src="../assets/lab-engine.js?v=20261224" defer></script>
 </head><body class="">
@@ -35,8 +35,8 @@
 <main id="main">
 <header class="page-head">
   <p class="eyebrow">Interactive Playground · Session 03 · Powered by CodeMirror</p>
-  <h1>Fix Accessible Form Labels, Range Validation &amp; XSS-Safe Rendering</h1>
-  <p class="lead">Build responsive user flows and accessible HTML5 forms using GET vs POST, sticky inputs, server-side validation, and XSS output escaping.</p>
+  <h1>Sửa 3 lỗi form: &lt;label for&gt;, chặn seats ngoài 1–4 &amp; diệt XSS bằng textContent</h1>
+  <p class="lead">Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).</p>
 </header>
 <nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html">Session Hub</a><a href="../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../labs/session-03.html" class="is-current" aria-current="page">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-03/homework.html">Submit (HW03)</a></nav>
 <div data-lab-src="../data/labs/s03.json" data-asset-base="../assets" data-data-base="../data">

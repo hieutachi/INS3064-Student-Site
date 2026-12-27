@@ -21,37 +21,67 @@
     });
   }
 
-  /* 2. Mermaid.js 11 diagrams (only renders visible nodes to avoid NaN SVG transforms on hidden slides!) */
-  function renderMermaidNodes(scope) {
+  /* 2. Mermaid.js 11 diagrams (safe render after layout settles; never re-corrupts already rendered SVGs!) */
+  var mermaidRenderSeq = 0;
+  var lastMermaidTheme = currentTheme();
+
+  function initMermaidConfig() {
     if (!window.mermaid) return;
-    var allNodes = Array.prototype.slice.call((scope || document).querySelectorAll(".mermaid"));
-    var nodes = allNodes.filter(function (el) {
-      // Skip hidden Reveal.js slides until they become .present
-      var sec = el.closest && el.closest(".reveal .slides section");
-      if (sec && !sec.classList.contains("present")) return false;
-      return el.offsetParent !== null;
-    });
-    if (!nodes.length) return;
     window.mermaid.initialize({
       startOnLoad: false,
       theme: "default",
       securityLevel: "loose",
       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-      flowchart: { htmlLabels: false, curve: "basis" },
+      flowchart: { htmlLabels: false, curve: "basis", useMaxWidth: true },
       sequence: { useMaxWidth: true, actorMargin: 45, messageMargin: 32 }
     });
+  }
+
+  function renderMermaidNodes(scope, force) {
+    if (!window.mermaid) return;
+    initMermaidConfig();
+    var allNodes = Array.prototype.slice.call((scope || document).querySelectorAll(".mermaid"));
+    var nodes = allNodes.filter(function (el) {
+      var sec = el.closest && el.closest(".reveal .slides section");
+      if (sec && !sec.classList.contains("present")) return false;
+      if (el.offsetParent === null) return false;
+      var rect = el.getBoundingClientRect();
+      if (rect.width < 20) return false;
+      if (!force && el.getAttribute("data-mermaid-done") === "true" && el.querySelector("svg")) {
+        return false;
+      }
+      return true;
+    });
+    if (!nodes.length) return;
+
     nodes.forEach(function (el) {
       if (!el.getAttribute("data-mermaid-src")) {
-        el.setAttribute("data-mermaid-src", el.textContent.trim());
-      } else {
-        el.removeAttribute("data-processed");
-        el.textContent = el.getAttribute("data-mermaid-src");
+        // Save raw Mermaid definition before first render (never capture rendered SVG markup)
+        if (!el.querySelector("svg")) {
+          el.setAttribute("data-mermaid-src", el.textContent.trim());
+        } else {
+          return;
+        }
       }
+      var src = el.getAttribute("data-mermaid-src");
+      if (!src) return;
+      var renderId = "ins-mmd-" + (++mermaidRenderSeq);
+      try {
+        var promise = window.mermaid.render(renderId, src);
+        if (promise && typeof promise.then === "function") {
+          promise.then(function (out) {
+            el.innerHTML = out.svg;
+            el.setAttribute("data-mermaid-done", "true");
+            var svg = el.querySelector("svg");
+            if (svg) {
+              svg.removeAttribute("height");
+              svg.style.maxWidth = "100%";
+              svg.style.height = "auto";
+            }
+          }).catch(function () {});
+        }
+      } catch (_e) {}
     });
-    try {
-      var res = window.mermaid.run({ nodes: nodes });
-      if (res && typeof res.catch === "function") res.catch(function () {});
-    } catch (_e) {}
   }
 
   /* 3. Reveal.js 5 widescreen presentation controller */
@@ -101,9 +131,12 @@
         var noteEl = curSlide.querySelector("aside.notes");
         notesBody.textContent = noteEl ? noteEl.textContent.trim() : "No presenter notes for this slide.";
       }
-      // Ensure Mermaid diagram on current slide fits cleanly after layout
+      // Render Mermaid cleanly once the Reveal slide transition/layout finishes settling
       if (curSlide && curSlide.querySelector(".mermaid")) {
-        renderMermaidNodes(curSlide);
+        setTimeout(function () {
+          renderMermaidNodes(curSlide, false);
+          if (deck && typeof deck.layout === "function") deck.layout();
+        }, 120);
       }
     }
 
@@ -160,7 +193,20 @@
     }
   }
 
+  // Lock startOnLoad:false immediately before Mermaid's own load listener can fire on hidden slides!
+  initMermaidConfig();
+
+  function captureAllMermaidSources() {
+    document.querySelectorAll(".mermaid").forEach(function (el) {
+      if (!el.getAttribute("data-mermaid-src") && !el.querySelector("svg")) {
+        el.setAttribute("data-mermaid-src", el.textContent.trim());
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initMermaidConfig();
+    captureAllMermaidSources();
     initHighlight();
     initRevealDeck();
     if (!document.querySelector(".reveal[data-reveal-deck]")) {
@@ -168,9 +214,12 @@
     }
     initIcons();
 
-    // Re-render Mermaid diagrams smoothly when user toggles Light/Dark theme
+    // Re-render Mermaid diagrams ONLY when Light/Dark theme actually changes
     var obs = new MutationObserver(function () {
-      renderMermaidNodes(document);
+      var nextTheme = currentTheme();
+      if (nextTheme === lastMermaidTheme) return;
+      lastMermaidTheme = nextTheme;
+      renderMermaidNodes(document, true);
     });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   });
