@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW03: Mốc OBS Tuần 1 (HW03): Form động, Validation, XSS, PRG &amp; Git Charter — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Chốt Tuần 1 (S01–S03): repo Git chung + README charter + storyboard 4 khung + form POST sticky/escaped gọi lại hàm quy tắc S02 + 1 video OBS 2–3 phút (Unlisted) + tag hw03-teamXX-x-v1.">
+<title>HW03 · CineClub — Thêm một phim (Create) và mốc OBS tuần 1 — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Gõ Gió rồi bấm Thêm phim. PHP nhận tên, bỏ khoảng trắng ở hai đầu và hiện Gió dưới Mưa và Nắng trong lần trả lời này.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="reading-page">
+<script src="../../assets/week1.js" defer></script>
+<link rel="stylesheet" href="../../assets/week1.css"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
@@ -24,74 +24,22 @@
 <a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../../labs/index.html">Labs</a>
 <a data-nav="project" href="../../project.html">My Project</a>
-<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="homework" href="../../homework/index.html">Homework</a>
 <a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../../slides/index.html">Slides</a>
 <a data-nav="guides" href="../../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW03</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">HW03 · Module 03 · Intensive Week 1 (Meetings 1–3 · 4 periods each)</p>
-  <h1>HW03: Mốc OBS Tuần 1 (HW03): Form động, Validation, XSS, PRG &amp; Git Charter</h1>
-  <p class="lead">Chốt Tuần 1 (S01–S03): repo Git chung + README charter + storyboard 4 khung + form POST sticky/escaped gọi lại hàm quy tắc S02 + 1 video OBS 2–3 phút (Unlisted) + tag hw03-teamXX-x-v1.</p>
-  <div class="head-meta"><span class="chip">🏆 Week 1 Graded Milestone · OBS Video Required (2–3 min)</span></div>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-03.html">Session Hub</a><a href="../../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../../labs/session-03.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-03/homework.html" class="is-current" aria-current="page">Submit (HW03)</a></nav>
-
-<div data-session-personalized="S03"></div>
-
-<article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW03):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 1)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW04 · MySQL Schema, Media Metadata &amp; Seed Script (Tuần 2 · Không quay OBS)</p></blockquote>
-
-  <h2>1. Context &amp; Objectives</h2>
-  <p>HW03 là Mốc OBS đầu tiên (Tuần 1) gom cả 3 buổi S01–S03. Mục tiêu: repo Git chung chạy được với README charter, form POST sticky + escape XSS + PRG gọi lại hàm quy tắc S02, và 1 video OBS 2–3 phút Unlisted.</p>
-  <ul><li>Khởi tạo repo Git chung của nhóm kèm .gitignore và README.md project charter (chốt đề tài từ 15 đề tài chính thức, actors, 3 quy tắc, bảng dự kiến).</li><li>Vẽ storyboard 4 khung trong docs/user-flow.md và dựng form POST responsive 360px có &lt;label for&gt;, aria-describedby, sticky (trừ password) và PRG 303.</li><li>Validate phía PHP (trim, filter_var với === false, nối hàm S02) và thoát XSS bằng htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</li><li>Nộp theo quy trình 2 commit + tag hw03-teamXX-x-v1 kèm 1 video OBS 2–3 phút phủ S01 → S02 → S03.</li></ul>
-
-  <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Tải bộ mẫu chạy ngay downloads/ins3064-s03-examples.zip (gồm sẵn src/helpers.php, views/, assets/style.css, tim_kiem.php, dat_suat.php, da_dat.php, .gitignore, README.md, docs/user-flow.md, tests/HW03.md) rồi đổi sang đề tài nhóm bạn!</p>
-  <p><strong>Behind from the previous meeting?</strong> Lỡ chưa kịp làm S01/S02? Giải nén thẳng ins3064-s03-examples.zip vào htdocs/&lt;nhom&gt;/, sửa dữ liệu trong du_lieu_mau() và quy tắc trong quyet_dinh_suat() theo đề tài của nhóm là bắt kịp ngay cả Tuần 1!</p>
-
-  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
-  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>Repo Git có .gitignore (chặn .env, config.local.php, *.mp4) + README.md charter (mã đề tài, thành viên, actors, 3 quy tắc, ≥3 bảng dự kiến/thành viên).</li><li>docs/user-flow.md: storyboard 4 khung (Browse → Form → Error Recovery → Confirmation).</li><li>dat_suat.php (hoặc tên theo đề tài): form POST có &lt;label for&gt;, aria-invalid, aria-describedby, role=&quot;alert&quot;, giữ giá trị sticky (không password), validate server (=== false), gọi lại hàm S02 và redirect PRG 303 sang trang xác nhận.</li><li>Mọi output từ $_GET, $_POST và mảng dữ liệu đều đi qua e() (htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)).</li><li>tests/HW03.md: ghi đủ 7 ca (happy path, sticky, DevTools bypass, quy tắc S02, bẫy &#x27;0&#x27;, XSS &lt;img src=x onerror=alert(1)&gt;, mobile 360px).</li><li>1 video OBS 2–3 phút (Unlisted) phủ trọn Tuần 1: 00:00 Mục tiêu → 00:25 Demo sống S01/S02/S03 → 01:20 DevTools bypass + XSS + 360px → 02:00 Code sở hữu &amp; SHA.</li></ul>
-  <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Thêm trang tim_kiem.php dùng GET để lọc danh sách và bookmark URL.</li><li>Kiểm tra điều hướng hoàn toàn bằng bàn phím (Tab / Shift+Tab / Enter) và quay nhanh vào OBS.</li></ul>
-
-  <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Cả nhóm dùng chung 1 repo Git + README charter; mỗi thành viên tự dựng và đứng tên 1 form nhập liệu chính cho một trong các bảng mình phụ trách + file submissions/HW03/member-&lt;X&gt;.json riêng.</p>
-  <ul><li><code>.gitignore</code></li><li><code>README.md</code></li><li><code>docs/user-flow.md</code></li><li><code>src/helpers.php</code></li><li><code>dat_suat.php (hoặc form.php của đề tài)</code></li><li><code>da_dat.php</code></li><li><code>tests/HW03.md</code></li><li><code>submissions/HW03/member-&lt;X&gt;.json</code></li></ul>
-
-  <h2>5. Verification Tests (Given / When / Then)</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Điền 1 ô sai + 2 ô đúng trên form POST</td><td>Server phản hồi</td><td>2 ô đúng giữ nguyên sticky, ô sai hiện lỗi cụ thể bên dưới với aria-describedby</td></tr><tr><td><code>GWT-2</code></td><td>Xoá required/max bằng DevTools và gửi seats=99 hoặc seats=0</td><td>PHP validate server-side</td><td>Bị chặn nhờ filter_var(..., FILTER_VALIDATE_INT) === false và hiện lỗi 1–4</td></tr><tr><td><code>GWT-3</code></td><td>Nhập &lt;img src=x onerror=alert(1)&gt; vào ô text hoặc URL trang da_dat.php</td><td>Trang render lại / xác nhận</td><td>0 popup JS; hiển thị nguyên chuỗi văn bản đã escape bằng e()</td></tr><tr><td><code>GWT-4</code></td><td>Bấm Submit hợp lệ rồi bấm F5 ở trang xác nhận</td><td>PRG 303 hoạt động đúng</td><td>Không hiện hộp thoại gửi lại POST</td></tr><tr><td><code>GWT-5</code></td><td>Màn hình 360×800px trên DevTools</td><td>Cuộn và thao tác form</td><td>Không cuộn ngang, label rõ và nút bấm cao tối thiểu 44px</td></tr></tbody>
-  </table></div>
-
-  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Chỉ đặt required/max=&quot;4&quot; ở HTML mà quên validate lại bằng PHP.</li><li>Quên ENT_QUOTES trong htmlspecialchars() hoặc quên escape trên trang da_dat.php.</li><li>Đặt echo hoặc thẻ HTML trước header(&#x27;Location: ...&#x27;) gây lỗi headers already sent.</li><li>Dùng !filter_var($val, FILTER_VALIDATE_INT) làm số &#x27;0&#x27; bị xử lý nhầm.</li><li>Commit thẳng file .mp4 vào Git hoặc để video YouTube ở chế độ Private khiến giảng viên không mở được.</li></ul>
-  <p><strong>Definition of Done:</strong> Repo Git sạch (không .env, không .mp4) + README charter + form POST sticky/escaped/PRG đạt 5 GWT trên localhost (desktop &amp; 360px) + 7 ca trong tests/HW03.md + 1 OBS 2–3 phút Unlisted mở được ở tab ẩn danh + tag hw03-teamXX-x-v1 đã push.</p>
-
-  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 1 Milestone (<strong>HW03</strong>) so you only record 4 concise videos across the entire course.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Form chạy happy path nhưng mất sticky, thiếu validate PHP, thiếu escape XSS hoặc chưa có PRG.</td><td>Form POST sticky/escaped/PRG nối đúng hàm S02, hoạt động chuẩn ở desktop &amp; 360px, kèm README charter và storyboard.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Tách gọn helpers.php/views/, HTML semantic có label + aria, giải thích rõ GET/POST, === false và ENT_QUOTES.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW03.md ghi đủ 7 ca (valid, sticky, DevTools bypass, S02 rule, &#x27;0&#x27;, XSS, 360px) với expected vs actual.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Repo có .gitignore sạch, đủ 40 ký tự sourceCommit SHA, Commit 2 manifest và tag hw03-teamXX-x-v1 đã push.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>1 video OBS 2–3 phút Unlisted (phủ S01→S02→S03), demo trực tiếp DevTools bypass + XSS + 360px, không chỉ đọc code.</td></tr></tbody>
-  </table></div>
-
-  <h2>8. Concise OBS / YouTube Walkthrough (2–3 Minutes · Week Milestone Only)</h2>
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-03.html">Demo</a><a href="../../ebook/03-dynamic-websites-and-forms.html">Từng bước</a><a href="../../slides/03-dynamic-websites-and-forms.html">Slide</a><a href="../../labs/session-03.html">Lab</a><a href="../../homework/session-03/homework.html" class="is-current" aria-current="page">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Buổi 03</p><h1>HW03 · CineClub — Thêm một phim (Create) và mốc OBS tuần 1</h1>
+<p>Gửi tên phim bằng POST trong `create.php`. Mỗi lần gửi, PHP bắt đầu lại với Mưa và Nắng rồi thêm tối đa một tên.</p><p class="actions"><a class="button-link primary" download href="../../downloads/cineclub-week1.zip">Tải mẫu PHP</a><a href="../../sessions/session-03.html">Xem demo</a></p><details class="unit" open><summary>1. Làm gì?</summary><ul><li>Tạo form HTML có `method=&quot;post&quot;`, nhãn Tên phim, ô nhập `name=&quot;ten&quot;` và nút Thêm.</li><li>Đọc tên và bỏ khoảng trắng hai đầu: `$moi=trim($_POST[&#x27;ten&#x27;] ?? &#x27;&#x27;);`.</li><li>Trước vòng lặp, chỉ thêm tên không rỗng: `if ($moi !== &#x27;&#x27;) { $phim[]=$moi; }`.</li><li>Dùng `foreach ($phim as $ten)` để in mỗi tên trên một dòng với `htmlspecialchars($ten, ENT_QUOTES, &#x27;UTF-8&#x27;)`.</li><li>Repo chung: giữ README.md (mã đề tài, thành viên, vai trò, 3 quy tắc, ít nhất 3 bảng dự kiến mỗi bạn). Thêm `.env`, `config.local.php`, `*.mp4` vào `.gitignore`.</li><li>Commit 1: đẩy mã nguồn, lấy SHA đủ 40 ký tự làm `sourceCommit`. Quay OBS 2–3 phút bằng tiếng Anh: chạy localhost (S01), đọc danh sách (S02), thêm phim và thử tên trống (S03), chỉ phần code của bạn và SHA.</li><li>Đăng video lên YouTube ở chế độ Unlisted, thử mở bằng tab ẩn danh. Commit 2: thêm manifest cá nhân có link video và SHA của Commit 1. Đẩy commit và tag `hw03-teamXX-x-v1` lên repo.</li></ul></details><details class="unit" ><summary>2. Kiểm tra kết quả</summary><ul><li>Nhập Gió có khoảng trắng hai đầu → Bấm Thêm → Hiện Mưa, Nắng, Gió.</li><li>Vừa thêm Gió → Gửi toàn dấu cách → Chỉ còn Mưa và Nắng, không có dòng trống.</li><li>Nhập `&lt;b&gt;Mây&lt;/b&gt;` → Bấm Thêm → Thấy cả dấu ngoặc và tên thẻ, chữ Mây không in đậm.</li></ul>Thử trực tiếp ba trường hợp trên localhost. Kiểm tra link video, manifest và tag đã đẩy. Không cần báo cáo kiểm thử riêng.</details><details class="unit" ><summary>3. Nộp bài · Git + một video OBS 2–3 phút</summary><p>Nhóm dùng chung repo. Mỗi bạn giải thích phần mình làm và nộp manifest riêng.</p><ul><li>read.php</li><li>create.php</li><li>.gitignore</li><li>README.md</li><li>submissions/HW03/member-&lt;X&gt;.json</li></ul><h2>8. Concise OBS / YouTube Walkthrough (2–3 Minutes · Week Milestone Only)</h2>
   <ol>
     <li><strong>Keep it short &amp; focused (2–3 min, English, no face required):</strong> One combined demo covering your Week 1 work—no need to record separate videos for every session!</li>
     <li>Follow 4 crisp chapters: <strong>00:00 Goal</strong> → <strong>00:25 Live Working Demo</strong> → <strong>01:20 Edge Case / Error Handled</strong> → <strong>02:00 Your Owned Code &amp; Known Limits</strong>.</li>
     <li>Upload as <strong>Unlisted</strong> on YouTube and test playback in an incognito window. Never commit raw `.mp4` files to Git.</li>
-  </ol>
-
-  <div data-hw-manifest="HW03" data-hw-session="S03" data-hw-obs-required="true"></div>
-</article>
-</main>
-<footer class="footer">
+  </ol><div data-hw-manifest="HW03" data-hw-session="S03" data-hw-obs-required="true"></div></details><details class="unit" ><summary>Cần gợi ý?</summary><ul><li>Giải nén `downloads/cineclub-week1.zip` vào `htdocs/cineclub/`. Mở `create.php`. Bắt đầu mỗi lần chạy với `$phim=[&#x27;Mưa&#x27;,&#x27;Nắng&#x27;];`.</li><li>Bật Apache, mở `http://localhost/cineclub/create.php` và kiểm tra hai phim ban đầu.</li><li>Nếu tên luôn trống, kiểm tra `name` có khớp với khóa `ten` trong `$_POST` không.</li><li>Phim vừa thêm biến mất ở lần gửi tiếp theo là đúng với bài này.</li></ul></details><details class="unit" ><summary>Thang điểm đề xuất</summary><div class="table-wrap"><table><thead><tr><th>Mục</th><th>Điểm</th><th>0</th><th>Một phần</th><th>Đủ</th></tr></thead><tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Thêm được phim nhưng vẫn nhận tên trống hoặc in tên dưới dạng HTML.</td><td>Mỗi POST chỉ thêm một tên không rỗng vào hai phim ban đầu.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Ô nhập có nhãn; dùng `trim()` khi nhận và `htmlspecialchars()` khi in.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>Thử tên có khoảng trắng hai đầu, tên trống và tên chứa thẻ HTML.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Repo sạch, đủ README, hai commit, SHA nguồn 40 ký tự, manifest và tag cá nhân.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Video OBS Unlisted 2–3 phút mở được, demo S01–S03 và giải thích phần code của mình.</td></tr></tbody></table></div></details>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

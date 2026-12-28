@@ -7,16 +7,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Capstone Supervisor Portal with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Given a supervisor with 8 assigned students, reject the 9th assignment and return the next matching supervisor with remaining capacity.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `topics` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `topics` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Capstone Supervisor Portal.",
@@ -99,16 +99,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for PBL Sprint Tracker with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Sum story points in a sprint array; return an over-capacity warning when total points exceed the team's 25-point sprint cap.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `sprints` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `sprints` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for PBL Sprint Tracker.",
@@ -191,16 +191,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Attendance & Engagement with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Compute attendance percentage and engagement points from session arrays; flag students below 80% attendance as Final-Exam Ineligible.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `attendance_records` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `attendance_records` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Attendance & Engagement.",
@@ -283,16 +283,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Dormitory Booking with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Sort applicants by policy priority tier and reject room assignment if occupied beds already equal room capacity.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `rooms` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `rooms` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Dormitory Booking.",
@@ -375,16 +375,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Club & Event Platform with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Reject a registration when `registered_count >= capacity` and reject a second check-in scan for the same registration token.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `events` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `events` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Club & Event Platform.",
@@ -467,16 +467,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Campus Services Booking with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: A student who already booked 2 peak-hour slots this week must have their 3rd peak-hour booking rejected by the policy function.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `time_slots` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `time_slots` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Campus Services Booking.",
@@ -559,16 +559,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Teaching Load Planner with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Check a proposed `(lecturer_id, room_id, day, slot)` against existing schedule arrays and return the exact collision type.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `semesters` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `semesters` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Teaching Load Planner.",
@@ -651,16 +651,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for CLO\u2013PLO Rubric System with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Validate that rubric criterion weights sum to 100% and compute weighted CLO attainment percentage from sample student scores.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `clos` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `clos` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for CLO\u2013PLO Rubric System.",
@@ -743,16 +743,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Internship & Evaluation with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Merge company (60%) and lecturer (40%) scores, returning 'Pending' if either evaluation is missing rather than treating missing as 0.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `internship_registrations` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `internship_registrations` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Internship & Evaluation.",
@@ -835,16 +835,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Lab Equipment Manager with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Compute damage compensation from asset value \u00d7 severity rate (minor 15%, major 50%, total loss 100%) and block checkout if status != 'available'.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `equipment` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `equipment` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Lab Equipment Manager.",
@@ -927,16 +927,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Software License Tracker with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Reject seat issuance when `active_allocations >= pool.seat_limit` or user role fails `allocation_rules`.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `license_allocations` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `license_allocations` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Software License Tracker.",
@@ -1019,16 +1019,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Hybrid Room & AV Booking with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Reject a multi-resource booking if the room is free but one requested microphone is marked 'broken'.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `room_bookings` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `room_bookings` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Hybrid Room & AV Booking.",
@@ -1111,16 +1111,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Campus Helpdesk with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Route 'Projector has no signal' to the AV unit via the keyword map; route unknown descriptions into the Triage queue.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `tickets` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `tickets` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Campus Helpdesk.",
@@ -1203,16 +1203,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Document Request Portal with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Advance a workflow only when Step N is approved; reject an attempt by Step 2 (Academic Office) to approve before Step 1 (SAO) completes.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `document_requests` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `document_requests` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Document Request Portal.",
@@ -1295,16 +1295,16 @@
       "evidence": "`htdocs/<topic>/index.php` served at http://localhost/... + `tests/HW01.md` listing each error you hit and how you fixed it."
     },
     "S02": {
-      "goal": "Implement a PHP domain-rule function for Scholarship & Grant Portal with boundary inputs and visual pass/fail feedback.",
-      "input": "Boundary dataset testing: Evaluate an applicant against `(GPA >= 3.2, f_count == 0, activities >= 2)` and return exact failing reasons on boundary values like GPA 3.19.",
-      "output": "Deterministic PHP decision result rendered as a visible label (text, not color alone).",
-      "evidence": "`danh_sach.php` with the array + `foreach` + domain-rule function + `tests/HW02.md` boundary table (empty list, below limit, at/above limit)."
+      "goal": "CineClub \u00b7 Read: \u0111\u1ecdc danh s\u00e1ch phim t\u1eeb m\u1ea3ng PHP.",
+      "input": "`$phim=['M\u01b0a','N\u1eafng'];`",
+      "output": "D\u00f9ng `foreach ($phim as $ten)` v\u00e0 `htmlspecialchars()` \u0111\u1ec3 hi\u1ec7n m\u1ed7i t\u00ean m\u1ed9t d\u00f2ng.",
+      "evidence": "Ch\u1ea1y `read.php` tr\u00ean localhost. Demo c\u00f9ng HW03."
     },
     "S03": {
-      "goal": "Design the primary user flow and responsive HTML5 form for `applications` with server-side PHP validation and escaped sticky inputs.",
-      "input": "Form submission for `applications` with both valid data and invalid/XSS payloads.",
-      "output": "Accessible form with `<label for>`, inline field errors, and `htmlspecialchars()`-escaped output.",
-      "evidence": "User flow diagram/storyboard + working responsive form tested at 360px and desktop."
+      "goal": "CineClub \u00b7 Create: th\u00eam m\u1ed9t t\u00ean phim qua form HTML POST.",
+      "input": "\u00d4 `name=ten`: \u0111\u1ecdc b\u1eb1ng `$moi=trim($_POST['ten'] ?? '');`.",
+      "output": "M\u1ed7i POST b\u1eaft \u0111\u1ea7u l\u1ea1i v\u1edbi M\u01b0a v\u00e0 N\u1eafng. N\u1ebfu `$moi !== ''`, th\u00eam `$phim[]=$moi;` r\u1ed3i in t\u1eebng t\u00ean b\u1eb1ng `htmlspecialchars()`.",
+      "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
       "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Scholarship & Grant Portal.",

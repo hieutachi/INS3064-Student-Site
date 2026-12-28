@@ -1,0 +1,23 @@
+﻿.week1 .primary-nav,.week1 .ebook-section-card>h2{display:none}
+.week1 .topbar-inner{display:flex;justify-content:space-between;min-height:48px}
+.week1 #main{width:94%;max-width:1320px;margin:auto;padding:12px 0 44px;font-size:clamp(1rem,1.45vw,1.32rem);overflow-wrap:anywhere}
+.week1 #main h1{font-size:clamp(1.55rem,3.3vw,3rem);line-height:1.24;margin:.3em 0 .6em;max-width:none}
+.week1 .mode-bar{position:static;display:flex;flex-wrap:wrap;gap:4px;margin:0 0 1rem;padding:4px}
+.week1 .mode-bar a{font-size:1rem;padding:.45rem .7rem}
+.week1 .doc{width:100%;max-width:none;margin:auto;padding:0}
+.unit{border-block-start:1px solid #87949c88;padding:0 .6em;scroll-margin-top:5rem}
+.unit[open]{padding-bottom:1em;border-left:4px solid #16958a}
+.unit summary{font-weight:700;cursor:pointer;padding:.75em 0}
+.unit .ebook-section-card{margin:0;padding:.3em;border:0;box-shadow:none}
+.unit .table-wrap{overflow:auto;max-width:100%}
+.reel{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;align-items:start}
+.reel>*{min-width:0}.reel p{margin-top:0}
+.reel pre{background:#162739;color:#faf4de;padding:1em;border-radius:8px;white-space:pre-wrap;font-size:.95em}
+.reel pre code{color:inherit;background:none;padding:0}
+.reel button,.reel input{font:inherit;padding:.55em .85em;border-radius:6px;border:1px solid #809498;min-width:0;max-width:100%}
+.reel button{background:#08665c;color:white;cursor:pointer;font-weight:bold}.reel button:disabled{opacity:.65;cursor:default}
+.reel input{flex:1 1 10em;background:transparent;color:inherit}
+.controls,.week1 .actions{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin:.4em 0 1em}
+.screen{background:#ffedc6;color:#222a31;padding:1em 1.4em;border-block:5px dashed #b47a37;border-radius:6px}
+.screen strong{font-size:.78em;letter-spacing:.12em;color:inherit}.screen ol{margin:.5em 0;padding-left:2em}.screen li{font-weight:800;font-size:1.22em;border-bottom:1px solid #caa55c;color:inherit}.screen #result{color:inherit;margin:.5em 0}.screen button{font-size:.84em;background:transparent;color:inherit;border-color:currentColor}
+@media(max-width:760px){.reel{grid-template-columns:1fr;gap:1em}.week1 .mode-bar a{font-size:.875rem;padding:.4em}.week1 .unit{padding-inline:.4em}.screen{padding:.75em}.reel pre{margin:.5em 0}.week1 .actions{margin-top:1em}}

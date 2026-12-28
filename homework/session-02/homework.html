@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW02: Danh sách động + hàm quy tắc cho đề tài (HW02) — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Một trang `danh_sach.php` của đề tài: dữ liệu chứa trong mảng của mảng, hiển thị bằng `foreach`, và một hàm trả về quyết định (đạt/không đạt ngưỡng) cho cột trạng thái. Quick Commit — chưa cần tag Git, chưa cần OBS.">
+<title>HW02 · CineClub — Đọc danh sách phim (Read) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="CineClub chiếu Mưa và Nắng. Viết một vòng lặp để mỗi tên phim hiện trên một dòng, dù danh sách có hai hay hai mươi phim.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="reading-page">
+<script src="../../assets/week1.js" defer></script>
+<link rel="stylesheet" href="../../assets/week1.css"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
@@ -24,70 +24,18 @@
 <a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../../labs/index.html">Labs</a>
 <a data-nav="project" href="../../project.html">My Project</a>
-<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="homework" href="../../homework/index.html">Homework</a>
 <a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../../slides/index.html">Slides</a>
 <a data-nav="guides" href="../../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW02</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">HW02 · Module 02 · Intensive Week 1 (Meetings 1–3 · 4 periods each)</p>
-  <h1>HW02: Danh sách động + hàm quy tắc cho đề tài (HW02)</h1>
-  <p class="lead">Một trang `danh_sach.php` của đề tài: dữ liệu chứa trong mảng của mảng, hiển thị bằng `foreach`, và một hàm trả về quyết định (đạt/không đạt ngưỡng) cho cột trạng thái. Quick Commit — chưa cần tag Git, chưa cần OBS.</p>
-  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW03)</span></div>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-02.html">Session Hub</a><a href="../../ebook/02-programming-with-php.html">Read (Ebook)</a><a href="../../slides/02-programming-with-php.html">Present (Slides)</a><a href="../../labs/session-02.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-02/homework.html" class="is-current" aria-current="page">Submit (HW02)</a></nav>
-
-<div data-session-personalized="S02"></div>
-
-<article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW02):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW03 · Mốc OBS đầu tiên (2–3 phút) — form động, GET/POST, escaping (Ullman Ch.3)</p></blockquote>
-
-  <h2>1. Context &amp; Objectives</h2>
-  <p>Trước khi có form và trước khi có database, mọi nhóm phải chứng minh mình dựng được một danh sách động bằng đúng kiến thức Ch.2: mảng của mảng → if/=== quyết định → một hàm quy tắc → foreach hiển thị. Chưa escaping, chưa Git tag, chưa quay OBS.</p>
-  <ul><li>Dựng mảng ≥3 bản ghi của đề tài (mỗi bản ghi ≥3 khoá) và thêm bản ghi bằng `$danh_sach[] = [...]`.</li><li>Viết một hàm nhận dữ liệu vào và trả về quyết định theo quy tắc của đề tài, dùng `&gt;=`/`&lt;` ở ngưỡng và `===` khi so sánh.</li><li>In danh sách ra bảng HTML bằng `foreach`, có `count()` và cột trạng thái hiển thị bằng chữ + ký hiệu.</li><li>Kiểm tra ít nhất 3 ca: danh sách rỗng, dưới ngưỡng, đúng ngưỡng &amp; vượt ngưỡng.</li></ul>
-
-  <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Lấy mảng mẫu 4 bản ghi trong Lab Buổi 2 (`$dang_ky`) rồi thay bằng dữ liệu mẫu của đề tài bạn: 3–5 bản ghi, mỗi bản ghi 3 khoá. Chưa cần file .sql, chưa cần MySQL, và chưa cần form — form là việc của Buổi 3.</p>
-  <p><strong>Behind from the previous meeting?</strong> Chưa xong HW01? Chỉ cần một file `danh_sach.php` nằm trong `htdocs/&lt;nhom&gt;/` và mở được qua `http://localhost/&lt;nhom&gt;/danh_sach.php` là làm được HW02.</p>
-
-  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
-  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>`danh_sach.php`: toàn bộ dữ liệu nằm trong mảng của mảng — không gõ tay từng dòng `&lt;tr&gt;`.</li><li>Một hàm (ví dụ `quyet_dinh($danh_sach, $gioi_han)`) trả về cả quyết định lẫn lý do; trang chỉ gọi hàm rồi in kết quả.</li><li>Cột trạng thái dùng chữ và ký hiệu (✓ Còn chỗ / ✕ Hết chỗ), không chỉ đổi màu — đây là yêu cầu LO3 của học phần.</li><li>Dùng `.=` khi gom chuỗi trong vòng lặp và `count()` để in tổng số bản ghi.</li><li>`tests/HW02.md` liệt kê 3 ca: dữ liệu đưa vào → kết quả mong đợi → kết quả thực tế → bạn sửa chỗ nào.</li></ul>
-  <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Dùng `sort()`/`rsort()` sắp xếp một trường trước khi in (bản ghi thì `asort()`/`uasort()` — tự chọn, chưa bắt buộc).</li><li>Chèn 1 khối `while` có biến đếm đảm bảo kết thúc (in tối đa N dòng đầu) và giải thích vì sao không lặp vô hạn.</li></ul>
-
-  <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Mỗi thành viên phụ trách một quy tắc khác nhau của nhóm (ngưỡng đặt, lọc bản ghi đang hiệu lực, huỷ/từ chối) và tự nộp `tests/HW02.md` đứng tên mình.</p>
-  <ul><li><code>danh_sach.php</code></li><li><code>tests/HW02.md</code></li></ul>
-
-  <h2>5. Verification Tests (Given / When / Then)</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Mảng chưa có bản ghi nào (danh sách rỗng)</td><td>trang gọi hàm quy tắc rồi render</td><td>trang hiện trạng thái hợp lệ (0 / tổng), không Warning, không Notice, không trang trắng</td></tr><tr><td><code>GWT-2</code></td><td>Danh sách có 4 bản ghi, trong đó 1 bản ghi `cancelled`</td><td>chạy `foreach` + `.=`</td><td>bảng hiển thị đủ 4 dòng và `count()` in ra 4, còn hàm chỉ tính 3 bản ghi đang xác nhận</td></tr><tr><td><code>GWT-3</code></td><td>Giá trị chạm đúng ngưỡng quy định của đề tài</td><td>điều kiện `if` trong hàm chạy</td><td>quyết định Allow/Reject đúng ở cả hai phía của ngưỡng (bằng chứng: 2 ca ghi trong tests/HW02.md)</td></tr></tbody>
-  </table></div>
-
-  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Dùng `=` thay `.=` trong vòng lặp nên chỉ còn dòng cuối.</li><li>Gõ sai tên key (`ten_nhom` thay `ten`) — trang vẫn chạy nhưng dữ liệu rỗng.</li><li>So sánh `&gt;` thay `&gt;=` ở ngưỡng nên bản ghi thứ 3 vẫn được duyệt.</li><li>Quên `return` trong hàm nên nơi gọi nhận `null` và cột trạng thái in ra chỗ trống.</li></ul>
-  <p><strong>Definition of Done:</strong> Danh sách động chạy qua http://localhost không Warning; hàm cho quyết định đúng ở cả hai phía ngưỡng; đủ 3 ca kiểm tra có input/expected/actual trong `tests/HW02.md`; code nằm trong một file `.php` dễ đọc. Chưa quay OBS — demo của bạn gộp vào mốc HW03.</p>
-
-  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 1 Milestone (<strong>HW03</strong>) so you only record 4 concise videos across the entire course.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Danh sách in được nhưng thiếu hàm quy tắc, hoặc chỉ hiện 1 dòng vì dùng `=` thay `.=`.</td><td>Luồng mảng → if/=== → hàm → foreach chạy đúng ở cả 3 ca, không còn Warning trên màn hình.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Tên biến rõ nghĩa, tách hàm quyết định khỏi phần hiển thị, có chú giải 1 câu cho ngưỡng và cho `.=`.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW02.md ghi input, expected, actual cho ≥3 ca kèm bước lặp lại.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Nộp đúng hạn, file dễ đọc; chưa bắt buộc commit SHA/tag ở Buổi 2.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Không quay video riêng cho HW02; điểm demo được đánh giá ở mốc HW03 (2–3 phút, phủ S01–S03).</td></tr></tbody>
-  </table></div>
-
-  <h2>8. No Separate OBS Video Required for HW02</h2>
-  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW02 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW02.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 1 Milestone video (HW03)</strong>!</p>
-
-  <div data-hw-manifest="HW02" data-hw-session="S02" data-hw-obs-required="false"></div>
-</article>
-</main>
-<footer class="footer">
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-02.html">Demo</a><a href="../../ebook/02-programming-with-php.html">Từng bước</a><a href="../../slides/02-programming-with-php.html">Slide</a><a href="../../labs/session-02.html">Lab</a><a href="../../homework/session-02/homework.html" class="is-current" aria-current="page">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Buổi 02</p><h1>HW02 · CineClub — Đọc danh sách phim (Read)</h1>
+<p>Mở `read.php` trên localhost. Dùng `foreach` để hiện Mưa và Nắng, mỗi phim một dòng.</p><p class="actions"><a class="button-link primary" download href="../../downloads/cineclub-week1.zip">Tải mẫu PHP</a><a href="../../sessions/session-02.html">Xem demo</a></p><details class="unit" open><summary>1. Làm gì?</summary><ul><li>Lấy tên phim từ mảng, không gõ sẵn hai dòng HTML.</li><li>Dùng `foreach ($phim as $ten)` để in mỗi tên trên một dòng với `htmlspecialchars($ten, ENT_QUOTES, &#x27;UTF-8&#x27;)`.</li></ul></details><details class="unit" ><summary>2. Kiểm tra kết quả</summary><ul><li>Mảng ban đầu → Mở trang → Dòng đầu là Mưa, dòng sau là Nắng.</li><li>Tạm đổi Nắng thành Gió trong mảng → Lưu và tải lại → Dòng sau đổi thành Gió. Đổi lại Nắng sau khi thử.</li></ul>Trang hiện đúng hai tên theo thứ tự trong mảng. Không cần nộp báo cáo hay video riêng.</details><details class="unit" ><summary>3. Nộp bài · Git, không quay video</summary><p>Mỗi bạn tự chạy trang và giải thích hai lượt lặp.</p><ul><li>read.php</li></ul><h2>8. No Separate OBS Video Required for HW02</h2>
+  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW02 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW02.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 1 Milestone video (HW03)</strong>!</p><div data-hw-manifest="HW02" data-hw-session="S02" data-hw-obs-required="false"></div></details><details class="unit" ><summary>Cần gợi ý?</summary><ul><li>Giải nén `downloads/cineclub-week1.zip` vào `htdocs/cineclub/`. Mở `read.php` và tìm `$phim=[&#x27;Mưa&#x27;,&#x27;Nắng&#x27;];`.</li><li>Bật Apache rồi mở `http://localhost/cineclub/read.php`.</li><li>Nếu chỉ thấy Nắng, kiểm tra xem lệnh in có nằm trong vòng lặp không.</li></ul></details><details class="unit" ><summary>Thang điểm đề xuất</summary><div class="table-wrap"><table><thead><tr><th>Mục</th><th>Điểm</th><th>0</th><th>Một phần</th><th>Đủ</th></tr></thead><tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Chỉ hiện một tên hoặc gõ cố định tên phim trong HTML.</td><td>Vòng lặp hiện đủ hai phim theo thứ tự trong mảng.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Dùng đúng `$phim`, `$ten` và `htmlspecialchars()`.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>Thử đổi một tên và kiểm tra dòng tương ứng.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Giữ `read.php` cho HW03. HW02 chưa cần SHA hoặc tag.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Demo Read trong video HW03, không quay riêng.</td></tr></tbody></table></div></details>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

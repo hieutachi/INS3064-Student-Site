@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 3: Creating Dynamic Web Sites — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).">
+<title>Create · Thêm một phim — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Gõ Gió rồi bấm Thêm phim. PHP nhận tên, bỏ khoảng trắng ở hai đầu và hiện Gió dưới Mưa và Nắng trong lần trả lời này.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="">
+<script src="../assets/week1.js" defer></script>
+<link rel="stylesheet" href="../assets/week1.css"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -21,7 +21,7 @@
 <nav class="primary-nav" aria-label="Learning resources">
 <a data-nav="home" href="../index.html">Dashboard</a>
 <a data-nav="foundations" href="../foundations/index.html">Web Basics</a>
-<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
@@ -30,69 +30,18 @@
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S03</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Module 03 of 15 · Intensive Week 1 (Meetings 1–3 · 4 periods each) · Ullman 5e Ch. 3</p>
-  <h1>Creating Dynamic Web Sites</h1>
-  <p class="lead">Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/03-dynamic-websites-and-forms.html">Read (Ebook)</a><a href="../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../labs/session-03.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-03/homework.html">Submit (HW03)</a></nav>
-<div class="foundation-pill" style="margin-bottom:1rem"><span>🌱 Chưa học HTML/CSS/JS? / New to HTML/CSS/JS?</span> <a href="../foundations/html-for-php.html#html-forms">Chưa quen thẻ form, label, name hay CSS 360px? Mở Web Basics (10 phút) →</a></div>
-<div class="foundation-pill" style="margin-bottom:1rem"><span>📦 Bộ ví dụ chạy ngay (XAMPP / php -S):</span> <a href="../downloads/ins3064-s03-examples.zip" download>Tải ins3064-s03-examples.zip (13 file mẫu cineclub_s03 chạy ngay: S01 → S02 → GET/POST/PRG + README/HW03) ↓</a></div>
-<div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
-  <span class="chip">Syllabus: 2L/1P</span>
-  <span class="chip">🏆 OBS Milestone (HW03)</span>
-  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
-</div>
-
-<section class="session-details" aria-labelledby="sd-title">
-  <div class="session-detail-lead">
-    <p class="eyebrow">Four Questions Answered</p>
-    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Form là cửa ngõ dữ liệu thật đầu tiên từ người dùng vào ứng dụng (kết nối thẳng vào mảng &amp; hàm S02). Chưa học HTML/CSS/JS tiên quyết cũng không sao: buổi này đóng gói đủ bộ &lt;form&gt;, &lt;label for&gt;, name ↔ $_POST, sticky form, thoát XSS và khởi tạo Git để chốt trọn vẹn Tuần 1 (HW03).</p>
-  </div>
-  <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 1 (Meetings 1–3 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
-    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Sửa 3 lỗi form: &lt;label for&gt;, chặn seats ngoài 1–4 &amp; diệt XSS bằng textContent (<a href="../labs/session-03.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>Week 1 Graded Milestone · ~2–2.5h + 2–3 min OBS</dd></div>
-  </dl>
-  <div class="session-objectives">
-    <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Chọn đúng HTTP GET (tìm/lọc, bookmark được) và POST (đặt/tạo/sửa/xoá) kèm header(&#x27;Location: ...&#x27;, true, 303); exit; (PRG).</li><li>Dựng form responsive 360px có &lt;label for&gt;, name khớp $_POST[...], aria-invalid, aria-describedby, role=&quot;alert&quot; và giữ giá trị hợp lệ (sticky, trừ password).</li><li>Validate 100% trên server PHP bằng trim(), mb_strlen(), filter_var() với === false (tránh bẫy &#x27;0&#x27;) và nối trực tiếp hàm quy tắc S02.</li><li>Chống Reflected XSS bằng e() (htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)) trên cả trang danh sách S02, sticky input lẫn trang xác nhận da_dat.php.</li><li>Khởi tạo repo Git chung + .gitignore + README.md project charter và nộp Mốc OBS đầu tiên (HW03: 1 video 2–3 phút phủ S01–S03) qua quy trình 2 commit + tag.</li></ul>
-  </div>
-</section>
-
-<div data-session-personalized="S03"></div>
-
-<section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
-  <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Chưa học HTML/CSS/JS? Đọc nhanh 10 phút trang Web Basics (foundations/html-for-php.html#html-forms). Chạy lại danh_sach.php của S02 và tải sẵn bộ ví dụ downloads/ins3064-s03-examples.zip.</p><a class="button-link primary" href="../ebook/03-dynamic-websites-and-forms.html">Open Chapter 03 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2 tiết lý thuyết (HTML form ↔ PHP, GET vs POST, validation &amp; bẫy &#x27;0&#x27;, XSS e(), PRG) + 1 tiết thực hành (Lab S03 + chạy bộ ví dụ cineclub_s03) + 1 tiết đệm (init Git + README charter + quay thử/lên kịch bản OBS HW03).</p><a class="button-link" href="../slides/03-dynamic-websites-and-forms.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Hoàn tất Lab S03, thay mảng/form bằng đề tài của nhóm, chạy đủ 7 ca trong tests/HW03.md, quay 1 video OBS 2–3 phút (S01 → S02 → S03) và push 2 commit + tag hw03-teamXX-x-v1.</p><a class="button-link primary" href="../labs/session-03.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Week 1 Graded Milestone · ~2–2.5h + 2–3 min OBS</span><h3>🏆 Weekly Milestone 1 (HW03) · 2–3 min OBS Demo</h3><p>Chốt Tuần 1 (S01–S03): repo Git chung + README charter + storyboard 4 khung + form POST sticky/escaped gọi lại hàm quy tắc S02 + 1 video OBS 2–3 phút (Unlisted) + tag hw03-teamXX-x-v1.</p><a class="button-link primary" href="../homework/session-03/homework.html">Open Task & Git Manifest</a></li>
-  </ol>
-</section>
-
-<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
-  <p class="eyebrow">Personal Mastery Check</p>
-  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
-  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
-  <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="03-1"><span>Giải thích được vì sao HTML5 required/max chỉ để tiện cho người dùng, còn PHP server validation và htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;) là bắt buộc.</span></label>
-    <label><input type="checkbox" data-study-check="03-2"><span>Tự chạy được luồng POST → validate → sticky (hoặc 303 PRG) và giải thích quy trình Git 2 commit + tag hw03-teamXX-x-v1.</span></label>
-  </div>
-  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
-</section>
-
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-02.html"><span class="pager-label">Previous</span><span class="pager-title">Session 02</span></a><a class="pager-link is-next" href="session-04.html"><span class="pager-label">Next</span><span class="pager-title">Session 04</span></a></nav>
-</main>
-<footer class="footer">
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html" class="is-current" aria-current="page">Demo</a><a href="../ebook/03-dynamic-websites-and-forms.html">Từng bước</a><a href="../slides/03-dynamic-websites-and-forms.html">Slide</a><a href="../labs/session-03.html">Lab</a><a href="../homework/session-03/homework.html">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Buổi 03</p><h1>Create · Thêm một phim</h1>
+<section class="reel"><div><p>Nhập Gió rồi bấm Thêm phim. Danh sách có mấy dòng?</p><form id="demo"><label for="movie">Tên phim</label><div class="controls"><input id="movie" placeholder="Ví dụ: Gió"><button>Thêm phim</button></div></form>
+    <pre><code>$phim = ['Mưa', 'Nắng'];
+$moi = trim($_POST['ten'] ?? '');
+if ($moi !== '') {
+    $phim[] = $moi;
+}</code></pre><small>Mỗi lần gửi, PHP tạo lại mảng ban đầu. Phim thứ ba chỉ có trong lần chạy này.</small></div>
+    <div class="screen"><strong>CINECLUB &nbsp; / &nbsp; LỊCH CHIẾU</strong><ol id="films"><li>Mưa</li><li>Nắng</li></ol><p role="status" id="result">2 phim</p><button id="restart">Làm lại</button></div></section>
+    <p class="actions"><a class="button-link primary" href="../ebook/03-dynamic-websites-and-forms.html">Giải thích từng bước →</a><a download href="../downloads/cineclub-week1.zip">Tải mẫu PHP</a></p><details class="unit" ><summary>Mô phỏng này hoạt động thế nào?</summary><p>JavaScript mô phỏng kết quả trên trang này. Để chạy PHP thật, mở Lab hoặc giải nén mẫu và làm theo README.</p><ul><li>Tôi giải thích được vì sao ô có id nhưng thiếu name không gửi tên phim.</li><li>Tôi dự đoán được danh sách sau hai lần gửi liên tiếp và sau khi mở lại địa chỉ bằng GET.</li></ul></details><details class="unit" ><summary>Áp dụng cho đề tài nhóm</summary><div data-session-personalized="S03"></div></details><a href="session-02.html">← Ôn buổi 2 · Read</a>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

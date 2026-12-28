@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 3: Creating Dynamic Web Sites — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).">
+<title>Create · Thêm một phim — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Gõ Gió rồi bấm Thêm phim. PHP nhận tên, bỏ khoảng trắng ở hai đầu và hiện Gió dưới Mưa và Nắng trong lần trả lời này.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-<script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/vendor/hljs/sql.min.js" defer></script><script src="../assets/vendor/mermaid/mermaid.min.js" defer></script><script src="../assets/visual-enhancers.js?v=20261228b" defer></script>
-</head><body class="reading-page">
+<script src="../assets/week1.js" defer></script><script src="../assets/vendor/hljs/highlight.min.js" defer></script><script src="../assets/vendor/hljs/php.min.js" defer></script><script src="../assets/visual-enhancers.js?v=20261228b" defer></script>
+<link rel="stylesheet" href="../assets/week1.css"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -25,439 +25,58 @@
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
-<a data-nav="ebook" href="../ebook/index.html" aria-current="page">Ebook</a>
+<a data-nav="ebook" href="../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../slides/index.html">Slides</a>
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Ebook</a><span>Chapter 03</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Chapter 03 · Ebook · Ullman 5e Ch. 3</p>
-  <h1>Creating Dynamic Web Sites</h1>
-  <p class="lead">Buổi 3 (Chốt Tuần 1 · Mốc OBS HW03): xây HTML form dễ dùng, phân biệt GET/POST, sticky inputs, validate server-side, chống XSS bằng htmlspecialchars(), PRG và khởi tạo Git Charter (Ullman Ch.3).</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html">Session Hub</a><a href="../ebook/03-dynamic-websites-and-forms.html" class="is-current" aria-current="page">Read (Ebook)</a><a href="../slides/03-dynamic-websites-and-forms.html">Present (Slides)</a><a href="../labs/session-03.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-03/homework.html">Submit (HW03)</a></nav>
-
-<div class="ebook-toolbar" data-ebook-tools="S03">
-  <button type="button" class="button-link" data-read-mode aria-pressed="false">5-Min Quick Read (Core)</button>
-  <button type="button" class="button-link" data-font-dec aria-label="Decrease font size">A−</button>
-  <span data-font-label>100%</span>
-  <button type="button" class="button-link" data-font-inc aria-label="Increase font size">A+</button>
-  <button type="button" class="button-link" data-bookmark-btn aria-pressed="false">☆ Bookmark</button>
-  <button type="button" class="button-link" data-print-btn>Print / Save PDF</button>
-  <button type="button" class="button-link" data-offline-btn>Download Offline HTML</button>
-</div>
-
-<div class="reading-layout">
-  <details class="toc" data-toc open>
-    <summary><span class="toc-title">On this page</span><span class="toc-count">9 sections</span></summary>
-    <ol><li class="depth-2"><a href="#roadmap-and-pack">1. Hướng dẫn đọc học Buổi 3 &amp; Bộ ví dụ tải về chạy ngay (Tiến độ Tuần 1)</a></li><li class="depth-2"><a href="#get-vs-post">2. GET vs POST &amp; Mô hình PRG (Post-Redirect-Get)</a></li><li class="depth-2"><a href="#accessible-sticky-forms">3. HTML Form cho người mới + Sticky Input &amp; Truy cập dễ (LO1, LO2)</a></li><li class="depth-2"><a href="#dual-validation-and-xss">4. Validation Server, Bẫy &#x27;0&#x27;, Hàm S02 &amp; Chống XSS bằng e() (LO4, LO5)</a></li><li class="depth-2"><a href="#debugging-and-layout">5. Sổ tay sửa lỗi Buổi 3 &amp; Bố cục Mobile 360px (LO1, LO3)</a></li><li class="depth-2"><a href="#git-and-obs-milestone">6. Git 2 Commit + README Charter + Kịch bản OBS Mốc 1 (HW03)</a></li>
-      <li class="depth-2"><a href="#concept-map">Concept Diagram &amp; Self-Explanation</a></li>
-      <li class="depth-2"><a href="#self-check-quiz">5-Question Self-Check Quiz</a></li>
-      <li class="depth-2"><a href="#references">Official References</a></li>
-    </ol>
-  </details>
-  <article class="doc">
-    <aside class="callout is-goal">
-      <p class="callout-title">Opening Scenario &amp; Real Bug — CineClub Running Example</p>
-      <div class="callout-body">
-        <div class="scenario-grid">
-          <div class="scenario-box"><strong>📌 Scenario</strong><p>Một thành viên CineClub điền form đặt suất 8 ô trên điện thoại 360px, quên chọn khung giờ rồi bấm Gửi. Trang tải lại với dòng chữ đỏ chung chung &#x27;Dữ liệu sai!&#x27; và xoá sạch 7 ô vừa gõ. Tệ hơn, gõ &lt;b&gt;test&lt;/b&gt; hoặc &lt;img src=x onerror=alert(1)&gt; vào ô Họ tên làm trình duyệt thực thi HTML/JS ngay giữa trang!</p></div>
-          <div class="scenario-box is-bug"><strong>⚠ Real Defect We Fix</strong><p>Form thiếu &lt;label for&gt;, không đổ lại giá trị hợp lệ (non-sticky), tin tưởng duy nhất required/max=&quot;4&quot; ở phía trình duyệt, so sánh !filter_var(...) làm số &#x27;0&#x27; báo lỗi sai, và echo $_POST[&#x27;name&#x27;] trực tiếp không qua htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</p></div>
-        </div>
-        <ul class="obj-chips"><li>Chọn đúng HTTP GET (tìm/lọc, bookmark được) và POST (đặt/tạo/sửa/xoá) kèm header(&#x27;Location: ...&#x27;, true, 303); exit; (PRG).</li><li>Dựng form responsive 360px có &lt;label for&gt;, name khớp $_POST[...], aria-invalid, aria-describedby, role=&quot;alert&quot; và giữ giá trị hợp lệ (sticky, trừ password).</li><li>Validate 100% trên server PHP bằng trim(), mb_strlen(), filter_var() với === false (tránh bẫy &#x27;0&#x27;) và nối trực tiếp hàm quy tắc S02.</li><li>Chống Reflected XSS bằng e() (htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)) trên cả trang danh sách S02, sticky input lẫn trang xác nhận da_dat.php.</li><li>Khởi tạo repo Git chung + .gitignore + README.md project charter và nộp Mốc OBS đầu tiên (HW03: 1 video 2–3 phút phủ S01–S03) qua quy trình 2 commit + tag.</li></ul>
-      </div>
-    </aside>
-
-    <section class="visual-overview-panel" data-tier="core" aria-label="Visual Architecture & Comparison">
-      <div class="mermaid-wrap"><div class="mermaid">sequenceDiagram
-    autonumber
-    participant B as Trinh duyet (360px / Desktop)
-    participant P as PHP Server (dat_suat.php)
-    participant C as Trang xac nhan (da_dat.php)
-    B-&gt;&gt;P: GET /dat_suat.php
-    P--&gt;&gt;B: Tra HTML form rong (co label for va name)
-    B-&gt;&gt;P: POST /dat_suat.php (du lieu trong body)
-    Note over P: trim() + filter_var() + goi ham S02
-    alt Co loi validation
-        P--&gt;&gt;B: HTTP 200 tra lai form sticky da escape e() + role=alert
-    else Hop le
-        P--&gt;&gt;B: HTTP 303 Redirect sang da_dat.php?name=...&amp;seats=...
-        B-&gt;&gt;C: GET /da_dat.php?...
-        C--&gt;&gt;B: Trang xac nhan an toan (bam F5 khong gui lai POST)
-    end</div></div>
-      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. GET Form</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">label for + name</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Client hint</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">required / max (UX)</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. POST PHP</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">trim + filter_var</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Lỗi / S02?</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Sticky + e() + alert</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Hợp lệ -&gt; PRG</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">303 -&gt; da_dat.php</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Kiểm tra ở server bằng === false; thoát XSS ở mọi nơi bằng htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</text></svg></div>
-      <div class="visual-demo-card"><div class="visual-demo-head"><strong>Ma trận chọn GET / POST, PRG &amp; chống XSS (Buổi 3 · Ullman Ch.3)</strong><span class="chip">S03 Form Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Hành động</th><th>HTTP Method</th><th>Lý do chọn</th><th>Sau khi hợp lệ</th><th>An toàn &amp; XSS</th></tr></thead><tbody><tr><td>Tìm kiếm / lọc phim</td><td><span class="v-pill is-info">GET</span></td><td>Đọc an toàn, URL bookmark &amp; share được</td><td>In lại danh sách lọc</td><td>htmlspecialchars() qua e()</td></tr><tr><td>Đặt suất / tạo bản ghi</td><td><span class="v-pill is-good">POST</span></td><td>Thay đổi dữ liệu server, không lộ URL</td><td>PRG 303 → da_dat.php</td><td>Validate PHP + sticky e()</td></tr><tr><td>Huỷ / xoá bản ghi</td><td><span class="v-pill is-good">POST</span></td><td>Tránh link GET tự kích hoạt khi prefetch</td><td>PRG 303 + xác nhận</td><td>CSRF (S14) + RBAC (S13)</td></tr></tbody></table></div></div>
-    </section>
-
-    <section id="roadmap-and-pack" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>1. Hướng dẫn đọc học Buổi 3 &amp; Bộ ví dụ tải về chạy ngay (Tiến độ Tuần 1)<a class="anchor" href="#roadmap-and-pack" aria-label="Link to 1. Hướng dẫn đọc học Buổi 3 &amp; Bộ ví dụ tải về chạy ngay (Tiến độ Tuần 1)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Buổi 3 khép lại toàn bộ <strong>Tuần 1 (S01–S03)</strong> và nhận lại đúng 4 phần đã cố ý dời từ hai buổi trước: <strong>(1) <code>htmlspecialchars()</code> / <code>e()</code></strong> từ S01, <strong>(2) HTML <code>&lt;form&gt;</code> + <code>$_GET</code>/<code>$_POST</code></strong> nối vào hàm S02, <strong>(3) Git init + <code>.gitignore</code> + <code>README.md</code> charter</strong>, và <strong>(4) Mốc video OBS đầu tiên (HW03, 2–3 phút phủ S01–S03)</strong>.</div><p><strong>Thứ tự đọc nhanh (20 phút trước lớp):</strong> (a) Nếu chưa học HTML/CSS/JS, mở <a href="../foundations/html-for-php.html#html-forms">Web Basics: HTML Forms</a> (10′) → (b) Đọc các hộp xanh <code>core</code> của chương này (5′ bằng nút <em>5-Min Quick Read</em>) → (c) Tải bộ ví dụ chạy ngay <a href="../downloads/ins3064-s03-examples.zip" download>ins3064-s03-examples.zip</a>, giải nén vào <code>htdocs/cineclub_s03/</code> và mở <code>http://localhost/cineclub_s03/</code> (hoặc <code>php -S localhost:8000</code>).</p><p><strong>Chuyển tiếp sang Buổi 4 (MySQL):</strong> Hôm nay dữ liệu vẫn nằm tạm trong hàm <code>du_lieu_mau()</code> giống S02. Sang Tuần 2 (Buổi 4), bạn chỉ cần thay mảng mẫu đó bằng bảng MySQL (<code>utf8mb4</code>, <code>InnoDB</code>, <code>schema.sql</code>) mà vẫn giữ nguyên cấu trúc form + validation!</p><figure class="code-block is-code" data-language="bash"><figcaption><span class="code-language">Cấu trúc bộ ví dụ ins3064-s03-examples.zip &amp; lệnh chạy 10 giây</span><span class="code-meta"><span>XAMPP htdocs hoặc PHP 8.x CLI</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-bash">cineclub_s03/
-├── index.php          # S01: localhost + timestamp Asia/Ho_Chi_Minh
-├── danh_sach.php      # S02 nang cap: require_once + escape e() an toan
-├── tim_kiem.php       # S03 (GET): tim kiem phim, URL bookmark duoc
-├── dat_suat.php       # S03 (POST): sticky + validate + rule S02 + PRG
-├── da_dat.php         # S03 (PRG): dich GET, bam F5 khong gui lai POST
-├── src/helpers.php    # e(), dem_cao_diem(), quyet_dinh_suat(), du_lieu_mau()
-├── views/header.php   # Layout HTML5 dung chung (link assets/style.css)
-├── views/footer.php
-├── assets/style.css   # CSS responsive 360px, nut &gt;=44px, WCAG contrast
-├── docs/user-flow.md  # Mau storyboard 4 khung
-├── tests/HW03.md      # Mau test log 7 ca (valid, sticky, bypass, &#x27;0&#x27;, XSS, 360px)
-├── README.md          # Mau Project Charter de tai nhom
-└── .gitignore         # Bo qua config.local.php, .env, *.mp4
-
-# Chay ngay khong can Apache (neu port 80 ban):
-cd cineclub_s03
-php -S localhost:8000
-# Mo trinh duyet: http://localhost:8000/index.php</code></pre></figure><ul class="visual-notes"><li><strong>Ghi chú <code>mbstring</code>:</strong> nếu PHP báo <code>Call to undefined function mb_strlen()</code>, mở file <code>php.ini</code> và bỏ dấu <code>;</code> trước dòng <code>extension=mbstring</code>, sau đó khởi động lại Apache/terminal.</li></ul></section><section id="get-vs-post" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>2. GET vs POST &amp; Mô hình PRG (Post-Redirect-Get)<a class="anchor" href="#get-vs-post" aria-label="Link to 2. GET vs POST &amp; Mô hình PRG (Post-Redirect-Get)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Dùng <code>GET</code> cho thao tác đọc an toàn có thể chia sẻ/bookmark URL (<code>tim_kiem.php?q=Hanoi</code>). Dùng <code>POST</code> cho mọi thao tác thay đổi dữ liệu (đặt suất, tạo mới, sửa, xoá) và trả <strong>303 Redirect</strong> sang trang GET sau khi thành công (PRG).</div><p>Tại sao không dùng <code>GET</code> để đặt chỗ hoặc xoá? Vì tham số nằm lộ liễu trên thanh địa chỉ, lưu vào lịch sử trình duyệt và server log, thậm chí các trình duyệt prefetch có thể tự kích hoạt đường dẫn. Ngược lại, nếu thành công sau <code>POST</code> mà bạn cứ <code>echo</code> trang xác nhận luôn, người dùng bấm <strong>F5 (Refresh)</strong> sẽ gửi lại request POST lần thứ 2 và tạo bản ghi trùng lặp!</p><div class="mermaid-wrap"><div class="mermaid">flowchart LR
-    A["Buoc 1: HTML Form (label + name)"] --> B["Buoc 2: Client check (UX nhanh)"]
-    B --> C["Buoc 3: POST len PHP Server"]
-    C --> D{"Buoc 4: Validate + Rule S02"}
-    D -->|Sai| E["Sticky form + e() + role=alert"]
-    D -->|Dung| F["PRG 303 Redirect -> GET da_dat.php"]
-    E --> A
-    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style C fill:#e0e7ff,stroke:#4f46e5,color:#1e1b4b
-    style E fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    style F fill:#dcfce7,stroke:#16a34a,color:#14532d</div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 1 · tim_kiem.php (HTTP GET an toàn, bookmark được)</span><span class="code-meta"><span>PHP 8.x · http://localhost:8000/tim_kiem.php?q=Hanoi</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
-// tim_kiem.php — Vi du GET: tham so nam tren URL (?q=...), bookmark &amp; share duoc!
-require_once __DIR__ . &#x27;/src/helpers.php&#x27;;
-
-$q = trim((string) ($_GET[&#x27;q&#x27;] ?? &#x27;&#x27;));
-$danh_sach = du_lieu_mau();
-$ket_qua = [];
-
-foreach ($danh_sach as $dk) {
-    if ($q === &#x27;&#x27; || stripos($dk[&#x27;ten&#x27;], $q) !== false || stripos($dk[&#x27;gio&#x27;], $q) !== false) {
-        $ket_qua[] = $dk;
-    }
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-03.html">Demo</a><a href="../ebook/03-dynamic-websites-and-forms.html" class="is-current" aria-current="page">Từng bước</a><a href="../slides/03-dynamic-websites-and-forms.html">Slide</a><a href="../labs/session-03.html">Lab</a><a href="../homework/session-03/homework.html">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Buổi 03</p><h1>Create · Thêm một phim</h1>
+<article class="doc"><details class="unit" open><summary>1. Tạo ô nhập và nút gửi</summary><section id="bieu-mau" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Tạo ô nhập và nút gửi<a class="anchor" href="#bieu-mau" aria-label="Link to Tạo ô nhập và nút gửi">#</a></h2><div class="key-takeaway">Đặt biểu mẫu sau tiêu đề, trước khối PHP. Không ghi action thì trình duyệt gửi về chính địa chỉ hiện tại. HTML đã gửi được biểu mẫu mà không cần JavaScript.</div><figure class="code-block is-code" data-language="html"><figcaption><span class="code-language">Đoạn mã minh họa</span><span class="code-meta"><span>PHP 8 · Không cần MySQL</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-html">&lt;form method=&quot;post&quot;&gt;
+  &lt;label for=&quot;ten&quot;&gt;Tên phim&lt;/label&gt;
+  &lt;input id=&quot;ten&quot; name=&quot;ten&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Thêm phim&lt;/button&gt;
+&lt;/form&gt;</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">Tên phim  [          ]  [Thêm phim]</pre></div></div><ul class="visual-notes"><li><strong>Chọn cách gửi:</strong> POST gửi dữ liệu trong phần thân của yêu cầu tới máy chủ.</li><li><strong>Viết nhãn dễ hiểu:</strong> Chữ Tên phim nói cho người dùng biết cần gõ gì.</li><li><strong>Nối nhãn với ô:</strong> Cho id trùng với for. Bấm nhãn để đưa con trỏ vào ô.</li><li><strong>Đặt tên khi gửi:</strong> Thuộc tính name tạo khóa ten mà PHP sẽ đọc.</li><li><strong>Thêm nút gửi:</strong> Đặt nút bên trong form, ngay sau ô nhập.</li></ul></section></details><details class="unit" ><summary>2. Đọc tên dù chưa ai gửi biểu mẫu</summary><section id="doc-ten" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Đọc tên dù chưa ai gửi biểu mẫu<a class="anchor" href="#doc-ten" aria-label="Link to Đọc tên dù chưa ai gửi biểu mẫu">#</a></h2><div class="key-takeaway">Khi mở địa chỉ lần đầu bằng GET, chưa có khóa ten. Cặp dấu ?? cho PHP một giá trị thay thế là chuỗi rỗng. Khi có tên, trim bỏ khoảng trắng thông thường ở hai đầu, không xóa khoảng cách giữa các từ.</div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Đoạn mã minh họa</span><span class="code-meta"><span>PHP 8 · Không cần MySQL</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">$moi = trim($_POST[&#x27;ten&#x27;] ?? &#x27;&#x27;);</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">Chưa gửi → &#x27;&#x27;
+&#x27;  Gió mùa  &#x27; → &#x27;Gió mùa&#x27;
+&#x27;   &#x27; → &#x27;&#x27;</pre></div></div><ul class="visual-notes"><li><strong>Tìm đúng khóa:</strong> Sau khi gửi Gió, giá trị ở khóa ten là chuỗi Gió.</li><li><strong>Khi chưa có khóa:</strong> Dùng chuỗi rỗng thay thế để lần đầu mở trang không có cảnh báo thiếu khóa.</li><li><strong>Bỏ khoảng trắng hai đầu:</strong> Khoảng cách giữa Gió và mùa vẫn còn.</li><li><strong>Gọi kết quả là $moi:</strong> Đặt dòng này sau dòng tạo mảng, trước khi in danh sách.</li></ul></section></details><details class="unit" ><summary>3. Chỉ thêm tên khác chuỗi rỗng</summary><section id="them-ten" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Chỉ thêm tên khác chuỗi rỗng<a class="anchor" href="#them-ten" aria-label="Link to Chỉ thêm tên khác chuỗi rỗng">#</a></h2><div class="key-takeaway">Dấu !== ở đây có nghĩa là khác hẳn chuỗi rỗng. Nếu điều kiện đúng, cặp ngoặc vuông trống bên trái dấu = thêm một phần tử vào cuối mảng. Không thay thế hai tên có sẵn.</div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Đoạn mã minh họa</span><span class="code-meta"><span>PHP 8 · Không cần MySQL</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">$phim = [&#x27;Mưa&#x27;, &#x27;Nắng&#x27;];
+$moi = trim($_POST[&#x27;ten&#x27;] ?? &#x27;&#x27;);
+if ($moi !== &#x27;&#x27;) {
+    $phim[] = $moi;
+}</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">Gửi Gió → Mưa, Nắng, Gió
+Gửi toàn dấu cách → Mưa, Nắng</pre></div></div><ul class="visual-notes"><li><strong>Kiểm tra tên:</strong> Nếu trim cho ra chuỗi rỗng, PHP bỏ qua khối trong ngoặc nhọn.</li><li><strong>Nối vào cuối mảng:</strong> Đặt dòng này bên trong if. Đừng quên cặp ngoặc vuông.</li><li><strong>Thử gõ số 0:</strong> Chuỗi có một ký tự vẫn là một tên không rỗng.</li></ul></section></details><details class="unit" ><summary>4. Hiện tên như chữ, không như thẻ HTML</summary><section id="in-ten" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Hiện tên như chữ, không như thẻ HTML<a class="anchor" href="#in-ten" aria-label="Link to Hiện tên như chữ, không như thẻ HTML">#</a></h2><div class="key-takeaway">Giữ nguyên vòng lặp của buổi trước và đặt nó sau if. trim chỉ xử lý khoảng trắng. Khi in vào nội dung li, dùng htmlspecialchars để dấu nhỏ hơn và dấu &amp; trong tên không bị trình duyệt đọc như mã HTML.</div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Đoạn mã minh họa</span><span class="code-meta"><span>PHP 8 · Không cần MySQL</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">echo &#x27;&lt;ul&gt;&#x27;;
+foreach ($phim as $ten) {
+    echo &#x27;&lt;li&gt;&#x27; . htmlspecialchars($ten, ENT_QUOTES, &#x27;UTF-8&#x27;) . &#x27;&lt;/li&gt;&#x27;;
 }
-
-$pageTitle = &#x27;Tim kiem phim (HTTP GET)&#x27;;
-require_once __DIR__ . &#x27;/views/header.php&#x27;;
+echo &#x27;&lt;/ul&gt;&#x27;;</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">Tên nhập: &lt;Gió&gt; &amp; Mây
+Mã HTML của mục cuối: &lt;li&gt;&amp;lt;Gió&amp;gt; &amp;amp; Mây&lt;/li&gt;
+Trên trang: &lt;Gió&gt; &amp; Mây</pre></div></div><ul class="visual-notes"><li><strong>Đọc lại mảng đã cập nhật:</strong> Nếu vừa thêm Gió, sẽ có lượt thứ ba với $ten là Gió.</li><li><strong>Chuyển ký tự khi in:</strong> Chỉ chuyển phần tên. Cặp thẻ li vẫn là mã HTML của trang.</li><li><strong>So sánh với mã nguồn:</strong> Gửi A &amp; B. Người xem đọc A &amp; B, còn mã nguồn của mục cuối như dưới đây.</li></ul></section></details><details class="unit" ><summary>5. Vì sao Gió biến mất khi gửi Mây?</summary><section id="moi-lan-gui" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>Vì sao Gió biến mất khi gửi Mây?<a class="anchor" href="#moi-lan-gui" aria-label="Link to Vì sao Gió biến mất khi gửi Mây?">#</a></h2><div class="key-takeaway">Thay nội dung create.php bằng ví dụ đầy đủ dưới đây. Chạy php -S localhost:8000 trong thư mục chứa tệp rồi mở http://localhost:8000/create.php. Gửi Gió, sau đó nhập Mây và gửi lần nữa.</div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">create.php</span><span class="code-meta"><span>PHP 8 · Không cần MySQL</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;!doctype html&gt;
+&lt;html lang=&quot;vi&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;CineClub&lt;/title&gt;
+&lt;h1&gt;CineClub&lt;/h1&gt;
+&lt;form method=&quot;post&quot;&gt;
+  &lt;label for=&quot;ten&quot;&gt;Tên phim&lt;/label&gt;
+  &lt;input id=&quot;ten&quot; name=&quot;ten&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Thêm phim&lt;/button&gt;
+&lt;/form&gt;
+&lt;?php
+$phim = [&#x27;Mưa&#x27;, &#x27;Nắng&#x27;];
+$moi = trim($_POST[&#x27;ten&#x27;] ?? &#x27;&#x27;);
+if ($moi !== &#x27;&#x27;) {
+    $phim[] = $moi;
+}
+echo &#x27;&lt;ul&gt;&#x27;;
+foreach ($phim as $ten) {
+    echo &#x27;&lt;li&gt;&#x27; . htmlspecialchars($ten, ENT_QUOTES, &#x27;UTF-8&#x27;) . &#x27;&lt;/li&gt;&#x27;;
+}
+echo &#x27;&lt;/ul&gt;&#x27;;
 ?&gt;
-&lt;section class=&quot;card&quot;&gt;
-  &lt;h1&gt;Tim kiem suat chieu (GET)&lt;/h1&gt;
-  &lt;p class=&quot;muted&quot;&gt;Dung &lt;code&gt;method=&quot;GET&quot;&lt;/code&gt; cho hanh dong doc/loc: URL se hien &lt;code&gt;?q=...&lt;/code&gt; de ban copy hoac F5 thoai mai.&lt;/p&gt;
-  &lt;form method=&quot;GET&quot; action=&quot;tim_kiem.php&quot;&gt;
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;q&quot;&gt;Tu khoa ten phim hoac gio chieu&lt;/label&gt;
-      &lt;input id=&quot;q&quot; name=&quot;q&quot; type=&quot;search&quot; value=&quot;&lt;?php echo e($q); ?&gt;&quot; placeholder=&quot;Vi du: Hanoi hoac 19:00&quot;&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;actions&quot;&gt;
-      &lt;button class=&quot;btn btn-primary&quot; type=&quot;submit&quot;&gt;Tim kiem&lt;/button&gt;
-      &lt;a class=&quot;btn btn-secondary&quot; href=&quot;tim_kiem.php&quot;&gt;Xoa loc&lt;/a&gt;
-    &lt;/div&gt;
-  &lt;/form&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;card&quot;&gt;
-  &lt;h2&gt;Ket qua (&lt;?php echo count($ket_qua); ?&gt;)&lt;?php if ($q !== &#x27;&#x27;): ?&gt; cho &quot;&lt;?php echo e($q); ?&gt;&quot;&lt;?php endif; ?&gt;&lt;/h2&gt;
-  &lt;?php if ($ket_qua === []): ?&gt;
-    &lt;p class=&quot;alert alert-err&quot; role=&quot;status&quot;&gt;Khong tim thay suat nao phu hop voi &quot;&lt;?php echo e($q); ?&gt;&quot;. Thu xoa loc hoac nhap tu khoa ngan hon.&lt;/p&gt;
-  &lt;?php else: ?&gt;
-    &lt;ul&gt;
-      &lt;?php foreach ($ket_qua as $dk): ?&gt;
-        &lt;li&gt;&lt;strong&gt;&lt;?php echo e($dk[&#x27;ten&#x27;]); ?&gt;&lt;/strong&gt; — &lt;?php echo e($dk[&#x27;gio&#x27;]); ?&gt; (&lt;?php echo $dk[&#x27;trang_thai&#x27;] === &#x27;confirmed&#x27; ? &#x27;&amp;#10003; Con giu&#x27; : &#x27;&amp;#10005; Da huy&#x27;; ?&gt;)&lt;/li&gt;
-      &lt;?php endforeach; ?&gt;
-    &lt;/ul&gt;
-  &lt;?php endif; ?&gt;
-&lt;/section&gt;
-&lt;?php require_once __DIR__ . &#x27;/views/footer.php&#x27;; ?&gt;
-</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">GET /tim_kiem.php?q=Hanoi -&gt; HTTP 200 OK
-Hien thi: Ket qua (1) cho &quot;Hanoi&quot;: Monsoon Over Hanoi — 19:00 (✓ Con giu)
-GET /tim_kiem.php?q=&lt;script&gt;alert(1)&lt;/script&gt; -&gt; Hien nguyen chuoi da escape, 0 popup JS.</pre></div></div></section><section id="accessible-sticky-forms" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>3. HTML Form cho người mới + Sticky Input &amp; Truy cập dễ (LO1, LO2)<a class="anchor" href="#accessible-sticky-forms" aria-label="Link to 3. HTML Form cho người mới + Sticky Input &amp; Truy cập dễ (LO1, LO2)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Trong HTML form, <code>id</code> nối với <code>&lt;label for="..."&gt;</code> (bắt buộc để chạm trúng trên mobile và cho trình đọc màn hình), còn <code>name="..."</code> chính là tên khoá PHP nhận trong <code>$_POST['...']</code>. Mọi ô phải giữ lại dữ liệu đã gõ khi báo lỗi (sticky) — <strong>riêng ô password tuyệt đối KHÔNG làm sticky</strong>!</div><p><code>placeholder</code> không thay thế được <code>&lt;label&gt;</code> vì chữ gợi ý biến mất ngay khi gõ. Đính kèm <code>aria-invalid="true"</code> lên ô bị sai và <code>aria-describedby="err-name"</code> trỏ tới dòng lỗi có <code>role="alert"</code>. Với <code>&lt;textarea&gt;</code>, đặt giá trị sticky ở giữa cặp thẻ <code>&lt;textarea&gt;&lt;?= e($old['note']) ?&gt;&lt;/textarea&gt;</code> (không dùng thuộc tính <code>value</code>).</p><div class="visual-demo-card"><div class="visual-demo-head"><strong>Cầu nối HTML5 → PHP (dành cho sinh viên chưa học INS2053)</strong><span class="chip">HTML ↔ PHP Map</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Thẻ / Thuộc tính HTML</th><th>Vai trò với người dùng</th><th>PHP nhận được gì?</th><th>Lưu ý dễ sai</th></tr></thead><tbody><tr><td>&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;</td><td>Chạm chữ để focus ô nhập, screen reader đọc đúng tên</td><td>Không gửi lên server</td><td><span class="v-pill is-bad">for phải khớp chính xác id</span></td></tr><tr><td>&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;&gt;</td><td>Hiện bàn phím email trên mobile 360px</td><td>$_POST[&#x27;email&#x27;] (luôn là string!)</td><td><span class="v-pill is-bad">Quên name -&gt; PHP không nhận</span></td></tr><tr><td>&lt;select name=&quot;slot&quot;&gt;...&lt;/select&gt;</td><td>Tránh gõ sai khung giờ chiếu</td><td>$_POST[&#x27;slot&#x27;] = value của option</td><td>Vẫn kiểm tra allow-list ở PHP</td></tr><tr><td>&lt;textarea name=&quot;note&quot;&gt;...&lt;/textarea&gt;</td><td>Nhập nhiều dòng ghi chú</td><td>$_POST[&#x27;note&#x27;]</td><td>Sticky đặt giữa thẻ, KHÔNG dùng value=</td></tr><tr><td>&lt;input type=&quot;password&quot; name=&quot;pw&quot;&gt;</td><td>Ẩn ký tự mật khẩu</td><td>$_POST[&#x27;pw&#x27;]</td><td><span class="v-pill is-bad">TUYỆT ĐỐI không làm sticky!</span></td></tr></tbody></table></div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 2 · dat_suat.php (POST + Sticky + Validation + Rule S02 + PRG)</span><span class="code-meta"><span>PHP 8.x · http://localhost:8000/dat_suat.php</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
-// dat_suat.php — Vi du POST hoan chinh: sticky + validate server + S02 rule + e() + PRG
-// QUAN TRONG: Moi xu ly POST va header(&#x27;Location: ...&#x27;) phai nam TRUOC moi HTML/echo!
-require_once __DIR__ . &#x27;/src/helpers.php&#x27;;
-
-$SLOTS = [
-    &#x27;09:00&#x27; =&gt; [&#x27;label&#x27; =&gt; &#x27;09:00 · Sang (gio thuong)&#x27;, &#x27;cao_diem&#x27; =&gt; false],
-    &#x27;14:00&#x27; =&gt; [&#x27;label&#x27; =&gt; &#x27;14:00 · Chieu (gio thuong)&#x27;, &#x27;cao_diem&#x27; =&gt; false],
-    &#x27;19:00&#x27; =&gt; [&#x27;label&#x27; =&gt; &#x27;19:00 · Toi (gio cao diem)&#x27;, &#x27;cao_diem&#x27; =&gt; true],
-];
-$GIOI_HAN = 2;
-$danh_sach = du_lieu_mau();
-
-$errors = [];
-$old = [
-    &#x27;name&#x27;  =&gt; &#x27;&#x27;,
-    &#x27;email&#x27; =&gt; &#x27;&#x27;,
-    &#x27;slot&#x27;  =&gt; &#x27;09:00&#x27;,
-    &#x27;seats&#x27; =&gt; &#x27;1&#x27;,
-    &#x27;note&#x27;  =&gt; &#x27;&#x27;,
-];
-
-if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
-    $old[&#x27;name&#x27;]  = trim((string) ($_POST[&#x27;name&#x27;]  ?? &#x27;&#x27;));
-    $old[&#x27;email&#x27;] = trim((string) ($_POST[&#x27;email&#x27;] ?? &#x27;&#x27;));
-    $old[&#x27;slot&#x27;]  = trim((string) ($_POST[&#x27;slot&#x27;]  ?? &#x27;&#x27;));
-    $old[&#x27;seats&#x27;] = trim((string) ($_POST[&#x27;seats&#x27;] ?? &#x27;&#x27;));
-    $old[&#x27;note&#x27;]  = trim((string) ($_POST[&#x27;note&#x27;]  ?? &#x27;&#x27;));
-
-    // 1. Validate ten (khong dung empty() cho chuoi co the la &#x27;0&#x27;)
-    if (mb_strlen($old[&#x27;name&#x27;], &#x27;UTF-8&#x27;) &lt; 2) {
-        $errors[&#x27;name&#x27;] = &#x27;Nhap ho ten toi thieu 2 ky tu.&#x27;;
-    }
-
-    // 2. Validate email bang filter_var
-    if (!filter_var($old[&#x27;email&#x27;], FILTER_VALIDATE_EMAIL)) {
-        $errors[&#x27;email&#x27;] = &#x27;Nhap dung dinh dang email (vi du: sv@vnu.edu.vn).&#x27;;
-    }
-
-    // 3. Validate allow-list cho khung gio (khong tin gia tri tu select!)
-    if (!array_key_exists($old[&#x27;slot&#x27;], $SLOTS)) {
-        $errors[&#x27;slot&#x27;] = &#x27;Vui long chon khung gio hop le trong danh sach.&#x27;;
-    }
-
-    // 4. Validate so nguyen 1..4 bang === false (tranh bay &#x27;0&#x27; == false!)
-    $seatsInt = filter_var(
-        $old[&#x27;seats&#x27;],
-        FILTER_VALIDATE_INT,
-        [&#x27;options&#x27; =&gt; [&#x27;min_range&#x27; =&gt; 1, &#x27;max_range&#x27; =&gt; 4]]
-    );
-    if ($seatsInt === false) {
-        $errors[&#x27;seats&#x27;] = &#x27;So ghe phai la so nguyen tu 1 den 4.&#x27;;
-    }
-
-    // 5. Goi lai ham quy tac tu Buoi 2 neu khung gio hop le
-    if (!isset($errors[&#x27;slot&#x27;])) {
-        $ket_qua_rule = quyet_dinh_suat($danh_sach, $GIOI_HAN, $SLOTS[$old[&#x27;slot&#x27;]][&#x27;cao_diem&#x27;]);
-        if (!$ket_qua_rule[&#x27;allowed&#x27;]) {
-            $errors[&#x27;slot&#x27;] = $ket_qua_rule[&#x27;reason&#x27;] . &#x27; Hay chon 09:00 hoac 14:00.&#x27;;
-        }
-    }
-
-    // 6. Neu tat ca hop le -&gt; PRG (Post-Redirect-Get, ma 303)
-    if ($errors === []) {
-        $params = http_build_query([
-            &#x27;name&#x27;  =&gt; $old[&#x27;name&#x27;],
-            &#x27;slot&#x27;  =&gt; $old[&#x27;slot&#x27;],
-            &#x27;seats&#x27; =&gt; $seatsInt,
-            &#x27;note&#x27;  =&gt; $old[&#x27;note&#x27;],
-        ]);
-        header(&#x27;Location: da_dat.php?&#x27; . $params, true, 303);
-        exit;
-    }
-}
-
-$pageTitle = &#x27;Dat suat chieu (HTTP POST + PRG)&#x27;;
-require_once __DIR__ . &#x27;/views/header.php&#x27;;
-?&gt;
-&lt;section class=&quot;card&quot;&gt;
-  &lt;h1&gt;Dat suat chieu (POST · Sticky · Escape · PRG)&lt;/h1&gt;
-  &lt;p class=&quot;muted&quot;&gt;Thu chon &lt;strong&gt;19:00 (gio cao diem)&lt;/strong&gt; hoac sua &lt;code&gt;max=&quot;4&quot;&lt;/code&gt; trong DevTools thanh &lt;code&gt;99&lt;/code&gt;, hoac nhap &lt;code&gt;&amp;lt;img src=x onerror=alert(1)&amp;gt;&lt;/code&gt; vao o Ho ten de kiem tra PHP server!&lt;/p&gt;
-
-  &lt;?php if ($errors !== []): ?&gt;
-    &lt;div class=&quot;alert alert-err&quot; role=&quot;alert&quot;&gt;
-      &amp;#10005; Co &lt;?php echo count($errors); ?&gt; loi can sua. Cac o hop le van duoc giu nguyen!
-    &lt;/div&gt;
-  &lt;?php endif; ?&gt;
-
-  &lt;form method=&quot;POST&quot; action=&quot;dat_suat.php&quot;&gt;
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;member-name&quot;&gt;Ho va ten&lt;/label&gt;
-      &lt;input id=&quot;member-name&quot; name=&quot;name&quot; type=&quot;text&quot; required
-             value=&quot;&lt;?php echo e($old[&#x27;name&#x27;]); ?&gt;&quot;
-             aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;name&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
-             aria-describedby=&quot;err-name&quot;&gt;
-      &lt;?php if (isset($errors[&#x27;name&#x27;])): ?&gt;
-        &lt;p id=&quot;err-name&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;name&#x27;]); ?&gt;&lt;/p&gt;
-      &lt;?php endif; ?&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;member-email&quot;&gt;Email sinh vien&lt;/label&gt;
-      &lt;input id=&quot;member-email&quot; name=&quot;email&quot; type=&quot;email&quot; required
-             value=&quot;&lt;?php echo e($old[&#x27;email&#x27;]); ?&gt;&quot;
-             aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;email&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
-             aria-describedby=&quot;err-email&quot;&gt;
-      &lt;?php if (isset($errors[&#x27;email&#x27;])): ?&gt;
-        &lt;p id=&quot;err-email&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;email&#x27;]); ?&gt;&lt;/p&gt;
-      &lt;?php endif; ?&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;slot&quot;&gt;Khung gio chieu&lt;/label&gt;
-      &lt;select id=&quot;slot&quot; name=&quot;slot&quot;
-              aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;slot&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
-              aria-describedby=&quot;err-slot&quot;&gt;
-        &lt;?php foreach ($SLOTS as $key =&gt; $info): ?&gt;
-          &lt;option value=&quot;&lt;?php echo e($key); ?&gt;&quot; &lt;?php echo $old[&#x27;slot&#x27;] === $key ? &#x27;selected&#x27; : &#x27;&#x27;; ?&gt;&gt;
-            &lt;?php echo e($info[&#x27;label&#x27;]); ?&gt;
-          &lt;/option&gt;
-        &lt;?php endforeach; ?&gt;
-      &lt;/select&gt;
-      &lt;?php if (isset($errors[&#x27;slot&#x27;])): ?&gt;
-        &lt;p id=&quot;err-slot&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;slot&#x27;]); ?&gt;&lt;/p&gt;
-      &lt;?php endif; ?&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;seats&quot;&gt;So ghe (1–4)&lt;/label&gt;
-      &lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;4&quot; required
-             value=&quot;&lt;?php echo e($old[&#x27;seats&#x27;]); ?&gt;&quot;
-             aria-invalid=&quot;&lt;?php echo isset($errors[&#x27;seats&#x27;]) ? &#x27;true&#x27; : &#x27;false&#x27;; ?&gt;&quot;
-             aria-describedby=&quot;err-seats&quot;&gt;
-      &lt;?php if (isset($errors[&#x27;seats&#x27;])): ?&gt;
-        &lt;p id=&quot;err-seats&quot; class=&quot;field-error&quot; role=&quot;alert&quot;&gt;&lt;?php echo e($errors[&#x27;seats&#x27;]); ?&gt;&lt;/p&gt;
-      &lt;?php endif; ?&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;note&quot;&gt;Ghi chu (khong bat buoc)&lt;/label&gt;
-      &lt;textarea id=&quot;note&quot; name=&quot;note&quot; placeholder=&quot;Vi du: can ghe gan loi di&quot;&gt;&lt;?php echo e($old[&#x27;note&#x27;]); ?&gt;&lt;/textarea&gt;
-    &lt;/div&gt;
-
-    &lt;!-- Luu y: neu co o input type=&quot;password&quot;, TUYET DOI KHONG do lai gia tri tu $_POST --&gt;
-    &lt;div class=&quot;actions&quot;&gt;
-      &lt;button class=&quot;btn btn-primary&quot; type=&quot;submit&quot;&gt;Xac nhan dat suat&lt;/button&gt;
-      &lt;a class=&quot;btn btn-secondary&quot; href=&quot;danh_sach.php&quot;&gt;Huy &amp;amp; xem danh sach&lt;/a&gt;
-    &lt;/div&gt;
-  &lt;/form&gt;
-&lt;/section&gt;
-&lt;?php require_once __DIR__ . &#x27;/views/footer.php&#x27;; ?&gt;
-</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">POST (name=&#x27;A&#x27;, email=&#x27;sv@vnu.edu.vn&#x27;, slot=&#x27;19:00&#x27;, seats=&#x27;9&#x27;):
--&gt; Tra HTTP 200, giu nguyen email/slot/seats, bao loi inline duoi o Ho ten, Khung gio (da dat 2/2 suat S02!) va So ghe (1–4).
-POST (name=&#x27;An Nguyen&#x27;, email=&#x27;sv@vnu.edu.vn&#x27;, slot=&#x27;09:00&#x27;, seats=&#x27;2&#x27;):
--&gt; HTTP 303 Location: da_dat.php?name=An+Nguyen&amp;slot=09%3A00&amp;seats=2</pre></div></div></section><section id="dual-validation-and-xss" data-tier="core" class="ebook-section-card"><h2><span class="tag-core">core</span>4. Validation Server, Bẫy &#x27;0&#x27;, Hàm S02 &amp; Chống XSS bằng e() (LO4, LO5)<a class="anchor" href="#dual-validation-and-xss" aria-label="Link to 4. Validation Server, Bẫy &#x27;0&#x27;, Hàm S02 &amp; Chống XSS bằng e() (LO4, LO5)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Mọi người chỉ mất 2 giây mở DevTools để xoá <code>required</code> hoặc đổi <code>max="4"</code> thành <code>max="99"</code>. Kiểm tra phía client chỉ cải thiện trải nghiệm; PHP phía server mới bảo vệ dữ liệu thật — và hàm <code>e()</code> (<code>htmlspecialchars($v, ENT_QUOTES, 'UTF-8')</code>) là khiên bắt buộc mỗi khi in chuỗi ra HTML.</div><p><strong>Vì sao phải có <code>ENT_QUOTES</code>?</strong> Vì nếu thiếu nó, kẻ xấu nhập <code>" onfocus="alert(1)</code> vào ô <code>value="..."</code> là thoát ngay khỏi cặp dấu nháy của thuộc tính HTML. Ngoài ra, đừng quên trang <code>da_dat.php</code> vẫn phải bọc <code>e()</code> vì bất kỳ ai cũng có thể sửa tay query string trên thanh địa chỉ!</p><div class="visual-demo-card"><div class="visual-demo-head"><strong>4 bẫy validation hay gặp nhất trong PHP 8 (so sánh === là bắt buộc!)</strong><span class="chip">S03 Bug Matrix</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Cách viết lỗi (BUG)</th><th>Đầu vào gây lỗi</th><th>Kết quả sai</th><th>Cách viết đúng (SAFE)</th></tr></thead><tbody><tr><td>Chỉ dùng HTML5 required / max=&quot;4&quot;</td><td>Sửa HTML bằng DevTools (seats=99)</td><td><span class="v-pill is-bad">Lọt thẳng vào server</span></td><td><span class="v-pill is-good">Kiểm tra lại bằng PHP trên server</span></td></tr><tr><td>if (!filter_var($n, FILTER_VALIDATE_INT))</td><td>$n = &#x27;0&#x27; (trả về số 0)</td><td><span class="v-pill is-bad">0 bị coi là false -&gt; báo lỗi oan</span></td><td><span class="v-pill is-good">if ($n === false) { ... }</span></td></tr><tr><td>if (empty($_POST[&#x27;note_count&#x27;]))</td><td>Người dùng nhập số 0</td><td><span class="v-pill is-bad">empty(&#x27;0&#x27;) trả về true!</span></td><td><span class="v-pill is-good">trim() rồi so === &#x27;&#x27; hoặc filter_var</span></td></tr><tr><td>echo $_POST[&#x27;name&#x27;];</td><td>&lt;img src=x onerror=alert(1)&gt;</td><td><span class="v-pill is-bad">Chạy JS độc (Reflected XSS)</span></td><td><span class="v-pill is-good">echo e($_POST[&#x27;name&#x27;]); (ENT_QUOTES)</span></td></tr></tbody></table></div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 3 · da_dat.php (Dich GET an toan cua PRG)</span><span class="code-meta"><span>PHP 8.x · http://localhost:8000/da_dat.php</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
-// da_dat.php — Dich GET cua PRG (Post-Redirect-Get)
-// Luu y bao mat: van PHAI escape moi tham so GET bang e() vi nguoi dung co the sua URL!
-// O S10/S13, chung ta se luu vao MySQL va chi truyen ?id=... hoac $_SESSION flash.
-require_once __DIR__ . &#x27;/src/helpers.php&#x27;;
-
-$name  = trim((string) ($_GET[&#x27;name&#x27;]  ?? &#x27;&#x27;));
-$slot  = trim((string) ($_GET[&#x27;slot&#x27;]  ?? &#x27;&#x27;));
-$seats = filter_var($_GET[&#x27;seats&#x27;] ?? &#x27;&#x27;, FILTER_VALIDATE_INT);
-$note  = trim((string) ($_GET[&#x27;note&#x27;]  ?? &#x27;&#x27;));
-
-$valid = ($name !== &#x27;&#x27; &amp;&amp; $slot !== &#x27;&#x27; &amp;&amp; $seats !== false &amp;&amp; $seats &gt;= 1 &amp;&amp; $seats &lt;= 4);
-$pageTitle = $valid ? &#x27;Dat suat thanh cong (PRG)&#x27; : &#x27;Chua co du lieu xac nhan&#x27;;
-require_once __DIR__ . &#x27;/views/header.php&#x27;;
-?&gt;
-&lt;section class=&quot;card&quot;&gt;
-  &lt;?php if ($valid): ?&gt;
-    &lt;div class=&quot;alert alert-ok&quot; role=&quot;status&quot;&gt;&amp;#10003; Da ghi nhan yeu cau (che do thu nghiem Buoi 3, chua luu MySQL).&lt;/div&gt;
-    &lt;h1&gt;Xin chao, &lt;?php echo e($name); ?&gt;!&lt;/h1&gt;
-    &lt;p&gt;Khung gio: &lt;strong&gt;&lt;?php echo e($slot); ?&gt;&lt;/strong&gt; · So ghe: &lt;strong&gt;&lt;?php echo $seats; ?&gt;&lt;/strong&gt;&lt;/p&gt;
-    &lt;?php if ($note !== &#x27;&#x27;): ?&gt;
-      &lt;p&gt;Ghi chu: &lt;?php echo e($note); ?&gt;&lt;/p&gt;
-    &lt;?php endif; ?&gt;
-    &lt;p class=&quot;muted&quot;&gt;Thu bam &lt;strong&gt;F5 (Refresh)&lt;/strong&gt;: trinh duyet chi tai lai trang GET nay, KHONG hien canh bao &quot;Confirm Form Resubmission&quot;!&lt;/p&gt;
-  &lt;?php else: ?&gt;
-    &lt;div class=&quot;alert alert-err&quot; role=&quot;alert&quot;&gt;&amp;#10005; Thieu thong tin dat suat hop le. Hay gui lai tu form.&lt;/div&gt;
-  &lt;?php endif; ?&gt;
-  &lt;div class=&quot;actions&quot;&gt;
-    &lt;a class=&quot;btn btn-primary&quot; href=&quot;dat_suat.php&quot;&gt;Quay lai form&lt;/a&gt;
-    &lt;a class=&quot;btn btn-secondary&quot; href=&quot;danh_sach.php&quot;&gt;Xem danh sach&lt;/a&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-&lt;?php require_once __DIR__ . &#x27;/views/footer.php&#x27;; ?&gt;
-</code></pre></figure><ul class="visual-notes"><li><strong>Cầu nối S02 → S03:</strong> Trong <code>src/helpers.php</code>, hàm <code>quyet_dinh_suat()</code> giữ nguyên logic đếm <code>cao_diem === true &amp;&amp; trang_thai === 'confirmed'</code> và so ngưỡng <code>&gt;=</code> từ S02. Sang S10 bạn chỉ đổi nguồn mảng thành query PDO MySQL!</li></ul></section><section id="debugging-and-layout" data-tier="practice" class="ebook-section-card"><h2><span class="tag-practice">practice</span>5. Sổ tay sửa lỗi Buổi 3 &amp; Bố cục Mobile 360px (LO1, LO3)<a class="anchor" href="#debugging-and-layout" aria-label="Link to 5. Sổ tay sửa lỗi Buổi 3 &amp; Bố cục Mobile 360px (LO1, LO3)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Tách layout chung vào <code>views/header.php</code> + <code>views/footer.php</code> qua <code>require_once __DIR__ . '/...'</code> để tránh lỗi đường dẫn tương đối, dùng CSS 1 cột dọc trên điện thoại 360px (không cuộn ngang, nút tối thiểu 44px), và xử lý mọi khối POST + <code>header()</code> trước dòng HTML đầu tiên.</div><div class="visual-demo-card"><div class="visual-demo-head"><strong>Sổ tay sửa lỗi Buổi 3: 5 triệu chứng thật &amp; cách xử lý ngay</strong><span class="chip">S03 Debug Playbook</span></div><div class="table-wrap"><table class="visual-table"><thead><tr><th>Bạn thấy gì?</th><th>Nguyên nhân gốc</th><th>Sửa dứt điểm</th></tr></thead><tbody><tr><td>$_POST rỗng dù đã bấm Submit</td><td>Thiếu method=&quot;POST&quot; hoặc thiếu name=&quot;...&quot; trên input</td><td><span class="v-pill is-good">Thêm method=&quot;POST&quot; vào form và name vào mọi ô nhập</span></td></tr><tr><td>header() báo &#x27;headers already sent&#x27;</td><td>Có echo, HTML hoặc khoảng trắng trước header(&#x27;Location: ...&#x27;)</td><td><span class="v-pill is-good">Xử lý POST + header() + exit; TRƯỚC &lt;!DOCTYPE html&gt;</span></td></tr><tr><td>Bấm F5 sau khi đặt chỗ bị gửi lại 2 lần</td><td>Chưa dùng mô hình PRG (Post-Redirect-Get)</td><td><span class="v-pill is-good">Thành công thì 303 Redirect sang da_dat.php rồi exit;</span></td></tr><tr><td>Nhập tên có dấu &quot; làm vỡ ô input</td><td>In $old[&#x27;name&#x27;] thiếu ENT_QUOTES trong htmlspecialchars()</td><td><span class="v-pill is-good">Luôn dùng e() với ENT_QUOTES và &#x27;UTF-8&#x27;</span></td></tr><tr><td>Cả 5 ô mất sạch dữ liệu khi sai 1 ô</td><td>Chưa đổ lại value=&quot;&lt;?= e($old[&#x27;...&#x27;]) ?&gt;&quot;</td><td><span class="v-pill is-good">Giữ mảng $old và escape lại từng ô (trừ password)</span></td></tr></tbody></table></div></div><figure class="code-block is-code" data-language="php"><figcaption><span class="code-language">Ví dụ 4 · src/helpers.php (e() + tai su dung rule S02)</span><span class="code-meta"><span>PHP 8.x · File PHP thuan (khong dong ?&gt; cuoi file)</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-php">&lt;?php
-// src/helpers.php — Ham dung chung cho Buoi 3 (chua dung database)
-
-function e($value) {
-    return htmlspecialchars((string) ($value ?? &#x27;&#x27;), ENT_QUOTES, &#x27;UTF-8&#x27;);
-}
-
-// Tai su dung truc tiep ham quy tac tu Buoi 2 (danh_sach.php)
-function dem_cao_diem($danh_sach) {
-    $dem = 0;
-    foreach ($danh_sach as $dk) {
-        $la_cao_diem = ($dk[&#x27;cao_diem&#x27;] ?? false) === true;
-        $con_giu     = ($dk[&#x27;trang_thai&#x27;] ?? &#x27;&#x27;) === &#x27;confirmed&#x27;;
-        if ($la_cao_diem &amp;&amp; $con_giu) {
-            $dem++;
-        }
-    }
-    return $dem;
-}
-
-function quyet_dinh_suat($danh_sach, $gioi_han, $la_cao_diem_moi) {
-    $da_dat = dem_cao_diem($danh_sach);
-    if ($la_cao_diem_moi &amp;&amp; $da_dat &gt;= $gioi_han) {
-        return [
-            &#x27;allowed&#x27; =&gt; false,
-            &#x27;count&#x27;   =&gt; $da_dat,
-            &#x27;reason&#x27;  =&gt; &quot;Da dat tran $da_dat/$gioi_han suat gio cao diem dang xac nhan.&quot;,
-        ];
-    }
-    return [
-        &#x27;allowed&#x27; =&gt; true,
-        &#x27;count&#x27;   =&gt; $da_dat,
-        &#x27;reason&#x27;  =&gt; &quot;Du dieu kien ($da_dat/$gioi_han suat gio cao diem).&quot;,
-    ];
-}
-
-// Du lieu mau (giong S02; sang S04 se thay bang bang MySQL!)
-function du_lieu_mau() {
-    return [
-        [&#x27;ten&#x27; =&gt; &#x27;Monsoon Over Hanoi&#x27;, &#x27;gio&#x27; =&gt; &#x27;19:00&#x27;, &#x27;cao_diem&#x27; =&gt; true,  &#x27;trang_thai&#x27; =&gt; &#x27;confirmed&#x27;],
-        [&#x27;ten&#x27; =&gt; &#x27;Sound &amp; Fury&#x27;,       &#x27;gio&#x27; =&gt; &#x27;20:30&#x27;, &#x27;cao_diem&#x27; =&gt; true,  &#x27;trang_thai&#x27; =&gt; &#x27;cancelled&#x27;],
-        [&#x27;ten&#x27; =&gt; &#x27;Quiet Campus&#x27;,       &#x27;gio&#x27; =&gt; &#x27;19:00&#x27;, &#x27;cao_diem&#x27; =&gt; true,  &#x27;trang_thai&#x27; =&gt; &#x27;confirmed&#x27;],
-        [&#x27;ten&#x27; =&gt; &#x27;Green Hill&#x27;,         &#x27;gio&#x27; =&gt; &#x27;09:00&#x27;, &#x27;cao_diem&#x27; =&gt; false, &#x27;trang_thai&#x27; =&gt; &#x27;confirmed&#x27;],
-    ];
-}
-</code></pre></figure></section><section id="git-and-obs-milestone" data-tier="extension" class="ebook-section-card"><h2><span class="tag-extension">extension</span>6. Git 2 Commit + README Charter + Kịch bản OBS Mốc 1 (HW03)<a class="anchor" href="#git-and-obs-milestone" aria-label="Link to 6. Git 2 Commit + README Charter + Kịch bản OBS Mốc 1 (HW03)">#</a></h2><div class="key-takeaway"><strong>Kết luận cốt lõi:</strong> Đây là buổi đầu tiên cả lớp dùng Git đúng chuẩn nộp bài học phần. Vì <code>submissions/HW03/member-X.json</code> phải chứa SHA của commit code, ta luôn làm theo <strong>quy trình 2 commit</strong>: Commit 1 chứa toàn bộ code &amp; README → copy SHA → quay 1 video OBS 2–3 phút phủ S01–S03 → Commit 2 chứa JSON manifest → gắn tag <code>hw03-teamXX-x-v1</code> → push.</div><p>Không quay 3 video lẻ cho S01, S02, S03! Cả Tuần 1 chỉ quay <strong>1 video OBS duy nhất dài 2–3 phút</strong> (YouTube Unlisted, không cần bật webcam, nhớ mở tab ẩn danh kiểm tra lại link). Tuyệt đối không commit file <code>.mp4</code> hay mật khẩu <code>.env</code> vào Git.</p><div class="mermaid-wrap"><div class="mermaid">flowchart LR
-    A["Commit 1: Code S01-S03 + README + .gitignore"] --> B["Copy 40-char SHA (git rev-parse HEAD)"]
-    B --> C["Quay 1 video OBS 2-3 phut (S01 -> S02 -> S03)"]
-    C --> D["Upload YouTube Unlisted + test an danh"]
-    D --> E["Commit 2: member-X.json + Git tag hw03-...-v1"]
-    E --> F["Push branch + tag + verify ls-remote"]
-    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style C fill:#fef3c7,stroke:#d97706,color:#78350f
-    style E fill:#dcfce7,stroke:#16a34a,color:#14532d</div></div><figure class="code-block is-code" data-language="bash"><figcaption><span class="code-language">Lệnh Git chuẩn cho HW03 (Two-Commit + Tag)</span><span class="code-meta"><span>Terminal · chay tai thu muc repo nhom</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-bash">git init
-# Commit 1: code S01-S03 + README charter + .gitignore + docs + tests
-git add .gitignore README.md docs/user-flow.md tests/HW03.md src/ views/ assets/ *.php
-git commit -m &quot;HW03: Week 1 dynamic form, S02 rule, escaping, PRG&quot;
-git rev-parse HEAD   # &lt;-- copy 40 ky tu SHA dan vao form tren trang HW03!
-
-# Quay OBS 2-3 phut (S01 -&gt; S02 -&gt; S03) -&gt; upload YouTube Unlisted
-# Tai file JSON manifest ve dat tai: submissions/HW03/member-a.json
-
-# Commit 2: manifest + tag
-git add submissions/HW03/member-a.json
-git commit -m &quot;HW03: add member-a submission manifest&quot;
-git tag hw03-team05-a-v1
-git push -u origin main
-git push origin hw03-team05-a-v1
-git ls-remote --tags origin hw03-team05-a-v1</code></pre></figure></section>
-
-    <section id="concept-map" data-tier="core">
-      <h2><span class="tag-core">core</span>Concept Diagram &amp; Self-Explanation Checklist<a class="anchor" href="#concept-map">#</a></h2>
-      <div class="concept-diagram"><svg viewBox="0 0 1002 186" role="img" aria-label="Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG" class="rich-svg"><defs><marker id="rich-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker><filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.10"/></filter></defs><text x="18" y="26" font-size="15" font-weight="800" fill="currentColor">Luồng Form an toàn Buổi 3: HTML → Validation PHP → Sticky / PRG</text><g filter="url(#soft-shadow)"><rect x="18" y="46" width="166" height="92" rx="12" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/><rect x="18" y="46" width="166" height="8" rx="4" fill="#2563eb"/><circle cx="36" cy="76" r="11" fill="#2563eb"/><text x="36" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text><text x="54" y="80" font-size="12.5" font-weight="800" fill="currentColor">1. GET Form</text><text x="32" y="108" font-size="11.5" fill="currentColor" opacity="0.88">label for + name</text></g><line x1="188" y1="92.0" x2="212" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="218" y="46" width="166" height="92" rx="12" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2"/><rect x="218" y="46" width="166" height="8" rx="4" fill="#7c3aed"/><circle cx="236" cy="76" r="11" fill="#7c3aed"/><text x="236" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text><text x="254" y="80" font-size="12.5" font-weight="800" fill="currentColor">2. Client hint</text><text x="232" y="108" font-size="11.5" fill="currentColor" opacity="0.88">required / max (UX)</text></g><line x1="388" y1="92.0" x2="412" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="418" y="46" width="166" height="92" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2"/><rect x="418" y="46" width="166" height="8" rx="4" fill="#059669"/><circle cx="436" cy="76" r="11" fill="#059669"/><text x="436" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text><text x="454" y="80" font-size="12.5" font-weight="800" fill="currentColor">3. POST PHP</text><text x="432" y="108" font-size="11.5" fill="currentColor" opacity="0.88">trim + filter_var</text></g><line x1="588" y1="92.0" x2="612" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="618" y="46" width="166" height="92" rx="12" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/><rect x="618" y="46" width="166" height="8" rx="4" fill="#d97706"/><circle cx="636" cy="76" r="11" fill="#d97706"/><text x="636" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text><text x="654" y="80" font-size="12.5" font-weight="800" fill="currentColor">4. Lỗi / S02?</text><text x="632" y="108" font-size="11.5" fill="currentColor" opacity="0.88">Sticky + e() + alert</text></g><line x1="788" y1="92.0" x2="812" y2="92.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#rich-arr)"/><g filter="url(#soft-shadow)"><rect x="818" y="46" width="166" height="92" rx="12" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2"/><rect x="818" y="46" width="166" height="8" rx="4" fill="#0284c7"/><circle cx="836" cy="76" r="11" fill="#0284c7"/><text x="836" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text><text x="854" y="80" font-size="12.5" font-weight="800" fill="currentColor">5. Hợp lệ -&gt; PRG</text><text x="832" y="108" font-size="11.5" fill="currentColor" opacity="0.88">303 -&gt; da_dat.php</text></g><text x="18" y="172" font-size="12" font-weight="600" fill="currentColor" opacity="0.82">💡 Kiểm tra ở server bằng === false; thoát XSS ở mọi nơi bằng htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;).</text></svg></div>
-      <h3>Self-Explanation Checklist (Explain Aloud Without Looking at Code)</h3>
-      <ul><li>Giải thích khác nhau giữa id (dùng với &lt;label for&gt;) và name (tạo khoá $_POST[&#x27;...&#x27;]).</li><li>Giải thích vì sao if (!filter_var(&#x27;0&#x27;, FILTER_VALIDATE_INT)) là bug và sửa bằng === false.</li><li>Giải thích vì sao PRG (303 Redirect) chặn gửi trùng khi người dùng bấm F5.</li><li>Giải thích vì sao ENT_QUOTES bắt buộc khi đổ sticky value=&quot;&lt;?= e(...) ?&gt;&quot;.</li></ul>
-    </section>
-
-    <section id="self-check-quiz" data-tier="core">
-      <h2><span class="tag-core">core</span>5-Question Self-Check Quiz<a class="anchor" href="#self-check-quiz">#</a></h2>
-      <p>Click any option to see immediate concept-specific feedback and a direct link to the matching section if you miss it.</p>
-      <div class="quiz-box"><div class="quiz-q" data-quiz-question data-review-href="#accessible-sticky-forms"><p><strong>Q1. Trong HTML form gửi lên PHP bằng POST, thuộc tính nào quyết định tên khoá trong $_POST[...]?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="id dùng để nối với &lt;label for=&#x27;...&#x27;&gt; và CSS/JS, KHÔNG tạo khoá trong $_POST.">id</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! &lt;input name=&#x27;email&#x27;&gt; sẽ gửi dữ liệu vào $_POST[&#x27;email&#x27;].">name</button><button type="button" data-quiz-opt data-correct="false" data-feedback="placeholder chỉ là chữ gợi ý mờ, sẽ biến mất khi gõ và không gửi lên server.">placeholder</button><button type="button" data-quiz-opt data-correct="false" data-feedback="class chỉ dùng để định dạng CSS.">class</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#get-vs-post"><p><strong>Q2. Thao tác nào bắt buộc dùng HTTP POST (không dùng GET)?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Tìm kiếm là thao tác đọc an toàn, nên dùng GET để bookmark URL.">Tìm kiếm danh sách phim theo từ khoá</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Lọc dữ liệu chỉ đọc, rất hợp với GET.">Lọc bảng theo khung giờ sáng/chiều</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Mọi thao tác thay đổi dữ liệu trên server đều phải dùng POST.">Gửi yêu cầu đặt suất chiếu hoặc huỷ suất chiếu</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Phân trang là thao tác đọc, dùng GET để chia sẻ link.">Chuyển trang phân trang ?page=2</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#dual-validation-and-xss"><p><strong>Q3. Tại sao if (!filter_var($raw, FILTER_VALIDATE_INT)) sai khi người dùng nhập &#x27;0&#x27;?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="filter_var chấp nhận &#x27;0&#x27; và trả về integer 0.">filter_var không chấp nhận số 0</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Khi validate thất bại filter_var trả về false, còn &#x27;0&#x27; hợp lệ trả về 0.">Số integer 0 bị coi là falsy nên !0 là true; phải so sánh nghiêm ngặt === false</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Số 0 hoàn toàn hợp lệ, lỗi nằm ở so sánh lỏng.">Số 0 luôn gây Fatal Error trong PHP 8</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Cả GET lẫn POST đều truyền chuỗi &#x27;0&#x27; giống nhau.">Cần đổi sang GET mới đọc được số 0</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#dual-validation-and-xss"><p><strong>Q4. Vì sao phải truyền ENT_QUOTES vào htmlspecialchars($val, ENT_QUOTES, &#x27;UTF-8&#x27;) khi làm sticky form?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Không có ENT_QUOTES, chuỗi chứa dấu nháy có thể chèn thuộc tính onfocus/onerror (XSS).">Để mã hoá cả dấu nháy kép và nháy đơn, chặn kẻ xấu thoát khỏi thuộc tính HTML</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Muốn cắt khoảng trắng dùng trim().">Để tự động xoá khoảng trắng hai đầu chuỗi</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Muốn kiểm tra email dùng filter_var($email, FILTER_VALIDATE_EMAIL).">Để kiểm tra email hợp lệ</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Màu sắc do CSS đảm nhận.">Để làm nút gửi chuyển màu xanh</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#get-vs-post"><p><strong>Q5. Mô hình PRG (Post-Redirect-Get) sau khi POST hợp lệ giải quyết vấn đề gì?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Chính xác! Sau 303 Redirect, bấm F5 chỉ tải lại trang GET xác nhận an toàn.">Chặn trình duyệt gửi lại form trùng lặp khi người dùng bấm F5 (Refresh)</button><button type="button" data-quiz-opt data-correct="false" data-feedback="PRG chỉ chạy SAU khi validation server thành công.">Thay thế luôn bước kiểm tra validation ở PHP</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Mã hoá đường truyền cần chứng chỉ TLS/HTTPS.">Tự động mã hoá HTTP thành HTTPS</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Tuyệt đối không bao giờ đặt mật khẩu lên URL hay làm sticky.">Lưu mật khẩu người dùng vào query string</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div>
-    </section>
-
-    <section class="chapter-notes-box" data-tier="core">
-      <h3>Your Personal Chapter Notes (Saved Locally)</h3>
-      <label class="visually-hidden" for="notes-S03">Personal notes for S03</label>
-      <textarea id="notes-S03" data-chapter-notes placeholder="Write questions for class, bugs you hit, or ideas for your Final Project…"></textarea>
-    </section>
-
-    <section id="references" data-tier="core">
-      <h2><span class="tag-core">core</span>Primary Textbooks &amp; Verified Documentation<a class="anchor" href="#references">#</a></h2>
-      <ul>
-        <li><strong>Primary Textbook:</strong> Larry Ullman, <em>PHP and MySQL for Dynamic Web Sites</em>, 5th Edition (Peachpit Press, 2017) — Ch. 3.</li>
-        <li><strong>Cross-Reference:</strong> Luke Welling &amp; Laura Thomson, <em>PHP and MySQL Web Development</em>, 5th Edition (Addison-Wesley, 2016).</li>
-        <li><a href="https://www.php.net/manual/en/function.filter-var.php" target="_blank" rel="noopener noreferrer">PHP Manual — filter_var() &amp; Validate Filters</a> — PHP 8.3 (Verified 2026-12-28)</li><li><a href="https://www.php.net/manual/en/function.htmlspecialchars.php" target="_blank" rel="noopener noreferrer">PHP Manual — htmlspecialchars() (ENT_QUOTES)</a> — PHP 8.3 (Verified 2026-12-28)</li><li><a href="https://www.php.net/manual/en/function.header.php" target="_blank" rel="noopener noreferrer">PHP Manual — header() &amp; HTTP 303 Redirect</a> — PHP 8.3 (Verified 2026-12-28)</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener noreferrer">MDN Web Docs — Client-side Form Validation</a> — Living Standard (Verified 2026-12-28)</li><li><a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener noreferrer">W3C WAI — Forms Tutorial (Labels &amp; Errors)</a> — WCAG 2.1 (Verified 2026-12-28)</li>
-      </ul>
-    </section>
-  </article>
-</div>
-
-<div data-session-personalized="S03"></div>
-<nav class="pager" aria-label="Adjacent chapters"><a class="pager-link is-prev" href="02-programming-with-php.html"><span class="pager-label">Previous Chapter</span><span class="pager-title">Chapter 02</span></a><a class="pager-link is-next" href="04-introduction-to-mysql.html"><span class="pager-label">Next Chapter</span><span class="pager-title">Chapter 04</span></a></nav>
-</main>
-<footer class="footer">
+&lt;/html&gt;</code></pre></figure><div class="callout is-trace"><p class="callout-title">Observed Output &amp; Trace</p><div class="callout-body"><pre class="lab-pre">GET đầu tiên: Mưa, Nắng
+POST Gió: Mưa, Nắng, Gió
+POST Mây: Mưa, Nắng, Mây
+GET mới: Mưa, Nắng</pre></div></div><ul class="visual-notes"><li><strong>Gửi Gió:</strong> Lần này PHP bắt đầu với hai phim và thêm Gió.</li><li><strong>Gửi tiếp Mây:</strong> PHP chạy lại dòng tạo mảng. Lần này chỉ Mây được thêm.</li><li><strong>Mở lại địa chỉ bằng GET:</strong> Gõ địa chỉ vào tab mới. Trang chưa lưu phim vào tệp hay cơ sở dữ liệu.</li><li><strong>Mô phỏng một lần gửi:</strong> Chỉ trong lab: gán dữ liệu mẫu thay cho thao tác bấm nút. Không chép dòng này vào trang thật.</li></ul></section></details><details class="unit" ><summary>6. Tùy chọn · JavaScript · Đặt con trỏ vào ô tên</summary><section id="web-mini" data-tier="extension" class="ebook-section-card"><h2><span class="tag-extension">extension</span>Tùy chọn · JavaScript · Đặt con trỏ vào ô tên<a class="anchor" href="#web-mini" aria-label="Link to Tùy chọn · JavaScript · Đặt con trỏ vào ô tên">#</a></h2><div class="key-takeaway">Đặt đoạn này sau form, trong thẻ script. getElementById tìm ô có id là ten. focus đưa con trỏ vào đó. Bỏ đoạn này, form vẫn gửi được.</div><figure class="code-block is-code" data-language="js"><figcaption><span class="code-language">create.php</span><span class="code-meta"><span>Trình duyệt</span><button class="code-copy" type="button" data-code-copy>Copy</button></span></figcaption><pre tabindex="0"><code class="language-js">document.getElementById(&quot;ten&quot;).focus();</code></pre></figure></section></details><details class="unit" ><summary>Tự giải thích</summary><div id="concept-map"><ul><li>Gửi ba dấu cách thì có mấy phim?</li><li>Hàm nào giúp hiện &lt;Gió&gt; như văn bản trong li?</li><li>Gửi Gió rồi gửi Mây. Kết quả lần thứ hai?</li></ul></div></details><details class="unit" ><summary>Thử sức · 5 câu</summary><div class="quiz-box" id="self-check-quiz"><div class="quiz-q" data-quiz-question data-review-href="#bieu-mau"><p><strong>Q1. Điều gì tạo khóa ten trong dữ liệu gửi đi?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="name đặt khóa gửi đi. id và for nối nhãn với ô.">id=&quot;ten&quot;</button><button type="button" data-quiz-opt data-correct="true" data-feedback="name đặt khóa gửi đi. id và for nối nhãn với ô.">name=&quot;ten&quot;</button><button type="button" data-quiz-opt data-correct="false" data-feedback="name đặt khóa gửi đi. id và for nối nhãn với ô.">for=&quot;ten&quot;</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#doc-ten"><p><strong>Q2. Chưa gửi biểu mẫu thì $moi nhận gì?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Thiếu khóa ten nên ?? chọn chuỗi rỗng.">Chuỗi rỗng</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Thiếu khóa ten nên ?? chọn chuỗi rỗng.">Tên phim</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Thiếu khóa ten nên ?? chọn chuỗi rỗng.">Mưa</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#them-ten"><p><strong>Q3. Gửi ba dấu cách thì có mấy phim?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="trim bỏ cả ba dấu cách nên if không thêm mục.">3</button><button type="button" data-quiz-opt data-correct="false" data-feedback="trim bỏ cả ba dấu cách nên if không thêm mục.">0</button><button type="button" data-quiz-opt data-correct="true" data-feedback="trim bỏ cả ba dấu cách nên if không thêm mục.">2</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#in-ten"><p><strong>Q4. Hàm nào giúp hiện &lt;Gió&gt; như văn bản trong li?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="false" data-feedback="Hàm này chuyển dấu &lt; và &gt; thành ký hiệu HTML tương ứng.">trim</button><button type="button" data-quiz-opt data-correct="true" data-feedback="Hàm này chuyển dấu &lt; và &gt; thành ký hiệu HTML tương ứng.">htmlspecialchars</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Hàm này chuyển dấu &lt; và &gt; thành ký hiệu HTML tương ứng.">count</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div><div class="quiz-q" data-quiz-question data-review-href="#moi-lan-gui"><p><strong>Q5. Gửi Gió rồi gửi Mây. Kết quả lần thứ hai?</strong></p><div class="quiz-opts"><button type="button" data-quiz-opt data-correct="true" data-feedback="Mỗi yêu cầu tạo lại hai phim gốc rồi xử lý đúng tên vừa gửi.">Mưa, Nắng, Mây</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Mỗi yêu cầu tạo lại hai phim gốc rồi xử lý đúng tên vừa gửi.">Chỉ Mây</button><button type="button" data-quiz-opt data-correct="false" data-feedback="Mỗi yêu cầu tạo lại hai phim gốc rồi xử lý đúng tên vừa gửi.">Mưa, Nắng, Gió, Mây</button></div><div class="quiz-feedback" data-quiz-feedback hidden></div></div></div></details><details class="unit" ><summary>Đọc thêm</summary><ul id="references"><li><a href="https://www.php.net/manual/en/function.htmlspecialchars.php" target="_blank" rel="noopener noreferrer">PHP Manual: htmlspecialchars</a> — PHP 8 (Verified 2026-12-28)</li><li><a href="https://www.php.net/manual/en/reserved.variables.post.php" target="_blank" rel="noopener noreferrer">PHP Manual: $_POST</a> — PHP 8 (Verified 2026-12-28)</li><li><a href="https://www.php.net/manual/en/function.trim.php" target="_blank" rel="noopener noreferrer">PHP Manual: trim</a> — PHP 8 (Verified 2026-12-28)</li></ul></details><details class="unit" ><summary>Ghi chú và cỡ chữ</summary><div class="ebook-toolbar" data-ebook-tools="S03"><button data-font-dec>A−</button><span data-font-label></span><button data-font-inc>A+</button><button data-print-btn>In bài</button></div><textarea aria-label="Ghi chú" data-chapter-notes></textarea></details></article><a class="button-link primary" href="../labs/session-03.html">Thử trong Lab →</a>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
