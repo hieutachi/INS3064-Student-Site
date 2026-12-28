@@ -12,6 +12,21 @@
     closed.forEach(u => u.open = true);
   });
   window.addEventListener('afterprint', () => closed?.forEach(u => u.open = false));
+  const weeklyChecks = [...document.querySelectorAll('[data-weekly-check]')];
+  if (weeklyChecks.length) {
+    const key = 'ins3064.weekly-obs-checks.v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) {}
+    weeklyChecks.forEach(box => {
+      const id = box.getAttribute('data-weekly-check');
+      box.checked = saved[id] === true;
+      box.addEventListener('change', () => {
+        if (box.checked) saved[id] = true;
+        else delete saved[id];
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+      });
+    });
+  }
   const form = document.querySelector('#demo');
   if (!form) return;
   const input = form.querySelector('input');
