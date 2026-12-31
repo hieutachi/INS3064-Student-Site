@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW10: End-to-End PDO Prepared Statement Flow, Empty State &amp; Transaction — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.">
+<title>HW10 · 1 tương tác JS/AJAX gọn &amp; Đóng gói dự án (Tuần 4) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Thêm 1 tương tác lọc nhanh bằng JavaScript (an toàn với textContent) và đóng gói gọn README.md + .sql chuẩn bị cho buổi bảo vệ cuối cùng.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="reading-page">
+<script src="../../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
@@ -24,70 +24,17 @@
 <a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../../labs/index.html">Labs</a>
 <a data-nav="project" href="../../project.html">My Project</a>
-<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="homework" href="../../homework/index.html">Homework</a>
 <a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../../slides/index.html">Slides</a>
 <a data-nav="guides" href="../../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW10</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">HW10 · Module 10 · Intensive Week 4 (Meetings 10–12 · 4 periods each)</p>
-  <h1>HW10: End-to-End PDO Prepared Statement Flow, Empty State &amp; Transaction</h1>
-  <p class="lead">Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.</p>
-  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW12)</span></div>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-10.html">Session Hub</a><a href="../../ebook/10-php-with-mysql.html">Read (Ebook)</a><a href="../../slides/10-php-with-mysql.html">Present (Slides)</a><a href="../../labs/session-10.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-10/homework.html" class="is-current" aria-current="page">Submit (HW10)</a></nav>
-
-<div data-session-personalized="S10"></div>
-
-<article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW10):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW11 · Modular Architecture (Config, Repository/DAO &amp; MVC Refactor)</p></blockquote>
-
-  <h2>1. Context &amp; Objectives</h2>
-  <p>Connect your HTML form, PHP backend, and MySQL 3NF schema into one working, secure database-backed workflow for your Final Project.</p>
-  <ul><li>Connect to MySQL/MariaDB via PDO using externalized config (no committed secrets).</li><li>Implement at least one full Create + Read/Search flow using native prepared statements.</li><li>Render live escaped rows, an explicit empty state, and calm error handling.</li></ul>
-
-  <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Import your team&#x27;s HW06 3NF `sql/schema.sql` and `sql/seed.sql` into local MySQL/MariaDB.</p>
-  <p><strong>Behind from the previous meeting?</strong> Use `downloads/ins3064-local-kit.zip` as your working PDO scaffold and point it at your 3 owned tables.</p>
-
-  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
-  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>1 pt — Clean PDO connection via `config.example.php` + gitignored `config.local.php`, `utf8mb4`, `ERRMODE_EXCEPTION`, `EMULATE_PREPARES =&gt; false`.</li><li>1 pt — 100% parameterized prepared statements (zero variable interpolation in SQL) + transaction if multi-table write.</li><li>1 pt — Live DB results rendered safely with `htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)`.</li><li>1 pt — Clean empty-state UI when 0 rows match AND calm error page when DB/constraint fails.</li></ul>
-  <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Implement conflict/duplicate detection inside a PDO transaction (e.g., Topic 06 concurrent booking or Topic 13 ticket + initial log).</li></ul>
-
-  <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Each member builds a live PDO Read + Create flow for one of their owned tables.</p>
-  <ul><li><code>config.example.php</code></li><li><code>src/db.php</code></li><li><code>public/list.php</code></li><li><code>public/create.php</code></li><li><code>tests/HW10.md</code></li><li><code>submissions/HW10/member-&lt;X&gt;.json</code></li></ul>
-
-  <h2>5. Verification Tests (Given / When / Then)</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Live MySQL DB with seed rows</td><td>Loading list.php and submitting create.php</td><td>New row persists in MySQL and appears escaped on list.php</td></tr><tr><td><code>GWT-2</code></td><td>Search query matching 0 rows (e.g., `?q=zzzzz`)</td><td>Loading list.php</td><td>Friendly empty-state message renders without PHP warnings</td></tr><tr><td><code>GWT-3</code></td><td>SQLi payload `&#x27; OR &#x27;1&#x27;=&#x27;1` in search input</td><td>Submitting search</td><td>Treated as literal search text; returns 0 rows instead of dumping table</td></tr></tbody>
-  </table></div>
-
-  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Committing real DB passwords instead of config.example.php.</li><li>Writing LIKE &#x27;%:q%&#x27; instead of binding &#x27;%&#x27; . $q . &#x27;%&#x27;.</li><li>Forgetting htmlspecialchars() after switching to PDO.</li></ul>
-  <p><strong>Definition of Done:</strong> Live PDO flow works against MySQL, empty &amp; SQLi tests pass, OBS demo shows live insert + phpMyAdmin/CLI row + empty state, tag `hw10-teamXX-x-v1` pushed.</p>
-
-  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 4 Milestone (<strong>HW12</strong>) so you only record 4 concise videos across the entire course.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Connects to MySQL (1 pt) and renders rows (1 pt), but misses prepared statements, empty state, or error handling.</td><td>Config/PDO (1 pt) + parameterized queries (1 pt) + escaped live rendering (1 pt) + empty state &amp; error handling (1 pt) = 4/4.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean separation of config/db helper, zero committed secrets, clear explanation of prepared statements.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW10.md covers happy path, empty state, SQLi payload, and error/conflict test.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw10-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo runs live form -&gt; MySQL -&gt; list, empty state, SQLi test, and explains PDO code.</td></tr></tbody>
-  </table></div>
-
-  <h2>8. No Separate OBS Video Required for HW10</h2>
-  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW10 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW10.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 4 Milestone video (HW12)</strong>!</p>
-
-  <div data-hw-manifest="HW10" data-hw-session="S10" data-hw-obs-required="false"></div>
-</article>
-</main>
-<footer class="footer">
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-10.html">Demo</a><a href="../../ebook/10-php-with-mysql.html">Từng bước</a><a href="../../slides/10-php-with-mysql.html">Slide</a><a href="../../labs/session-10.html">Lab</a><a href="../../homework/session-10/homework.html" class="is-current" aria-current="page">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 4 · Buổi 10 (Kết thúc môn)</p><h1>HW10 · 1 tương tác JS/AJAX gọn &amp; Đóng gói dự án (Tuần 4)</h1>
+<p>Thêm 1 tương tác lọc nhanh bằng JavaScript (dùng textContent), hoàn thiện README.md 3 bước và xuất file .sql cuối cùng. Quay trong 01 video OBS tổng duyệt Tuần 4 (&lt; 2 phút).</p><p class="actions"><a class="button-link primary" href="../btvn-theo-tuan.html#tuan-4">Xem phiếu BTVN Tuần 4 (OBS &lt; 2 phút) →</a><a class="button-link" download href="../../downloads/cineclub-week3.zip">Tải mẫu PHP+PDO Tuần 3</a><a href="../../sessions/session-10.html">Xem demo</a></p><details class="unit" open><summary>1. Làm gì ở buổi này?</summary><ul><li>Thêm 1 tương tác JS/AJAX nhỏ (ô lọc nhanh danh sách hoặc kiểm tra ô trống trước khi gửi), tuyệt đối dùng textContent thay cho innerHTML.</li><li>Viết README.md gồm đúng 3 bước chạy trên máy mới, tài khoản test và phân công thành viên.</li><li>Xuất file .sql mới nhất đặt kèm trong dự án và kiểm tra .gitignore đã chặn *.mp4, .env, config.local.php.</li></ul></details><details class="unit" ><summary>2. Kiểm tra kết quả</summary><ul><li>Ô lọc nhanh trên index.php → Gõ 1 từ khóa hoặc gõ &lt;b&gt;Test&lt;/b&gt; → Danh sách lọc mượt không reload và không thực thi thẻ HTML.</li><li>Thư mục đóng gói tuan-04/ → Làm đúng 3 bước trong README.md → Chạy được đầy đủ chức năng mà không cần chỉnh sửa thêm.</li></ul><p>Dự án đóng gói sạch kèm README.md + .sql, sẵn sàng cho buổi bảo vệ cuối môn Buổi 11.</p></details><details class="unit" ><summary>3. Nộp bài · Gộp vào 01 video OBS Tuần 4 (< 2 phút)</summary><p>Cả nhóm rà chung bản đóng gói; mỗi bạn nắm chắc phần mình phụ trách.</p><ul><li>tuan-04/README.md</li><li>tuan-04/database.sql</li><li>tuan-04/.gitignore</li></ul><p>Buổi 10 thuộc <strong>BTVN Tuần 4</strong> (lộ trình 4 tuần · 11 buổi): chỉ quay <strong>01 video OBS duy nhất dưới 2 phút</strong> cho cả tuần 4.</p><div data-hw-manifest="HW10" data-hw-session="S10" data-hw-obs-required="false"></div></details><details class="unit" ><summary>Cần gợi ý?</summary><ul><li>Bổ sung trực tiếp ô lọc nhanh JS (mẫu ở Buổi 10) vào trang index.php của Tuần 3.</li><li>Ưu tiên đảm bảo CRUD + Login chạy thật ổn định trước rồi mới thêm đoạn JS ~12 dòng.</li><li>Dùng innerHTML thay vì textContent.</li><li>Quên xuất lại file .sql mới nhất (thiếu bảng users).</li></ul></details><details class="unit" ><summary>Thang điểm đề xuất</summary><div class="table-wrap"><table><thead><tr><th>Mục</th><th>Điểm</th><th>0</th><th>Một phần</th><th>Đủ</th></tr></thead><tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Thiếu tương tác JS hoặc không có file .sql / README.</td><td>Tương tác JS mượt (dùng textContent) + đóng gói cài lại được ngay.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Code sạch, giải thích rõ dòng JS và quy trình cài đặt.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>Thử chạy lại từ đầu và kiểm tra ca nhập thẻ HTML.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Repo/thư mục tuan-04/ sạch, không chứa .mp4.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Demo trong 01 video OBS tổng duyệt Tuần 4 &lt; 2 phút.</td></tr></tbody></table></div></details>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

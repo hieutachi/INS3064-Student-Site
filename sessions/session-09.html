@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 9: Error Handling and Debugging — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.">
+<title>Bảo mật · Đăng nhập Session &amp; 3 lá chắn — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Khóa khu vực thêm/sửa/xóa bằng đăng nhập Session (password_verify) và rà đúng 3 lá chắn an toàn cốt lõi.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="">
+<script src="../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -21,7 +21,7 @@
 <nav class="primary-nav" aria-label="Learning resources">
 <a data-nav="home" href="../index.html">Dashboard</a>
 <a data-nav="foundations" href="../foundations/index.html">Web Basics</a>
-<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
@@ -30,69 +30,42 @@
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S09</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Module 09 of 15 · Intensive Week 3 (Meetings 7–9 · 4 periods each) · Ullman 5e Ch. 8</p>
-  <h1>Error Handling and Debugging</h1>
-  <p class="lead">Reproduce defects reliably, separate developer server logs from calm user-facing error screens, handle PHP exceptions cleanly, and lock fixes with regression tests.</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-09.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/09-error-handling-and-debugging.html">Read (Ebook)</a><a href="../slides/09-error-handling-and-debugging.html">Present (Slides)</a><a href="../labs/session-09.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-09/homework.html">Submit (HW09)</a></nav>
-
-
-<div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
-  <span class="chip">Syllabus: 2L/1P</span>
-  <span class="chip">⚡ Quick Commit (OBS in HW12)</span>
-  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO6</span><span class="chip">LO7</span><span class="chip">LO8</span>
-</div>
-
-<section class="session-details" aria-labelledby="sd-title">
-  <div class="session-detail-lead">
-    <p class="eyebrow">Four Questions Answered</p>
-    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Raw PHP stack traces expose internal file paths and SQL details to attackers while panicking everyday users. Disciplined logging, try/catch boundaries, and regression tests turn crashes into recoverable UX and lasting fixes.</p>
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-09.html" class="is-current" aria-current="page">Demo</a><a href="../ebook/09-error-handling-and-debugging.html">Từng bước</a><a href="../slides/09-error-handling-and-debugging.html">Slide</a><a href="../labs/session-09.html">Lab</a><a href="../homework/session-09/homework.html">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 3 · Buổi 09 (PHP + MySQL PDO)</p><h1>Bảo mật · Đăng nhập Session &amp; 3 lá chắn</h1>
+<section class="reel">
+  <div>
+    <p>Thử bấm <strong>Mở thẳng create.php</strong> khi chưa đăng nhập để xem PHP chặn lại, sau đó đăng nhập <code>admin</code> / <code>123456</code> rồi thử lại!</p>
+    <form id="demo-s09">
+      <div class="sql-form-grid">
+        <label>Tài khoản<input id="s09-user" value="admin"></label>
+        <label>Mật khẩu<input id="s09-pass" type="password" value="123456"></label>
+      </div>
+      <div class="controls">
+        <button type="submit">Đăng nhập (password_verify)</button>
+        <button type="button" id="s09-try-admin" class="btn-ghost">Mở thẳng create.php</button>
+        <button type="button" id="s09-logout" class="btn-warn">Đăng xuất</button>
+      </div>
+    </form>
+    <pre><code id="s09-sql">session_start();
+if (empty($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit;
+}</code></pre>
+    <small>Kiểm tra <code>$_SESSION</code> ở đầu file PHP chặn truy cập trái phép ngay cả khi người dùng tự gõ URL.</small>
   </div>
-  <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 3 (Meetings 7–9 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
-    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO6, LO7, LO8 (Supplemental: LO4, LO5)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Add Exception Boundary &amp; User-Safe 400 / 404 Responses (<a href="../labs/session-09.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW12</dd></div>
-  </dl>
-  <div class="session-objectives">
-    <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Follow the 4-step scientific debugging loop: Reproduce -&gt; Inspect Log -&gt; Isolate Root Cause -&gt; Fix &amp; Regression Test.</li><li>Configure PHP error logging (`log_errors=1`, `display_errors=0` in production) so details stay in server logs, never on user screens.</li><li>Use try/catch (`Throwable`, `InvalidArgumentException`, `PDOException`) to return clear HTTP status codes and actionable UI recovery messages.</li><li>Document before/after behavior and user impact for a real bug fixed in your Final Project.</li></ul>
+  <div class="screen">
+    <strong>TRẠNG THÁI PHIÊN ($_SESSION)</strong>
+    <p id="s09-badge" style="font-size:1.15em;font-weight:800;margin:.5em 0">🔒 CHƯA ĐĂNG NHẬP ($_SESSION = [])</p>
+    <p role="status" id="s09-result">Hãy bấm "Mở thẳng create.php" để xem chốt chặn PHP hoạt động.</p>
   </div>
 </section>
-
-<div data-session-personalized="S09"></div>
-
-<section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
-  <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Locate your XAMPP/Docker PHP error log file (`php_error_log` or `docker compose logs`) and read Chapter 09 Core sections.</p><a class="button-link primary" href="../ebook/09-error-handling-and-debugging.html">Open Chapter 09 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (error tiers, display vs log, try/catch boundaries, user-friendly error UX) + 1h Practice fixing an uncaught exception in S09 PHP Lab.</p><a class="button-link" href="../slides/09-error-handling-and-debugging.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S09 PHP Debugging Lab and fix + regression-test one real defect in your Final Project.</p><a class="button-link primary" href="../labs/session-09.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW12</span><h3>⚡ Quick Commit Check (HW09) · No OBS Video Needed</h3><p>Reproduce a real defect in your project, log technical details server-side, show a calm actionable error UI to users, fix the root cause, and add a regression test.</p><a class="button-link primary" href="../homework/session-09/homework.html">Open Task & Git Manifest</a></li>
-  </ol>
-</section>
-
-<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
-  <p class="eyebrow">Personal Mastery Check</p>
-  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
-  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
-  <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="09-1"><span>I can explain why display_errors must be Off in production while log_errors stays On.</span></label>
-    <label><input type="checkbox" data-study-check="09-2"><span>I can catch an exception, log its technical message server-side, and show a helpful non-technical recovery message to the user.</span></label>
-  </div>
-  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
-</section>
-
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-08.html"><span class="pager-label">Previous</span><span class="pager-title">Session 08</span></a><a class="pager-link is-next" href="session-10.html"><span class="pager-label">Next</span><span class="pager-title">Session 10</span></a></nav>
-</main>
-<footer class="footer">
+<p class="actions">
+  <a class="button-link primary" href="../ebook/09-error-handling-and-debugging.html">Giải thích từng bước →</a>
+  <a class="button-link" href="../labs/session-09.html">Mở Lab Bảo mật</a>
+  <a download href="../downloads/cineclub-week3.zip">Tải mẫu PHP+PDO Tuần 3</a>
+</p><details class="unit" ><summary>Tự kiểm tra sau buổi học</summary><ul><li>Tôi chứng minh được việc gõ thẳng URL create.php khi chưa đăng nhập bị PHP chặn ngay.</li><li>Tôi tự chỉ ra được đủ 3 vị trí bảo vệ (PDO ?, htmlspecialchars, $_SESSION) trong code của mình.</li></ul></details><details class="unit" ><summary>Áp dụng cho đề tài nhóm</summary><div data-session-personalized="S09"></div></details><p class="actions"><a href="session-08.html">← Ôn buổi 8 · Update &amp; Delete</a><a href="session-10.html">Buổi 10 · Lọc nhanh JS &amp; Đóng gói →</a></p>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

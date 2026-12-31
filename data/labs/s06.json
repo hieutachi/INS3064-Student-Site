@@ -1,40 +1,49 @@
 {
-  "id": "lab-s06",
+  "id": "lab-s06-cineclub",
   "sessionId": "S06",
   "runtime": "sql",
-  "filename": "s06_3nf_foreign_keys.sql",
-  "title": "Normalize a Flat Table into 3NF with Enforced Foreign Keys",
-  "prompt": "Fix the starter schema so `PRAGMA foreign_keys = ON;` is active, `bookings.room_id` references `rooms(id) ON DELETE RESTRICT`, and insert 2 rooms + 1 valid booking, then `SELECT r.name, b.booking_date FROM bookings b JOIN rooms r ON r.id = b.room_id;`.",
-  "dialectNote": "Runs in real SQLite 3.45 WASM. SQLite requires `PRAGMA foreign_keys = ON;` per connection; MySQL InnoDB enforces foreign keys automatically.",
-  "predictQuestion": "Without `FOREIGN KEY (room_id) REFERENCES rooms(id)`, what happens if a bug inserts `room_id = 999`?",
-  "setupSql": "-- Clean empty database",
-  "starterCode": "-- BUGGY STARTER: PRAGMA foreign_keys is off and FOREIGN KEY constraint is missing!\nCREATE TABLE rooms (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL UNIQUE,\n  capacity INTEGER NOT NULL\n);\n\nCREATE TABLE bookings (\n  id INTEGER PRIMARY KEY,\n  room_id INTEGER NOT NULL,\n  booking_date TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'confirmed'\n);\n\nINSERT INTO rooms (id, name, capacity) VALUES (1, 'Study Room A', 6), (2, 'Media Studio B', 4);\nINSERT INTO bookings (id, room_id, booking_date, status) VALUES (10, 1, '2026-12-20', 'confirmed');\n\nSELECT r.name, b.booking_date FROM bookings b JOIN rooms r ON r.id = b.room_id;",
+  "filename": "s06_fk_left_join.sql",
+  "title": "CineClub: n\u1ed1i 2 b\u1ea3ng b\u1eb1ng FOREIGN KEY v\u00e0 \u0111\u1ebfm \u0111\u1ee7 Ph\u00f2ng P3 = 0 phim",
+  "prompt": "S\u1eeda c\u00e2u SQL b\u00ean d\u01b0\u1edbi \u0111\u1ec3: (1) b\u1eadt `PRAGMA foreign_keys = ON;` v\u00e0 th\u00eam `FOREIGN KEY (phong_id) REFERENCES phong_chieu(id) ON DELETE RESTRICT` cho b\u1ea3ng `phim`, (2) \u0111\u1ed5i `INNER JOIN` th\u00e0nh `LEFT JOIN` v\u00e0 \u0111\u1ebfm b\u1eb1ng `COUNT(p.id)` \u0111\u1ec3 Ph\u00f2ng P3 v\u1eabn hi\u1ec7n v\u1edbi s\u1ed1 `0`.",
+  "dialectNote": "Ch\u1ea1y b\u1eb1ng SQLite 3.45 th\u1eadt ngay tr\u00ean tr\u00ecnh duy\u1ec7t. Trong SQLite nh\u1edb gi\u1eef d\u00f2ng `PRAGMA foreign_keys = ON;` \u1edf \u0111\u1ea7u; tr\u00ean MySQL d\u00f9ng `ENGINE=InnoDB`.",
+  "predictQuestion": "V\u00ec sao c\u00e2u SQL ban \u0111\u1ea7u ch\u1ec9 hi\u1ec7n Ph\u00f2ng P1 v\u00e0 Ph\u00f2ng P2, l\u00e0m bi\u1ebfn m\u1ea5t Ph\u00f2ng P3?",
+  "setupSql": "-- CSDL tr\u1ed1ng s\u1eb5n s\u00e0ng t\u1ea1o 2 b\u1ea3ng phong_chieu v\u00e0 phim",
+  "starterCode": "-- M\u00c3 L\u1ed6I: thi\u1ebfu FOREIGN KEY v\u00e0 d\u00f9ng INNER JOIN l\u00e0m m\u1ea5t Ph\u00f2ng P3!\nPRAGMA foreign_keys = ON;\nCREATE TABLE phong_chieu (\n  id INTEGER PRIMARY KEY,\n  ten_phong TEXT NOT NULL UNIQUE\n);\nCREATE TABLE phim (\n  id INTEGER PRIMARY KEY,\n  ten TEXT NOT NULL,\n  phong_id INTEGER\n);\n\nINSERT INTO phong_chieu (id, ten_phong) VALUES (1, 'Ph\u00f2ng P1'), (2, 'Ph\u00f2ng P2'), (3, 'Ph\u00f2ng P3');\nINSERT INTO phim (id, ten, phong_id) VALUES (1, 'M\u01b0a', 1), (2, 'N\u1eafng', 1), (3, 'Gi\u00f3', 2);\n\nSELECT pc.ten_phong, COUNT(*) AS so_phim\nFROM phong_chieu pc\nINNER JOIN phim p ON p.phong_id = pc.id\nGROUP BY pc.id, pc.ten_phong\nORDER BY pc.id ASC;",
   "hints": [
-    "Add `PRAGMA foreign_keys = ON;` at the very top of your SQL script.",
-    "Inside `CREATE TABLE bookings`, add `FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE RESTRICT`.",
-    "Keep the valid inserts and final SELECT intact so both schema integrity and query output pass."
+    "Th\u00eam `FOREIGN KEY (phong_id) REFERENCES phong_chieu(id) ON DELETE RESTRICT` v\u00e0o trong `CREATE TABLE phim (...)`.",
+    "\u0110\u1ed5i `INNER JOIN` th\u00e0nh `LEFT JOIN` \u0111\u1ec3 gi\u1eef l\u1ea1i Ph\u00f2ng P3.",
+    "\u0110\u1ed5i `COUNT(*)` th\u00e0nh `COUNT(p.id)` \u0111\u1ec3 Ph\u00f2ng P3 \u0111\u1ebfm ra `0` thay v\u00ec `1`."
   ],
-  "explainHtml": "<p>Activating <code>PRAGMA foreign_keys = ON;</code> and declaring <code>FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE RESTRICT</code> ensures the database blocks orphan bookings and prevents accidental deletion of rooms with booking history.</p>",
+  "explainHtml": "<p><code>FOREIGN KEY ... ON DELETE RESTRICT</code> gi\u1eef to\u00e0n v\u1eb9n 2 b\u1ea3ng, c\u00f2n <code>LEFT JOIN</code> + <code>COUNT(p.id)</code> \u0111\u1ea3m b\u1ea3o Ph\u00f2ng P3 ch\u01b0a c\u00f3 phim v\u1eabn hi\u1ec7n \u0111\u00fang <code>0</code>.</p>",
   "remediation": {
-    "message": "Review Foreign Keys and Safe Delete strategies in Chapter 06.",
-    "href": "../ebook/06-database-design.html#foreign-keys-and-safe-delete",
-    "linkText": "Read Foreign Keys & Safe Deletes"
+    "message": "Xem l\u1ea1i so s\u00e1nh INNER JOIN v\u00e0 LEFT JOIN \u1edf Bu\u1ed5i 6.",
+    "href": "../ebook/06-database-design.html#inner-vs-left",
+    "linkText": "Xem l\u1ea1i INNER vs LEFT JOIN"
   },
   "tests": [
     {
       "id": "T1",
-      "name": "Returns joined booking row (Study Room A, 2026-12-20)",
+      "name": "Hi\u1ec7n \u0111\u1ee7 3 ph\u00f2ng k\u1ec3 c\u1ea3 Ph\u00f2ng P3 = 0 phim",
+      "orderMatters": true,
       "expectedRows": [
         [
-          "Study Room A",
-          "2026-12-20"
+          "Ph\u00f2ng P1",
+          2
+        ],
+        [
+          "Ph\u00f2ng P2",
+          1
+        ],
+        [
+          "Ph\u00f2ng P3",
+          0
         ]
       ]
     },
     {
       "id": "T2",
-      "name": "Bookings DDL declares FOREIGN KEY referencing rooms(id) with RESTRICT",
-      "verifySql": "SELECT CASE WHEN instr(lower(sql), 'foreign key') > 0 AND instr(lower(sql), 'references rooms') > 0 THEN 'OK' ELSE 'MISSING' END FROM sqlite_master WHERE type='table' AND name='bookings';",
+      "name": "B\u1ea3ng phim c\u00f3 khai b\u00e1o FOREIGN KEY t\u1edbi phong_chieu",
+      "verifySql": "SELECT CASE WHEN instr(lower(sql), 'foreign key') > 0 AND instr(lower(sql), 'phong_chieu') > 0 THEN 'OK' ELSE 'MISSING' END FROM sqlite_master WHERE type='table' AND name='phim';",
       "expectedRows": [
         [
           "OK"

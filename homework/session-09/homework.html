@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW09: Reproducible Bug Diagnosis, Server Logging, User-Safe Error UI &amp; Regression Test — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Reproduce a real defect in your project, log technical details server-side, show a calm actionable error UI to users, fix the root cause, and add a regression test.">
+<title>HW09 · Đăng nhập Session, 3 lá chắn an toàn &amp; OBS Tuần 3 — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Khóa khu vực thêm/sửa/xóa bằng đăng nhập Session (password_verify) và rà đúng 3 lá chắn an toàn cốt lõi.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="reading-page">
+<script src="../../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
@@ -24,70 +24,17 @@
 <a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../../labs/index.html">Labs</a>
 <a data-nav="project" href="../../project.html">My Project</a>
-<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="homework" href="../../homework/index.html">Homework</a>
 <a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../../slides/index.html">Slides</a>
 <a data-nav="guides" href="../../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW09</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">HW09 · Module 09 · Intensive Week 3 (Meetings 7–9 · 4 periods each)</p>
-  <h1>HW09: Reproducible Bug Diagnosis, Server Logging, User-Safe Error UI &amp; Regression Test</h1>
-  <p class="lead">Reproduce a real defect in your project, log technical details server-side, show a calm actionable error UI to users, fix the root cause, and add a regression test.</p>
-  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW12)</span></div>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-09.html">Session Hub</a><a href="../../ebook/09-error-handling-and-debugging.html">Read (Ebook)</a><a href="../../slides/09-error-handling-and-debugging.html">Present (Slides)</a><a href="../../labs/session-09.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-09/homework.html" class="is-current" aria-current="page">Submit (HW09)</a></nav>
-
-<div data-session-personalized="S09"></div>
-
-<article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW09):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW10 · Live PHP + MySQL PDO Flow with Prepared Statements</p></blockquote>
-
-  <h2>1. Context &amp; Objectives</h2>
-  <p>Robust web applications handle bad URLs, invalid inputs, and server faults gracefully without leaking raw stack traces.</p>
-  <ul><li>Reproduce a real defect in your project and inspect the PHP error log.</li><li>Implement a production-safe error boundary (`display_errors=0`, `error_log()`, HTTP 400/404/500, calm user UI).</li><li>Add a repeatable regression test proving the bug stays fixed.</li></ul>
-
-  <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Use your existing PHP pages from HW01–HW03 and deliberately test `?id=abc`, `?id=-1`, and missing records.</p>
-  <p><strong>Behind from the previous meeting?</strong> Create `src/error_handler.php` and wrap one existing form or lookup page in a clean `try/catch` boundary.</p>
-
-  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
-  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>Configure local dev vs production error settings cleanly (`error_log()` active, no raw stack traces on user pages).</li><li>Handle at least 2 error classes (400 invalid input + 404 not found or 500 server error) with helpful user recovery UI.</li><li>Document Before/After behavior, log excerpt, user impact, and regression test in `tests/HW09.md`.</li></ul>
-  <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Create a reusable `views/error.php` template with accessible `role=&#x27;alert&#x27;` and back-navigation link.</li></ul>
-
-  <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Each member diagnoses, fixes, and regression-tests 1 real defect in their own module.</p>
-  <ul><li><code>src/error_handler.php</code></li><li><code>tests/HW09.md</code></li><li><code>submissions/HW09/member-&lt;X&gt;.json</code></li></ul>
-
-  <h2>5. Verification Tests (Given / When / Then)</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>User requests an invalid ID (?id=abc)</td><td>Controller handles the request</td><td>Returns HTTP 400, shows calm guidance, and logs details server-side</td></tr><tr><td><code>GWT-2</code></td><td>Regression test script runs after the fix</td><td>Executing php tests/regression_hw09.php</td><td>Passes cleanly with zero unhandled warnings</td></tr></tbody>
-  </table></div>
-
-  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Leaving display_errors=1 on user-facing pages.</li><li>Empty catch{} blocks that hide errors.</li><li>Logging passwords or private tokens.</li></ul>
-  <p><strong>Definition of Done:</strong> Defect reproduced, logged, fixed, and covered by regression test; calm user UI verified; OBS demo shows before/after + log; tag `hw09-teamXX-x-v1` pushed.</p>
-
-  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 3 Milestone (<strong>HW12</strong>) so you only record 4 concise videos across the entire course.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Fixes the bug but still leaks raw PHP warnings or lacks a regression test.</td><td>Reproduces defect, logs privately via error_log(), renders calm 400/404/500 UX, fixes root cause, and passes regression test.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clear root-cause analysis and user-impact narrative reusable in Final Defense.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW09.md records exact repro input, before/after output, log excerpt, and regression command.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw09-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo shows invalid input handled calmly, server log entry, regression test, and explanation.</td></tr></tbody>
-  </table></div>
-
-  <h2>8. No Separate OBS Video Required for HW09</h2>
-  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW09 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW09.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 4 Milestone video (HW12)</strong>!</p>
-
-  <div data-hw-manifest="HW09" data-hw-session="S09" data-hw-obs-required="false"></div>
-</article>
-</main>
-<footer class="footer">
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-09.html">Demo</a><a href="../../ebook/09-error-handling-and-debugging.html">Từng bước</a><a href="../../slides/09-error-handling-and-debugging.html">Slide</a><a href="../../labs/session-09.html">Lab</a><a href="../../homework/session-09/homework.html" class="is-current" aria-current="page">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 3 · Buổi 09 (PHP + MySQL PDO)</p><h1>HW09 · Đăng nhập Session, 3 lá chắn an toàn &amp; OBS Tuần 3</h1>
+<p>Làm đăng nhập/đăng xuất bằng $_SESSION và password_verify(), chặn mở thẳng trang quản trị ở phía PHP, rồi quay 01 video OBS Tuần 3 (&lt; 2 phút) cho Buổi 7–9.</p><p class="actions"><a class="button-link primary" href="../btvn-theo-tuan.html#tuan-3">Xem phiếu BTVN Tuần 3 (OBS &lt; 2 phút) →</a><a class="button-link" download href="../../downloads/cineclub-week3.zip">Tải mẫu PHP+PDO Tuần 3</a><a href="../../sessions/session-09.html">Xem demo</a></p><details class="unit" open><summary>1. Làm gì ở buổi này?</summary><ul><li>Trang login.php kiểm tra tài khoản qua PDO ? và password_verify(), gọi session_regenerate_id(true).</li><li>Trang logout.php xóa sạch $_SESSION và gọi session_destroy().</li><li>Các trang thêm/sửa/xóa đều kiểm tra empty($_SESSION[&#x27;user_id&#x27;]) ở đầu file PHP và đẩy về login.php + exit.</li><li>Quay 01 video OBS Tuần 3 (&lt; 2 phút): mở khi chưa đăng nhập (bị chặn) → đăng nhập → Thêm → F5 → Sửa → Xóa → chỉ nhanh 3 lá chắn an toàn trong code.</li></ul></details><details class="unit" ><summary>2. Kiểm tra kết quả</summary><ul><li>Tab ẩn danh chưa đăng nhập → Gõ thẳng URL create.php → Bị đẩy ngay về login.php, không thấy form thêm.</li><li>Đã đăng nhập admin / 123456 → Thực hiện Thêm -&gt; F5 -&gt; Sửa -&gt; Xóa → Cả 4 thao tác chạy sạch và đồng bộ với MySQL.</li></ul><p>Đủ bộ CRUD + Login trong tuan-03/ và 01 link video OBS Tuần 3 dưới 2 phút mở được bằng tab ẩn danh.</p></details><details class="unit" ><summary>3. Nộp bài · Chốt 01 video OBS Tuần 3 (< 2 phút)</summary><p>Mỗi bạn tự quay 1 video OBS Tuần 3 (&lt; 2 phút) trình bày phần CRUD + kiểm tra đăng nhập của mình.</p><ul><li>tuan-03/login.php</li><li>tuan-03/logout.php</li><li>tuan-03/db.php</li><li>tuan-03/index.php</li><li>tuan-03/create.php</li><li>tuan-03/edit.php</li><li>tuan-03/delete.php</li><li>tuan-03/cineclub_full.sql</li></ul><p>Buổi 09 thuộc <strong>BTVN Tuần 3</strong> (lộ trình 4 tuần · 11 buổi): chỉ quay <strong>01 video OBS duy nhất dưới 2 phút</strong> cho cả tuần 3.</p><div data-hw-manifest="HW09" data-hw-session="S09" data-hw-obs-required="true"></div></details><details class="unit" ><summary>Cần gợi ý?</summary><ul><li>Xem login.php, logout.php và chốt chặn ở đầu create.php trong downloads/cineclub-week3.zip.</li><li>Đảm bảo đã Import bảng users từ cineclub_full.sql (tài khoản mẫu admin / 123456).</li><li>Quên lệnh exit; sau header(&#x27;Location: login.php&#x27;).</li><li>Lưu mật khẩu dạng chữ thô thay vì password_hash().</li></ul></details><details class="unit" ><summary>Thang điểm đề xuất</summary><div class="table-wrap"><table><thead><tr><th>Mục</th><th>Điểm</th><th>0</th><th>Một phần</th><th>Đủ</th></tr></thead><tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Chưa có đăng nhập hoặc chưa chặn được khi chưa login.</td><td>Full CRUD + đăng nhập/đăng xuất + chốt chặn $_SESSION chạy chuẩn.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Đủ 3 lá chắn an toàn: PDO ?, htmlspecialchars, $_SESSION.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>Kiểm chứng bằng tab ẩn danh và F5 reload.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Thư mục tuan-03/ sạch kèm file .sql.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>01 video OBS Tuần 3 &lt; 2 phút rõ tiếng, đủ 3 ý yêu cầu.</td></tr></tbody></table></div></details>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

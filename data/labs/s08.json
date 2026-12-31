@@ -1,68 +1,66 @@
 {
-  "id": "lab-s08",
+  "id": "lab-s08-cineclub",
   "sessionId": "S08",
-  "runtime": "sql",
-  "filename": "s08_midterm_drill.sql",
-  "title": "Midterm Synthesis Drill: Departments with Zero Open Tickets",
-  "prompt": "Write a SQL query listing ALL departments `(name, open_tickets)` where `open_tickets` counts ONLY tickets with `status = 'open'`, ordered by `d.id ASC`, and filter with `HAVING`? No\u2014return ALL departments so zero-open departments show `0` (IT=1, AV=0, Academic=0).",
-  "dialectNote": "Runs in real SQLite 3.45 WASM. Identical syntax works in MySQL 8/MariaDB.",
-  "predictQuestion": "In this dataset, AV has 1 closed ticket and Academic has 0 tickets. What must `open_tickets` be for IT, AV, and Academic?",
-  "setupSql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE tickets (id INTEGER PRIMARY KEY, dept_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO departments VALUES (1, 'IT'), (2, 'AV'), (3, 'Academic');\nINSERT INTO tickets VALUES (101, 1, 'open'), (102, 1, 'closed'), (103, 2, 'closed');",
-  "starterCode": "-- MIDTERM SYNTHESIS DRILL: Fix to return (name, open_tickets) for ALL departments ordered by d.id\nSELECT d.name, COUNT(*) AS open_tickets\nFROM departments d\nINNER JOIN tickets t ON t.dept_id = d.id\nWHERE t.status = 'open'\nGROUP BY d.id, d.name\nORDER BY d.id;",
-  "hints": [
-    "Replace `INNER JOIN` with `LEFT JOIN` so AV and Academic survive.",
-    "Move `t.status = 'open'` from `WHERE` into the `ON` clause (`ON t.dept_id = d.id AND t.status = 'open'`).",
-    "Count `COUNT(t.id)` instead of `COUNT(*)` so NULL-padded departments report `0`."
-  ],
-  "explainHtml": "<p>Combining <code>LEFT JOIN</code>, putting <code>AND t.status = 'open'</code> inside <code>ON</code>, and aggregating with <code>COUNT(t.id)</code> returns <code>IT=1, AV=0, Academic=0</code>.</p>",
-  "remediation": {
-    "message": "Revisit the S07 ON vs WHERE explanation before continuing to S09.",
-    "href": "../ebook/07-advanced-sql.html#on-vs-where-trap",
-    "linkText": "Review ON vs WHERE Trap"
-  },
-  "tests": [
+  "runtime": "sim",
+  "filename": "s08_update_delete.php",
+  "localCommand": "M\u1edf XAMPP -> htdocs/cineclub-db/edit.php & delete.php",
+  "title": "CineClub: s\u1eeda 3 l\u1ed7i nguy hi\u1ec3m trong UPDATE, DELETE v\u00e0 t\u00e1ch khung",
+  "prompt": "S\u1eeda \u0111o\u1ea1n PHP b\u00ean d\u01b0\u1edbi \u0111\u1ec3: (1) n\u1ea1p khung b\u1eb1ng `require_once __DIR__ . '/header.php';`, (2) th\u00eam `WHERE id = ?` cho c\u00e2u `UPDATE`, v\u00e0 (3) ch\u1ec9 cho ph\u00e9p `DELETE` khi `$_SERVER['REQUEST_METHOD'] === 'POST'` (\u0111\u1ecdc t\u1eeb `$_POST['id']`, kh\u00f4ng d\u00f9ng `$_GET['id']`).",
+  "dialectNote": "Lab m\u00f4 ph\u1ecfng ki\u1ec3m tra an to\u00e0n CRUD ngay tr\u00ean tr\u00ecnh duy\u1ec7t. Ch\u1ea1y b\u1ea3n \u0111\u1ea7y \u0111\u1ee7 trong g\u00f3i `cineclub-week3.zip`.",
+  "predictQuestion": "N\u1ebfu gi\u1eef nguy\u00ean `DELETE` \u0111\u1ecdc t\u1eeb `$_GET['id']` v\u00e0 c\u00e2u `UPDATE` thi\u1ebfu `WHERE`, hai h\u1eadu qu\u1ea3 n\u00e0o x\u1ea3y ra ngay l\u1eadp t\u1ee9c?",
+  "starterCode": "<?php\n// L\u1ed6I 1: thi\u1ebfu require_once __DIR__ . '/header.php';\n\n// L\u1ed6I 2: UPDATE thi\u1ebfu WHERE id = ? (s\u1ebd s\u1eeda c\u1ea3 b\u1ea3ng!)\n$up = $pdo->prepare('UPDATE phim SET gia_ve = ?');\n$up->execute([$gia]);\n\n// L\u1ed6I 3: X\u00f3a b\u1eb1ng $_GET kh\u00f4ng ki\u1ec3m tra POST!\n$id = (int)($_GET['id'] ?? 0);\n$del = $pdo->prepare('DELETE FROM phim WHERE id = ?');\n$del->execute([$id]);\n",
+  "simScenarios": [
     {
-      "id": "T1",
-      "name": "Starter dataset: IT=1, AV=0, Academic=0",
-      "orderMatters": true,
-      "expectedRows": [
-        [
-          "IT",
-          1
-        ],
-        [
-          "AV",
-          0
-        ],
-        [
-          "Academic",
-          0
-        ]
-      ]
-    },
-    {
-      "id": "T2",
-      "name": "Fresh dataset: adding Facilities (0 tickets) and 1 open AV ticket -> IT=1, AV=1, Academic=0, Facilities=0",
-      "orderMatters": true,
-      "setupSql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE tickets (id INTEGER PRIMARY KEY, dept_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO departments VALUES (1, 'IT'), (2, 'AV'), (3, 'Academic'), (4, 'Facilities');\nINSERT INTO tickets VALUES (101, 1, 'open'), (103, 2, 'closed'), (104, 2, 'open');",
-      "expectedRows": [
-        [
-          "IT",
-          1
-        ],
-        [
-          "AV",
-          1
-        ],
-        [
-          "Academic",
-          0
-        ],
-        [
-          "Facilities",
-          0
-        ]
+      "label": "Ki\u1ec3m th\u1eed an to\u00e0n UPDATE / DELETE (POST) & t\u00e1ch khung",
+      "passTrace": "\u0110\u1ea1t! \u0110\u00e3 t\u00e1ch khung b\u1eb1ng require_once, c\u00f3 WHERE id = ? cho UPDATE v\u00e0 ch\u1ec9 x\u00f3a qua POST.",
+      "failTrace": "V\u1eabn c\u00f2n l\u1ed7i: thi\u1ebfu require_once, thi\u1ebfu WHERE trong UPDATE, ho\u1eb7c c\u00f2n x\u00f3a b\u1eb1ng $_GET.",
+      "checks": [
+        {
+          "name": "N\u1ea1p khung giao di\u1ec7n b\u1eb1ng require_once __DIR__",
+          "pattern": "require_once\\s+__DIR__",
+          "expectedDesc": "D\u00f9ng require_once __DIR__",
+          "passActual": "\u0110\u00e3 n\u1ea1p file b\u1eb1ng require_once __DIR__",
+          "failActual": "Ch\u01b0a th\u1ea5y require_once __DIR__",
+          "failHint": "Th\u00eam d\u00f2ng require_once __DIR__ . '/header.php'; \u1edf \u0111\u1ea7u file."
+        },
+        {
+          "name": "C\u00e2u UPDATE c\u00f3 m\u1ec7nh \u0111\u1ec1 WHERE id = ?",
+          "pattern": "UPDATE\\s+phim\\s+SET[\\s\\S]*WHERE\\s+id\\s*=\\s*\\?",
+          "expectedDesc": "UPDATE c\u00f3 WHERE id = ?",
+          "passActual": "UPDATE \u0111\u00e3 c\u00f3 WHERE id = ?",
+          "failActual": "UPDATE thi\u1ebfu WHERE id = ?",
+          "failHint": "S\u1eeda th\u00e0nh $pdo->prepare('UPDATE phim SET gia_ve = ? WHERE id = ?') v\u00e0 truy\u1ec1n [$gia, $id]."
+        },
+        {
+          "name": "Ki\u1ec3m tra REQUEST_METHOD === 'POST' khi x\u00f3a",
+          "pattern": "REQUEST_METHOD['\\\"]?\\s*\\]\\s*===\\s*['\\\"]POST['\\\"]",
+          "expectedDesc": "Ki\u1ec3m tra POST tr\u01b0\u1edbc khi x\u00f3a",
+          "passActual": "\u0110\u00e3 ch\u1eb7n ch\u1ec9 cho ph\u00e9p POST",
+          "failActual": "Ch\u01b0a ki\u1ec3m tra REQUEST_METHOD === POST",
+          "failHint": "B\u1ecdc kh\u1ed1i x\u00f3a trong if ($_SERVER['REQUEST_METHOD'] === 'POST') { ... }."
+        },
+        {
+          "name": "Kh\u00f4ng \u0111\u1ecdc id c\u1ea7n x\u00f3a t\u1eeb $_GET",
+          "pattern": "\\$_GET\\s*\\[\\s*['\\\"]id['\\\"]\\s*\\]",
+          "mustNotMatch": true,
+          "expectedDesc": "D\u00f9ng $_POST[\"id\"], kh\u00f4ng d\u00f9ng $_GET[\"id\"]",
+          "passActual": "Kh\u00f4ng c\u00f2n d\u00f9ng $_GET[\"id\"]",
+          "failActual": "V\u1eabn c\u00f2n \u0111\u1ecdc $_GET[\"id\"] \u0111\u1ec3 x\u00f3a!",
+          "failHint": "\u0110\u1ed5i $_GET['id'] th\u00e0nh $_POST['id']."
+        }
       ]
     }
-  ]
+  ],
+  "hints": [
+    "Th\u00eam `require_once __DIR__ . '/header.php';` \u1edf \u0111\u1ea7u file.",
+    "S\u1eeda c\u00e2u UPDATE th\u00e0nh `$pdo->prepare('UPDATE phim SET gia_ve = ? WHERE id = ?');` v\u00e0 truy\u1ec1n `[$gia, $id]`.",
+    "B\u1ecdc ph\u1ea7n x\u00f3a trong `if ($_SERVER['REQUEST_METHOD'] === 'POST') { $id = (int)($_POST['id'] ?? 0); ... }` v\u00e0 x\u00f3a d\u00f2ng `$_GET['id']`."
+  ],
+  "explainHtml": "<p>K\u1ebft h\u1ee3p <code>WHERE id = ?</code>, ph\u01b0\u01a1ng th\u1ee9c <code>POST</code> khi x\u00f3a v\u00e0 <code>require_once __DIR__</code> gi\u00fap code g\u1ecdn g\u00e0ng v\u00e0 tr\u00e1nh x\u00f3a/s\u1eeda nh\u1ea7m d\u1eef li\u1ec7u.</p>",
+  "remediation": {
+    "message": "Xem l\u1ea1i ph\u1ea7n UPDATE v\u00e0 DELETE b\u1eb1ng POST \u1edf Bu\u1ed5i 8.",
+    "href": "../ebook/08-review-and-midterm.html#xoa-bang-post",
+    "linkText": "Xem l\u1ea1i ph\u1ea7n DELETE b\u1eb1ng POST"
+  },
+  "tests": []
 }

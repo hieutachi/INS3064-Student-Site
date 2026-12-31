@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Ho_Chi_Minh",
-  "schedule_format": "Intensive 5-Week Block: 1 meeting = 1 session \u00b7 4 periods \u00d7 45\u2032 per meeting \u00b7 3 meetings/week = 15 meetings (60 timetabled periods vs 45 official class hours 27L + 18P, i.e. 1 period of lab buffer per meeting)",
+  "schedule_format": "L\u1ed9 tr\u00ecnh H\u00f2a L\u1ea1c 4 Tu\u1ea7n \u00b7 11 Bu\u1ed5i (k\u1ebft th\u00fac m\u00f4n): Tu\u1ea7n 1\u20133 m\u1ed7i tu\u1ea7n 3 bu\u1ed5i, Tu\u1ea7n 4 g\u1ed3m 2 bu\u1ed5i (t\u1ed5ng 11 bu\u1ed5i \u00d7 4 ti\u1ebft = 44 ti\u1ebft \u2248 45 gi\u1edd h\u1ecdc ph\u1ea7n). 4 m\u00f4-\u0111un 12\u201315 gi\u1eef l\u1ea1i l\u00e0m t\u00e0i li\u1ec7u \u0111\u1ecdc th\u00eam.",
   "deadlines_status": "To be announced",
   "deadlines": {
     "HW01": "To be announced",
@@ -18,12 +18,12 @@
     "HW14": "To be announced",
     "HW15": "To be announced"
   },
-  "video_length_proposed": "2\u20133 minutes at 4 Weekly Milestones only (Proposed)",
+  "video_length_proposed": "B\u1eaft bu\u1ed9c 01 video OBS d\u01b0\u1edbi 2 ph\u00fat (< 02:00) m\u1ed7i tu\u1ea7n (4 tu\u1ea7n = 4 video)",
   "obs_milestones": [
-    "HW03",
-    "HW07",
-    "HW12",
-    "HW15"
+    "Tuan1",
+    "Tuan2",
+    "Tuan3",
+    "Tuan4"
   ],
   "video_visibility_default": "Unlisted (Proposed)",
   "defense_format_proposed": "10 min presentation + 5 min Q&A (Proposed)",

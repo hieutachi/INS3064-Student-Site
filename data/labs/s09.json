@@ -1,42 +1,57 @@
 {
-  "id": "lab-s09",
+  "id": "lab-s09-cineclub",
   "sessionId": "S09",
-  "runtime": "php",
-  "filename": "s09_error_handling.php",
-  "title": "Add Exception Boundary & User-Safe 400 / 404 Responses",
-  "prompt": "Fix `lookupRecord(string $rawId, array $db): array` so: (1) non-positive or non-integer IDs return `['http' => 400, 'msg' => 'Invalid ID']` without crashing, (2) missing IDs return `['http' => 404, 'msg' => 'Not found']`, and (3) valid IDs return `['http' => 200, 'title' => $db[$id]]`.",
-  "dialectNote": "Runs in an isolated PHP WebAssembly worker. If offline, download and run `php s09_error_handling.php` locally.",
-  "predictQuestion": "With the buggy starter below, what happens when `$rawId` is `'abc'` or `'99'`?",
-  "starterCode": "<?php\ndeclare(strict_types=1);\n\nfunction lookupRecord(string $rawId, array $db): array {\n    // BUG: casts 'abc' to 0 and accesses missing array key without checking!\n    $id = (int)$rawId;\n    return ['http' => 200, 'title' => $db[$id]];\n}\n\n$films = [1 => 'Monsoon Over Hanoi', 2 => 'Quiet Campus'];\necho json_encode(lookupRecord('1', $films));\n",
-  "hints": [
-    "Validate `$rawId` using `$id = filter_var($rawId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);`.",
-    "If `$id === false`, return `['http' => 400, 'msg' => 'Invalid ID']`.",
-    "If `!array_key_exists($id, $db)`, return `['http' => 404, 'msg' => 'Not found']`."
-  ],
-  "explainHtml": "<p>Checking <code>filter_var(..., FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false</code> catches <code>'abc'</code> and <code>'0'</code> cleanly with HTTP 400, and <code>array_key_exists()</code> returns HTTP 404 instead of an Undefined array key warning.</p>",
-  "remediation": {
-    "message": "Review try/catch boundaries and HTTP 400/404 handling in Chapter 09.",
-    "href": "../ebook/09-error-handling-and-debugging.html#display-vs-log-and-exceptions",
-    "linkText": "Read Error Boundaries & Logging"
-  },
-  "tests": [
+  "runtime": "sim",
+  "filename": "s09_auth_guard.php",
+  "localCommand": "M\u1edf XAMPP -> htdocs/cineclub-db/login.php",
+  "title": "CineClub: v\u00e1 3 l\u1ed7 h\u1ed5ng \u0111\u0103ng nh\u1eadp v\u00e0 ch\u1ed1t ch\u1eb7n Session",
+  "prompt": "S\u1eeda \u0111o\u1ea1n PHP b\u00ean d\u01b0\u1edbi \u0111\u1ec3: (1) thay so s\u00e1nh m\u1eadt kh\u1ea9u th\u00f4 `==` b\u1eb1ng `password_verify()`, (2) g\u1ecdi `session_regenerate_id(true);` sau khi \u0111\u0103ng nh\u1eadp th\u00e0nh c\u00f4ng, v\u00e0 (3) th\u00eam ch\u1ed1t ch\u1eb7n `if (empty($_SESSION['user_id']))` k\u00e8m `exit;` \u1edf \u0111\u1ea7u trang qu\u1ea3n tr\u1ecb.",
+  "dialectNote": "Lab m\u00f4 ph\u1ecfng ki\u1ec3m tra b\u1ea3o m\u1eadt Session ngay tr\u00ean tr\u00ecnh duy\u1ec7t. Ch\u1ea1y b\u1ea3n th\u1eadt v\u1edbi `login.php` v\u00e0 `logout.php` trong g\u00f3i `cineclub-week3.zip`.",
+  "predictQuestion": "Chuy\u1ec7n g\u00ec x\u1ea3y ra n\u1ebfu `admin.php` kh\u00f4ng c\u00f3 d\u00f2ng ki\u1ec3m tra `$_SESSION['user_id']` v\u00e0 `exit;`?",
+  "starterCode": "<?php\nsession_start();\n\n// L\u1ed6I 1: so s\u00e1nh m\u1eadt kh\u1ea9u ch\u1eef th\u00f4 b\u1eb1ng == (v\u00e0 thi\u1ebfu session_regenerate_id)\nif ($user && $password == $user['password']) {\n    $_SESSION['user_id'] = $user['id'];\n}\n\n// L\u1ed6I 2: trang qu\u1ea3n tr\u1ecb ch\u01b0a ch\u1eb7n ng\u01b0\u1eddi ch\u01b0a \u0111\u0103ng nh\u1eadp!\nfunction moTrangQuanTri() {\n    echo '<h1>Khu v\u1ef1c qu\u1ea3n tr\u1ecb CineClub</h1>';\n}\n",
+  "simScenarios": [
     {
-      "id": "T1",
-      "name": "Valid ID '1' returns HTTP 200 and film title",
-      "harnessPhp": "<?php echo json_encode(lookupRecord('1', [1=>'Monsoon Over Hanoi']));",
-      "expectedOutput": "{\"http\":200,\"title\":\"Monsoon Over Hanoi\"}"
-    },
-    {
-      "id": "T2",
-      "name": "Invalid string 'abc' returns HTTP 400 calmly",
-      "harnessPhp": "<?php echo json_encode(lookupRecord('abc', [1=>'Monsoon Over Hanoi']));",
-      "expectedOutput": "{\"http\":400,\"msg\":\"Invalid ID\"}"
-    },
-    {
-      "id": "T3",
-      "name": "Missing ID '99' returns HTTP 404 calmly",
-      "harnessPhp": "<?php echo json_encode(lookupRecord('99', [1=>'Monsoon Over Hanoi']));",
-      "expectedOutput": "{\"http\":404,\"msg\":\"Not found\"}"
+      "label": "Ki\u1ec3m th\u1eed b\u1ea3o m\u1eadt \u0111\u0103ng nh\u1eadp & ch\u1ed1t ch\u1eb7n $_SESSION",
+      "passTrace": "\u0110\u1ea1t! \u0110\u00e3 d\u00f9ng password_verify(), \u0111\u1ed5i m\u00e3 phi\u00ean b\u1eb1ng session_regenerate_id(true) v\u00e0 c\u00f3 ch\u1ed1t ch\u1eb7n $_SESSION k\u00e8m exit.",
+      "failTrace": "Ph\u00e1t hi\u1ec7n l\u1ed7 h\u1ed5ng: c\u00f2n so s\u00e1nh m\u1eadt kh\u1ea9u th\u00f4, thi\u1ebfu session_regenerate_id(true) ho\u1eb7c thi\u1ebfu ch\u1ed1t ch\u1eb7n $_SESSION.",
+      "checks": [
+        {
+          "name": "D\u00f9ng password_verify() \u0111\u1ec3 ki\u1ec3m tra m\u1eadt kh\u1ea9u",
+          "pattern": "password_verify\\s*\\(",
+          "expectedDesc": "D\u00f9ng password_verify()",
+          "passActual": "\u0110\u00e3 d\u00f9ng password_verify()",
+          "failActual": "Ch\u01b0a d\u00f9ng password_verify()",
+          "failHint": "\u0110\u1ed5i $password == $user['password'] th\u00e0nh password_verify($password, $user['password_hash'])."
+        },
+        {
+          "name": "G\u1ecdi session_regenerate_id(true) sau khi \u0111\u0103ng nh\u1eadp",
+          "pattern": "session_regenerate_id\\s*\\(\\s*true\\s*\\)",
+          "expectedDesc": "C\u00f3 session_regenerate_id(true)",
+          "passActual": "\u0110\u00e3 g\u1ecdi session_regenerate_id(true)",
+          "failActual": "Thi\u1ebfu session_regenerate_id(true)",
+          "failHint": "Th\u00eam d\u00f2ng session_regenerate_id(true); ngay tr\u01b0\u1edbc khi g\u00e1n $_SESSION['user_id']."
+        },
+        {
+          "name": "Ki\u1ec3m tra $_SESSION['user_id'] v\u00e0 d\u1eebng b\u1eb1ng exit",
+          "pattern": "empty\\s*\\(\\s*\\$_SESSION\\s*\\[\\s*['\\\"]user_id['\\\"]\\s*\\]\\s*\\)[\\s\\S]*exit",
+          "expectedDesc": "Ki\u1ec3m tra empty($_SESSION['user_id']) + exit",
+          "passActual": "\u0110\u00e3 c\u00f3 ch\u1ed1t ch\u1eb7n $_SESSION k\u00e8m exit",
+          "failActual": "Thi\u1ebfu ch\u1ed1t ch\u1eb7n empty($_SESSION[\"user_id\"]) + exit",
+          "failHint": "Th\u00eam if (empty($_SESSION['user_id'])) { header('Location: login.php'); exit; }."
+        }
+      ]
     }
-  ]
+  ],
+  "hints": [
+    "Thay `$password == $user['password']` b\u1eb1ng `password_verify($password, $user['password_hash'])`.",
+    "Th\u00eam `session_regenerate_id(true);` ngay trong nh\u00e1nh `if` \u0111\u0103ng nh\u1eadp th\u00e0nh c\u00f4ng.",
+    "Trong `moTrangQuanTri()`, th\u00eam `if (empty($_SESSION['user_id'])) { header('Location: login.php'); exit; }` tr\u01b0\u1edbc l\u1ec7nh `echo`."
+  ],
+  "explainHtml": "<p><code>password_verify()</code>, <code>session_regenerate_id(true)</code> v\u00e0 ch\u1ed1t ch\u1eb7n <code>$_SESSION</code> \u1edf ph\u00eda PHP l\u00e0 3 b\u01b0\u1edbc g\u1ecdn nh\u1eb9 nh\u01b0ng t\u1ea1o n\u1ec1n t\u1ea3ng b\u1ea3o m\u1eadt v\u1eefng cho m\u1ecdi \u0111\u1ed3 \u00e1n web.</p>",
+  "remediation": {
+    "message": "Xem l\u1ea1i ph\u1ea7n \u0111\u0103ng nh\u1eadp v\u00e0 ch\u1ed1t ch\u1eb7n Session \u1edf Bu\u1ed5i 9.",
+    "href": "../ebook/09-error-handling-and-debugging.html#chot-chan-session",
+    "linkText": "Xem l\u1ea1i ph\u1ea7n ch\u1ed1t ch\u1eb7n Session"
+  },
+  "tests": []
 }

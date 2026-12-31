@@ -1,68 +1,66 @@
 {
-  "id": "lab-s07",
+  "id": "lab-s07-cineclub",
   "sessionId": "S07",
-  "runtime": "sql",
-  "filename": "s07_empty_room_report.sql",
-  "title": "Fix the Disappearing Empty Room Report (LEFT JOIN + ON vs WHERE)",
-  "prompt": "Fix the starter query so it lists EVERY room (ordered by r.id) with its count of CONFIRMED bookings only. Expected for starter data: A = 1, B = 0, C = 0. Your query is also tested against a fresh dataset adding empty Room D (D = 0) and an all-bookings check.",
-  "dialectNote": "Runs in real SQLite 3.45 WASM inside an isolated Web Worker. Standard JOIN, ON, WHERE, GROUP BY, HAVING, COUNT(), and CASE syntax matches MySQL 8.0. Note: MySQL 8 enforces ONLY_FULL_GROUP_BY, so always include r.id, r.name in GROUP BY.",
-  "predictQuestion": "With the buggy starter INNER JOIN below, which room(s) will disappear from the output, and what would COUNT(*) show for Room B if you only changed INNER to LEFT?",
-  "setupSql": "CREATE TABLE rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE bookings (id INTEGER PRIMARY KEY, room_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO rooms (id, name) VALUES (1, 'A'), (2, 'B'), (3, 'C');\nINSERT INTO bookings (id, room_id, status) VALUES\n  (10, 1, 'confirmed'),\n  (11, 1, 'cancelled'),\n  (12, 3, 'cancelled');",
-  "starterCode": "-- BUGGY STARTER: Room B disappears, and cancelled bookings are still counted!\n-- Fix this query to return (name, confirmed_count) for ALL rooms, ordered by r.id.\nSELECT r.name, COUNT(*) AS confirmed_count\nFROM rooms r\nINNER JOIN bookings b ON b.room_id = r.id\nGROUP BY r.id, r.name\nORDER BY r.id;",
-  "hints": [
-    "Look at the left table: you must keep every row in `rooms` even when `bookings` has no matching row. Replace `INNER JOIN` with `LEFT JOIN`.",
-    "Check what you are counting: `COUNT(*)` counts NULL-padded rows as 1! Count `b.id` instead (`COUNT(b.id)`), or use `SUM(CASE WHEN b.status = 'confirmed' THEN 1 ELSE 0 END)`.",
-    "Where does `b.status = 'confirmed'` belong? Putting it in `WHERE` drops Room B and Room C! Put `AND b.status = 'confirmed'` inside the `LEFT JOIN ... ON` clause."
-  ],
-  "explainHtml": "<p><strong>Step 1 (LEFT JOIN with ON filter):</strong> <code>FROM rooms r LEFT JOIN bookings b ON b.room_id = r.id AND b.status = 'confirmed'</code> produces:</p><ul><li><code>(1, 'A', 10, 'confirmed')</code></li><li><code>(2, 'B', NULL, NULL)</code> \u2014 preserved!</li><li><code>(3, 'C', NULL, NULL)</code> \u2014 preserved because booking 12 was cancelled!</li></ul><p><strong>Step 2 (GROUP BY + COUNT(b.id)):</strong> Counting <code>b.id</code> ignores NULL, yielding <code>A=1, B=0, C=0</code>. Equivalent solutions using <code>SUM(CASE WHEN b.status = 'confirmed' THEN 1 ELSE 0 END)</code> also pass all tests!</p>",
-  "remediation": {
-    "message": "Review how SQL evaluates ON before WHERE and why COUNT(b.id) ignores NULL.",
-    "href": "../ebook/07-advanced-sql.html#on-vs-where-trap",
-    "linkText": "Read Section: The ON vs WHERE Trap"
-  },
-  "tests": [
+  "runtime": "sim",
+  "filename": "s07_pdo_cineclub.php",
+  "localCommand": "M\u1edf XAMPP -> htdocs/cineclub-db/index.php",
+  "title": "CineClub: s\u1eeda l\u1ed7i SQL Injection v\u00e0 XSS khi d\u00f9ng PDO",
+  "prompt": "S\u1eeda \u0111o\u1ea1n PHP b\u00ean d\u01b0\u1edbi \u0111\u1ec3: (1) b\u1eadt `PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION` v\u00e0 `PDO::ATTR_EMULATE_PREPARES => false`, (2) \u0111\u1ed5i `$pdo->query(\"... $q ...\")` th\u00e0nh `$pdo->prepare(...)` + `execute(...)`, (3) kh\u00f4ng n\u1ed1i tr\u1ef1c ti\u1ebfp `$q` trong chu\u1ed7i SQL, v\u00e0 (4) b\u1ecdc `$row['ten']` b\u1eb1ng `htmlspecialchars()`.",
+  "dialectNote": "Lab m\u00f4 ph\u1ecfng ki\u1ec3m tra c\u00fa ph\u00e1p an to\u00e0n PDO ngay tr\u00ean tr\u00ecnh duy\u1ec7t. \u0110\u1ec3 ch\u1ea1y th\u1eadt v\u1edbi MySQL, t\u1ea3i g\u00f3i `cineclub-week3.zip` v\u1ec1 XAMPP.",
+  "predictQuestion": "Trong \u0111o\u1ea1n m\u00e3 l\u1ed7i ban \u0111\u1ea7u, chuy\u1ec7n g\u00ec x\u1ea3y ra n\u1ebfu ng\u01b0\u1eddi d\u00f9ng g\u00f5 `' OR '1'='1` v\u00e0o \u00f4 t\u00ecm ki\u1ebfm?",
+  "starterCode": "<?php\n$pdo = new PDO('mysql:host=127.0.0.1;dbname=cineclub;charset=utf8mb4', 'root', '');\n$q = trim($_GET['q'] ?? '');\n\n// L\u1ed6I 1: n\u1ed1i th\u1eb3ng bi\u1ebfn $q v\u00e0o SQL (SQL Injection!)\n$rows = $pdo->query(\"SELECT id, ten FROM phim WHERE ten LIKE '%$q%'\")->fetchAll();\n\n// L\u1ed6I 2: in th\u1eb3ng $row['ten'] kh\u00f4ng b\u1ecdc htmlspecialchars (XSS!)\nforeach ($rows as $row) {\n    echo '<li>' . $row['ten'] . '</li>';\n}\n",
+  "simScenarios": [
     {
-      "id": "T1",
-      "name": "Starter dataset: A=1, B=0, C=0 (confirmed bookings only, empty rooms preserved)",
-      "orderMatters": true,
-      "expectedRows": [
-        [
-          "A",
-          1
-        ],
-        [
-          "B",
-          0
-        ],
-        [
-          "C",
-          0
-        ]
-      ]
-    },
-    {
-      "id": "T2",
-      "name": "Fresh dataset: adding Room D (no bookings) and a second confirmed booking on Room C -> A=1, B=0, C=1, D=0",
-      "orderMatters": true,
-      "setupSql": "CREATE TABLE rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE bookings (id INTEGER PRIMARY KEY, room_id INTEGER NOT NULL, status TEXT NOT NULL);\nINSERT INTO rooms (id, name) VALUES (1, 'A'), (2, 'B'), (3, 'C'), (4, 'D');\nINSERT INTO bookings (id, room_id, status) VALUES\n  (10, 1, 'confirmed'),\n  (11, 1, 'cancelled'),\n  (12, 3, 'cancelled'),\n  (13, 3, 'confirmed');",
-      "expectedRows": [
-        [
-          "A",
-          1
-        ],
-        [
-          "B",
-          0
-        ],
-        [
-          "C",
-          1
-        ],
-        [
-          "D",
-          0
-        ]
+      "label": "Ki\u1ec3m th\u1eed an to\u00e0n PDO (`?q=' OR '1'='1`)",
+      "passTrace": "\u0110\u1ea1t! PDO prepared statement t\u00e1ch d\u1eef li\u1ec7u kh\u1ecfi l\u1ec7nh SQL v\u00e0 htmlspecialchars() b\u1ea3o v\u1ec7 \u0111\u1ea7u ra HTML.",
+      "failTrace": "Ph\u00e1t hi\u1ec7n l\u1ed7i: c\u00f2n n\u1ed1i bi\u1ebfn v\u00e0o SQL, thi\u1ebfu t\u00f9y ch\u1ecdn PDO an to\u00e0n ho\u1eb7c ch\u01b0a b\u1ecdc htmlspecialchars().",
+      "checks": [
+        {
+          "name": "B\u1eadt ATTR_EMULATE_PREPARES => false v\u00e0 ERRMODE_EXCEPTION",
+          "pattern": "ATTR_EMULATE_PREPARES\\s*=>\\s*false",
+          "expectedDesc": "C\u00f3 c\u1ea5u h\u00ecnh PDO an to\u00e0n",
+          "passActual": "\u0110\u00e3 b\u1eadt ATTR_EMULATE_PREPARES => false",
+          "failActual": "Thi\u1ebfu ATTR_EMULATE_PREPARES => false",
+          "failHint": "Truy\u1ec1n m\u1ea3ng t\u00f9y ch\u1ecdn [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false] v\u00e0o new PDO(...)."
+        },
+        {
+          "name": "D\u00f9ng $pdo->prepare() v\u00e0 execute() thay cho $pdo->query()",
+          "pattern": "->prepare\\s*\\([\\s\\S]*->execute\\s*\\(",
+          "expectedDesc": "D\u00f9ng prepare() + execute()",
+          "passActual": "\u0110\u00e3 d\u00f9ng prepare() + execute()",
+          "failActual": "Ch\u01b0a d\u00f9ng prepare() + execute()",
+          "failHint": "Vi\u1ebft $stmt = $pdo->prepare(\"SELECT id, ten FROM phim WHERE ten LIKE ?\"); $stmt->execute([\"%\" . $q . \"%\"]);"
+        },
+        {
+          "name": "Kh\u00f4ng n\u1ed1i th\u1eb3ng $q v\u00e0o b\u00ean trong chu\u1ed7i SQL",
+          "pattern": "LIKE\\s*'[^']*\\$q",
+          "mustNotMatch": true,
+          "expectedDesc": "Kh\u00f4ng c\u00f3 $q trong nh\u00e1y SQL",
+          "passActual": "Kh\u00f4ng n\u1ed1i bi\u1ebfn tr\u1ef1c ti\u1ebfp v\u00e0o SQL",
+          "failActual": "V\u1eabn c\u00f2n n\u1ed1i $q tr\u1ef1c ti\u1ebfp trong LIKE",
+          "failHint": "X\u00f3a $q kh\u1ecfi chu\u1ed7i SQL v\u00e0 thay b\u1eb1ng d\u1ea5u ? r\u1ed3i truy\u1ec1n \"%\" . $q . \"%\" trong execute()."
+        },
+        {
+          "name": "B\u1ecdc \u0111\u1ea7u ra b\u1eb1ng htmlspecialchars()",
+          "pattern": "htmlspecialchars\\s*\\(",
+          "expectedDesc": "C\u00f3 htmlspecialchars()",
+          "passActual": "\u0110\u00e3 b\u1ecdc htmlspecialchars()",
+          "failActual": "Ch\u01b0a b\u1ecdc htmlspecialchars()",
+          "failHint": "\u0110\u1ed5i $row['ten'] th\u00e0nh htmlspecialchars($row['ten'], ENT_QUOTES, 'UTF-8')."
+        }
       ]
     }
-  ]
+  ],
+  "hints": [
+    "Th\u00eam m\u1ea3ng `[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false]` l\u00e0m tham s\u1ed1 th\u1ee9 4 c\u1ee7a `new PDO(...)`.",
+    "Thay `$pdo->query(...)` b\u1eb1ng `$stmt = $pdo->prepare('SELECT id, ten FROM phim WHERE ten LIKE ?'); $stmt->execute(['%' . $q . '%']); $rows = $stmt->fetchAll();`.",
+    "B\u1ecdc \u0111\u1ea7u ra b\u1eb1ng `htmlspecialchars($row['ten'], ENT_QUOTES, 'UTF-8')`."
+  ],
+  "explainHtml": "<p><code>prepare()</code> + <code>execute()</code> b\u1ea3o v\u1ec7 MySQL kh\u1ecfi SQL Injection, c\u00f2n <code>htmlspecialchars()</code> b\u1ea3o v\u1ec7 tr\u00ecnh duy\u1ec7t kh\u1ecfi XSS.</p>",
+  "remediation": {
+    "message": "Xem l\u1ea1i c\u00e1ch vi\u1ebft prepare() v\u00e0 execute() \u1edf Bu\u1ed5i 7.",
+    "href": "../ebook/07-advanced-sql.html#create-luu-that",
+    "linkText": "Xem l\u1ea1i ph\u1ea7n PDO Create"
+  },
+  "tests": []
 }

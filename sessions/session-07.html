@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 7: Advanced SQL and MySQL — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Combine normalized tables with JOINs, preserve zero-activity entities, aggregate with GROUP BY/HAVING, and protect multi-step writes with transactions.">
+<title>PDO · Kết nối PHP + MySQL (Read &amp; Create thật) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Nâng cấp Read và Create từ mảng tạm Tuần 1 sang lưu thật vào MySQL bằng PDO — bấm F5 dữ liệu vẫn còn nguyên!">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="">
+<script src="../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -21,7 +21,7 @@
 <nav class="primary-nav" aria-label="Learning resources">
 <a data-nav="home" href="../index.html">Dashboard</a>
 <a data-nav="foundations" href="../foundations/index.html">Web Basics</a>
-<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
@@ -30,69 +30,43 @@
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S07</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Module 07 of 15 · Intensive Week 3 (Meetings 7–9 · 4 periods each) · Ullman 5e Ch. 7</p>
-  <h1>Advanced SQL and MySQL</h1>
-  <p class="lead">Combine normalized tables with JOINs, preserve zero-activity entities, aggregate with GROUP BY/HAVING, and protect multi-step writes with transactions.</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-07.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/07-advanced-sql.html">Read (Ebook)</a><a href="../slides/07-advanced-sql.html">Present (Slides)</a><a href="../labs/session-07.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-07/homework.html">Submit (HW07)</a></nav>
-
-
-<div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
-  <span class="chip">Syllabus: 2L/1P</span>
-  <span class="chip">🏆 OBS Milestone (HW07)</span>
-  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO3</span><span class="chip">LO4</span><span class="chip">LO5</span>
-</div>
-
-<section class="session-details" aria-labelledby="sd-title">
-  <div class="session-detail-lead">
-    <p class="eyebrow">Four Questions Answered</p>
-    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Normalized 3NF databases split facts across multiple tables. Without accurate OUTER JOINs, GROUP BY/HAVING filters, and ACID transactions, management dashboards silently hide unused rooms, overcount revenue, or leave half-written records when a failure occurs. *(Week 07 &amp; 9h self-study inferred from official syllabus totals)*</p>
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-07.html" class="is-current" aria-current="page">Demo</a><a href="../ebook/07-advanced-sql.html">Từng bước</a><a href="../slides/07-advanced-sql.html">Slide</a><a href="../labs/session-07.html">Lab</a><a href="../homework/session-07/homework.html">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 3 · Buổi 07 (PHP + MySQL PDO)</p><h1>PDO · Kết nối PHP + MySQL (Read &amp; Create thật)</h1>
+<section class="reel">
+  <div>
+    <p>Thêm thử phim rồi bấm <strong>Giả lập F5 (Tải lại trang)</strong> — khác hẳn Buổi 3, phim mới <strong>KHÔNG BỊ MẤT</strong> vì đã lưu vào MySQL bằng PDO!</p>
+    <form id="demo-s07">
+      <div class="sql-form-grid">
+        <label>Tên phim<input id="s07-ten" placeholder="Ví dụ: Sương"></label>
+        <label>Giá vé (VNĐ)<input id="s07-gia" type="number" value="80000"></label>
+      </div>
+      <div class="controls">
+        <button type="submit">Lưu bằng PDO (?)</button>
+        <button type="button" id="s07-reload" class="btn-ghost">Giả lập F5 tải lại</button>
+        <button type="button" id="s07-sqli" class="btn-warn">Thử SQLi (' OR '1'='1)</button>
+      </div>
+    </form>
+    <pre><code id="s07-sql">$stmt = $pdo->prepare('INSERT INTO phim (ten, gia_ve) VALUES (?, ?)');
+$stmt->execute([$ten, $gia]);</code></pre>
+    <small>Dấu hỏi <code>?</code> tách dữ liệu ra khỏi lệnh SQL, chặn đứng SQL Injection ngay cả khi gõ ký tự đặc biệt.</small>
   </div>
-  <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 3 (Meetings 7–9 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
-    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO3, LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Fix the Disappearing Empty Room Report (LEFT JOIN + ON vs WHERE) (<a href="../labs/session-07.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>Week 3 Graded Milestone · ~2–2.5h + 2–3 min OBS</dd></div>
-  </dl>
-  <div class="session-objectives">
-    <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Explain why INNER JOIN drops unmatched parent rows and rewrite reports with LEFT JOIN + COUNT(child.id).</li><li>Distinguish filtering in the ON clause versus the WHERE clause when preserving NULL-extended rows.</li><li>Aggregate multi-table datasets accurately using GROUP BY, HAVING, and subqueries without fan-out duplication.</li><li>Wrap multi-statement state changes in an ACID transaction (START TRANSACTION / COMMIT / ROLLBACK) and test duplicate prevention.</li></ul>
+  <div class="screen">
+    <strong>MYSQL &nbsp; / &nbsp; LƯU THẬT QUA F5</strong>
+    <div class="table-wrap mini-sql-wrap"><table class="mini-sql">
+      <thead><tr><th>id</th><th>ten</th><th>gia_ve</th></tr></thead>
+      <tbody id="s07-rows"></tbody>
+    </table></div>
+    <p role="status" id="s07-result">Đang đọc 3 phim từ MySQL.</p>
+    <button type="button" id="s07-reset">Làm lại bảng gốc</button>
   </div>
 </section>
-
-<div data-session-personalized="S07"></div>
-
-<section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
-  <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Read Core sections of Chapter 07 (5-min quick path or full read) and predict on paper what COUNT(*) returns for an empty room after a LEFT JOIN.</p><a class="button-link primary" href="../ebook/07-advanced-sql.html">Open Chapter 07 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (projector-only paper predictions on JOIN row expansion, NULL counting, and WHERE-vs-ON traps) + 1h Practice running live SQLite WASM experiments.</p><a class="button-link" href="../slides/07-advanced-sql.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S07 SQLite WASM lab (both all-bookings and confirmed-only queries) and adapt the zero-activity report to your chosen Final Project topic.</p><a class="button-link primary" href="../labs/session-07.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Week 3 Graded Milestone · ~2–2.5h + 2–3 min OBS</span><h3>🏆 Weekly Milestone 3 (HW07) · 2–3 min OBS Demo</h3><p>Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.</p><a class="button-link primary" href="../homework/session-07/homework.html">Open Task & Git Manifest</a></li>
-  </ol>
-</section>
-
-<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
-  <p class="eyebrow">Personal Mastery Check</p>
-  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
-  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
-  <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="07-1"><span>I can trace every row produced by a LEFT JOIN and explain why COUNT(b.id) returns 0 while COUNT(*) returns 1 for an unmatched parent.</span></label>
-    <label><input type="checkbox" data-study-check="07-2"><span>I can explain why putting b.status = &#x27;confirmed&#x27; in WHERE turns a LEFT JOIN into an INNER JOIN, and fix it by moving the filter to ON.</span></label>
-  </div>
-  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
-</section>
-
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-06.html"><span class="pager-label">Previous</span><span class="pager-title">Session 06</span></a><a class="pager-link is-next" href="session-08.html"><span class="pager-label">Next</span><span class="pager-title">Session 08</span></a></nav>
-</main>
-<footer class="footer">
+<p class="actions">
+  <a class="button-link primary" href="../ebook/07-advanced-sql.html">Giải thích từng bước →</a>
+  <a class="button-link" href="../labs/session-07.html">Mở Lab PDO</a>
+  <a download href="../downloads/cineclub-week3.zip">Tải mẫu PHP+PDO Tuần 3</a>
+</p><details class="unit" ><summary>Tự kiểm tra sau buổi học</summary><ul><li>Tôi giải thích được vì sao phải dùng dấu ? trong prepare() thay vì nối biến trực tiếp vào chuỗi SQL.</li><li>Tôi kiểm chứng được dữ liệu vừa thêm trên web xuất hiện ngay trong phpMyAdmin.</li></ul></details><details class="unit" ><summary>Áp dụng cho đề tài nhóm</summary><div data-session-personalized="S07"></div></details><p class="actions"><a href="session-06.html">← Ôn buổi 6 · Khóa ngoại &amp; JOIN</a><a href="session-08.html">Buổi 8 · Sửa &amp; Xóa (POST) →</a></p>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

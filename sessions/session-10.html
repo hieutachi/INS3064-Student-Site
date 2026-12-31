@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 10: Using PHP with MySQL — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.">
+<title>JS/AJAX · Lọc nhanh phim &amp; Đóng gói dự án — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Thêm 1 tương tác lọc nhanh bằng JavaScript (an toàn với textContent) và đóng gói gọn README.md + .sql chuẩn bị cho buổi bảo vệ cuối cùng.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="">
+<script src="../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -21,7 +21,7 @@
 <nav class="primary-nav" aria-label="Learning resources">
 <a data-nav="home" href="../index.html">Dashboard</a>
 <a data-nav="foundations" href="../foundations/index.html">Web Basics</a>
-<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
@@ -30,69 +30,38 @@
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S10</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Module 10 of 15 · Intensive Week 4 (Meetings 10–12 · 4 periods each) · Ullman 5e Ch. 9</p>
-  <h1>Using PHP with MySQL</h1>
-  <p class="lead">Connect HTML forms to live MySQL/MariaDB tables using PDO, prepared statements, safe empty states, and atomic transactions.</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-10.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/10-php-with-mysql.html">Read (Ebook)</a><a href="../slides/10-php-with-mysql.html">Present (Slides)</a><a href="../labs/session-10.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-10/homework.html">Submit (HW10)</a></nav>
-<div class="foundation-pill" style="margin-bottom:1rem"><span>🌱 Chưa học HTML/CSS/JS? / New to HTML/CSS/JS?</span> <a href="../foundations/bridge-php.html">See how MySQL rows become HTML `&lt;table&gt;` rows in PHP →</a></div>
-
-<div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
-  <span class="chip">Syllabus: 2L/1P</span>
-  <span class="chip">⚡ Quick Commit (OBS in HW12)</span>
-  <span class="chip">LO1</span><span class="chip">LO2</span><span class="chip">LO4</span><span class="chip">LO5</span><span class="chip">LO7</span><span class="chip">LO8</span>
-</div>
-
-<section class="session-details" aria-labelledby="sd-title">
-  <div class="session-detail-lead">
-    <p class="eyebrow">Four Questions Answered</p>
-    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>This is the turning point where your application becomes real: user actions persist in MySQL, dashboards display live rows, and prepared statements guarantee user input can never hijack your SQL.</p>
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-10.html" class="is-current" aria-current="page">Demo</a><a href="../ebook/10-php-with-mysql.html">Từng bước</a><a href="../slides/10-php-with-mysql.html">Slide</a><a href="../labs/session-10.html">Lab</a><a href="../homework/session-10/homework.html">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 4 · Buổi 10 (Kết thúc môn)</p><h1>JS/AJAX · Lọc nhanh phim &amp; Đóng gói dự án</h1>
+<section class="reel">
+  <div>
+    <p>Gõ chữ vào ô bên dưới (thử <code>mưa</code>, <code>  nắng  </code> hoặc <code>&lt;b&gt;Test&lt;/b&gt;</code>) — danh sách lọc mượt không tải lại trang và hiển thị chữ thuần an toàn nhờ <code>textContent</code>!</p>
+    <div id="demo-s10">
+      <label for="s10-q"><strong>Tìm nhanh phim (JS):</strong></label>
+      <div class="controls">
+        <input id="s10-q" placeholder="Gõ tên phim (ví dụ: Mưa, Gió, <b>Test</b>)...">
+        <button type="button" id="s10-xss" class="btn-warn">Thử nhập &lt;b&gt;Test&lt;/b&gt;</button>
+      </div>
+    </div>
+    <pre><code id="s10-sql">input.addEventListener('input', () => {
+  const kw = input.value.trim().toLowerCase();
+  rows.forEach(li => li.hidden = !li.textContent.toLowerCase().includes(kw));
+});</code></pre>
+    <small>Không cần thư viện nặng: chỉ ~12 dòng JS + <code>textContent</code> là đủ mượt và an toàn.</small>
   </div>
-  <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 4 (Meetings 10–12 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
-    <div><dt>Official Syllabus LOs</dt><dd>LO1, LO2, LO4, LO5, LO7, LO8 (Supplemental: LO6)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Refactor Unsafe SQL Concatenation into Native PDO Prepared Statements (<a href="../labs/session-10.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW12</dd></div>
-  </dl>
-  <div class="session-objectives">
-    <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Open a secure PDO connection with utf8mb4, ERRMODE_EXCEPTION, FETCH_ASSOC, and EMULATE_PREPARES = false.</li><li>Use PDO prepared statements (`prepare()` + `execute([...])`) for 100% of queries carrying dynamic input—zero SQL string concatenation.</li><li>Render live MySQL rows safely with htmlspecialchars() plus a helpful empty-state message when 0 rows match.</li><li>Wrap multi-step writes (such as booking conflict checks or ticket + initial status log) in `$pdo-&gt;beginTransaction()` / `commit()` / `rollBack()`.</li></ul>
+  <div class="screen">
+    <strong>CINECLUB &nbsp; / &nbsp; LỌC NHANH KHÔNG RELOAD</strong>
+    <ol id="s10-list"><li>Mưa · Tình cảm · 75.000đ</li><li>Nắng · Hoạt hình · 85.000đ</li><li>Gió · Tình cảm · 80.000đ</li><li>Mây · Hành động · 95.000đ</li><li>Biển · Hoạt hình · 70.000đ</li></ol>
+    <p role="status" id="s10-result">Đang hiện 5 / 5 phim.</p>
+    <button type="button" id="s10-reset">Xóa ô tìm</button>
   </div>
 </section>
-
-<div data-session-personalized="S10"></div>
-
-<section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
-  <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Download `downloads/ins3064-local-kit.zip`, start XAMPP MySQL or Docker Compose, and verify your database imports cleanly.</p><a class="button-link primary" href="../ebook/10-php-with-mysql.html">Open Chapter 10 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (PDO DSN, prepared statements vs SQL injection, fetchAll, empty states, PDO transactions) + 1h Practice in S10 Interactive Simulation + Local PHP/MySQL Kit.</p><a class="button-link" href="../slides/10-php-with-mysql.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S10 Lab and wire one complete end-to-end Form -&gt; PHP PDO -&gt; MySQL -&gt; Escaped UI flow in your Final Project.</p><a class="button-link primary" href="../labs/session-10.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW12</span><h3>⚡ Quick Commit Check (HW10) · No OBS Video Needed</h3><p>Connect one real form -&gt; PHP PDO prepared statements -&gt; MySQL -&gt; escaped HTML UI flow for your Final Project, including empty state, error handling, and atomic write protection.</p><a class="button-link primary" href="../homework/session-10/homework.html">Open Task & Git Manifest</a></li>
-  </ol>
-</section>
-
-<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
-  <p class="eyebrow">Personal Mastery Check</p>
-  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
-  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
-  <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="10-1"><span>I can explain why PDO prepared statements with EMULATE_PREPARES=false stop SQL injection even when input contains quotes.</span></label>
-    <label><input type="checkbox" data-study-check="10-2"><span>I keep database credentials in a gitignored local config file and commit only config.example.php.</span></label>
-  </div>
-  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
-</section>
-
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-09.html"><span class="pager-label">Previous</span><span class="pager-title">Session 09</span></a><a class="pager-link is-next" href="session-11.html"><span class="pager-label">Next</span><span class="pager-title">Session 11</span></a></nav>
-</main>
-<footer class="footer">
+<p class="actions">
+  <a class="button-link primary" href="../ebook/10-php-with-mysql.html">Giải thích từng bước →</a>
+  <a class="button-link" href="../labs/session-10.html">Mở Lab JS</a>
+  <a download href="../downloads/cineclub-week3.zip">Tải mẫu hoàn chỉnh</a>
+</p><details class="unit" ><summary>Tự kiểm tra sau buổi học</summary><ul><li>Tôi thêm được 1 tương tác JS chạy mượt và không dùng innerHTML cho đầu vào người dùng.</li><li>Tôi thử cài lại dự án theo đúng 3 bước trong README.md và chạy thành công.</li></ul></details><details class="unit" ><summary>Áp dụng cho đề tài nhóm</summary><div data-session-personalized="S10"></div></details><p class="actions"><a href="session-09.html">← Ôn buổi 9 · Đăng nhập &amp; Bảo mật</a><a href="session-11.html">Buổi 11 · Tổng duyệt &amp; Bảo vệ cuối môn →</a></p>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

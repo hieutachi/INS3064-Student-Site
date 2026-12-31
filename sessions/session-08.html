@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 8: Review &amp; Midterm — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Consolidate Sessions 01–07 through independent written/practical drills, diagnose personal error patterns, and capture your Midterm prototype &amp; database snapshot.">
+<title>PDO · Sửa (Update), Xóa (Delete) &amp; Tách khung — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Hoàn thiện đủ 4 thao tác CRUD trên bảng phim: Sửa đúng 1 dòng, Xóa an toàn bằng POST và tách header/footer gọn gàng.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="">
+<script src="../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -21,7 +21,7 @@
 <nav class="primary-nav" aria-label="Learning resources">
 <a data-nav="home" href="../index.html">Dashboard</a>
 <a data-nav="foundations" href="../foundations/index.html">Web Basics</a>
-<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
@@ -30,69 +30,42 @@
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S08</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Module 08 of 15 · Intensive Week 3 (Meetings 7–9 · 4 periods each) · Ullman 5e Review</p>
-  <h1>Review &amp; Midterm</h1>
-  <p class="lead">Consolidate Sessions 01–07 through independent written/practical drills, diagnose personal error patterns, and capture your Midterm prototype &amp; database snapshot.</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-08.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/08-review-and-midterm.html">Read (Ebook)</a><a href="../slides/08-review-and-midterm.html">Present (Slides)</a><a href="../labs/session-08.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../sessions/session-08.html#midterm-practice">Midterm Practice</a></nav>
-
-
-<div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
-  <span class="chip">Syllabus: 1L/2P</span>
-  <span class="chip">Midterm Checkpoint</span>
-  <span class="chip">LO1–LO8 (via Midterm Assessment)</span>
-</div>
-
-<section class="session-details" aria-labelledby="sd-title">
-  <div class="session-detail-lead">
-    <p class="eyebrow">Four Questions Answered</p>
-    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Before wiring PHP directly to MySQL in Sessions 09–15, fixing conceptual gaps in PHP control flow, form escaping, 3NF keys, and LEFT JOIN logic prevents compounding bugs during the second half of the semester.</p>
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-08.html" class="is-current" aria-current="page">Demo</a><a href="../ebook/08-review-and-midterm.html">Từng bước</a><a href="../slides/08-review-and-midterm.html">Slide</a><a href="../labs/session-08.html">Lab</a><a href="../homework/btvn-theo-tuan.html#tuan-3">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 3 · Buổi 08 (PHP + MySQL PDO)</p><h1>PDO · Sửa (Update), Xóa (Delete) &amp; Tách khung</h1>
+<section class="reel">
+  <div>
+    <p>Thử trực tiếp 2 thao tác cuối của CRUD: <strong>Sửa giá vé</strong> đúng 1 phim (<code>UPDATE ... WHERE id = ?</code>) và <strong>Xóa an toàn bằng POST</strong> (<code>DELETE ... WHERE id = ?</code>).</p>
+    <form id="demo-s08">
+      <div class="sql-form-grid">
+        <label>Chọn phim cần sửa<select id="s08-id"><option value="1">1 · Mưa</option><option value="2">2 · Nắng</option><option value="3">3 · Gió</option></select></label>
+        <label>Giá vé mới (VNĐ)<input id="s08-gia" type="number" value="95000"></label>
+      </div>
+      <div class="controls">
+        <button type="submit">Chạy UPDATE (WHERE id=?)</button>
+        <button type="button" id="s08-del" class="btn-warn">Chạy DELETE bằng POST</button>
+      </div>
+    </form>
+    <pre><code id="s08-sql">$stmt = $pdo->prepare('UPDATE phim SET gia_ve = ? WHERE id = ?');
+$stmt->execute([$gia, $id]);</code></pre>
+    <small>Nút Xóa luôn đặt trong <code>&lt;form method="post"&gt;</code>, không bao giờ dùng thẻ link <code>&lt;a href="delete.php?id=1"&gt;</code>.</small>
   </div>
-  <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 3 (Meetings 7–9 · 4 periods each) · Official syllabus module: 1L/2P within this 4-period meeting</dd></div>
-    <div><dt>Official Syllabus LOs</dt><dd>LO1–LO8 (via Midterm Assessment) (Supplemental: Covered by official LOs)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Midterm Synthesis Drill: Departments with Zero Open Tickets (<a href="../labs/session-08.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>Checkpoint · Midterm Prep</dd></div>
-  </dl>
-  <div class="session-objectives">
-    <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Synthesize PHP fundamentals, form validation/escaping, 3NF design, and LEFT JOIN/GROUP BY queries without copying.</li><li>Complete an honest Error Reflection Log identifying your top 3 recurring mistakes from S01–S07 and how to prevent them.</li><li>Capture a clean Midterm Checkpoint (UI prototype + 3NF DB schema snapshot) for your Final Project.</li><li>Practice timed written &amp; practical synthesis tasks (note: no real exam questions or exam keys are hosted on this site).</li></ul>
+  <div class="screen">
+    <strong>CINECLUB &nbsp; / &nbsp; FULL CRUD (PDO)</strong>
+    <div class="table-wrap mini-sql-wrap"><table class="mini-sql">
+      <thead><tr><th>id</th><th>ten</th><th>gia_ve</th></tr></thead>
+      <tbody id="s08-rows"></tbody>
+    </table></div>
+    <p role="status" id="s08-result">Chọn 1 phim rồi bấm Sửa hoặc Xóa.</p>
+    <button type="button" id="s08-reset">Khôi phục 3 phim</button>
   </div>
 </section>
-
-<div data-session-personalized="S08"></div>
-
-<section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
-  <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Review your personal notes and missed quiz items from Chapters 01–07; bring your Error Reflection draft.</p><a class="button-link primary" href="../ebook/08-review-and-midterm.html">Open Chapter 08 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>1h Guided Review &amp; Concept Synthesis + 2h Practice / Midterm Assessment (Writing/Practice covering S01–S07; no real exam content hosted publicly).</p><a class="button-link" href="../slides/08-review-and-midterm.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S08 Synthesis Drill in the browser SQL Lab and tag your Midterm prototype + DB snapshot in Git.</p><a class="button-link primary" href="../labs/session-08.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>Checkpoint · Midterm Prep</span><h3>Midterm Review &amp; Prototype/DB Snapshot (No Separate HW)</h3><p>Session 08 has no separate weekly homework sheet (14 graded homeworks cover HW01–HW07 and HW09–HW15). Use S08 for independent Midterm prep, error reflection, and your project snapshot.</p><a class="button-link primary" href="#midterm-practice">Open Midterm Practice Plan</a></li>
-  </ol>
-</section>
-
-<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
-  <p class="eyebrow">Personal Mastery Check</p>
-  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
-  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
-  <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="08-1"><span>I can write a sticky escaped PHP form handler and a LEFT JOIN zero-count SQL report from scratch without peeking.</span></label>
-    <label><input type="checkbox" data-study-check="08-2"><span>I have recorded my top 3 mistakes from S01–S07 and frozen a clean Midterm DB + prototype snapshot.</span></label>
-  </div>
-  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
-</section>
-
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-07.html"><span class="pager-label">Previous</span><span class="pager-title">Session 07</span></a><a class="pager-link is-next" href="session-09.html"><span class="pager-label">Next</span><span class="pager-title">Session 09</span></a></nav>
-</main>
-<footer class="footer">
+<p class="actions">
+  <a class="button-link primary" href="../ebook/08-review-and-midterm.html">Giải thích từng bước →</a>
+  <a class="button-link" href="../labs/session-08.html">Mở Lab CRUD</a>
+  <a download href="../downloads/cineclub-week3.zip">Tải mẫu PHP+PDO Tuần 3</a>
+</p><details class="unit" ><summary>Tự kiểm tra sau buổi học</summary><ul><li>Tôi giải thích được vì sao nút Xóa bắt buộc dùng form POST chứ không dùng thẻ link &lt;a&gt;.</li><li>Tôi tách được phần giao diện chung để không chép lặp HTML giữa các trang.</li></ul></details><details class="unit" ><summary>Áp dụng cho đề tài nhóm</summary><div data-session-personalized="S08"></div></details><p class="actions"><a href="session-07.html">← Ôn buổi 7 · PDO Read &amp; Create</a><a href="session-09.html">Buổi 9 · Đăng nhập Session &amp; An toàn →</a></p>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

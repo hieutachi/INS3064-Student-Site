@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW07: Multi-Table Reporting, Empty-Entity Preservation &amp; Transaction Integrity — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.">
+<title>HW07 · Kết nối PHP + MySQL bằng PDO (Read &amp; Create thật · Tuần 3) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Nâng cấp Read và Create từ mảng tạm Tuần 1 sang lưu thật vào MySQL bằng PDO — bấm F5 dữ liệu vẫn còn nguyên!">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="reading-page">
+<script src="../../assets/week1.js?v=20261231b" defer></script>
+<link rel="stylesheet" href="../../assets/week1.css?v=20261231b"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
@@ -24,74 +24,17 @@
 <a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../../labs/index.html">Labs</a>
 <a data-nav="project" href="../../project.html">My Project</a>
-<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="homework" href="../../homework/index.html">Homework</a>
 <a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../../slides/index.html">Slides</a>
 <a data-nav="guides" href="../../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW07</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">HW07 · Module 07 · Intensive Week 3 (Meetings 7–9 · 4 periods each)</p>
-  <h1>HW07: Multi-Table Reporting, Empty-Entity Preservation &amp; Transaction Integrity</h1>
-  <p class="lead">Write multi-table JOIN, GROUP BY/HAVING, and transactional SQL reports for your Final Project schema, proving that entities with zero transactions remain visible with count 0.</p>
-  <div class="head-meta"><span class="chip">🏆 Week 3 Graded Milestone · OBS Video Required (2–3 min)</span></div>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-07.html">Session Hub</a><a href="../../ebook/07-advanced-sql.html">Read (Ebook)</a><a href="../../slides/07-advanced-sql.html">Present (Slides)</a><a href="../../labs/session-07.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-07/homework.html" class="is-current" aria-current="page">Submit (HW07)</a></nav>
-
-<div data-session-personalized="S07"></div>
-
-<article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW07):</strong> ~2–2.5 hours (includes 1 combined 2–3 min OBS demo for Week 3)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> S08 Midterm Review &amp; Prototype/DB Snapshot</p></blockquote>
-
-  <h2>1. Context &amp; Objectives</h2>
-  <p>Your Final Project database is now normalized to 3NF (S06). Real users need management reports that span multiple tables without silently dropping unused entities or double-counting rows, plus transactional protection for multi-step writes.</p>
-  <ul><li>Write at least 3 multi-table SQL reports for your chosen Final Exam topic (including 1 zero-activity LEFT JOIN report and 1 GROUP BY + HAVING report).</li><li>Demonstrate an ACID transaction (START TRANSACTION / COMMIT / ROLLBACK) protecting a core multi-step write in your domain.</li><li>Verify every query with expected vs actual row counts including at least one empty parent entity and one duplicate-prevention check.</li></ul>
-
-  <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Reuse your team&#x27;s 3NF `sql/schema.sql` and `sql/seed.sql` from HW06. Add at least one parent row with zero child rows and one parent row with only cancelled/closed children so your LEFT JOIN reports are truly tested.</p>
-  <p><strong>Behind from the previous meeting?</strong> If your HW06 schema is incomplete, download the Local PHP+MySQL Starter Kit (`downloads/ins3064-local-kit.zip`) and adapt the 3 tables assigned to your member slot before writing HW07 queries.</p>
-
-  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
-  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>Query 1 (Zero-Activity Report): LEFT JOIN + COUNT(child.id) + child-status filter in ON clause proving childless parents appear with count 0.</li><li>Query 2 (Filtered Summary): Multi-table JOIN + GROUP BY + HAVING (e.g., top active entities or underused/at-risk entities) compliant with MySQL ONLY_FULL_GROUP_BY.</li><li>Query 3 (No Fan-Out): Aggregate across 2 child relationships or use a subquery/CTE without row-multiplication errors.</li><li>Transaction Script: START TRANSACTION ... COMMIT / ROLLBACK demonstrating atomic write + duplicate/conflict protection.</li></ul>
-  <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Add an EXPLAIN comparison before and after adding a composite index on your most frequent foreign-key + status filter.</li><li>Write a reusable SQL VIEW for your team&#x27;s main dashboard summary.</li></ul>
-
-  <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Each member writes and tests reports covering their &gt;=3 owned tables (Member A: catalog/users utilization; Member B: core transactional bookings/tickets/registrations; Member C: audit/approval/billing/survey summaries).</p>
-  <ul><li><code>sql/hw07_reports.sql</code></li><li><code>sql/hw07_transaction_test.sql</code></li><li><code>tests/HW07.md</code></li><li><code>submissions/HW07/member-&lt;X&gt;.json</code></li><li><code>README.md</code></li></ul>
-
-  <h2>5. Verification Tests (Given / When / Then)</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Seed DB has at least 1 parent with 0 children and 1 parent with only cancelled/closed children</td><td>Running Query 1 in MySQL/MariaDB</td><td>Both parents appear with count 0 (never dropped, never 1)</td></tr><tr><td><code>GWT-2</code></td><td>MySQL sql_mode includes ONLY_FULL_GROUP_BY</td><td>Running Query 2 (GROUP BY + HAVING)</td><td>Executes with 0 errors and returns only groups meeting the HAVING threshold</td></tr><tr><td><code>GWT-3</code></td><td>A simulated constraint failure or conflict occurs mid-transaction</td><td>Executing ROLLBACK in hw07_transaction_test.sql</td><td>Zero partial/orphan rows remain in the database</td></tr></tbody>
-  </table></div>
-
-  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Using COUNT(*) after LEFT JOIN (reports 1 instead of 0 for empty parents).</li><li>Putting child-table status filters in WHERE instead of ON.</li><li>Testing only on seed data where every parent already has active children.</li></ul>
-  <p><strong>Definition of Done:</strong> All queries import and run cleanly on a fresh MySQL/MariaDB database, tests/HW07.md documents expected vs actual rows, OBS video (3–5 min) demonstrates both the empty-parent test and transaction rollback, and tag `hw07-teamXX-x-v1` is pushed.</p>
-
-  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 3 Milestone (<strong>HW07</strong>) so you only record 4 concise videos across the entire course.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Queries run on happy path, but empty parent disappears, COUNT(*) miscounts, or transaction rollback is untested.</td><td>All 3 reports (incl. zero-activity LEFT JOIN, GROUP BY/HAVING, fan-out-safe CTE/subquery) and transaction test pass on MySQL 8.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Clean SQL formatting, ONLY_FULL_GROUP_BY compliant, clear explanation of ON vs WHERE and ACID choices in README.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW07.md includes input seed state, expected vs actual tables, and exact mysql CLI repro commands.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest submissions/HW07/member-X.json, and pushed tag hw07-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo runs queries live, proves empty parent = 0, shows transaction rollback, explains own SQL &amp; limits.</td></tr></tbody>
-  </table></div>
-
-  <h2>8. Concise OBS / YouTube Walkthrough (2–3 Minutes · Week Milestone Only)</h2>
-  <ol>
-    <li><strong>Keep it short &amp; focused (2–3 min, English, no face required):</strong> One combined demo covering your Week 3 work—no need to record separate videos for every session!</li>
-    <li>Follow 4 crisp chapters: <strong>00:00 Goal</strong> → <strong>00:25 Live Working Demo</strong> → <strong>01:20 Edge Case / Error Handled</strong> → <strong>02:00 Your Owned Code &amp; Known Limits</strong>.</li>
-    <li>Upload as <strong>Unlisted</strong> on YouTube and test playback in an incognito window. Never commit raw `.mp4` files to Git.</li>
-  </ol>
-
-  <div data-hw-manifest="HW07" data-hw-session="S07" data-hw-obs-required="true"></div>
-</article>
-</main>
-<footer class="footer">
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-07.html">Demo</a><a href="../../ebook/07-advanced-sql.html">Từng bước</a><a href="../../slides/07-advanced-sql.html">Slide</a><a href="../../labs/session-07.html">Lab</a><a href="../../homework/session-07/homework.html" class="is-current" aria-current="page">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Tuần 3 · Buổi 07 (PHP + MySQL PDO)</p><h1>HW07 · Kết nối PHP + MySQL bằng PDO (Read &amp; Create thật · Tuần 3)</h1>
+<p>Viết db.php kết nối PDO, nâng cấp Read và Create đọc/lưu thật vào MySQL bằng dấu ?, bấm F5 dữ liệu vẫn còn. Quay chung trong 01 video OBS Tuần 3 (&lt; 2 phút).</p><p class="actions"><a class="button-link primary" href="../btvn-theo-tuan.html#tuan-3">Xem phiếu BTVN Tuần 3 (OBS &lt; 2 phút) →</a><a class="button-link" download href="../../downloads/cineclub-week3.zip">Tải mẫu PHP+PDO Tuần 3</a><a href="../../sessions/session-07.html">Xem demo</a></p><details class="unit" open><summary>1. Làm gì ở buổi này?</summary><ul><li>Tạo db.php kết nối MySQL (utf8mb4, ERRMODE_EXCEPTION, EMULATE_PREPARES =&gt; false).</li><li>Trang index.php đọc danh sách bằng PDO SELECT, có thông báo khi bảng rỗng và bọc htmlspecialchars().</li><li>Trang create.php kiểm tra đầu vào bằng trim() rồi INSERT bằng prepared statement ? (không nối biến vào SQL).</li><li>Bọc lệnh lưu bằng try/catch để hiện thông báo gọn nếu trùng tên hoặc lỗi DB.</li></ul></details><details class="unit" ><summary>2. Kiểm tra kết quả</summary><ul><li>Form tạo mới đang mở trên localhost → Thêm 1 mục hợp lệ rồi bấm F5 tải lại → Mục mới vẫn còn trong danh sách và xuất hiện trong phpMyAdmin.</li><li>Người dùng để trống ô tên → Bấm Lưu → Hiện thông báo lỗi gọn, không lưu dòng rỗng vào MySQL.</li></ul><p>Read + Create chạy mượt với MySQL thật. Gộp phần demo vào 01 video OBS Tuần 3 (&lt; 2 phút).</p></details><details class="unit" ><summary>3. Nộp bài · Gộp vào 01 video OBS Tuần 3 (< 2 phút)</summary><p>Mỗi thành viên tự nối PDO cho 1 bảng mình phụ trách.</p><ul><li>tuan-03/db.php</li><li>tuan-03/index.php</li><li>tuan-03/create.php</li></ul><p>Buổi 07 thuộc <strong>BTVN Tuần 3</strong> (lộ trình 4 tuần · 11 buổi): chỉ quay <strong>01 video OBS duy nhất dưới 2 phút</strong> cho cả tuần 3.</p><div data-hw-manifest="HW07" data-hw-session="S07" data-hw-obs-required="false"></div></details><details class="unit" ><summary>Cần gợi ý?</summary><ul><li>Tải downloads/cineclub-week3.zip, giải nén vào htdocs/cineclub-db/, Import cineclub_full.sql rồi chạy thử ngay.</li><li>Nếu máy chưa bật MySQL, mở XAMPP bấm Start cả Apache và MySQL trước khi mở localhost.</li><li>Nối thẳng biến $_POST vào chuỗi SQL thay vì dùng dấu ?.</li><li>Quên bật MySQL trong XAMPP khiến PDO báo lỗi kết nối.</li></ul></details><details class="unit" ><summary>Thang điểm đề xuất</summary><div class="table-wrap"><table><thead><tr><th>Mục</th><th>Điểm</th><th>0</th><th>Một phần</th><th>Đủ</th></tr></thead><tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Còn dùng mảng cứng hoặc nối thẳng biến vào SQL.</td><td>Read &amp; Create lưu thật MySQL bằng PDO ?, bấm F5 còn nguyên.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Có try/catch gọn và htmlspecialchars() đầy đủ.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>Thử đủ ca hợp lệ và ca rỗng.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Đặt gọn trong tuan-03/.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Demo chung trong 01 video OBS Tuần 3 &lt; 2 phút.</td></tr></tbody></table></div></details>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

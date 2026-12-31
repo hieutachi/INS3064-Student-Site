@@ -1,66 +1,23 @@
 {
-  "id": "lab-s10",
+  "id": "lab-s10-cineclub",
   "sessionId": "S10",
-  "runtime": "sim",
-  "filename": "s10_pdo_prepared.php",
-  "localCommand": "docker compose up -d && php tests/run_tests.php",
-  "title": "Refactor Unsafe SQL Concatenation into Native PDO Prepared Statements",
-  "prompt": "Fix the starter PHP snippet below so it: (1) enables `PDO::ATTR_EMULATE_PREPARES => false` and `ERRMODE_EXCEPTION`, (2) replaces string-concatenated SQL with `$pdo->prepare(...)` + bound parameters, (3) escapes output with `htmlspecialchars()`, and (4) handles the empty-result state cleanly. Then verify live against MySQL using the downloadable Local Starter Kit.",
-  "dialectNote": "Interactive Simulation on GitHub Pages (real PDO + MySQL requires a PHP+MySQL server). Download the Local PHP+MySQL Starter Kit (.zip) to execute against real MySQL/MariaDB with Docker Compose or XAMPP.",
-  "predictQuestion": "What happens in the buggy starter if a user submits `?q=' OR '1'='1`?",
-  "starterCode": "<?php\ndeclare(strict_types=1);\n\n$pdo = new PDO('mysql:host=127.0.0.1;dbname=cineclub_db;charset=utf8mb4', $user, $pass);\n$q = $_GET['q'] ?? '';\n\n// BUG 1: SQL Injection via string concatenation!\n$rows = $pdo->query(\"SELECT id, title FROM films WHERE title LIKE '%$q%'\")->fetchAll();\n\n// BUG 2: No empty state check, and unescaped HTML output!\nforeach ($rows as $row) {\n    echo '<li>' . $row['title'] . '</li>';\n}\n",
-  "simScenarios": [
-    {
-      "label": "Scenario 1: SQL Injection & XSS Audit (`?q=' OR '1'='1`)",
-      "passTrace": "Simulation verified: Native PDO prepared statement binds user input as pure data, blocking `' OR '1'='1`. Empty-state check and htmlspecialchars() protect the rendered view.",
-      "failTrace": "Simulation detected an active SQL injection, missing PDO safety option, missing empty-state guard, or unescaped HTML output.",
-      "checks": [
-        {
-          "name": "Enables PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION and EMULATE_PREPARES => false",
-          "pattern": "ATTR_EMULATE_PREPARES\\s*=>\\s*false",
-          "expectedDesc": "Native prepared statements enabled",
-          "passActual": "ATTR_EMULATE_PREPARES => false configured",
-          "failActual": "Missing native prepare option",
-          "failHint": "Pass [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false] to new PDO(...)."
-        },
-        {
-          "name": "Uses $pdo->prepare() and execute() instead of $pdo->query() with $q",
-          "pattern": "->prepare\\s*\\([\\s\\S]*->execute\\s*\\(",
-          "expectedDesc": "Parameterized prepare() + execute()",
-          "passActual": "Prepared statement with execute() detected",
-          "failActual": "Raw $pdo->query() concatenation still present",
-          "failHint": "Replace $pdo->query(...) with $stmt = $pdo->prepare('... LIKE :q'); $stmt->execute(['q' => '%' . $q . '%']);"
-        },
-        {
-          "name": "No raw $q variable interpolated inside SQL string",
-          "pattern": "LIKE\\s*'[^']*\\$q",
-          "mustNotMatch": true,
-          "expectedDesc": "Zero raw $q inside SQL quotes",
-          "passActual": "Clean placeholder used",
-          "failActual": "Found raw $q inside SQL string!",
-          "failHint": "Remove $q from the SQL string and bind '%' . $q . '%' in execute()."
-        },
-        {
-          "name": "Escapes rendered title with htmlspecialchars() and handles empty $rows",
-          "pattern": "htmlspecialchars\\s*\\(",
-          "expectedDesc": "htmlspecialchars() present for output encoding",
-          "passActual": "Output properly escaped",
-          "failActual": "Unescaped echo $row['title']",
-          "failHint": "Wrap $row['title'] in htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8') and add an `if ($rows === [])` empty state."
-        }
-      ]
-    }
-  ],
+  "runtime": "web",
+  "filename": "s10_js_filter_safe.html",
+  "title": "CineClub: s\u1eeda 2 l\u1ed7i l\u1ecdc nhanh JS (trim + textContent ch\u1ed1ng XSS)",
+  "prompt": "S\u1eeda 2 ch\u1ed7 l\u1ed7i trong `<script>` b\u00ean d\u01b0\u1edbi: (1) th\u00eam `.trim()` khi \u0111\u1ecdc t\u1eeb kh\u00f3a \u0111\u1ec3 g\u00f5 kho\u1ea3ng tr\u1eafng th\u1eeba v\u1eabn l\u1ecdc \u0111\u00fang, v\u00e0 (2) \u0111\u1ed5i `status.innerHTML = ...` th\u00e0nh `status.textContent = ...` \u0111\u1ec3 nh\u1eadp th\u1ebb HTML `<b>M\u01b0a</b>` kh\u00f4ng b\u1ecb th\u1ef1c thi th\u00e0nh th\u1ebb in \u0111\u1eadm.",
+  "dialectNote": "Ch\u1ea1y tr\u1ef1c ti\u1ebfp trong khung tr\u00ecnh duy\u1ec7t c\u00f4 l\u1eadp (sandbox) \u2014 b\u1ea5m Run & Test \u0111\u1ec3 ki\u1ec3m tra DOM ngay l\u1eadp t\u1ee9c.",
+  "predictQuestion": "N\u1ebfu g\u00f5 `<b>Test</b>` v\u00e0o \u00f4 t\u00ecm ki\u1ebfm trong m\u00e3 ban \u0111\u1ea7u, th\u1ebb `<b>` c\u00f3 b\u1ecb bi\u1ebfn th\u00e0nh ch\u1eef in \u0111\u1eadm kh\u00f4ng? V\u00ec sao?",
+  "starterCode": "<!doctype html>\n<html lang=\"vi\"><head><meta charset=\"utf-8\"><style>\nbody{font-family:system-ui,sans-serif;padding:12px;margin:0}\ninput{padding:6px 8px;width:220px}\n</style></head><body>\n  <label for=\"q\">T\u00ecm phim:</label>\n  <input id=\"q\" placeholder=\"G\u00f5 t\u00ean phim...\">\n  <ul id=\"list\"><li>M\u01b0a</li><li>N\u1eafng</li><li>Gi\u00f3</li></ul>\n  <p id=\"status\">\u0110ang hi\u1ec7n 3 phim</p>\n<script>\nconst input = document.getElementById('q');\nconst items = document.querySelectorAll('#list li');\nconst status = document.getElementById('status');\n\ninput.addEventListener('input', () => {\n  // L\u1ed6I 1: thi\u1ebfu .trim() n\u00ean g\u00f5 \"  m\u01b0a  \" s\u1ebd b\u00e1o 0 phim!\n  const kw = input.value.toLowerCase();\n  let count = 0;\n  items.forEach(li => {\n    const ok = li.textContent.toLowerCase().includes(kw);\n    li.hidden = !ok;\n    if (ok) count++;\n  });\n  // L\u1ed6I 2: d\u00f9ng innerHTML d\u1ec5 d\u00ednh XSS khi ng\u01b0\u1eddi d\u00f9ng g\u00f5 th\u1ebb HTML!\n  status.innerHTML = count ? ('T\u00ecm th\u1ea5y ' + count + ' phim cho: ' + kw) : ('Kh\u00f4ng th\u1ea5y: ' + kw);\n});\n</script>\n</body></html>",
+  "webTestScript": "\nvar tests = [];\nvar inp = document.getElementById('q');\nvar items = document.querySelectorAll('#list li');\nvar st = document.getElementById('status');\nfunction fire(val) { inp.value = val; inp.dispatchEvent(new Event('input', {bubbles: true})); }\nfire('  m\u01b0a  ');\nvar vis1 = Array.prototype.filter.call(items, function(li){ return !li.hidden; }).map(function(li){ return li.textContent; });\nvar ok1 = vis1.length === 1 && vis1[0] === 'M\u01b0a';\ntests.push({id:'T1', name:'G\u00f5 \"  m\u01b0a  \" (c\u00f3 kho\u1ea3ng tr\u1eafng hai \u0111\u1ea7u) v\u1eabn l\u1ecdc ra \u0111\u00fang 1 phim M\u01b0a', passed: ok1, expected:'1 m\u1ee5c: M\u01b0a', actual: vis1.length + ' m\u1ee5c: ' + vis1.join(', '), diff: ok1 ? '' : 'Th\u00eam .trim() v\u00e0o input.value.trim().toLowerCase().'});\nfire('<b>Test</b>');\nvar hasBold = !!st.querySelector('b');\nvar ok2 = !hasBold && st.textContent.indexOf('<b>test</b>') !== -1;\ntests.push({id:'T2', name:'G\u00f5 \"<b>Test</b>\" hi\u1ec3n th\u1ecb th\u00e0nh v\u0103n b\u1ea3n thu\u1ea7n (d\u00f9ng textContent, kh\u00f4ng innerHTML)', passed: ok2, expected:'Kh\u00f4ng c\u00f3 th\u1ebb <b> b\u00ean trong #status', actual: hasBold ? 'T\u00ecm th\u1ea5y th\u1ebb <b> (\u0111ang d\u00f9ng innerHTML!)' : st.textContent, diff: ok2 ? '' : '\u0110\u1ed5i status.innerHTML th\u00e0nh status.textContent.'});\nfire('');\nvar vis3 = Array.prototype.filter.call(items, function(li){ return !li.hidden; }).length;\ntests.push({id:'T3', name:'X\u00f3a \u00f4 t\u00ecm ki\u1ebfm hi\u1ec7n l\u1ea1i \u0111\u1ee7 3 phim', passed: vis3 === 3, expected:'3 phim', actual: vis3 + ' phim', diff: vis3 === 3 ? '' : '\u0110\u1ea3m b\u1ea3o chu\u1ed7i r\u1ed7ng kh\u1edbp to\u00e0n b\u1ed9 danh s\u00e1ch.'});\nwindow.parent.postMessage({type:'ins3064-web-test', tests: tests}, '*');\n",
   "hints": [
-    "Pass the options array `[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]` to `new PDO(...)`.",
-    "Replace `$pdo->query(...)` with `$stmt = $pdo->prepare('SELECT id, title FROM films WHERE title LIKE :q'); $stmt->execute(['q' => '%' . $q . '%']); $rows = $stmt->fetchAll();`.",
-    "Add `if ($rows === []) { echo '<p>No matching records found.</p>'; }` and wrap `$row['title']` in `htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8')`."
+    "\u1ede L\u1ed6I 1, s\u1eeda `const kw = input.value.toLowerCase();` th\u00e0nh `const kw = input.value.trim().toLowerCase();`.",
+    "\u1ede L\u1ed6I 2, \u0111\u1ed5i `status.innerHTML = ...` th\u00e0nh `status.textContent = ...`."
   ],
-  "explainHtml": "<p>Combining native PDO prepared statements (<code>EMULATE_PREPARES => false</code>), an explicit empty-state branch, and <code>htmlspecialchars()</code> protects both MySQL and the browser while giving clear UX when 0 rows match.</p>",
+  "explainHtml": "<p><code>.trim()</code> tr\u00e1nh l\u1ed7i t\u00ecm ki\u1ebfm do kho\u1ea3ng tr\u1eafng th\u1eeba, c\u00f2n <code>.textContent</code> ng\u0103n th\u1ebb HTML \u0111\u1ed9c h\u1ea1i bi\u1ebfn th\u00e0nh ph\u1ea7n t\u1eed DOM th\u1eadt.</p>",
   "remediation": {
-    "message": "Review PDO configuration and prepared statements in Chapter 10.",
-    "href": "../ebook/10-php-with-mysql.html#prepared-statements-and-empty-state",
-    "linkText": "Read Prepared Statements & Empty States"
+    "message": "Xem l\u1ea1i c\u00e1ch d\u00f9ng trim() v\u00e0 textContent \u1edf Bu\u1ed5i 10.",
+    "href": "../ebook/10-php-with-mysql.html#an-toan-dom",
+    "linkText": "Xem l\u1ea1i textContent ch\u1ed1ng XSS"
   },
   "tests": []
 }
