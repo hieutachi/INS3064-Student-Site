@@ -1,30 +1,30 @@
 {
-  "id": "lab-s04",
+  "id": "lab-s04-cineclub",
   "sessionId": "S04",
   "runtime": "sql",
-  "filename": "s04_schema_media.sql",
-  "title": "Design a Constrained Media Metadata Table & Seed Valid Rows",
-  "prompt": "Fix the `CREATE TABLE media_assets` definition so `file_path` is `UNIQUE NOT NULL`, `alt_text` is `NOT NULL`, `file_size_bytes` enforces `CHECK (file_size_bytes > 0)`, and insert 2 valid rows then `SELECT file_path, alt_text, file_size_bytes FROM media_assets ORDER BY id;`.",
-  "dialectNote": "Runs in real SQLite 3.45 WASM. SQLite uses `INTEGER PRIMARY KEY AUTOINCREMENT`; in MySQL 8/MariaDB use `INT UNSIGNED AUTO_INCREMENT PRIMARY KEY` and `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`.",
-  "predictQuestion": "If `file_size_bytes` has no CHECK constraint and `alt_text` allows NULL, what invalid data could slip into the database?",
-  "setupSql": "-- Clean empty database ready for your DDL + INSERT + SELECT",
-  "starterCode": "-- BUGGY STARTER: missing constraints and only 1 row inserted\nCREATE TABLE media_assets (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  file_path TEXT,\n  alt_text TEXT,\n  file_size_bytes INTEGER,\n  license_source TEXT\n);\n\nINSERT INTO media_assets (file_path, alt_text, file_size_bytes, license_source)\nVALUES ('img/room-a.webp', 'Study Room A with whiteboard and 6 chairs', 48200, 'Original campus photo');\n\nSELECT file_path, alt_text, file_size_bytes FROM media_assets ORDER BY id;",
+  "filename": "s04_cineclub_table.sql",
+  "title": "CineClub: ho\u00e0n thi\u1ec7n b\u1ea3ng phim c\u00f3 r\u00e0ng bu\u1ed9c + 2 phim m\u1eabu",
+  "prompt": "S\u1eeda c\u00e2u `CREATE TABLE phim` \u0111\u1ec3 `ten` c\u00f3 `NOT NULL UNIQUE`, `the_loai` c\u00f3 `NOT NULL`, `gia_ve` c\u00f3 `NOT NULL CHECK (gia_ve > 0)`, `ngay_chieu` c\u00f3 `NOT NULL`; sau \u0111\u00f3 th\u00eam \u0111\u1ee7 2 phim m\u1eabu (`M\u01b0a` v\u00e0 `N\u1eafng`) v\u00e0 gi\u1eef c\u00e2u `SELECT` cu\u1ed1i b\u00e0i.",
+  "dialectNote": "Ch\u1ea1y b\u1eb1ng SQLite 3.45 th\u1eadt ngay tr\u00ean tr\u00ecnh duy\u1ec7t. Trong SQLite kh\u00f3a ch\u00ednh t\u1ef1 t\u0103ng vi\u1ebft `INTEGER PRIMARY KEY AUTOINCREMENT`; khi \u0111\u01b0a sang MySQL/phpMyAdmin b\u1ea1n vi\u1ebft `INT UNSIGNED AUTO_INCREMENT PRIMARY KEY`.",
+  "predictQuestion": "N\u1ebfu c\u1ed9t `gia_ve` thi\u1ebfu `CHECK (gia_ve > 0)` v\u00e0 `ten` thi\u1ebfu `UNIQUE`, d\u1eef li\u1ec7u sai n\u00e0o c\u00f3 th\u1ec3 l\u1ecdt v\u00e0o b\u1ea3ng?",
+  "setupSql": "-- CSDL tr\u1ed1ng s\u1eb5n s\u00e0ng \u0111\u1ec3 b\u1ea1n t\u1ea1o b\u1ea3ng phim v\u00e0 th\u00eam d\u1eef li\u1ec7u m\u1eabu",
+  "starterCode": "-- M\u00c3 L\u1ed6I: thi\u1ebfu r\u00e0ng bu\u1ed9c NOT NULL / UNIQUE / CHECK v\u00e0 m\u1edbi th\u00eam 1 phim\nCREATE TABLE phim (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  ten TEXT,\n  the_loai TEXT,\n  gia_ve INTEGER,\n  ngay_chieu TEXT\n);\n\nINSERT INTO phim (ten, the_loai, gia_ve, ngay_chieu)\nVALUES ('M\u01b0a', 'T\u00ecnh c\u1ea3m', 75000, '2026-12-30');\n\nSELECT ten, the_loai, gia_ve FROM phim ORDER BY id;",
   "hints": [
-    "Add `NOT NULL UNIQUE` to `file_path`, `NOT NULL` to `alt_text` and `license_source`, and `NOT NULL CHECK (file_size_bytes > 0)` to `file_size_bytes`.",
-    "Insert a second valid row (e.g., `'audio/tour-a.mp3'`, `'Audio guide for Study Room A'`, `125000`, `'CC-BY 4.0'`).",
-    "Keep the final `SELECT file_path, alt_text, file_size_bytes FROM media_assets ORDER BY id;` so the test harness checks your rows."
+    "Th\u00eam `NOT NULL UNIQUE` cho `ten`, `NOT NULL` cho `the_loai` v\u00e0 `ngay_chieu`, v\u00e0 `NOT NULL CHECK (gia_ve > 0)` cho `gia_ve`.",
+    "Th\u00eam d\u00f2ng phim th\u1ee9 hai trong `VALUES`, v\u00ed d\u1ee5: `('N\u1eafng', 'Ho\u1ea1t h\u00ecnh', 85000, '2026-12-31')`.",
+    "Gi\u1eef nguy\u00ean c\u00e2u `SELECT ten, the_loai, gia_ve FROM phim ORDER BY id;` \u1edf cu\u1ed1i \u0111\u1ec3 xem b\u1ea3ng k\u1ebft qu\u1ea3."
   ],
-  "explainHtml": "<p>Enforcing <code>UNIQUE NOT NULL</code> on <code>file_path</code>, <code>NOT NULL</code> on <code>alt_text</code>, and <code>CHECK (file_size_bytes &gt; 0)</code> guarantees that no duplicate path, empty alt text, or zero-byte file can be persisted.</p>",
+  "explainHtml": "<p>Th\u00eam <code>NOT NULL UNIQUE</code> cho t\u00ean phim v\u00e0 <code>CHECK (gia_ve &gt; 0)</code> cho gi\u00e1 v\u00e9 gi\u00fap c\u01a1 s\u1edf d\u1eef li\u1ec7u t\u1ef1 ch\u1eb7n t\u00ean tr\u1ed1ng, t\u00ean tr\u00f9ng v\u00e0 gi\u00e1 \u00e2m ngay t\u1eeb t\u1ea7ng b\u1ea3ng.</p>",
   "remediation": {
-    "message": "Review MySQL constraints and media metadata design in Chapter 04.",
-    "href": "../ebook/04-introduction-to-mysql.html#multimedia-metadata",
-    "linkText": "Read Multimedia Metadata"
+    "message": "Xem l\u1ea1i b\u01b0\u1edbc ch\u1ecdn ki\u1ec3u d\u1eef li\u1ec7u v\u00e0 r\u00e0ng bu\u1ed9c trong b\u00e0i \u0111\u1ecdc Bu\u1ed5i 4.",
+    "href": "../ebook/04-introduction-to-mysql.html#chon-kieu-du-lieu",
+    "linkText": "Xem l\u1ea1i ph\u1ea7n ki\u1ec3u d\u1eef li\u1ec7u & r\u00e0ng bu\u1ed9c"
   },
   "tests": [
     {
       "id": "T1",
-      "name": "Table contains at least 2 valid media rows with positive byte sizes",
-      "verifySql": "SELECT COUNT(*) FROM media_assets WHERE file_size_bytes > 0 AND alt_text IS NOT NULL AND length(trim(alt_text)) > 0;",
+      "name": "B\u1ea3ng phim c\u00f3 \u00edt nh\u1ea5t 2 phim h\u1ee3p l\u1ec7 v\u1edbi gi\u00e1 v\u00e9 > 0",
+      "verifySql": "SELECT COUNT(*) FROM phim WHERE gia_ve > 0 AND ten IS NOT NULL AND length(trim(ten)) > 0;",
       "expectedRows": [
         [
           2
@@ -33,8 +33,8 @@
     },
     {
       "id": "T2",
-      "name": "Schema enforces UNIQUE constraint on file_path",
-      "verifySql": "SELECT CASE WHEN instr(lower(sql), 'unique') > 0 AND instr(lower(sql), 'check') > 0 THEN 'OK' ELSE 'MISSING' END FROM sqlite_master WHERE type='table' AND name='media_assets';",
+      "name": "C\u1ea5u tr\u00fac b\u1ea3ng phim c\u00f3 \u0111\u1ee7 r\u00e0ng bu\u1ed9c UNIQUE v\u00e0 CHECK",
+      "verifySql": "SELECT CASE WHEN instr(lower(sql), 'unique') > 0 AND instr(lower(sql), 'check') > 0 THEN 'OK' ELSE 'MISSING' END FROM sqlite_master WHERE type='table' AND name='phim';",
       "expectedRows": [
         [
           "OK"

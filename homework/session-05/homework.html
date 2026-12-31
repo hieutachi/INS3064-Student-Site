@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HW05: Verified SQL CRUD &amp; Filtering Query Suite — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Write and verify 8 SQL queries (SELECT filters, sorting, pagination, INSERT, safe UPDATE, safe DELETE) on your Final Project tables with before/after row-count evidence.">
+<title>HW05 · SQL — 5 câu lệnh CRUD cơ bản trên phpMyAdmin (Tuần 2) — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Đủ 5 thao tác cốt lõi trên bảng phim trong phpMyAdmin: SELECT sắp xếp, lọc WHERE/LIKE, sửa bẫy IS NULL, và INSERT/UPDATE/DELETE an toàn có WHERE.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="reading-page">
+<script src="../../assets/week1.js?v=20261231" defer></script>
+<link rel="stylesheet" href="../../assets/week1.css?v=20261231"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../../"><div class="topbar-inner">
@@ -24,70 +24,17 @@
 <a data-nav="sessions" href="../../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../../labs/index.html">Labs</a>
 <a data-nav="project" href="../../project.html">My Project</a>
-<a data-nav="homework" href="../../homework/index.html" aria-current="page">Homework</a>
+<a data-nav="homework" href="../../homework/index.html">Homework</a>
 <a data-nav="ebook" href="../../ebook/index.html">Ebook</a>
 <a data-nav="slides" href="../../slides/index.html">Slides</a>
 <a data-nav="guides" href="../../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><a href="../index.html">Homework</a><span>HW05</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">HW05 · Module 05 · Intensive Week 2 (Meetings 4–6 · 4 periods each)</p>
-  <h1>HW05: Verified SQL CRUD &amp; Filtering Query Suite</h1>
-  <p class="lead">Write and verify 8 SQL queries (SELECT filters, sorting, pagination, INSERT, safe UPDATE, safe DELETE) on your Final Project tables with before/after row-count evidence.</p>
-  <div class="head-meta"><span class="chip">⚡ Quick Commit Check · No OBS Video Required (Demo folded into HW07)</span></div>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-05.html">Session Hub</a><a href="../../ebook/05-introduction-to-sql.html">Read (Ebook)</a><a href="../../slides/05-introduction-to-sql.html">Present (Slides)</a><a href="../../labs/session-05.html">Try (Lab)</a><a href="../../project.html">Apply (My Project)</a><a href="../../homework/session-05/homework.html" class="is-current" aria-current="page">Submit (HW05)</a></nav>
-
-<div data-session-personalized="S05"></div>
-
-<article class="doc">
-  <blockquote class="quote"><p><strong>Intensive Load (HW05):</strong> ~45–60 minutes (start during your 4-period class; commit code + 2 quick checks, NO separate OBS video needed!)<br><strong>Deadline (Asia/Ho_Chi_Minh):</strong> To be announced in class · <strong>Next Milestone:</strong> HW06 · 3NF Normalization, ERD &amp; 3-Tables-Per-Member Split</p></blockquote>
-
-  <h2>1. Context &amp; Objectives</h2>
-  <p>Prove you can query, filter, sort, paginate, and safely mutate your Final Project tables with predictable before/after results.</p>
-  <ul><li>Write 8 documented SQL queries covering SELECT, WHERE/IN/IS NULL, ORDER BY + LIMIT, INSERT, safe UPDATE, and safe DELETE.</li><li>Record expected vs actual row counts before and after every mutation.</li></ul>
-
-  <h2>2. Starter Data &amp; Catch-Up Path</h2>
-  <p>Reuse your `sql/schema.sql` and `sql/seed.sql` from HW04.</p>
-  <p><strong>Behind from the previous meeting?</strong> If HW04 is incomplete, import the starter kit schema and adapt 3 tables for your member slot.</p>
-
-  <h2>3. Focused Core Requirements (Start in Your 4-Period Class!)</h2>
-  <h3>Core Requirements (Keep It Lean &amp; Working)</h3>
-  <ul><li>At least 5 SELECT queries: search (`LIKE`), multi-condition filter (`IN`/parentheses), `IS NULL` check, sorted pagination (`ORDER BY ... LIMIT`), and basic `COUNT`/`AVG`.</li><li>1 INSERT, 1 guarded UPDATE (with pre-SELECT preview), and 1 guarded soft/hard DELETE.</li><li>Document input state, expected rows, and actual rows for all 8 queries in `tests/HW05.md`.</li></ul>
-  <h3>Optional Extension (Only If You Finish Early)</h3>
-  <ul><li>Add a reset-and-run test script verifying all 8 queries repeatably.</li></ul>
-
-  <h2>4. Team Split &amp; Individual Deliverables</h2>
-  <p>Each member writes and tests 8 CRUD queries covering their &gt;=3 owned tables.</p>
-  <ul><li><code>sql/hw05_queries.sql</code></li><li><code>tests/HW05.md</code></li><li><code>submissions/HW05/member-&lt;X&gt;.json</code></li></ul>
-
-  <h2>5. Verification Tests (Given / When / Then)</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-    <tbody><tr><td><code>GWT-1</code></td><td>Seed data with at least 1 NULL optional column</td><td>Running IS NULL query</td><td>Returns exact matching rows (never 0 from = NULL)</td></tr><tr><td><code>GWT-2</code></td><td>Targeted UPDATE/DELETE with WHERE id = ?</td><td>Running before/after SELECTs</td><td>Only the intended row changes; all other rows remain untouched</td></tr></tbody>
-  </table></div>
-
-  <h2>6. Common Pitfalls &amp; Definition of Done</h2>
-  <ul><li>Using = NULL instead of IS NULL.</li><li>Forgetting parentheses with OR + AND.</li><li>Running UPDATE without a WHERE clause.</li></ul>
-  <p><strong>Definition of Done:</strong> All 8 queries run cleanly on MySQL/MariaDB, tests/HW05.md records expected vs actual, OBS demo runs live queries, tag `hw05-teamXX-x-v1` pushed.</p>
-
-  <h2>7. Proposed Grading Rubric (10 Points Individual · Proposed)</h2>
-  <p class="lab-muted">On intensive Quick Commit Checks, functional code + Git commit carry the core weight and the 2-point OBS walkthrough is consolidated into the Week 2 Milestone (<strong>HW07</strong>) so you only record 4 concise videos across the entire course.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Criterion</th><th>Max</th><th>0 pts</th><th>Partial</th><th>Full Marks</th></tr></thead>
-    <tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Queries run but miss IS NULL, precedence, or before/after mutation checks.</td><td>All 8 SELECT/INSERT/UPDATE/DELETE queries execute cleanly with accurate filtering, sorting, and safe WHERE guards.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Explicit column lists, deterministic ORDER BY, clear soft vs hard delete rationale.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>tests/HW05.md includes before/after counts, expected vs actual, and repro command.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Valid sourceCommit SHA, second-commit manifest, and pushed tag hw05-teamXX-x-v1.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>3–5 min English OBS demo runs live queries, shows before/after UPDATE state, and explains SQL choices.</td></tr></tbody>
-  </table></div>
-
-  <h2>8. No Separate OBS Video Required for HW05</h2>
-  <p>Because this course runs on an intensive <strong>1 meeting = 1 session = 4 periods, 3 meetings/week for 5 weeks</strong> schedule, <strong>HW05 is a lightweight Quick Commit Check</strong>. Simply commit your working code + short <code>tests/HW05.md</code> note to Git (leaving Video URL blank below if you like) and demonstrate this feature inside your combined 2–3 minute <strong>Week 3 Milestone video (HW07)</strong>!</p>
-
-  <div data-hw-manifest="HW05" data-hw-session="S05" data-hw-obs-required="false"></div>
-</article>
-</main>
-<footer class="footer">
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../../sessions/session-05.html">Demo</a><a href="../../ebook/05-introduction-to-sql.html">Từng bước</a><a href="../../slides/05-introduction-to-sql.html">Slide</a><a href="../../labs/session-05.html">Lab</a><a href="../../homework/session-05/homework.html" class="is-current" aria-current="page">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Buổi 05 &nbsp; · &nbsp; Tuần 2 (MySQL &amp; SQL)</p><h1>HW05 · SQL — 5 câu lệnh CRUD cơ bản trên phpMyAdmin (Tuần 2)</h1>
+<p>Viết và chạy thành công 5 câu lệnh SQL cốt lõi (SELECT sắp xếp, SELECT lọc WHERE/LIKE, INSERT, UPDATE có WHERE, DELETE có WHERE) trên phpMyAdmin, lưu vào queries_week2.sql.</p><p class="actions"><a class="button-link primary" href="../btvn-theo-tuan.html#tuan-2">Xem phiếu BTVN Tuần 2 (OBS &lt; 2 phút) →</a><a class="button-link" download href="../../downloads/cineclub-week2.zip">Tải mẫu SQL Tuần 2</a><a href="../../sessions/session-05.html">Xem demo</a></p><details class="unit" open><summary>1. Làm gì ở buổi này?</summary><ul><li>1 câu SELECT lấy danh sách cột cần thiết và sắp xếp bằng ORDER BY.</li><li>1 câu SELECT lọc điều kiện bằng WHERE (dùng LIKE hoặc IN, kèm 1 ví dụ kiểm tra IS NULL nếu có cột trống).</li><li>1 câu INSERT INTO thêm 1 dòng dữ liệu mới hợp lệ.</li><li>1 câu UPDATE ... SET ... WHERE id = ... sửa đúng 1 dòng (chạy SELECT kiểm tra trước khi sửa).</li><li>1 câu DELETE FROM ... WHERE id = ... xóa đúng 1 dòng (tuyệt đối không quên WHERE).</li></ul></details><details class="unit" ><summary>2. Kiểm tra kết quả</summary><ul><li>Bảng có sẵn dữ liệu mẫu → Chạy SELECT lọc và sắp xếp → Trả về đúng các dòng thỏa điều kiện theo đúng thứ tự yêu cầu.</li><li>Chọn sẵn 1 dòng có id cụ thể → Chạy UPDATE và DELETE có WHERE id = ... → Chỉ duy nhất 1 dòng thay đổi/bị xóa; các dòng còn lại giữ nguyên.</li></ul><p>Cả 5 câu lệnh trong queries_week2.sql chạy sạch trên phpMyAdmin. Chọn 1 câu SELECT lọc + 1 câu INSERT/UPDATE có WHERE để bấm chạy trực tiếp trong video OBS Tuần 2 (&lt; 2 phút).</p></details><details class="unit" ><summary>3. Nộp bài · Gộp vào 01 video OBS Tuần 2 (< 2 phút)</summary><p>Mỗi thành viên viết đủ 5 câu lệnh trên bảng của mình và chạy trực tiếp trên phpMyAdmin.</p><ul><li>tuan-02/queries_week2.sql</li></ul><p>Buổi này nằm trong <strong>BTVN Tuần 2 (Buổi 4–6)</strong>: chỉ quay <strong>01 video OBS duy nhất dưới 2 phút</strong> cho cả tuần 2, không quay riêng từng buổi.</p><div data-hw-manifest="HW05" data-hw-session="S05" data-hw-obs-required="false"></div></details><details class="unit" ><summary>Cần gợi ý?</summary><ul><li>Tải downloads/cineclub-week2.zip, mở queries_s05.sql xem mẫu 5 câu lệnh chạy trên bảng phim rồi viết bản tương ứng cho dữ liệu của bạn.</li><li>Nếu bảng của bạn bị lỗi dữ liệu khi thử UPDATE/DELETE, chỉ cần Import lại schema_seed.sql để làm lại từ đầu trong 10 giây.</li><li>Dùng = NULL thay vì IS NULL khiến câu lọc luôn trả về 0 dòng.</li><li>Chạy UPDATE hoặc DELETE quên mệnh đề WHERE làm hỏng toàn bộ bảng.</li></ul></details><details class="unit" ><summary>Thang điểm đề xuất</summary><div class="table-wrap"><table><thead><tr><th>Mục</th><th>Điểm</th><th>0</th><th>Một phần</th><th>Đủ</th></tr></thead><tbody><tr><td><strong>Functional Correctness</strong></td><td>4</td><td>Does not run or misses core session requirements.</td><td>Thiếu câu lệnh hoặc UPDATE/DELETE không có WHERE.</td><td>Đủ 5 câu SELECT/INSERT/UPDATE/DELETE chạy sạch đúng kết quả.</td></tr><tr><td><strong>Reasoning &amp; Product Quality</strong></td><td>2</td><td>Copied/unexplained code or violates taught principles.</td><td>Works but mixes concerns or lacks clear rationale in README.</td><td>Chọn đúng cột, dùng IS NULL và ngoặc () chính xác.</td></tr><tr><td><strong>Testing &amp; Verification</strong></td><td>1</td><td>No test log or only unverified screenshots.</td><td>Lists inputs without expected vs actual or repro steps.</td><td>Kiểm tra đúng số dòng trước và sau khi sửa/xóa.</td></tr><tr><td><strong>Git Workflow &amp; Ownership</strong></td><td>1</td><td>Missing commit SHA, missing tag, or unattributed work.</td><td>Commit exists but manifest tag or member scope is incomplete.</td><td>Lưu sạch trong tuan-02/queries_week2.sql.</td></tr><tr><td><strong>OBS / YouTube Walkthrough</strong></td><td>2</td><td>Video missing, private/unviewable, or silent.</td><td>Playable but only reads code without live demo/explanation (max 0.5/2) or omits edge case (1.0/2).</td><td>Bấm chạy trực tiếp trong 01 video OBS dưới 2 phút của Tuần 2.</td></tr></tbody></table></div></details>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>

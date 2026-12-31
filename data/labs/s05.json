@@ -1,50 +1,50 @@
 {
-  "id": "lab-s05",
+  "id": "lab-s05-cineclub",
   "sessionId": "S05",
   "runtime": "sql",
-  "filename": "s05_crud_queries.sql",
-  "title": "Fix NULL Filtering & AND/OR Precedence in Ticket Queue Query",
-  "prompt": "Fix the starter query so it returns `(id, title)` for all UNASSIGNED tickets (`assigned_to IS NULL`) belonging to department `'IT'` OR `'AV'`, ordered by `id ASC`.",
-  "dialectNote": "Runs in real SQLite 3.45 WASM. Standard WHERE, IS NULL, IN, parentheses, and ORDER BY work identically in MySQL 8/MariaDB.",
-  "predictQuestion": "Why does the buggy starter return 0 rows, and what extra bug happens if you fix `= NULL` without adding parentheses around `OR`?",
-  "setupSql": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT NOT NULL, dept TEXT NOT NULL, assigned_to INTEGER);\nINSERT INTO tickets (id, title, dept, assigned_to) VALUES\n  (1, 'Projector has no signal', 'AV', NULL),\n  (2, 'Campus WiFi drops in Lab 3', 'IT', NULL),\n  (3, 'LMS password reset', 'IT', 9),\n  (4, 'Broken chair in Room 201', 'Facilities', NULL),\n  (5, 'HDMI cable missing', 'AV', 4);",
-  "starterCode": "-- BUGGY STARTER: uses = NULL and lacks parentheses around OR!\nSELECT id, title\nFROM tickets\nWHERE dept = 'IT' OR dept = 'AV' AND assigned_to = NULL\nORDER BY id ASC;",
+  "filename": "s05_cineclub_queries.sql",
+  "title": "CineClub: s\u1eeda b\u1eaby = NULL v\u00e0 thi\u1ebfu ngo\u1eb7c OR trong SELECT",
+  "prompt": "S\u1eeda c\u00e2u `SELECT` ban \u0111\u1ea7u \u0111\u1ec3 tr\u1ea3 v\u1ec1 `(id, ten)` c\u1ee7a c\u00e1c phim thu\u1ed9c th\u1ec3 lo\u1ea1i `'T\u00ecnh c\u1ea3m'` HO\u1eb6C `'Ho\u1ea1t h\u00ecnh'` m\u00e0 **ch\u01b0a x\u1ebfp ph\u00f2ng chi\u1ebfu** (`phong_chieu IS NULL`), s\u1eafp x\u1ebfp theo `id ASC`.",
+  "dialectNote": "Ch\u1ea1y b\u1eb1ng SQLite 3.45 th\u1eadt ngay tr\u00ean tr\u00ecnh duy\u1ec7t. C\u00fa ph\u00e1p `WHERE`, `IN`, ngo\u1eb7c `()`, `IS NULL` v\u00e0 `ORDER BY` gi\u1ed1ng h\u1ec7t tr\u00ean MySQL/phpMyAdmin.",
+  "predictQuestion": "V\u00ec sao c\u00e2u SQL ban \u0111\u1ea7u tr\u1ea3 v\u1ec1 0 d\u00f2ng? V\u00e0 n\u1ebfu ch\u1ec9 \u0111\u1ed5i `= NULL` th\u00e0nh `IS NULL` m\u00e0 qu\u00ean th\u00eam ngo\u1eb7c quanh `OR`, phim n\u00e0o s\u1ebd b\u1ecb l\u1ecdt nh\u1ea7m v\u00e0o k\u1ebft qu\u1ea3?",
+  "setupSql": "CREATE TABLE phim (id INTEGER PRIMARY KEY, ten TEXT NOT NULL, the_loai TEXT NOT NULL, gia_ve INTEGER NOT NULL, phong_chieu TEXT);\nINSERT INTO phim (id, ten, the_loai, gia_ve, phong_chieu) VALUES\n  (1, 'M\u01b0a', 'T\u00ecnh c\u1ea3m', 75000, NULL),\n  (2, 'N\u1eafng', 'Ho\u1ea1t h\u00ecnh', 85000, NULL),\n  (3, 'Gi\u00f3', 'T\u00ecnh c\u1ea3m', 80000, 'P1'),\n  (4, 'M\u00e2y', 'H\u00e0nh \u0111\u1ed9ng', 95000, NULL),\n  (5, 'Bi\u1ec3n', 'Ho\u1ea1t h\u00ecnh', 70000, 'P2');",
+  "starterCode": "-- M\u00c3 L\u1ed6I: d\u00f9ng = NULL v\u00e0 thi\u1ebfu ngo\u1eb7c quanh OR!\nSELECT id, ten\nFROM phim\nWHERE the_loai = 'T\u00ecnh c\u1ea3m' OR the_loai = 'Ho\u1ea1t h\u00ecnh' AND phong_chieu = NULL\nORDER BY id ASC;",
   "hints": [
-    "Replace `assigned_to = NULL` with `assigned_to IS NULL`.",
-    "Remember `AND` runs before `OR`! Wrap `(dept = 'IT' OR dept = 'AV')` in parentheses\u2014or write `dept IN ('IT', 'AV')`.",
-    "Final query: `SELECT id, title FROM tickets WHERE dept IN ('IT', 'AV') AND assigned_to IS NULL ORDER BY id ASC;`"
+    "\u0110\u1ed5i `phong_chieu = NULL` th\u00e0nh `phong_chieu IS NULL`.",
+    "Nh\u1edb `AND` ch\u1ea1y tr\u01b0\u1edbc `OR`! B\u1ecdc `(the_loai = 'T\u00ecnh c\u1ea3m' OR the_loai = 'Ho\u1ea1t h\u00ecnh')` \u2014 ho\u1eb7c vi\u1ebft g\u1ecdn `the_loai IN ('T\u00ecnh c\u1ea3m', 'Ho\u1ea1t h\u00ecnh')`.",
+    "C\u00e2u ho\u00e0n ch\u1ec9nh: `SELECT id, ten FROM phim WHERE the_loai IN ('T\u00ecnh c\u1ea3m', 'Ho\u1ea1t h\u00ecnh') AND phong_chieu IS NULL ORDER BY id ASC;`"
   ],
-  "explainHtml": "<p><code>IS NULL</code> accurately matches unassigned rows, and <code>dept IN ('IT', 'AV')</code> (or parentheses around <code>OR</code>) ensures assigned IT ticket #3 is excluded while unassigned AV #1 and IT #2 are returned.</p>",
+  "explainHtml": "<p><code>IS NULL</code> b\u1eaft \u0111\u00fang phim ch\u01b0a c\u00f3 ph\u00f2ng chi\u1ebfu, c\u00f2n <code>IN ('T\u00ecnh c\u1ea3m', 'Ho\u1ea1t h\u00ecnh')</code> (ho\u1eb7c ngo\u1eb7c tr\u00f2n quanh <code>OR</code>) \u0111\u1ea3m b\u1ea3o phim <code>Gi\u00f3</code> (\u0111\u00e3 c\u00f3 ph\u00f2ng P1) kh\u00f4ng b\u1ecb l\u1ecdt v\u00e0o k\u1ebft qu\u1ea3.</p>",
   "remediation": {
-    "message": "Review SQL three-valued NULL logic and AND/OR precedence in Chapter 05.",
-    "href": "../ebook/05-introduction-to-sql.html#null-three-valued-logic",
-    "linkText": "Read NULL Three-Valued Logic"
+    "message": "Xem l\u1ea1i ph\u1ea7n c\u00e1i b\u1eaby = NULL v\u00e0 th\u1ee9 t\u1ef1 AND/OR trong b\u00e0i \u0111\u1ecdc Bu\u1ed5i 5.",
+    "href": "../ebook/05-introduction-to-sql.html#bay-null",
+    "linkText": "Xem l\u1ea1i ph\u1ea7n b\u1eaby = NULL"
   },
   "tests": [
     {
       "id": "T1",
-      "name": "Returns only unassigned IT and AV tickets (IDs 1 and 2)",
+      "name": "Tr\u1ea3 v\u1ec1 \u0111\u00fang 2 phim T\u00ecnh c\u1ea3m / Ho\u1ea1t h\u00ecnh ch\u01b0a x\u1ebfp ph\u00f2ng (1: M\u01b0a, 2: N\u1eafng)",
       "orderMatters": true,
       "expectedRows": [
         [
           1,
-          "Projector has no signal"
+          "M\u01b0a"
         ],
         [
           2,
-          "Campus WiFi drops in Lab 3"
+          "N\u1eafng"
         ]
       ]
     },
     {
       "id": "T2",
-      "name": "Fresh dataset: excludes assigned IT ticket and includes new unassigned AV ticket #6",
+      "name": "B\u1ed9 d\u1eef li\u1ec7u m\u1edbi: lo\u1ea1i phim \u0111\u00e3 c\u00f3 ph\u00f2ng P1 v\u00e0 ch\u1ecdn \u0111\u00fang phim S\u01b0\u01a1ng ch\u01b0a c\u00f3 ph\u00f2ng",
       "orderMatters": true,
-      "setupSql": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT NOT NULL, dept TEXT NOT NULL, assigned_to INTEGER);\nINSERT INTO tickets (id, title, dept, assigned_to) VALUES\n  (3, 'LMS reset', 'IT', 9),\n  (6, 'Mic static', 'AV', NULL);",
+      "setupSql": "CREATE TABLE phim (id INTEGER PRIMARY KEY, ten TEXT NOT NULL, the_loai TEXT NOT NULL, gia_ve INTEGER NOT NULL, phong_chieu TEXT);\nINSERT INTO phim (id, ten, the_loai, gia_ve, phong_chieu) VALUES\n  (3, 'Gi\u00f3', 'T\u00ecnh c\u1ea3m', 80000, 'P1'),\n  (6, 'S\u01b0\u01a1ng', 'Ho\u1ea1t h\u00ecnh', 65000, NULL);",
       "expectedRows": [
         [
           6,
-          "Mic static"
+          "S\u01b0\u01a1ng"
         ]
       ]
     }

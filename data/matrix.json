@@ -19,16 +19,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Capstone Supervisor Portal.",
-      "input": "Member A tables (users, students, lecturers) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Capstone Supervisor Portal (b\u1eaft \u0111\u1ea7u t\u1eeb `topics`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, students, lecturers) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `topics` and `students` with before/after assertions.",
-      "input": "Seeded rows for Topic 01 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `topics` c\u1ee7a \u0111\u1ec1 t\u00e0i Capstone Supervisor Portal.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #01 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Capstone Supervisor Portal to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -111,16 +111,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for PBL Sprint Tracker.",
-      "input": "Member A tables (users, courses, project_groups) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i PBL Sprint Tracker (b\u1eaft \u0111\u1ea7u t\u1eeb `sprints`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, courses, project_groups) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `sprints` and `courses` with before/after assertions.",
-      "input": "Seeded rows for Topic 02 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `sprints` c\u1ee7a \u0111\u1ec1 t\u00e0i PBL Sprint Tracker.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #02 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize PBL Sprint Tracker to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -203,16 +203,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Attendance & Engagement.",
-      "input": "Member A tables (users, courses, class_sessions) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Attendance & Engagement (b\u1eaft \u0111\u1ea7u t\u1eeb `attendance_records`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, courses, class_sessions) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `attendance_records` and `courses` with before/after assertions.",
-      "input": "Seeded rows for Topic 03 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `attendance_records` c\u1ee7a \u0111\u1ec1 t\u00e0i Attendance & Engagement.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #03 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Attendance & Engagement to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -295,16 +295,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Dormitory Booking.",
-      "input": "Member A tables (users, students, buildings) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Dormitory Booking (b\u1eaft \u0111\u1ea7u t\u1eeb `rooms`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, students, buildings) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `rooms` and `students` with before/after assertions.",
-      "input": "Seeded rows for Topic 04 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `rooms` c\u1ee7a \u0111\u1ec1 t\u00e0i Dormitory Booking.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #04 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Dormitory Booking to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -387,16 +387,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Club & Event Platform.",
-      "input": "Member A tables (users, clubs, club_members) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Club & Event Platform (b\u1eaft \u0111\u1ea7u t\u1eeb `events`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, clubs, club_members) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `events` and `clubs` with before/after assertions.",
-      "input": "Seeded rows for Topic 05 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `events` c\u1ee7a \u0111\u1ec1 t\u00e0i Club & Event Platform.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #05 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Club & Event Platform to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -479,16 +479,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Campus Services Booking.",
-      "input": "Member A tables (users, resource_categories, resources) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Campus Services Booking (b\u1eaft \u0111\u1ea7u t\u1eeb `time_slots`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, resource_categories, resources) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `time_slots` and `resource_categories` with before/after assertions.",
-      "input": "Seeded rows for Topic 06 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `time_slots` c\u1ee7a \u0111\u1ec1 t\u00e0i Campus Services Booking.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #06 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Campus Services Booking to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -571,16 +571,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Teaching Load Planner.",
-      "input": "Member A tables (users, lecturers, subjects) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Teaching Load Planner (b\u1eaft \u0111\u1ea7u t\u1eeb `semesters`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, lecturers, subjects) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `semesters` and `lecturers` with before/after assertions.",
-      "input": "Seeded rows for Topic 07 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `semesters` c\u1ee7a \u0111\u1ec1 t\u00e0i Teaching Load Planner.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #07 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Teaching Load Planner to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -663,16 +663,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for CLO\u2013PLO Rubric System.",
-      "input": "Member A tables (programs, plos, subjects) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i CLO\u2013PLO Rubric System (b\u1eaft \u0111\u1ea7u t\u1eeb `clos`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (programs, plos, subjects) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `clos` and `plos` with before/after assertions.",
-      "input": "Seeded rows for Topic 08 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `clos` c\u1ee7a \u0111\u1ec1 t\u00e0i CLO\u2013PLO Rubric System.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #08 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize CLO\u2013PLO Rubric System to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -755,16 +755,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Internship & Evaluation.",
-      "input": "Member A tables (users, companies, internship_positions) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Internship & Evaluation (b\u1eaft \u0111\u1ea7u t\u1eeb `internship_registrations`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, companies, internship_positions) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `internship_registrations` and `companies` with before/after assertions.",
-      "input": "Seeded rows for Topic 09 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `internship_registrations` c\u1ee7a \u0111\u1ec1 t\u00e0i Internship & Evaluation.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #09 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Internship & Evaluation to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -847,16 +847,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Lab Equipment Manager.",
-      "input": "Member A tables (users, labs, equipment_categories) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Lab Equipment Manager (b\u1eaft \u0111\u1ea7u t\u1eeb `equipment`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, labs, equipment_categories) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `equipment` and `labs` with before/after assertions.",
-      "input": "Seeded rows for Topic 10 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `equipment` c\u1ee7a \u0111\u1ec1 t\u00e0i Lab Equipment Manager.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #10 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Lab Equipment Manager to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -939,16 +939,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Software License Tracker.",
-      "input": "Member A tables (users, software_titles, license_pools) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Software License Tracker (b\u1eaft \u0111\u1ea7u t\u1eeb `license_allocations`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, software_titles, license_pools) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `license_allocations` and `software_titles` with before/after assertions.",
-      "input": "Seeded rows for Topic 11 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `license_allocations` c\u1ee7a \u0111\u1ec1 t\u00e0i Software License Tracker.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #11 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Software License Tracker to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -1031,16 +1031,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Hybrid Room & AV Booking.",
-      "input": "Member A tables (users, meeting_rooms, av_equipment) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Hybrid Room & AV Booking (b\u1eaft \u0111\u1ea7u t\u1eeb `room_bookings`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, meeting_rooms, av_equipment) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `room_bookings` and `meeting_rooms` with before/after assertions.",
-      "input": "Seeded rows for Topic 12 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `room_bookings` c\u1ee7a \u0111\u1ec1 t\u00e0i Hybrid Room & AV Booking.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #12 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Hybrid Room & AV Booking to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -1123,16 +1123,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Campus Helpdesk.",
-      "input": "Member A tables (users, departments, ticket_categories) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Campus Helpdesk (b\u1eaft \u0111\u1ea7u t\u1eeb `tickets`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, departments, ticket_categories) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `tickets` and `departments` with before/after assertions.",
-      "input": "Seeded rows for Topic 13 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `tickets` c\u1ee7a \u0111\u1ec1 t\u00e0i Campus Helpdesk.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #13 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Campus Helpdesk to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -1215,16 +1215,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Document Request Portal.",
-      "input": "Member A tables (users, document_types, workflow_steps) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Document Request Portal (b\u1eaft \u0111\u1ea7u t\u1eeb `document_requests`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, document_types, workflow_steps) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `document_requests` and `document_types` with before/after assertions.",
-      "input": "Seeded rows for Topic 14 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `document_requests` c\u1ee7a \u0111\u1ec1 t\u00e0i Document Request Portal.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #14 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Document Request Portal to 3NF, produce the ERD, and assign >=3 linked tables per member.",
@@ -1307,16 +1307,16 @@
       "evidence": "Ch\u1ea1y `create.php` v\u1edbi t\u00ean h\u1ee3p l\u1ec7 v\u00e0 t\u00ean tr\u1ed1ng. N\u1ed9p theo m\u1ed1c Git v\u00e0 OBS tu\u1ea7n 1 (HW03)."
     },
     "S04": {
-      "goal": "Create the MySQL schema, data dictionary, media metadata columns, and initial seed script for Scholarship & Grant Portal.",
-      "input": "Member A tables (users, scholarship_programs, eligibility_rules) + media asset metadata fields (filename, mime, alt_text, license).",
-      "output": "Executable `sql/schema.sql` and `sql/seed.sql` importing cleanly into MySQL/MariaDB.",
-      "evidence": "Data dictionary markdown + verified clean database import log."
+      "goal": "T\u1ea1o CSDL utf8mb4 v\u00e0 2\u20133 b\u1ea3ng MySQL \u0111\u1ea7u ti\u00ean cho \u0111\u1ec1 t\u00e0i Scholarship & Grant Portal (b\u1eaft \u0111\u1ea7u t\u1eeb `applications`).",
+      "input": "C\u00e1c b\u1ea3ng ph\u1ea7n b\u1ea1n ph\u1ee5 tr\u00e1ch (users, scholarship_programs, eligibility_rules) v\u1edbi kh\u00f3a ch\u00ednh AUTO_INCREMENT v\u00e0 ki\u1ec3u INT/VARCHAR/DECIMAL/DATE.",
+      "output": "File `schema_seed.sql` ch\u1ee9a c\u1ea5u tr\u00fac b\u1ea3ng + \u00edt nh\u1ea5t 5 d\u00f2ng d\u1eef li\u1ec7u m\u1eabu m\u1ed7i b\u1ea3ng import s\u1ea1ch v\u00e0o phpMyAdmin.",
+      "evidence": "Import s\u1ea1ch `tuan-02/schema_seed.sql` tr\u00ean phpMyAdmin v\u00e0 demo chung trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S05": {
-      "goal": "Write and verify SELECT, filter, sort, and CRUD SQL queries on `applications` and `scholarship_programs` with before/after assertions.",
-      "input": "Seeded rows for Topic 15 covering at least 2 statuses and 1 edge case.",
-      "output": "8 documented SQL queries with predicted vs actual row counts before and after UPDATE/DELETE.",
-      "evidence": "`sql/hw05_queries.sql` + `tests/HW05.md` recording expected vs actual rows."
+      "goal": "Ch\u1ea1y 5 c\u00e2u l\u1ec7nh SQL CRUD c\u1ed1t l\u00f5i tr\u00ean b\u1ea3ng `applications` c\u1ee7a \u0111\u1ec1 t\u00e0i Scholarship & Grant Portal.",
+      "input": "D\u1eef li\u1ec7u m\u1eabu c\u1ee7a \u0111\u1ec1 t\u00e0i #15 (c\u00f3 \u00edt nh\u1ea5t 1 c\u1ed9t cho ph\u00e9p NULL \u0111\u1ec3 luy\u1ec7n `IS NULL`).",
+      "output": "5 c\u00e2u SQL trong `queries_week2.sql`: SELECT ORDER BY, SELECT WHERE/LIKE/IS NULL, INSERT, UPDATE c\u00f3 WHERE v\u00e0 DELETE c\u00f3 WHERE.",
+      "evidence": "B\u1ea5m ch\u1ea1y tr\u1ef1c ti\u1ebfp SELECT l\u1ecdc + INSERT/UPDATE c\u00f3 WHERE tr\u00ean phpMyAdmin trong 1 video OBS Tu\u1ea7n 2 (< 2 ph\u00fat)."
     },
     "S06": {
       "goal": "Normalize Scholarship & Grant Portal to 3NF, produce the ERD, and assign >=3 linked tables per member.",

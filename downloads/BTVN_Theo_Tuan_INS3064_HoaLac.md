@@ -78,7 +78,7 @@
 ### Tuần 2 · Tạo MySQL, SQL cơ bản & Liên kết bảng (Khóa ngoại) (Buổi 4 – 6)
 
 - **Mục tiêu tuần:** Chuyển từ mảng tạm sang lưu dữ liệu thật trong MySQL và chạy thành thạo 5 câu lệnh SQL CRUD cơ bản trên phpMyAdmin.
-- **Chuẩn bị nhanh:** Bật cả Apache và MySQL trong XAMPP, mở `http://localhost/phpmyadmin`. (https://hieutachi.github.io/INS3064-Student-Site/sessions/session-04.html)
+- **Chuẩn bị nhanh:** Tải bộ mẫu SQL tuần 2 (`cineclub-week2.zip`), bật cả Apache và MySQL trong XAMPP, mở `http://localhost/phpmyadmin`. (https://hieutachi.github.io/INS3064-Student-Site/downloads/cineclub-week2.zip)
 
 **Danh sách bài được giao:**
 

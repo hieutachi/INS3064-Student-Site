@@ -20,5 +20,17 @@
 .reel input{flex:1 1 10em;background:transparent;color:inherit}
 .controls,.week1 .actions{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin:.4em 0 1em}
 .screen{background:#ffedc6;color:#222a31;padding:1em 1.4em;border-block:5px dashed #b47a37;border-radius:6px}
-.screen strong{font-size:.78em;letter-spacing:.12em;color:inherit}.screen ol{margin:.5em 0;padding-left:2em}.screen li{font-weight:800;font-size:1.22em;border-bottom:1px solid #caa55c;color:inherit}.screen #result{color:inherit;margin:.5em 0}.screen button{font-size:.84em;background:transparent;color:inherit;border-color:currentColor}
-@media(max-width:760px){.reel{grid-template-columns:1fr;gap:1em}.week1 .mode-bar a{font-size:.875rem;padding:.4em}.week1 .unit{padding-inline:.4em}.screen{padding:.75em}.reel pre{margin:.5em 0}.week1 .actions{margin-top:1em}}
+.screen strong{font-size:.78em;letter-spacing:.12em;color:inherit}.screen ol{margin:.5em 0;padding-left:2em}.screen li{font-weight:800;font-size:1.22em;border-bottom:1px solid #caa55c;color:inherit}.screen #result,.screen [role="status"]{color:inherit;margin:.5em 0;font-size:.92em;font-weight:600}.screen button{font-size:.84em;background:transparent;color:inherit;border-color:currentColor}
+.sql-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin:.6em 0}
+.sql-form-grid label{display:flex;flex-direction:column;gap:.25em;font-size:.88em;font-weight:600}
+.sql-form-grid select{font:inherit;padding:.55em .65em;border-radius:6px;border:1px solid #809498;background:var(--surface,#fff);color:inherit}
+.sql-btn-grid button{font-size:.88em;padding:.48em .75em}
+.reel button.btn-ghost{background:transparent;color:inherit;border:1px solid #809498}
+.reel button.btn-warn{background:#9f2a2b;color:#fff;border-color:#9f2a2b}
+.mini-sql-wrap{margin:.6em 0;overflow:auto;max-width:100%}
+.mini-sql{width:100%;min-width:410px;border-collapse:collapse;font-size:.82em;background:#fff8e7;color:#1e293b;border-radius:4px;overflow:hidden}
+.mini-sql th,.mini-sql td{border:1px solid #d4b46a;padding:.42em .55em;text-align:left;white-space:nowrap}
+.mini-sql th{background:#f5d896;font-weight:800}
+.mini-sql tr.row-hi td{background:#d1fae5;font-weight:700}
+.null-tag{display:inline-block;padding:.05em .4em;border-radius:4px;background:#e2e8f0;color:#475569;font-family:monospace;font-size:.9em;font-style:italic}
+@media(max-width:760px){.reel{grid-template-columns:1fr;gap:1em}.sql-form-grid{grid-template-columns:1fr}.week1 .mode-bar a{font-size:.875rem;padding:.4em}.week1 .unit{padding-inline:.4em}.screen{padding:.75em}.reel pre{margin:.5em 0}.week1 .actions{margin-top:1em}}

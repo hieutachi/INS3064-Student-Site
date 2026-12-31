@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 5: Introduction to SQL — INS3064 · Multimedia Design and Web Development</title>
-<meta name="description" content="Query, filter, sort, paginate, and safely mutate relational data with SELECT, INSERT, UPDATE, and DELETE—verifying expected vs actual rows before and after every change.">
+<title>SQL · Đọc, Lọc, Thêm, Sửa, Xóa — INS3064 · Multimedia Design and Web Development</title>
+<meta name="description" content="Đủ 5 thao tác cốt lõi trên bảng phim trong phpMyAdmin: SELECT sắp xếp, lọc WHERE/LIKE, sửa bẫy IS NULL, và INSERT/UPDATE/DELETE an toàn có WHERE.">
 <meta name="generator" content="INS3064 upgraded static-site generator">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-
+<link rel="stylesheet" href="../assets/vendor/hljs/github-dark.min.css">
 <link rel="stylesheet" href="../assets/upgrade.css?v=20261228">
 <script>(function(){try{var t=localStorage.getItem("ins3064.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
-
-</head><body class="">
+<script src="../assets/week1.js?v=20261231" defer></script>
+<link rel="stylesheet" href="../assets/week1.css?v=20261231"></head><body class="week1">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-reading-progress></span></div>
 <header class="topbar" data-root-prefix="../"><div class="topbar-inner">
@@ -21,7 +21,7 @@
 <nav class="primary-nav" aria-label="Learning resources">
 <a data-nav="home" href="../index.html">Dashboard</a>
 <a data-nav="foundations" href="../foundations/index.html">Web Basics</a>
-<a data-nav="sessions" href="../sessions/index.html" aria-current="page">Sessions</a>
+<a data-nav="sessions" href="../sessions/index.html">Sessions</a>
 <a data-nav="labs" href="../labs/index.html">Labs</a>
 <a data-nav="project" href="../project.html">My Project</a>
 <a data-nav="homework" href="../homework/index.html">Homework</a>
@@ -30,69 +30,42 @@
 <a data-nav="guides" href="../guides/index.html">Guides</a>
 </nav>
 <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
-</div></header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="index.html">Sessions</a><span>S05</span></nav>
-<main id="main">
-<header class="page-head">
-  <p class="eyebrow">Module 05 of 15 · Intensive Week 2 (Meetings 4–6 · 4 periods each) · Ullman 5e Ch. 5</p>
-  <h1>Introduction to SQL</h1>
-  <p class="lead">Query, filter, sort, paginate, and safely mutate relational data with SELECT, INSERT, UPDATE, and DELETE—verifying expected vs actual rows before and after every change.</p>
-</header>
-<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-05.html" class="is-current" aria-current="page">Session Hub</a><a href="../ebook/05-introduction-to-sql.html">Read (Ebook)</a><a href="../slides/05-introduction-to-sql.html">Present (Slides)</a><a href="../labs/session-05.html">Try (Lab)</a><a href="../project.html">Apply (My Project)</a><a href="../homework/session-05/homework.html">Submit (HW05)</a></nav>
-
-
-<div class="head-meta">
-  <span class="chip">Intensive Pace: 3 meetings/wk × 4 periods (60 periods = 45 class hours)</span>
-  <span class="chip">Syllabus: 2L/1P</span>
-  <span class="chip">⚡ Quick Commit (OBS in HW07)</span>
-  <span class="chip">LO4</span><span class="chip">LO5</span>
-</div>
-
-<section class="session-details" aria-labelledby="sd-title">
-  <div class="session-detail-lead">
-    <p class="eyebrow">Four Questions Answered</p>
-    <h2 id="sd-title">What you build, debug, deliver, and reuse today</h2>
-    <p>Every search bar, filter dropdown, status update, and delete button in a web application executes SQL CRUD statements. Missing a WHERE clause or misusing `= NULL` either wipes out production data or hides records from users.</p>
+</div></header><main id="main">
+<nav class="mode-bar" aria-label="Session modes"><a href="../sessions/session-05.html" class="is-current" aria-current="page">Demo</a><a href="../ebook/05-introduction-to-sql.html">Từng bước</a><a href="../slides/05-introduction-to-sql.html">Slide</a><a href="../labs/session-05.html">Lab</a><a href="../homework/session-05/homework.html">Nộp bài</a></nav>
+<p class="eyebrow">CineClub &nbsp; / &nbsp; Buổi 05 &nbsp; · &nbsp; Tuần 2 (MySQL &amp; SQL)</p><h1>SQL · Đọc, Lọc, Thêm, Sửa, Xóa</h1>
+<section class="reel">
+  <div>
+    <p>Bấm từng nút SQL bên dưới để xem câu lệnh chạy trực tiếp trên bảng <code>phim</code>. Đặc biệt so sánh nút <strong>Thử bẫy = NULL</strong> với <strong>Sửa bằng IS NULL</strong>!</p>
+    <div id="demo-s05" class="controls sql-btn-grid">
+      <button type="button" data-sql-op="order">1. SELECT · Sắp theo giá</button>
+      <button type="button" data-sql-op="like">2. SELECT · Tìm chữ "M"</button>
+      <button type="button" data-sql-op="eq-null" class="btn-warn">3. Thử bẫy = NULL</button>
+      <button type="button" data-sql-op="is-null">4. Sửa bằng IS NULL</button>
+      <button type="button" data-sql-op="insert">5. INSERT · Thêm Sương</button>
+      <button type="button" data-sql-op="update">6. UPDATE · Đổi giá id=2</button>
+      <button type="button" data-sql-op="delete" class="btn-warn">7. DELETE · Xóa id=3</button>
+    </div>
+    <pre><code id="s05-sql">SELECT id, ten, the_loai, gia_ve, phong_chieu
+FROM phim
+ORDER BY id ASC;</code></pre>
+    <small>Quy tắc vàng: luôn chạy <code>SELECT</code> kiểm tra đúng điều kiện <code>WHERE</code> trước khi bấm <code>UPDATE</code> hoặc <code>DELETE</code>.</small>
   </div>
-  <dl class="session-detail-list">
-    <div><dt>Intensive Block Pacing</dt><dd>Week 2 (Meetings 4–6 · 4 periods each) · Official syllabus module: 2L/1P within this 4-period meeting</dd></div>
-    <div><dt>Official Syllabus LOs</dt><dd>LO4, LO5 (Supplemental: LO6, LO7)</dd></div>
-    <div><dt>Interactive Lab</dt><dd>Fix NULL Filtering &amp; AND/OR Precedence in Ticket Queue Query (<a href="../labs/session-05.html">Open Lab</a>)</dd></div>
-    <div><dt>Deliverable Load</dt><dd>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW07</dd></div>
-  </dl>
-  <div class="session-objectives">
-    <h3>Verifiable Learning Objectives</h3>
-    <ul><li>Write SELECT queries with WHERE, AND/OR precedence parentheses, LIKE, IN, BETWEEN, ORDER BY, and LIMIT/OFFSET.</li><li>Handle SQL three-valued logic correctly using IS NULL and IS NOT NULL (never = NULL).</li><li>Execute INSERT, UPDATE, and DELETE safely by previewing target rows with SELECT before mutating.</li><li>Verify every CRUD query by documenting expected vs actual row counts before and after execution.</li></ul>
+  <div class="screen">
+    <strong>PHPMYADMIN &nbsp; / &nbsp; KẾT QUẢ BẢNG PHIM</strong>
+    <div class="table-wrap mini-sql-wrap"><table class="mini-sql">
+      <thead><tr><th>id</th><th>ten</th><th>the_loai</th><th>gia_ve</th><th>phong_chieu</th></tr></thead>
+      <tbody id="s05-rows"></tbody>
+    </table></div>
+    <p role="status" id="s05-result">Đang hiện toàn bộ 5 phim ban đầu.</p>
+    <button type="button" id="s05-reset">Làm lại bảng gốc</button>
   </div>
 </section>
-
-<div data-session-personalized="S05"></div>
-
-<section class="app-panel">
-  <h2>Streamlined Intensive Rhythm (1 Meeting = 1 Session = 4 Periods)</h2>
-  <p class="lab-muted">With 3 four-period classes per week (15 meetings = 60 timetabled periods against the 45 official class hours of 27L + 18P), start your coding task inside the 4-period class block! Only the 4 Weekly Milestones (<strong>HW03, HW07, HW12, HW15</strong>) require a concise 2–3 min OBS demo video.</p>
-  <ol class="session-flow">
-    <li class="flow-card"><span class="step"><span class="step-number">01</span>Before class · 20–30 min</span><h3>5-Min Quick Read &amp; Predict</h3><p>Read Chapter 05 Core sections and predict on paper what `WHERE deleted_at = NULL` returns.</p><a class="button-link primary" href="../ebook/05-introduction-to-sql.html">Open Chapter 05 (Quick Read)</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">02</span>In class · 4-Period Block</span><h3>Lecture + Guided Lab + Start Task</h3><p>2h Lecture (SELECT filtering, operator precedence, NULL logic, safe UPDATE/DELETE workflow) + 1h Practice in S05 SQLite WASM Lab.</p><a class="button-link" href="../slides/05-introduction-to-sql.html">Open 16:9 Reveal.js Deck</a></li>
-    <li class="flow-card"><span class="step"><span class="step-number">03</span>In class / Lab · 30–45 min</span><h3>Interactive Playground &amp; Transfer</h3><p>Complete the S05 SQL Lab and author 8 verified CRUD queries on your Final Project seed data.</p><a class="button-link primary" href="../labs/session-05.html">Launch CodeMirror Lab</a></li>
-    <li class="flow-card homework-card"><span class="step"><span class="step-number">04</span>In-Class / Quick Follow-Up · ~45–60 min · Demo folded into HW07</span><h3>⚡ Quick Commit Check (HW05) · No OBS Video Needed</h3><p>Write and verify 8 SQL queries (SELECT filters, sorting, pagination, INSERT, safe UPDATE, safe DELETE) on your Final Project tables with before/after row-count evidence.</p><a class="button-link primary" href="../homework/session-05/homework.html">Open Task & Git Manifest</a></li>
-  </ol>
-</section>
-
-<section class="session-self-check" id="midterm-practice" aria-labelledby="self-check-title">
-  <p class="eyebrow">Personal Mastery Check</p>
-  <h2 id="self-check-title">Can you demonstrate it without copying?</h2>
-  <p>Saved locally in your browser (`ins3064.self-checks.v1`). Separate from official grades.</p>
-  <div class="self-check-list">
-    <label><input type="checkbox" data-study-check="05-1"><span>I can explain why `WHERE col = NULL` always returns 0 rows and fix it with `IS NULL`.</span></label>
-    <label><input type="checkbox" data-study-check="05-2"><span>I always preview an UPDATE or DELETE&#x27;s WHERE clause with SELECT first so I never mutate the whole table.</span></label>
-  </div>
-  <p class="check-storage-status" data-check-storage-status role="status">Saved locally when browser storage is enabled.</p>
-</section>
-
-<nav class="pager" aria-label="Adjacent sessions"><a class="pager-link is-prev" href="session-04.html"><span class="pager-label">Previous</span><span class="pager-title">Session 04</span></a><a class="pager-link is-next" href="session-06.html"><span class="pager-label">Next</span><span class="pager-title">Session 06</span></a></nav>
-</main>
-<footer class="footer">
+<p class="actions">
+  <a class="button-link primary" href="../ebook/05-introduction-to-sql.html">Giải thích từng bước →</a>
+  <a class="button-link" href="../labs/session-05.html">Mở Lab SQL</a>
+  <a download href="../downloads/cineclub-week2.zip">Tải mẫu SQL Tuần 2</a>
+</p><details class="unit" ><summary>Mô phỏng này hoạt động thế nào?</summary><p>Bảng trên minh họa trực quan cách MySQL lưu và lọc dữ liệu. Để viết &amp; chạy SQL thật bằng công cụ SQLite ngay trên trình duyệt, bấm <strong>Mở Lab SQL</strong>; để chạy trên MySQL thật, tải <code>cineclub-week2.zip</code> và nạp vào phpMyAdmin.</p><ul><li>Tôi giải thích được vì sao = NULL trả về 0 dòng và vì sao thiếu ngoặc quanh OR lại trả thừa dữ liệu.</li><li>Tôi luôn chạy SELECT với đúng điều kiện WHERE trước khi bấm chạy UPDATE hoặc DELETE.</li></ul></details><details class="unit" ><summary>Áp dụng cho đề tài nhóm</summary><div data-session-personalized="S05"></div></details><p class="actions"><a href="session-04.html">← Ôn buổi 4 · Tạo bảng MySQL</a><a href="../homework/btvn-theo-tuan.html#tuan-2">Xem BTVN Tuần 2 (OBS &lt; 2 phút) →</a></p>
+</main><footer class="footer">
 <div><strong>INS3064 · Multimedia Design and Web Development</strong>
 <p>International School, Vietnam National University, Hanoi · Presented by Tạ Chí Hiếu (Syllabus authors: Dr. Phạm Quang Dũng, Dr. Bùi Văn Phát)</p></div>
 <p>Public student learning portal. Answer keys, hidden grading tests, and individual student scores are maintained privately by the instructor outside this site.</p>
